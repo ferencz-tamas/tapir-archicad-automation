@@ -10,13 +10,15 @@
         'Vom Download bis zum ersten Skript in etwa zehn Minuten. Die Schritte 1 bis 3 brauchen keine Programmierung.',
     '<strong class="callout-label"><span aria-hidden="true">▶</span> Video</strong> Prefer watching? The <a href="../tutorials/">Tapir video tutorials</a> walk through installing Tapir and using it.':
         '<strong class="callout-label"><span aria-hidden="true">▶</span> Video</strong> Lieber zuschauen? Die <a href="../tutorials/">Video-Tutorials zu Tapir</a> zeigen, wie man Tapir installiert und benutzt (auf Englisch).',
+    '<strong class="callout-label"><span aria-hidden="true">ⓘ</span> Tutorials</strong> Written tutorials, step by step: <a href="../tutorials/export-properties-to-excel/">properties to Excel</a>, <a href="../tutorials/connect-grasshopper-to-archicad/">Grasshopper</a>, <a href="../tutorials/batch-rename-views/">renaming views</a>, <a href="../tutorials/number-doors-and-windows-by-zone/">numbering doors and windows</a> and <a href="../tutorials/first-python-script/">your first Python script</a>.':
+        '<strong class="callout-label"><span aria-hidden="true">ⓘ</span> Tutorials</strong> Schriftliche Tutorials (auf Englisch), Schritt für Schritt: <a href="../tutorials/export-properties-to-excel/">Eigenschaften nach Excel</a>, <a href="../tutorials/connect-grasshopper-to-archicad/">Grasshopper</a>, <a href="../tutorials/batch-rename-views/">Ansichten umbenennen</a>, <a href="../tutorials/number-doors-and-windows-by-zone/">Türen und Fenster nummerieren</a> und <a href="../tutorials/first-python-script/">Ihr erstes Python-Skript</a>.',
 
     // 1. Install
     'Install Tapir': 'Tapir installieren',
     '<strong>With the installer (recommended).</strong> It finds every Archicad version on the computer and installs the matching add-on into each, so Archicad loads it on its next start.':
         '<strong>Mit dem Installer (empfohlen).</strong> Er findet jede Archicad-Version auf dem Computer und installiert in jede das passende Add-On, sodass Archicad es beim nächsten Start lädt.',
-    'Download <span class="os">WINDOWS</span>': 'Herunterladen <span class="os">WINDOWS</span>',
-    'Download <span class="os">MACOS</span>': 'Herunterladen <span class="os">MACOS</span>',
+    'Download <span class="os">Windows</span>': 'Herunterladen <span class="os">Windows</span>',
+    'Download <span class="os">macOS</span>': 'Herunterladen <span class="os">macOS</span>',
     '<strong>Windows:</strong> the installer asks for administrator rights, because it copies the add-on into the Archicad folder under Program Files.':
         '<strong>Windows:</strong> Der Installer fragt nach Administratorrechten, weil er das Add-On in den Archicad-Ordner unter Program Files kopiert.',
     '<strong>macOS:</strong> unzip the download and open the app.':
@@ -51,6 +53,8 @@
         'Optional wählen <code>includePattern</code> und <code>excludePattern</code>, reguläre Ausdrücke, welche Dateien des Ordners die Palette auflistet.',
     'The palette lists the folder\'s scripts next to the built-in ones the next time it loads its scripts.':
         'Die Palette listet die Skripte des Ordners neben den mitgelieferten, sobald sie ihre Skripte das nächste Mal lädt.',
+    'Many scripts use the helpers of the built-in scripts, the <code>utilities</code> and <code>aclib</code> folders. A Tapir newer than 2.0.0 gives them to every script it runs, so nothing more is needed. With Tapir 2.0.0 or older, copy those two folders from <a href="https://github.com/ENZYME-APD/tapir-archicad-automation/tree/main/builtin-scripts">builtin-scripts</a> next to the script.':
+        'Viele Skripte nutzen die Hilfsfunktionen der mitgelieferten Skripte, die Ordner <code>utilities</code> und <code>aclib</code>. Ein Tapir neuer als 2.0.0 stellt sie jedem Skript bereit, das es ausführt, es ist also nichts weiter nötig. Mit Tapir 2.0.0 oder älter kopieren Sie diese beiden Ordner aus <a href="https://github.com/ENZYME-APD/tapir-archicad-automation/tree/main/builtin-scripts">builtin-scripts</a> neben das Skript.',
 
     // 4. Python
     'Write a script of your own': 'Ein eigenes Skript schreiben',

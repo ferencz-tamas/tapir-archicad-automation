@@ -34,6 +34,10 @@ GS::Optional<GS::UniString> ApplySlabStructure (
     const GS::ObjectState& details,
     bool& changed);
 
+// The settings of an Interior Elevation and of each of its segments (#/InteriorElevationDetails),
+// read by GetDetailsOfElements (#2851).
+void AddInteriorElevationDetails (const API_Element& elem, GS::ObjectState& os);
+
 // The surface, cut fill and cover fill settings each Create and Modify pair shares (#2220): the
 // schema fragment ends the item schema of both commands, and the function writes the given keys
 // into the element and its mask (the Create commands discard the mask). Returns an error text,
@@ -43,8 +47,24 @@ extern const char* BeamSurfaceAndFillSchemaProperties;
 extern const char* SlabSurfaceAndFillSchemaProperties;
 
 GS::Optional<GS::UniString> ApplyColumnSurfaceAndFillSettings (API_Element& element, API_Element& mask, const GS::ObjectState& details, bool& changed);
+// Writes width and height (a column's depth) of a column or beam segment; see the definition.
+void ApplySectionSize (API_AssemblySegmentData& segment, const GS::Optional<double>& width, const GS::Optional<double>& height, bool hasIsWidthAndHeightLinked, bool isWidthAndHeightLinked);
 GS::Optional<GS::UniString> ApplyBeamSurfaceAndFillSettings (API_Element& element, API_Element& mask, const GS::ObjectState& details, bool& changed);
 GS::Optional<GS::UniString> ApplySlabSurfaceAndFillSettings (API_Element& element, API_Element& mask, const GS::ObjectState& details, bool& changed);
+
+// The building material (buildingMaterialId) and the top, side and bottom surface overrides
+// (topMaterial, sideMaterial, bottomMaterial, materialsChained) of a Mesh, shared by CreateMeshes
+// and ModifyMeshes (#2630). On a new element a given building material first clears the surface
+// overrides (the given ones are written after it); ModifyMeshes keeps them. Returns an error,
+// before anything is written, when a given attribute does not exist.
+GS::Optional<GS::UniString> ApplyMeshStructureAndSurfaces (API_Element& element, API_Element& mask, const GS::ObjectState& details, bool isNewElement, bool& changed);
+
+// The floor plan and section settings API_MeshType has (#2630): story visibility of the contour
+// (visibility) and of the cover fill (fillVisibility), the cut fill pens (cutFillPen,
+// cutFillBackgroundPen; before Archicad 27 through penOverride), sectionContourPen and the cover
+// fill (floorFill, #/MeshFloorFill), shared by CreateMeshes and ModifyMeshes. Only the given keys
+// and fields change. Returns an error, before anything is written, when a given fill does not exist.
+GS::Optional<GS::UniString> ApplyMeshFloorPlanAndSection (API_Element& element, API_Element& mask, const GS::ObjectState& details, bool& changed);
 
 // The extrusion body of an Opening element, in world coordinates: the outline lies in the plane through
 // anchorPoint spanned by xAxis and yAxis, as a box from profileXMin to profileXMax along xAxis and from
@@ -80,6 +100,7 @@ public:
     CreateBeamsCommand ();
     virtual GS::Optional<GS::UniString> GetInputParametersSchema () const override;
     virtual GS::Optional<GS::ObjectState> SetTypeSpecificParameters (API_Element& element, API_ElementMemo& memo, const Stories& stories, const GS::ObjectState& parameters) const override;
+    virtual GSErrCode AfterCreate (const API_Element& requestedElement, const API_Guid& newElementGuid, const GS::ObjectState& parameters) const override;
 };
 
 class CreateStairsCommand : public CreateElementsCommandBase
@@ -88,6 +109,8 @@ public:
     CreateStairsCommand ();
     virtual GS::Optional<GS::UniString> GetInputParametersSchema () const override;
     virtual GS::Optional<GS::ObjectState> SetTypeSpecificParameters (API_Element& element, API_ElementMemo& memo, const Stories& stories, const GS::ObjectState& parameters) const override;
+protected:
+    virtual GS::UniString GetSettingsNotKept (const API_Element& requestedElement, const API_Guid& newElementGuid, const GS::ObjectState& parameters) const override;
 };
 
 class CreateShellsCommand : public CreateElementsCommandBase
@@ -106,6 +129,20 @@ public:
     virtual GS::Optional<GS::ObjectState> SetTypeSpecificParameters (API_Element& element, API_ElementMemo& memo, const Stories& stories, const GS::ObjectState& parameters) const override;
 };
 
+class CreateRadialDimensionsCommand : public CreateElementsCommandBase
+{
+public:
+    CreateRadialDimensionsCommand ();
+    virtual GS::Optional<GS::UniString> GetInputParametersSchema () const override;
+    virtual GS::Optional<GS::ObjectState> SetTypeSpecificParameters (API_Element& element, API_ElementMemo& memo, const Stories& stories, const GS::ObjectState& parameters) const override;
+    virtual GSErrCode AfterCreateWithReason (const API_Element& requestedElement, const API_Guid& newElementGuid, const GS::ObjectState& parameters, GS::UniString& failureReason) const override;
+
+private:
+    // Kept here because CreateElementsCommandBase calls ACAPI_Element_Create after
+    // SetTypeSpecificParameters has returned.
+    mutable GS::UniString customText;
+};
+
 class SolveStairBaselineCommand : public CommandBase
 {
 public:
@@ -120,6 +157,86 @@ class ModifyStairsCommand : public CommandBase
 {
 public:
     ModifyStairsCommand ();
+    virtual GS::String GetName () const override;
+    virtual GS::Optional<GS::UniString> GetInputParametersSchema () const override;
+    virtual GS::Optional<GS::UniString> GetRawResponseSchema () const override;
+    virtual GS::ObjectState Execute (const GS::ObjectState& parameters, GS::ProcessControl& processControl) const override;
+};
+
+class RecreateStairsCommand : public CommandBase
+{
+public:
+    RecreateStairsCommand ();
+    virtual GS::String GetName () const override;
+    virtual GS::Optional<GS::UniString> GetInputParametersSchema () const override;
+    virtual GS::Optional<GS::UniString> GetRawResponseSchema () const override;
+    virtual GS::ObjectState Execute (const GS::ObjectState& parameters, GS::ProcessControl& processControl) const override;
+};
+
+class RecreateCurtainWallsCommand : public CommandBase
+{
+public:
+    RecreateCurtainWallsCommand ();
+    virtual GS::String GetName () const override;
+    virtual GS::Optional<GS::UniString> GetInputParametersSchema () const override;
+    virtual GS::Optional<GS::UniString> GetRawResponseSchema () const override;
+    virtual GS::ObjectState Execute (const GS::ObjectState& parameters, GS::ProcessControl& processControl) const override;
+};
+
+class RecreateRailingsCommand : public CommandBase
+{
+public:
+    RecreateRailingsCommand ();
+    virtual GS::String GetName () const override;
+    virtual GS::Optional<GS::UniString> GetInputParametersSchema () const override;
+    virtual GS::Optional<GS::UniString> GetRawResponseSchema () const override;
+    virtual GS::ObjectState Execute (const GS::ObjectState& parameters, GS::ProcessControl& processControl) const override;
+};
+
+class RecreateWindowsCommand : public CommandBase
+{
+public:
+    RecreateWindowsCommand ();
+    virtual GS::String GetName () const override;
+    virtual GS::Optional<GS::UniString> GetInputParametersSchema () const override;
+    virtual GS::Optional<GS::UniString> GetRawResponseSchema () const override;
+    virtual GS::ObjectState Execute (const GS::ObjectState& parameters, GS::ProcessControl& processControl) const override;
+};
+
+class RecreateDoorsCommand : public CommandBase
+{
+public:
+    RecreateDoorsCommand ();
+    virtual GS::String GetName () const override;
+    virtual GS::Optional<GS::UniString> GetInputParametersSchema () const override;
+    virtual GS::Optional<GS::UniString> GetRawResponseSchema () const override;
+    virtual GS::ObjectState Execute (const GS::ObjectState& parameters, GS::ProcessControl& processControl) const override;
+};
+
+class RecreateZonesCommand : public CommandBase
+{
+public:
+    RecreateZonesCommand ();
+    virtual GS::String GetName () const override;
+    virtual GS::Optional<GS::UniString> GetInputParametersSchema () const override;
+    virtual GS::Optional<GS::UniString> GetRawResponseSchema () const override;
+    virtual GS::ObjectState Execute (const GS::ObjectState& parameters, GS::ProcessControl& processControl) const override;
+};
+
+class RecreateAngleDimensionsCommand : public CommandBase
+{
+public:
+    RecreateAngleDimensionsCommand ();
+    virtual GS::String GetName () const override;
+    virtual GS::Optional<GS::UniString> GetInputParametersSchema () const override;
+    virtual GS::Optional<GS::UniString> GetRawResponseSchema () const override;
+    virtual GS::ObjectState Execute (const GS::ObjectState& parameters, GS::ProcessControl& processControl) const override;
+};
+
+class RecreateSkylightsCommand : public CommandBase
+{
+public:
+    RecreateSkylightsCommand ();
     virtual GS::String GetName () const override;
     virtual GS::Optional<GS::UniString> GetInputParametersSchema () const override;
     virtual GS::Optional<GS::UniString> GetRawResponseSchema () const override;
@@ -276,6 +393,16 @@ public:
     virtual GS::ObjectState Execute (const GS::ObjectState& parameters, GS::ProcessControl& processControl) const override;
 };
 
+class ModifyCurtainWallPanelsCommand : public CommandBase
+{
+public:
+    ModifyCurtainWallPanelsCommand ();
+    virtual GS::String GetName () const override;
+    virtual GS::Optional<GS::UniString> GetInputParametersSchema () const override;
+    virtual GS::Optional<GS::UniString> GetRawResponseSchema () const override;
+    virtual GS::ObjectState Execute (const GS::ObjectState& parameters, GS::ProcessControl& processControl) const override;
+};
+
 class ModifyColumnsCommand : public CommandBase
 {
 public:
@@ -400,6 +527,18 @@ public:
 // returns, with the keys ModifyAssociativeDimensions takes.
 void AddDimensionDetails (GS::ObjectState& details, const API_Element& element);
 
+// Adds the stored data and settings of a radial dimension (API_RadialDimensionID) to the details
+// GetDetailsOfElements returns (#2660).
+void AddRadialDimensionDetails (GS::ObjectState& details, const API_Element& element);
+
+// The Rules and Standards of a stair (API_StairRulesData), with the keys of the StairRules
+// definition: GetDetailsOfElements and SolveStairBaseline return them (#2531, #2526).
+GS::ObjectState CreateStairRulesObjectState (const API_StairRulesData& rules);
+
+// The headroom of a stair (API_StairHeadroomData), with the keys of the StairHeadroom definition:
+// GetDetailsOfElements returns it (#2857).
+GS::ObjectState CreateStairHeadroomObjectState (const API_StairHeadroomData& headroom);
+
 class CreateElevationsCommand : public CommandBase
 {
 public:
@@ -424,6 +563,16 @@ class SetSectionsAndElevationsDetailsCommand : public CommandBase
 {
 public:
     SetSectionsAndElevationsDetailsCommand ();
+    virtual GS::String GetName () const override;
+    virtual GS::Optional<GS::UniString> GetInputParametersSchema () const override;
+    virtual GS::Optional<GS::UniString> GetRawResponseSchema () const override;
+    virtual GS::ObjectState Execute (const GS::ObjectState& parameters, GS::ProcessControl& processControl) const override;
+};
+
+class SetInteriorElevationsDetailsCommand : public CommandBase
+{
+public:
+    SetInteriorElevationsDetailsCommand ();
     virtual GS::String GetName () const override;
     virtual GS::Optional<GS::UniString> GetInputParametersSchema () const override;
     virtual GS::Optional<GS::UniString> GetRawResponseSchema () const override;

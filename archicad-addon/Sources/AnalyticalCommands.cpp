@@ -2587,7 +2587,7 @@ GS::Optional<GS::UniString> GetAnalyticalVisibilitySettingsCommand::GetRawRespon
 GS::ObjectState GetAnalyticalVisibilitySettingsCommand::Execute (const GS::ObjectState& /*parameters*/, GS::ProcessControl& /*processControl*/) const
 {
 #ifdef ServerMainVers_2600
-    API_AM_VisibilitySettings settings;
+    API_AM_VisibilitySettings settings {};
     const GSErrCode err = TAPIR_GetAnalyticalVisibilitySettings (settings);
     if (err != NoError) {
         return CreateErrorResponse (err, "Failed to get the Structural Analytical Model visibility settings.");
@@ -2641,7 +2641,7 @@ GS::ObjectState SetAnalyticalVisibilitySettingsCommand::Execute (const GS::Objec
         return CreateFailedExecutionResult (APIERR_BADPARS, "visibilitySettings is missing.");
     }
 
-    API_AM_VisibilitySettings settings;
+    API_AM_VisibilitySettings settings {};
     GSErrCode err = TAPIR_GetAnalyticalVisibilitySettings (settings);
     if (err != NoError) {
         return CreateFailedExecutionResult (err, "Failed to get the Structural Analytical Model visibility settings.");
@@ -2664,6 +2664,30 @@ GS::ObjectState SetAnalyticalVisibilitySettingsCommand::Execute (const GS::Objec
     });
     if (err != NoError) {
         return CreateFailedExecutionResult (err, "Failed to set the Structural Analytical Model visibility settings.");
+    }
+
+    // Read back, so a given field Archicad did not keep is reported instead of a success.
+    API_AM_VisibilitySettings kept {};
+    err = TAPIR_GetAnalyticalVisibilitySettings (kept);
+    if (err != NoError) {
+        return CreateFailedExecutionResult (err, "Failed to read the Structural Analytical Model visibility settings back after the change.");
+    }
+    GS::UniString notKept;
+    if (settingsOS->Contains ("visibilityMode") && kept.visibilityMode != settings.visibilityMode) {
+        const char* keptName = EnumToString (AnalyticalVisibilityModeNames, kept.visibilityMode);
+        notKept += GS::UniString (" visibilityMode is ") + (keptName != nullptr ? keptName : "unknown") + ".";
+    }
+    for (const VisibilityFlag& flag : AnalyticalVisibilityFlags) {
+        if (settingsOS->Contains (flag.name) && kept.*(flag.field) != settings.*(flag.field)) {
+            notKept += GS::UniString (" ") + flag.name + (kept.*(flag.field) ? " is true." : " is false.");
+        }
+    }
+    if (settingsOS->Contains ("loadVisibilityMode") && kept.loadVisibilityMode != settings.loadVisibilityMode) {
+        const char* keptName = EnumToString (AnalyticalLoadVisibilityModeNames, kept.loadVisibilityMode);
+        notKept += GS::UniString (" loadVisibilityMode is ") + (keptName != nullptr ? keptName : "unknown") + ".";
+    }
+    if (!notKept.IsEmpty ()) {
+        return CreateFailedExecutionResult (APIERR_GENERAL, "Archicad did not keep every given visibility setting:" + notKept);
     }
 
     return CreateSuccessfulExecutionResult ();
@@ -2706,7 +2730,7 @@ GS::Optional<GS::UniString> GetAnalyticalMemberTypesOfElementsCommand::GetRawRes
         "properties": {
             "memberTypesOfElements": {
                 "type": "array",
-                "description": "The analytical member type of each element, in the order of the input. An element the type cannot be got for is represented by an error object.",
+                "description": "The analytical member type of each element, in the order of the input, as the Complementary Project (the structural analysis project exchanged with Archicad) gives it: Unknown for every element when the project has none. An element that does not exist, or whose type cannot be got, is represented by an error object.",
                 "items": {
                     "type": "object",
                     "oneOf": [
@@ -2751,8 +2775,16 @@ GS::ObjectState GetAnalyticalMemberTypesOfElementsCommand::Execute (const GS::Ob
             continue;
         }
 
+        // The API answers Unknown, not an error, for a guid that is no element, so check it first.
+        API_Elem_Head elemHead = {};
+        elemHead.guid = GetGuidFromObjectState (*elementId);
+        if (ACAPI_Element_GetHeader (&elemHead) != NoError) {
+            memberTypesOfElements (CreateErrorResponse (APIERR_BADID, "The element does not exist."));
+            continue;
+        }
+
         API_AnalyticalMemberType memberType = {};
-        const GSErrCode err = TAPIR_GetComplementaryProjectMemberType (GetGuidFromObjectState (*elementId), memberType);
+        const GSErrCode err = TAPIR_GetComplementaryProjectMemberType (elemHead.guid, memberType);
         if (err != NoError) {
             memberTypesOfElements (CreateErrorResponse (err, "Failed to get the analytical member type of the element."));
             continue;
@@ -3251,6 +3283,24 @@ GS::String GetAnalyticalLoadGroupsCommand::GetName () const
     return "GetAnalyticalLoadGroups";
 }
 
+GS::Optional<GS::UniString> GetAnalyticalLoadGroupsCommand::GetInputParametersSchema () const
+{
+    return R"({
+        "type": "object",
+        "properties": {
+            "loadGroupIds": {
+                "type": "array",
+                "description": "The load groups to read, answered in this order, an error object for one that does not exist. Every load group of the project is listed when it is omitted.",
+                "items": {
+                    "$ref": "#/AnalyticalLoadGroupIdArrayItem"
+                }
+            }
+        },
+        "additionalProperties": false,
+        "required": []
+    })";
+}
+
 GS::Optional<GS::UniString> GetAnalyticalLoadGroupsCommand::GetRawResponseSchema () const
 {
     return R"({
@@ -3258,7 +3308,7 @@ GS::Optional<GS::UniString> GetAnalyticalLoadGroupsCommand::GetRawResponseSchema
         "properties": {
             "loadGroups": {
                 "type": "array",
-                "description": "The load groups of the project. A load group that cannot be read is represented by an error object.",
+                "description": "The load groups of the project, or the ones given in loadGroupIds. A load group that cannot be read is represented by an error object.",
                 "items": {
                     "type": "object",
                     "oneOf": [
@@ -3279,17 +3329,25 @@ GS::Optional<GS::UniString> GetAnalyticalLoadGroupsCommand::GetRawResponseSchema
     })";
 }
 
-GS::ObjectState GetAnalyticalLoadGroupsCommand::Execute (const GS::ObjectState& /*parameters*/, GS::ProcessControl& /*processControl*/) const
+GS::ObjectState GetAnalyticalLoadGroupsCommand::Execute (const GS::ObjectState& parameters, GS::ProcessControl& /*processControl*/) const
 {
     GS::Array<API_Guid> loadGroupGuids;
-    const GSErrCode err = TAPIR_GetAnalyticalLoadGroups (loadGroupGuids);
-    if (err != NoError) {
-        return CreateErrorResponse (err, "Failed to get the analytical load groups.");
+    if (parameters.Contains ("loadGroupIds")) {
+        loadGroupGuids = GetGuidsFromIdList (parameters, "loadGroupIds", "loadGroupId");
+    } else {
+        const GSErrCode err = TAPIR_GetAnalyticalLoadGroups (loadGroupGuids);
+        if (err != NoError) {
+            return CreateErrorResponse (err, "Failed to get the analytical load groups.");
+        }
     }
 
     GS::ObjectState response;
     const auto& loadGroups = response.AddList<GS::ObjectState> ("loadGroups");
     for (const API_Guid& loadGroupGuid : loadGroupGuids) {
+        if (loadGroupGuid == APINULLGuid) {
+            loadGroups (CreateErrorResponse (APIERR_BADPARS, "loadGroupId is missing or invalid."));
+            continue;
+        }
         API_AnalyticalLoadGroup loadGroup = {};
         const GSErrCode getErr = TAPIR_GetAnalyticalLoadGroup (loadGroupGuid, loadGroup);
         if (getErr != NoError) {
@@ -3398,6 +3456,24 @@ GS::String GetAnalyticalLoadCombinationsCommand::GetName () const
     return "GetAnalyticalLoadCombinations";
 }
 
+GS::Optional<GS::UniString> GetAnalyticalLoadCombinationsCommand::GetInputParametersSchema () const
+{
+    return R"({
+        "type": "object",
+        "properties": {
+            "loadCombinationIds": {
+                "type": "array",
+                "description": "The load combinations to read, answered in this order, an error object for one that does not exist. Every load combination of the project is listed when it is omitted.",
+                "items": {
+                    "$ref": "#/AnalyticalLoadCombinationIdArrayItem"
+                }
+            }
+        },
+        "additionalProperties": false,
+        "required": []
+    })";
+}
+
 GS::Optional<GS::UniString> GetAnalyticalLoadCombinationsCommand::GetRawResponseSchema () const
 {
     return R"({
@@ -3405,7 +3481,7 @@ GS::Optional<GS::UniString> GetAnalyticalLoadCombinationsCommand::GetRawResponse
         "properties": {
             "loadCombinations": {
                 "type": "array",
-                "description": "The load combinations of the project. A load combination that cannot be read is represented by an error object.",
+                "description": "The load combinations of the project, or the ones given in loadCombinationIds. A load combination that cannot be read is represented by an error object.",
                 "items": {
                     "type": "object",
                     "oneOf": [
@@ -3426,17 +3502,25 @@ GS::Optional<GS::UniString> GetAnalyticalLoadCombinationsCommand::GetRawResponse
     })";
 }
 
-GS::ObjectState GetAnalyticalLoadCombinationsCommand::Execute (const GS::ObjectState& /*parameters*/, GS::ProcessControl& /*processControl*/) const
+GS::ObjectState GetAnalyticalLoadCombinationsCommand::Execute (const GS::ObjectState& parameters, GS::ProcessControl& /*processControl*/) const
 {
     GS::Array<API_Guid> loadCombinationGuids;
-    const GSErrCode err = TAPIR_GetAnalyticalLoadCombinations (loadCombinationGuids);
-    if (err != NoError) {
-        return CreateErrorResponse (err, "Failed to get the analytical load combinations.");
+    if (parameters.Contains ("loadCombinationIds")) {
+        loadCombinationGuids = GetGuidsFromIdList (parameters, "loadCombinationIds", "loadCombinationId");
+    } else {
+        const GSErrCode err = TAPIR_GetAnalyticalLoadCombinations (loadCombinationGuids);
+        if (err != NoError) {
+            return CreateErrorResponse (err, "Failed to get the analytical load combinations.");
+        }
     }
 
     GS::ObjectState response;
     const auto& loadCombinations = response.AddList<GS::ObjectState> ("loadCombinations");
     for (const API_Guid& loadCombinationGuid : loadCombinationGuids) {
+        if (loadCombinationGuid == APINULLGuid) {
+            loadCombinations (CreateErrorResponse (APIERR_BADPARS, "loadCombinationId is missing or invalid."));
+            continue;
+        }
         API_AnalyticalLoadCombination loadCombination = {};
         const GSErrCode getErr = TAPIR_GetAnalyticalLoadCombination (loadCombinationGuid, loadCombination);
         if (getErr != NoError) {
