@@ -405,6 +405,10 @@ GSErrCode PrepareWindowOrDoorDefaultsWithMarker (API_ElemTypeID elemTypeId, API_
         return err;
     }
 
+    // GetDefaultsExt may have handed back an empty parameter handle, which is replaced here.
+    if (marker.memo.params != nullptr) {
+        ACAPI_DisposeAddParHdl (&marker.memo.params);
+    }
     marker.memo.params = markAddPars;
     if (marker.subElem.object.pen <= 0) {
         marker.subElem.object.pen = 166;
@@ -606,15 +610,14 @@ GSErrCode WindowOrDoorDefaultsWithFavorite::ApplyFavorite (const GS::ObjectState
         return NoError;
     }
 
-    // What the favorite carries besides the element, to read the defaults it will replace.
+    // The category values and properties the favorite carries, to read the defaults it will
+    // replace. Its memo and classifications are not needed here (the classification defaults are
+    // read whole below), so they are not loaded; ApplyWindowOrDoorFavoriteToDefaults reads them.
     API_Favorite favorite;
     favorite.name = favoriteName;
-    favorite.memo.New ();
     favorite.properties.New ();
-    favorite.classifications.New ();
     favorite.elemCategoryValues.New ();
     GSErrCode err = ACAPI_Favorite_Get (&favorite);
-    ACAPI_DisposeElemMemoHdls (&favorite.memo.Get ());
     if (err != NoError) {
         return err;
     }
@@ -1778,15 +1781,20 @@ static GS::UniString GetDimensionNoteText (const API_NoteType& note)
     return GS::UniString (note.content, CC_UTF8);
 }
 
-// The text of a witness point's note with the measured value autotext as MeasuredValuePlaceholder.
-static GS::UniString GetDimensionNoteTextWithPlaceholder (const API_NoteType& note)
+// The text of a witness point's note with the measured value autotext keyword (as
+// GetMeasuredValueKeyword gives it) as MeasuredValuePlaceholder.
+static GS::UniString GetDimensionNoteTextWithPlaceholder (const API_NoteType& note, const GS::Optional<GS::UniString>& keyword)
 {
     GS::UniString text = GetDimensionNoteText (note);
-    const GS::Optional<GS::UniString> keyword = GetMeasuredValueKeyword ();
     if (keyword.HasValue ()) {
         text.ReplaceAll (keyword.Get (), MeasuredValuePlaceholder ());
     }
     return text;
+}
+
+static GS::UniString GetDimensionNoteTextWithPlaceholder (const API_NoteType& note)
+{
+    return GetDimensionNoteTextWithPlaceholder (note, GetMeasuredValueKeyword ());
 }
 
 // One item of ModifyAssociativeDimensions' witnessPointTexts, as read from the input.
@@ -2046,6 +2054,7 @@ void AddDimensionDetails (GS::ObjectState& details, const API_Element& element)
         const GS::OnExit memoGuard ([&memo] () { ACAPI_DisposeElemMemoHdls (&memo); });
         if (ACAPI_Element_GetMemo (element.header.guid, &memo) == NoError && memo.dimElems != nullptr && *memo.dimElems != nullptr) {
             const auto& witnessPointTexts = details.AddList<GS::ObjectState> ("witnessPointTexts");
+            const GS::Optional<GS::UniString> measuredValueKeyword = GetMeasuredValueKeyword ();
             for (Int32 i = 0; i < element.dimension.nDimElem; ++i) {
                 const API_NoteType& note = (*memo.dimElems)[i].note;
                 const bool isCustomText = note.contentType == API_NoteContent_Custom;
@@ -2053,7 +2062,7 @@ void AddDimensionDetails (GS::ObjectState& details, const API_Element& element)
                 witnessPointText.Add ("index", i);
                 witnessPointText.Add ("content", GS::UniString (isCustomText ? "CustomText" : "MeasuredValue"));
                 if (isCustomText) {
-                    witnessPointText.Add ("customText", GetDimensionNoteTextWithPlaceholder (note));
+                    witnessPointText.Add ("customText", GetDimensionNoteTextWithPlaceholder (note, measuredValueKeyword));
                 }
                 witnessPointText.Add ("superscript", (note.effectBits & APIEffect_SuperScript) != 0);
                 if (note.fixPos) {
@@ -2865,10 +2874,12 @@ GS::ObjectState ModifyRadialDimensionsCommand::Execute (const GS::ObjectState& p
                 continue;
             }
 
+            changeReporter.MarkChanged (element.header.guid);
             executionResults (CreateSuccessfulExecutionResult ());
         }
         return NoError;
     });
+    changeReporter.Report ();
 
     return response;
 }
@@ -3649,7 +3660,7 @@ GS::Optional<GS::UniString> BuildSlabMemoFromGeometry (
         BMKillHandle (reinterpret_cast<GSHandle*> (&memo.vertexIDs));
     }
     if (memo.vertexIDs == nullptr) {
-        memo.vertexIDs = reinterpret_cast<UInt32**> (BMAllocateHandle ((nCoords + 1) * sizeof (API_Coord), ALLOCATE_CLEAR, 0));
+        memo.vertexIDs = reinterpret_cast<UInt32**> (BMAllocateHandle ((nCoords + 1) * sizeof (UInt32), ALLOCATE_CLEAR, 0));
     }
     if (memo.edgeTrims != nullptr && sizeChanged) {
         BMKillHandle (reinterpret_cast<GSHandle*> (&memo.edgeTrims));
@@ -3878,7 +3889,7 @@ static GS::Optional<GS::UniString> ApplySlabPolygonChange (
         // (global sequential, per-contour restart, with/without mirroring the closing duplicate)
         // were all guesses at an ID scheme Archicad was never asking for.
         const Int32 existingNCoords = (Int32) (BMGetHandleSize ((GSHandle) memo.coords) / sizeof (API_Coord)) - 1;
-        memo.vertexIDs = reinterpret_cast<UInt32**> (BMAllocateHandle ((existingNCoords + 1) * sizeof (API_Coord), ALLOCATE_CLEAR, 0));
+        memo.vertexIDs = reinterpret_cast<UInt32**> (BMAllocateHandle ((existingNCoords + 1) * sizeof (UInt32), ALLOCATE_CLEAR, 0));
     }
     if (memo.parcs == nullptr) {
         memo.parcs = reinterpret_cast<API_PolyArc**> (BMAllocateHandle (0, ALLOCATE_CLEAR, 0));
@@ -7597,10 +7608,9 @@ bool BuildCuboidMorphMemo (double sizeX, double sizeY, double sizeZ, API_Attribu
     ACAPI_Body_AddEdge (bodyData, vertices[2], vertices[6], edges[10]);
     ACAPI_Body_AddEdge (bodyData, vertices[3], vertices[7], edges[11]);
 
-    // Surface override of every face. This must be a surface (material) index: the AC27+ branch
-    // used to put the building material index here, so whichever surface had the same index was
-    // shown and surfaceId had no effect. Without a surface the faces show the building material's
-    // own surface.
+    // Surface override of every face. This must be a surface (material) index, not the building
+    // material index, or whichever surface has the same index is shown. Without a surface the
+    // faces show the building material's own surface.
     (void) buildingMaterial;
     API_OverriddenAttribute material = {};
     if (surface != APIInvalidAttributeIndex) {
@@ -9446,42 +9456,8 @@ GS::Optional<GS::ObjectState> CreateWallsCommand::SetTypeSpecificParameters (API
     element.wall.type = APIWtyp_Normal;
     element.wall.begC = begCoordinate;
     element.wall.endC = endCoordinate;
-    auto arcAngle = GetOptionalDouble (parameters, "arcAngle");
-    if (arcAngle.HasValue ()) {
-        element.wall.angle = arcAngle.Get ();
-    }
-    // An explicit height replaces a top link, as in CreateColumns: with a non-zero
-    // relativeTopStory Archicad recomputes the height from the story elevations.
-    auto height = GetOptionalDouble (parameters, "height");
-    if (height.HasValue ()) {
-        element.wall.height = height.Get ();
-        element.wall.relativeTopStory = 0;
-    }
-    auto thickness = GetOptionalDouble (parameters, "thickness");
-    if (thickness.HasValue ()) {
-        element.wall.thickness = thickness.Get ();
-    }
-    GS::UniString referenceLineLocation;
-    if (parameters.Get ("referenceLineLocation", referenceLineLocation)) {
-        if (referenceLineLocation == "Outside") {
-            element.wall.referenceLineLocation = APIWallRefLine_Outside;
-        } else if (referenceLineLocation == "Center") {
-            element.wall.referenceLineLocation = APIWallRefLine_Center;
-        } else if (referenceLineLocation == "Inside") {
-            element.wall.referenceLineLocation = APIWallRefLine_Inside;
-        } else if (referenceLineLocation == "CoreOutside") {
-            element.wall.referenceLineLocation = APIWallRefLine_CoreOutside;
-        } else if (referenceLineLocation == "CoreCenter") {
-            element.wall.referenceLineLocation = APIWallRefLine_CoreCenter;
-        } else if (referenceLineLocation == "CoreInside") {
-            element.wall.referenceLineLocation = APIWallRefLine_CoreInside;
-        }
-    }
-
-    auto offset = GetOptionalDouble (parameters, "offset");
-    if (offset.HasValue ()) {
-        element.wall.offset = offset.Get ();
-    }
+    // arcAngle, height (which also clears relativeTopStory), thickness, referenceLineLocation
+    // and offset are written by ApplyWallDetails below.
 
     // The home story always comes from floorIndex/zCoordinate, never from the favorite.
     Int32 explicitFloorIndex = -1;
@@ -10519,6 +10495,9 @@ GS::Optional<GS::ObjectState> CreateStairsCommand::SetTypeSpecificParameters (AP
         // Archicad, so only the minimal ones are taken.
         memo.stairBaseLine.edgeData = reinterpret_cast<API_StairPolylineEdgeData*> (BMAllocatePtr ((nCoords + 1) * sizeof (API_StairPolylineEdgeData), ALLOCATE_CLEAR, 0));
         memo.stairBaseLine.vertexData = reinterpret_cast<API_StairPolylineVertexData*> (BMAllocatePtr ((nCoords + 1) * sizeof (API_StairPolylineVertexData), ALLOCATE_CLEAR, 0));
+        if (memo.stairBaseLine.edgeData == nullptr || memo.stairBaseLine.vertexData == nullptr) {
+            return CreateErrorResponse (APIERR_MEMFULL, "Failed to allocate the stair baseline.");
+        }
         for (Int32 i = 0; i <= nCoords; ++i) {
             API_StairPolylineEdgeData& edge = memo.stairBaseLine.edgeData[i];
             edge.type = APISP_BaseLine;
@@ -28878,6 +28857,11 @@ GS::ObjectState ModifyDetailMarkersCommand::Execute (const GS::ObjectState& para
 
     return ExecuteModifyWithResults ("Modify Detail Markers", items, [&](GS::Array<GS::ObjectState>& results) {
         for (const GS::ObjectState& item : items) {
+            const GS::ObjectState* elementId = item.Get ("elementId");
+            if (elementId == nullptr) {
+                results.Push (CreateFailedExecutionResult (APIERR_BADPARS, "Missing required 'elementId' field."));
+                continue;
+            }
             GS::UniString name;
             GS::UniString id;
             GS::Array<GS::ObjectState> clipPolygon;
@@ -28917,7 +28901,7 @@ GS::ObjectState ModifyDetailMarkersCommand::Execute (const GS::ObjectState& para
             }
 
             API_Element element = {};
-            element.header.guid = GetGuidFromObjectState (*item.Get ("elementId"));
+            element.header.guid = GetGuidFromObjectState (*elementId);
             GSErrCode err = ACAPI_Element_Get (&element);
             if (err != NoError) {
                 results.Push (CreateFailedExecutionResult (err, "Failed to load the element."));
@@ -30218,26 +30202,39 @@ bool IsOwnedByRailingSegment (const API_Elem_Head& head, const API_Guid& owner, 
     return parentGuid == segmentGuid || GetRailingHierarchicalParent (parentGuid) == segmentGuid;
 }
 
-// The index-th inner post, panel or baluster set of a segment, in the order of the memo; count is
-// set to the number the segment has.
-template <typename ComponentType>
-const ComponentType* FindRailingSegmentPart (const ComponentType* components, const API_RailingPatternType* patterns, const API_Guid& segmentGuid, UInt32 index, UInt32& count)
+// Appends the headers of the components of a railing memo array that isOwned accepts, in the order of the memo.
+template <typename ComponentType, typename IsOwned>
+void CollectRailingPartHeads (const ComponentType* components, const IsOwned& isOwned, GS::Array<const API_Elem_Head*>& heads)
 {
-    count = 0;
     if (components == nullptr) {
-        return nullptr;
+        return;
     }
-    const ComponentType* found = nullptr;
     const GSSize n = BMGetPtrSize (reinterpret_cast<GSPtr> (const_cast<ComponentType*> (components))) / sizeof (ComponentType);
     for (GSSize i = 0; i < n; ++i) {
-        if (IsOwnedByRailingSegment (components[i].head, components[i].owner, segmentGuid, patterns)) {
-            if (count == index) {
-                found = &components[i];
-            }
-            ++count;
+        if (isOwned (components[i])) {
+            heads.Push (&components[i].head);
         }
     }
-    return found;
+}
+
+// The headers of the posts of a node (kind Post), or of the inner posts, panels or baluster sets of a
+// segment, from a memo read with RailingPartMemoMask, in the order of the memo. ownerGuid is the GUID
+// of the node or segment. Each component is asked for its owner once.
+GS::Array<const API_Elem_Head*> GetRailingPartHeads (const API_ElementMemo& memo, const API_Guid& ownerGuid, RailingPartKind kind)
+{
+    GS::Array<const API_Elem_Head*> heads;
+    const auto isOwnedBySegment = [&] (const auto& component) {
+        return IsOwnedByRailingSegment (component.head, component.owner, ownerGuid, memo.railingPatterns);
+    };
+    switch (kind) {
+        case RailingPartKind::Post:
+            CollectRailingPartHeads (memo.railingPosts, [&] (const API_RailingPostType& post) { return IsRailingComponentOf (post.head, post.owner, ownerGuid); }, heads);
+            break;
+        case RailingPartKind::InnerPost:    CollectRailingPartHeads (memo.railingInnerPosts, isOwnedBySegment, heads);     break;
+        case RailingPartKind::Panel:        CollectRailingPartHeads (memo.railingPanels, isOwnedBySegment, heads);         break;
+        case RailingPartKind::BalusterSet:  CollectRailingPartHeads (memo.railingBalusterSets, isOwnedBySegment, heads);   break;
+    }
+    return heads;
 }
 
 // The header of the post of a node, or of the inner post, panel or baluster set of a segment, that a
@@ -30245,27 +30242,9 @@ const ComponentType* FindRailingSegmentPart (const ComponentType* components, co
 // components of that kind the node or segment has. ownerGuid is the GUID of the node or segment.
 const API_Elem_Head* FindRailingPart (const API_ElementMemo& memo, const API_Guid& ownerGuid, const RailingPartChange& change, UInt32& count)
 {
-    count = 0;
-    switch (change.kind) {
-        case RailingPartKind::Post: {
-            count = CountRailingSegmentComponents (memo.railingPosts, ownerGuid);
-            const API_RailingPostType* post = FindRailingSegmentComponent (memo.railingPosts, ownerGuid, change.index);
-            return post != nullptr ? &post->head : nullptr;
-        }
-        case RailingPartKind::InnerPost: {
-            const API_RailingInnerPostType* innerPost = FindRailingSegmentPart (memo.railingInnerPosts, memo.railingPatterns, ownerGuid, change.index, count);
-            return innerPost != nullptr ? &innerPost->head : nullptr;
-        }
-        case RailingPartKind::Panel: {
-            const API_RailingPanelType* panel = FindRailingSegmentPart (memo.railingPanels, memo.railingPatterns, ownerGuid, change.index, count);
-            return panel != nullptr ? &panel->head : nullptr;
-        }
-        case RailingPartKind::BalusterSet: {
-            const API_RailingBalusterSetType* balusterSet = FindRailingSegmentPart (memo.railingBalusterSets, memo.railingPatterns, ownerGuid, change.index, count);
-            return balusterSet != nullptr ? &balusterSet->head : nullptr;
-        }
-    }
-    return nullptr;
+    const GS::Array<const API_Elem_Head*> heads = GetRailingPartHeads (memo, ownerGuid, change.kind);
+    count = heads.GetSize ();
+    return change.index < count ? heads[change.index] : nullptr;
 }
 
 // The GUID of the node (for a post) or segment that owns the components a part change names, or
@@ -30615,20 +30594,12 @@ bool RailingSegmentPartsFollowPattern (const API_Guid& railingGuid, const Railin
     const API_Guid segmentGuid = memo.railingSegments[change.index].head.guid;
     bool follows = true;
     for (const RailingPartChange& part : change.patternParts) {
+        const GS::Array<const API_Elem_Head*> heads = GetRailingPartHeads (memo, segmentGuid, part.kind);
         RailingPartChange probe = part;
-        probe.index = 0;
-        UInt32 count = 0;
-        FindRailingPart (memo, segmentGuid, probe, count);
-        for (UInt32 i = 0; i < count; ++i) {
+        for (UInt32 i = 0; i < heads.GetSize (); ++i) {
             probe.index = i;
-            UInt32 unusedCount = 0;
-            const API_Elem_Head* head = FindRailingPart (memo, segmentGuid, probe, unusedCount);
             API_Element got = {};
-            if (head == nullptr) {
-                follows = false;
-                continue;
-            }
-            got.header = *head;
+            got.header = *heads[i];
             if (ACAPI_Element_Get (&got) != NoError) {
                 follows = false;
                 continue;
@@ -30949,7 +30920,7 @@ GS::Optional<GS::UniString> CheckRailingPanelSymbols (const GS::Array<RailingSeg
     if (ACAPI_Element_GetElemList (API_RailingID, &railings) != NoError) {
         return GS::UniString ("segments: pattern.panel.symbolId: failed to list the railings of the project.");
     }
-    GS::Array<API_Guid> known;
+    GS::HashSet<API_Guid> known;
     for (const API_Guid& railingGuid : railings) {
         API_ElementMemo memo = {};
         const GS::OnExit memoGuard ([&memo] () { ACAPI_DisposeElemMemoHdls (&memo); });
@@ -30959,19 +30930,19 @@ GS::Optional<GS::UniString> CheckRailingPanelSymbols (const GS::Array<RailingSeg
         if (memo.railingSegments != nullptr) {
             const GSSize n = BMGetPtrSize (reinterpret_cast<GSPtr> (memo.railingSegments)) / sizeof (API_RailingSegmentType);
             for (GSSize i = 0; i < n; ++i) {
-                known.Push (memo.railingSegments[i].defPattern.defPanel.symbID);
+                known.Add (memo.railingSegments[i].defPattern.defPanel.symbID);
             }
         }
         if (memo.railingPatterns != nullptr) {
             const GSSize n = BMGetPtrSize (reinterpret_cast<GSPtr> (memo.railingPatterns)) / sizeof (API_RailingPatternType);
             for (GSSize i = 0; i < n; ++i) {
-                known.Push (memo.railingPatterns[i].defPanel.symbID);
+                known.Add (memo.railingPatterns[i].defPanel.symbID);
             }
         }
         if (memo.railingPanels != nullptr) {
             const GSSize n = BMGetPtrSize (reinterpret_cast<GSPtr> (memo.railingPanels)) / sizeof (API_RailingPanelType);
             for (GSSize i = 0; i < n; ++i) {
-                known.Push (memo.railingPanels[i].symbID);
+                known.Add (memo.railingPanels[i].symbID);
             }
         }
     }
