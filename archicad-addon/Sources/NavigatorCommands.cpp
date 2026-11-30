@@ -1710,6 +1710,86 @@ GS::ObjectState SetViewOptionsCommand::Execute (const GS::ObjectState& parameter
     return {};
 }
 
+#ifdef ServerMainVers_2700
+
+// A view's own (Custom) layer settings: the layer states Archicad stores in the view when it stores
+// its layers (saveLaySet) under no layer combination name, as the View Settings dialog's "Get Current
+// Window's Settings" does. ACAPI_Navigator_GetNavigatorView allocates the table (FreeNavigatorView
+// deletes it). ACAPI_Navigator_ChangeNavigatorView keeps the stored table whatever it is given
+// (Archicad 29), so SetViewSettings only accepts the states the view already stores.
+using LayerStatTable = GS::HashTable<API_AttributeIndex, API_LayerStat>;
+
+static bool HasCustomLayers (const API_NavigatorView& navigatorView)
+{
+    return navigatorView.saveLaySet && navigatorView.layerCombination[0] == '\0' && navigatorView.layerStats != nullptr;
+}
+
+// The layer states ordered by layer index, so that the response does not depend on the order of
+// the hash table.
+static std::vector<std::pair<API_AttributeIndex, API_LayerStat>> SortedLayerStats (const LayerStatTable& stats)
+{
+    std::vector<std::pair<API_AttributeIndex, API_LayerStat>> sorted;
+    for (const auto& kv : stats) {
+#ifdef ServerMainVers_2800
+        sorted.emplace_back (kv.key, kv.value);
+#else
+        sorted.emplace_back (*kv.key, *kv.value);
+#endif
+    }
+    std::sort (sorted.begin (), sorted.end (), [] (const auto& a, const auto& b) {
+        return GetAttributeIndex (a.first) < GetAttributeIndex (b.first);
+    });
+    return sorted;
+}
+
+static GS::ObjectState CreateViewLayerStateObjectState (const API_AttributeIndex& layerIndex, const API_LayerStat& layerStat)
+{
+    return GS::ObjectState (
+        "attributeId", CreateGuidObjectState (GetAttributeGuidFromIndex (API_LayerID, layerIndex)),
+        "isHidden", (layerStat.lFlags & APILay_Hidden) != 0,
+        "isLocked", (layerStat.lFlags & APILay_Locked) != 0,
+        "isWireframe", (layerStat.lFlags & APILay_ForceToWire) != 0,
+        "intersectionGroupNr", layerStat.conClassId);
+}
+
+static bool LayerFlagDiffers (const GS::ObjectState& layerState, const char* field, short flag, const API_LayerStat& stored)
+{
+    bool value = false;
+    return layerState.Get (field, value) && value != ((stored.lFlags & flag) != 0);
+}
+
+// What is wrong with customLayers given to SetViewSettings, if anything: each field given must be the
+// state the view already stores, because Archicad's API can't change them.
+static GS::Optional<GS::UniString> CheckCustomLayersUnchanged (const GS::Array<GS::ObjectState>& customLayers, const API_NavigatorView& navigatorView)
+{
+    const GS::UniString cantChange =
+        " Archicad's API can't change a view's own (custom) layer states, so customLayers must give the states the view stores, as GetViewSettings returns them."
+        " To change the layers a view shows, give it a layerCombination instead. Nothing was written.";
+    if (!HasCustomLayers (navigatorView)) {
+        return GS::UniString ("The view stores no custom layers.") + cantChange;
+    }
+    for (UIndex i = 0; i < customLayers.GetSize (); ++i) {
+        const GS::ObjectState& layerState = customLayers[i];
+        const GS::ObjectState* attributeIdOS = layerState.Get ("attributeId");
+        const API_Guid layerGuid = attributeIdOS != nullptr ? GetGuidFromObjectState (*attributeIdOS) : APINULLGuid;
+        const API_AttributeIndex layerIndex = GetAttributeIndexFromGuid (API_LayerID, layerGuid);
+        if (layerGuid == APINULLGuid || !navigatorView.layerStats->ContainsKey (layerIndex)) {
+            return GS::UniString::Printf ("customLayers[%u]: the attributeId names no layer the view stores.", i) + cantChange;
+        }
+        const API_LayerStat& stored = (*navigatorView.layerStats)[layerIndex];
+        Int32 intersectionGroupNr = 0;
+        if (LayerFlagDiffers (layerState, "isHidden", APILay_Hidden, stored) ||
+            LayerFlagDiffers (layerState, "isLocked", APILay_Locked, stored) ||
+            LayerFlagDiffers (layerState, "isWireframe", APILay_ForceToWire, stored) ||
+            (layerState.Get ("intersectionGroupNr", intersectionGroupNr) && intersectionGroupNr != stored.conClassId)) {
+            return GS::UniString::Printf ("customLayers[%u] differs from the state the view stores.", i) + cantChange;
+        }
+    }
+    return GS::NoValue;
+}
+
+#endif
+
 GetViewSettingsCommand::GetViewSettingsCommand () :
     CommandBase (CommonSchema::Used)
 {}
@@ -1802,6 +1882,15 @@ GS::ObjectState GetViewSettingsCommand::Execute (const GS::ObjectState& paramete
             "dimensions", navigatorView.saveDim,
             "penSet", navigatorView.savePenSet,
             "structureDisplay", navigatorView.saveStructureDisplay));
+
+#ifdef ServerMainVers_2700
+        if (HasCustomLayers (navigatorView)) {
+            const auto& customLayers = viewSetting.AddList<GS::ObjectState> ("customLayers");
+            for (const auto& item : SortedLayerStats (*navigatorView.layerStats)) {
+                customLayers (CreateViewLayerStateObjectState (item.first, item.second));
+            }
+        }
+#endif
 
         if (navigatorView.saveZoom) {
             viewSetting.Add ("zoom", GS::ObjectState (
@@ -1963,6 +2052,20 @@ GS::ObjectState SetViewSettingsCommand::Execute (const GS::ObjectState& paramete
         }
         const GS::OnExit freeView ([&navigatorView] () { FreeNavigatorView (navigatorView); });
 
+        GS::Array<GS::ObjectState> customLayers;
+        if (viewSettingsOS->Get ("customLayers", customLayers)) {
+#ifdef ServerMainVers_2700
+            const GS::Optional<GS::UniString> customLayersError = CheckCustomLayersUnchanged (customLayers, navigatorView);
+            if (customLayersError.HasValue ()) {
+                executionResults (CreateFailedExecutionResult (APIERR_NOTSUPPORTED, *customLayersError));
+                continue;
+            }
+#else
+            executionResults (CreateFailedExecutionResult (APIERR_NOTSUPPORTED, "customLayers needs Archicad 27 or later. Nothing was written."));
+            continue;
+#endif
+        }
+
         SetCharProperty (viewSettingsOS, "modelViewOptions", navigatorView.modelViewOptName);
         SetCharProperty (viewSettingsOS, "layerCombination", navigatorView.layerCombination);
         SetCharProperty (viewSettingsOS, "dimensionStyle", navigatorView.dimName);
@@ -2097,6 +2200,27 @@ GS::ObjectState SetViewSettingsCommand::Execute (const GS::ObjectState& paramete
                 executionResults (CreateFailedExecutionResult (APIERR_BADNAME,
                     "The dimensionStyle '" + requestedDimensionStyle + "' was not applied, the view still uses '" + appliedDimensionStyle +
                     "'. Probably the project has no dimension standard with this name. The other view settings given were written."));
+                continue;
+            }
+        }
+
+        // Archicad keeps the view's layer combination without an error when it is given an empty
+        // name (custom layers), so the view is read back to report whether the name was applied.
+        GS::UniString requestedLayerCombination;
+        if (viewSettingsOS->Get ("layerCombination", requestedLayerCombination)) {
+            API_NavigatorView changedNavigatorView = {};
+            err = ACAPI_Navigator_GetNavigatorView (&navigatorItem, &changedNavigatorView);
+            if (err != NoError) {
+                executionResults (CreateFailedExecutionResult (err, "The view settings were written, but the view could not be read back to check the layerCombination."));
+                continue;
+            }
+            const GS::OnExit freeChangedView ([&changedNavigatorView] () { FreeNavigatorView (changedNavigatorView); });
+
+            const GS::UniString appliedLayerCombination (changedNavigatorView.layerCombination);
+            if (changedNavigatorView.saveLaySet && appliedLayerCombination.Compare (requestedLayerCombination, CaseInsensitive) != GS::UniString::Equal) {
+                executionResults (CreateFailedExecutionResult (APIERR_GENERAL,
+                    "The layerCombination '" + requestedLayerCombination + "' was not applied, the view still uses '" + appliedLayerCombination +
+                    "'. Archicad's API can't switch a view to custom layers (an empty name), and keeps the old one when no layer combination has the name given. The other view settings given were written."));
                 continue;
             }
         }
@@ -2337,6 +2461,89 @@ GS::ObjectState GetRenovationFiltersCommand::Execute (const GS::ObjectState& /*p
     return response;
 }
 
+static bool IsAutoRebuild (API_CutPlanePlanConn currPlanConn, API_CutPlanePlanConn intPlanConn)
+{
+    return currPlanConn == APICutPl_Online && intPlanConn == APICutPl_Online;
+}
+
+// Changing the renovation filter of a section, elevation, interior elevation or 3D document
+// whose status is not Auto-rebuild Model (Rebuild Model manually, or Drawing) makes Archicad
+// open a modal warning ("You are changing the Renovation Filter of a non Auto-rebuild
+// viewpoint"), which a JSON client cannot answer: the command never returns and every later
+// command waits until someone closes the dialog by hand (#3107). The API has no way to answer
+// or suppress it, so such a window is refused up front, as CreateZones (#822) and
+// DeleteElements (#901) refuse their dialogs. Returns the kind of the window when it is such a
+// viewpoint, nothing otherwise (also when its status cannot be read).
+static GS::Optional<GS::UniString> GetNonAutoRebuildViewpointOfCurrentWindow ()
+{
+    API_DatabaseInfo dbInfo = {};
+    if (ACAPI_Database_GetCurrentDatabase (&dbInfo) != NoError) {
+        return GS::NoValue;
+    }
+    // Fills in the type and the linked element of the database from its id.
+    if (ACAPI_Window_GetDatabaseInfo (&dbInfo) != NoError) {
+        return GS::NoValue;
+    }
+
+    if (dbInfo.typeID == APIWind_DocumentFrom3DID) {
+        API_DocumentFrom3DType settings = {};
+        if (ACAPI_View_GetDocumentFrom3DSettings (&dbInfo.databaseUnId, &settings) != NoError) {
+            return GS::NoValue;
+        }
+        const bool autoRebuild = IsAutoRebuild (settings.currPlanConn, settings.intPlanConn);
+        if (settings.cutSetting.shapes != nullptr) {
+            BMKillHandle ((GSHandle*) &(settings.cutSetting.shapes));
+        }
+        return autoRebuild ? GS::Optional<GS::UniString> () : GS::Optional<GS::UniString> (GS::UniString ("3D document"));
+    }
+
+    if (dbInfo.typeID != APIWind_SectionID && dbInfo.typeID != APIWind_ElevationID && dbInfo.typeID != APIWind_InteriorElevationID) {
+        return GS::NoValue;
+    }
+    if (dbInfo.linkedElement == APINULLGuid) {
+        return GS::NoValue;
+    }
+
+    API_Element element = {};
+    element.header.guid = dbInfo.linkedElement;
+    if (ACAPI_Element_Get (&element) != NoError) {
+        return GS::NoValue;
+    }
+
+    switch (GetElemTypeId (element.header)) {
+        case API_CutPlaneID:
+            if (IsAutoRebuild (element.cutPlane.segment.currPlanConn, element.cutPlane.segment.intPlanConn)) {
+                return GS::NoValue;
+            }
+            return GS::UniString ("section");
+        case API_ElevationID:
+            if (IsAutoRebuild (element.elevation.segment.currPlanConn, element.elevation.segment.intPlanConn)) {
+                return GS::NoValue;
+            }
+            return GS::UniString ("elevation");
+        case API_InteriorElevationID: {
+            // The segments of an interior elevation are in its memo; each has its own window.
+            API_ElementMemo memo = {};
+            const GS::OnExit memoGuard ([&memo] () { ACAPI_DisposeElemMemoHdls (&memo); });
+            if (ACAPI_Element_GetMemo (element.header.guid, &memo, APIMemoMask_All) != NoError || memo.intElevSegments == nullptr) {
+                return GS::NoValue;
+            }
+            const GSSize nSegments = BMGetPtrSize (reinterpret_cast<GSPtr> (memo.intElevSegments)) / sizeof (API_SectionSegment);
+            const Int32 segmentIndex = dbInfo.linkedSegmentMemoIndex;
+            if (segmentIndex < 0 || segmentIndex >= nSegments) {
+                return GS::NoValue;
+            }
+            const API_SectionSegment& segment = memo.intElevSegments[segmentIndex];
+            if (IsAutoRebuild (segment.currPlanConn, segment.intPlanConn)) {
+                return GS::NoValue;
+            }
+            return GS::UniString ("interior elevation");
+        }
+        default:
+            return GS::NoValue;
+    }
+}
+
 SetActiveRenovationFilterCommand::SetActiveRenovationFilterCommand () :
     CommandBase (CommonSchema::Used)
 {}
@@ -2412,6 +2619,20 @@ GS::ObjectState SetActiveRenovationFilterCommand::Execute (const GS::ObjectState
         if (renovationFilterGuid == APINULLGuid) {
             return CreateFailedExecutionResult (APIERR_BADNAME, "The project has no renovation filter named \"" + name + "\". Its renovation filters: " + availableNames);
         }
+    }
+
+    // Setting the filter the window already has changes nothing, so it needs no check.
+    API_Guid activeRenovationFilterGuid = APINULLGuid;
+    if (ACAPI_Renovation_GetActualRenovationFilter (&activeRenovationFilterGuid) == NoError && activeRenovationFilterGuid == renovationFilterGuid) {
+        return CreateSuccessfulExecutionResult ();
+    }
+
+    const GS::Optional<GS::UniString> nonAutoRebuildViewpoint = GetNonAutoRebuildViewpointOfCurrentWindow ();
+    if (nonAutoRebuildViewpoint.HasValue ()) {
+        return CreateFailedExecutionResult (APIERR_REFUSEDCMD,
+            "The current window is a " + *nonAutoRebuildViewpoint + " that is not set to Auto-rebuild Model (it rebuilds manually or is a Drawing). "
+            "Archicad would open a modal warning that a JSON command cannot answer, and wait for it. "
+            "Bring a floor plan, a 3D window or an auto-rebuild viewpoint to the front first, or set the renovation filter of this viewpoint in Archicad.");
     }
 
     err = ACAPI_Renovation_SetActualRenovationFilter (&renovationFilterGuid);
@@ -5376,29 +5597,7 @@ GS::Optional<GS::UniString> GetSchedulesCommand::GetRawResponseSchema () const
                 "type": "array",
                 "description": "The Interactive Schedules of the Project Map, in navigator order.",
                 "items": {
-                    "type": "object",
-                    "properties": {
-                        "navigatorItemId": {
-                            "$ref": "#/NavigatorItemId"
-                        },
-                        "name": {
-                            "type": "string",
-                            "description": "The name of the schedule."
-                        },
-                        "uiId": {
-                            "type": "string",
-                            "description": "The ID of the schedule, shown before its name in the navigator."
-                        },
-                        "folderPath": {
-                            "type": "array",
-                            "description": "The names of the Project Map items the schedule is in, from the top down, without the project itself (e.g. Schedules, Element). Archicad's API does not say whether a schedule lists elements, components or surfaces; the default Project Map shows it by these folders.",
-                            "items": {
-                                "type": "string"
-                            }
-                        }
-                    },
-                    "additionalProperties": false,
-                    "required": ["navigatorItemId", "name", "uiId", "folderPath"]
+                    "$ref": "#/ScheduleSummary"
                 }
             }
         },
@@ -5602,25 +5801,7 @@ GS::ObjectState SetMasterLayoutContextCommand::Execute (const GS::ObjectState& p
 // leaf nodes), read with ACAPI_Navigator_GetNavigatorVP*. They are identified
 // by their guid, given as {"viewpointId": {"guid": ...}}.
 
-static const char* AddOnViewpointIdsSchema = R"({
-    "type": "array",
-    "items": {
-        "type": "object",
-        "properties": {
-            "viewpointId": {
-                "type": "object",
-                "description": "The identifier of an add-on viewpoint item.",
-                "properties": {
-                    "guid": { "$ref": "#/Guid" }
-                },
-                "additionalProperties": false,
-                "required": ["guid"]
-            }
-        },
-        "additionalProperties": false,
-        "required": ["viewpointId"]
-    }
-})";
+
 
 #ifdef ServerMainVers_2700
 static GS::ObjectState CreateViewpointIdArrayItem (const API_Guid& guid)
@@ -5650,13 +5831,20 @@ GS::String GetAddOnViewpointRootsCommand::GetName () const
 
 GS::Optional<GS::UniString> GetAddOnViewpointRootsCommand::GetRawResponseSchema () const
 {
-    return GS::UniString (R"({
+    return R"({
         "type": "object",
         "properties": {
-            "viewpointIds": )") + AddOnViewpointIdsSchema + R"(
+            "viewpointIds": {
+                "type": "array",
+                "items": {
+                    "$ref": "#/AddOnViewpointIdArrayItem"
+                }
+            }
         },
         "additionalProperties": false,
-        "required": ["viewpointIds"]
+        "required": [
+            "viewpointIds"
+        ]
     })";
 }
 
@@ -5695,13 +5883,8 @@ GS::Optional<GS::UniString> GetAddOnViewpointChildrenCommand::GetInputParameters
         "type": "object",
         "properties": {
             "viewpointId": {
-                "type": "object",
-                "description": "The add-on viewpoint root or group to list the children of.",
-                "properties": {
-                    "guid": { "$ref": "#/Guid" }
-                },
-                "additionalProperties": false,
-                "required": ["guid"]
+                "$ref": "#/AddOnViewpointId",
+                "description": "The add-on viewpoint root or group to list the children of."
             }
         },
         "additionalProperties": false,
@@ -5711,13 +5894,20 @@ GS::Optional<GS::UniString> GetAddOnViewpointChildrenCommand::GetInputParameters
 
 GS::Optional<GS::UniString> GetAddOnViewpointChildrenCommand::GetRawResponseSchema () const
 {
-    return GS::UniString (R"({
+    return R"({
         "type": "object",
         "properties": {
-            "viewpointIds": )") + AddOnViewpointIdsSchema + R"(
+            "viewpointIds": {
+                "type": "array",
+                "items": {
+                    "$ref": "#/AddOnViewpointIdArrayItem"
+                }
+            }
         },
         "additionalProperties": false,
-        "required": ["viewpointIds"]
+        "required": [
+            "viewpointIds"
+        ]
     })";
 }
 
@@ -5758,13 +5948,20 @@ GS::String GetAddOnViewpointsCommand::GetName () const
 
 GS::Optional<GS::UniString> GetAddOnViewpointsCommand::GetInputParametersSchema () const
 {
-    return GS::UniString (R"({
+    return R"({
         "type": "object",
         "properties": {
-            "viewpointIds": )") + AddOnViewpointIdsSchema + R"(
+            "viewpointIds": {
+                "type": "array",
+                "items": {
+                    "$ref": "#/AddOnViewpointIdArrayItem"
+                }
+            }
         },
         "additionalProperties": false,
-        "required": ["viewpointIds"]
+        "required": [
+            "viewpointIds"
+        ]
     })";
 }
 
@@ -5991,13 +6188,8 @@ GS::Optional<GS::UniString> CreateAddOnViewpointsCommand::GetInputParametersSche
                             "$ref": "#/AddOnViewpointType"
                         },
                         "parentViewpointId": {
-                            "type": "object",
-                            "description": "The root or group to create the item in. Required for a group or a leaf node, ignored for a root.",
-                            "properties": {
-                                "guid": { "$ref": "#/Guid" }
-                            },
-                            "additionalProperties": false,
-                            "required": ["guid"]
+                            "$ref": "#/AddOnViewpointId",
+                            "description": "The root or group to create the item in. Required for a group or a leaf node, ignored for a root."
                         },
                         "displayId": {
                             "type": "string",
@@ -6040,20 +6232,7 @@ GS::Optional<GS::UniString> CreateAddOnViewpointsCommand::GetRawResponseSchema (
                     "type": "object",
                     "oneOf": [
                         {
-                            "type": "object",
-                            "properties": {
-                                "viewpointId": {
-                                    "type": "object",
-                                    "description": "The identifier of the created add-on viewpoint item.",
-                                    "properties": {
-                                        "guid": { "$ref": "#/Guid" }
-                                    },
-                                    "additionalProperties": false,
-                                    "required": ["guid"]
-                                }
-                            },
-                            "additionalProperties": false,
-                            "required": ["viewpointId"]
+                            "$ref": "#/AddOnViewpointIdArrayItem"
                         },
                         {
                             "$ref": "#/ErrorItem"

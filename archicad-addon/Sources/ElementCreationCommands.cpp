@@ -262,7 +262,8 @@ GS::ObjectState	CreateElementsCommandBase::Execute (const GS::ObjectState& param
             const API_Element requestedElement = element;
             err = ACAPI_Element_Create (&element, &memo);
             if (err != NoError) {
-                elements (CreateErrorResponse (err, "Failed to create new " + elemTypeName));
+                const GS::UniString context = GetCreateFailureContext (requestedElement, data);
+                elements (CreateErrorResponse (err, "Failed to create new " + elemTypeName + (context.IsEmpty () ? GS::UniString () : GS::UniString (".") + context)));
                 continue;
             }
 
@@ -402,7 +403,7 @@ GS::Optional<GS::UniString> CreateColumnsCommand::GetInputParametersSchema () co
                         "height": {
                             "type": "number",
                             "description": "Optional explicit column height. Sets relativeTopStory to 0, so it replaces the top link of the favorite or of the tool defaults. Cannot be combined with a non-zero relativeTopStory.",
-                            "exclusiveMinimum": 0.0
+                            "minimum": 0.0, "exclusiveMinimum": true
                         },
                         "relativeTopStory": {
                             "type": "integer",
@@ -431,12 +432,12 @@ GS::Optional<GS::UniString> CreateColumnsCommand::GetInputParametersSchema () co
                         "width": {
                             "type": "number",
                             "description": "Cross section width of the column, the diameter of a round one. Applied to all segments. A custom profile (profileId, or a tool default or favorite that uses one) sets the size itself and Archicad ignores the width; give buildingMaterialId to make a basic cross section of this size.",
-                            "exclusiveMinimum": 0.0
+                            "minimum": 0.0, "exclusiveMinimum": true
                         },
                         "depth": {
                             "type": "number",
                             "description": "Cross section depth (height) of the column. Applied to all segments. Only effective for rectangular columns. A custom profile (profileId, or a tool default or favorite that uses one) sets the size itself and Archicad ignores the depth; give buildingMaterialId to make a basic cross section of this size.",
-                            "exclusiveMinimum": 0.0
+                            "minimum": 0.0, "exclusiveMinimum": true
                         },
                         "coreAnchor": {
                             "$ref": "#/ColumnCoreAnchor"
@@ -632,7 +633,7 @@ GS::Optional<GS::UniString> CreateSlabsCommand::GetInputParametersSchema () cons
                     "thickness": {
                         "type": "number",
                         "description": "Optional slab thickness. Only takes effect on a Basic (homogeneous) slab - a Composite slab takes its thickness from the composite attribute. Without structureType, buildingMaterialId or compositeId the new slab keeps the structure of the slab tool default (or the favorite), which may be a composite; send structureType 'Basic' for the thickness to apply.",
-                        "exclusiveMinimum": 0.0
+                        "minimum": 0.0, "exclusiveMinimum": true
                     },
                     "structureType": {
                         "$ref": "#/SlabStructureType",
@@ -1756,7 +1757,7 @@ GS::Optional<GS::UniString> CreateZonesCommand::GetInputParametersSchema () cons
 
                     "height": {
                         "type": "number",
-                        "exclusiveMinimum": 0.0,
+                        "minimum": 0.0, "exclusiveMinimum": true,
                         "description" : "Optional height of the zone from its bottom. Sets relativeTopStory to 0 (explicit height); when omitted, the height and top link of the favorite or of the Zone tool defaults are kept. Do not combine with relativeTopStory."
                     },
                     "bottomOffset": {
@@ -1778,7 +1779,7 @@ GS::Optional<GS::UniString> CreateZonesCommand::GetInputParametersSchema () cons
                     },
                     "roomLSize": {
                         "type": "number",
-                        "exclusiveMinimum": 0.0,
+                        "minimum": 0.0, "exclusiveMinimum": true,
                         "description" : "Optional letter size of the zone (roomLSize of the Archicad API) in millimetres, not in metres like the other lengths. The zone stamps of the current Archicad libraries size their texts with their own parameters (GetGDLParametersOfElements, SetGDLParametersOfElements), so this value may not change how the stamp looks."
                     },
                     "geometry": {
@@ -2030,12 +2031,12 @@ GS::Optional<GS::UniString> ModifyZonesCommand::GetInputParametersSchema () cons
                         "stampPosition": { "$ref": "#/Coordinate2D", "description": "Position of the origin of the zone stamp." },
                         "stampAngle": { "type": "number", "description": "Rotation angle of the zone stamp in radians." },
                         "fixedStampAngle": { "type": "boolean", "description": "If true, the zone stamp angle remains fixed when the element is rotated." },
-                        "height": { "type": "number", "exclusiveMinimum": 0.0, "description": "Height of the zone from its bottom. Sets relativeTopStory to 0 (explicit height), so do not combine it with relativeTopStory in the same call: whichever is applied last wins." },
+                        "height": { "type": "number", "minimum": 0.0, "exclusiveMinimum": true, "description": "Height of the zone from its bottom. Sets relativeTopStory to 0 (explicit height), so do not combine it with relativeTopStory in the same call: whichever is applied last wins." },
                         "bottomOffset": { "type": "number", "description": "Base level of the zone relative to its home story level." },
                         "topOffset": { "type": "number", "description": "Offset of the top of the zone from the linked top story level. Only has an effect when relativeTopStory is non-zero." },
                         "relativeTopStory": { "type": "number", "description": "Non-zero links the top of the zone to another story, relative to its home story (1 is the story above), instead of an explicit height. Do not set together with height in the same call, see the note on height." },
                         "floorThickness": { "type": "number", "minimum": 0.0, "description": "Thickness of the floor finish (subfloor thickness) of the zone." },
-                        "roomLSize": { "type": "number", "exclusiveMinimum": 0.0, "description": "Letter size of the zone (roomLSize of the Archicad API) in millimetres, not in metres like the other lengths. The zone stamps of the current Archicad libraries size their texts with their own parameters (GetGDLParametersOfElements, SetGDLParametersOfElements), so this value may not change how the stamp looks." },
+                        "roomLSize": { "type": "number", "minimum": 0.0, "exclusiveMinimum": true, "description": "Letter size of the zone (roomLSize of the Archicad API) in millimetres, not in metres like the other lengths. The zone stamps of the current Archicad libraries size their texts with their own parameters (GetGDLParametersOfElements, SetGDLParametersOfElements), so this value may not change how the stamp looks." },
                         "contourLine": { "$ref": "#/ZoneContourLine", "description": "Contour line of the zone. Only the given fields are changed." },
                         "coverFill": { "$ref": "#/ZoneCoverFill", "description": "Cover fill of the zone. Only the given fields are changed." },
                         "surface": { "$ref": "#/ZoneSurface", "description": "3D surface of the zone (the Model panel). Only the given fields are changed." },
@@ -2975,7 +2976,7 @@ GS::Optional<GS::UniString> CreateArcsCommand::GetInputParametersSchema () const
                     },
                     "ratio": {
                         "type": "number",
-                        "exclusiveMinimum": 0,
+                        "minimum": 0, "exclusiveMinimum": true,
                         "description": "Optional 'a/b' ratio of the ellipse, as GetDetailsOfElements returns it. Defaults to 1.0, a circular arc."
                     },
                     "reflected": {
@@ -3405,12 +3406,12 @@ GS::Optional<GS::UniString> CreatePicturesCommand::GetInputParametersSchema () c
                     },
                     "width": {
                         "type": "number",
-                        "exclusiveMinimum": 0,
+                        "minimum": 0, "exclusiveMinimum": true,
                         "description": "The width of the picture in model units. When only height is given, the width keeps the proportions of the image."
                     },
                     "height": {
                         "type": "number",
-                        "exclusiveMinimum": 0,
+                        "minimum": 0, "exclusiveMinimum": true,
                         "description": "The height of the picture in model units. When only width is given, the height keeps the proportions of the image."
                     },
                     "angle": {
@@ -4305,7 +4306,7 @@ static GS::UniString BuildObjectLampDetailFields (bool isLamp)
         "lineTypeId": { "$ref": "#/AttributeId" },
         "surfaceId": { "$ref": "#/AttributeId", "description": "Material/Surface override (API_ObjectType.mat)." },
         "sectionFillId": { "$ref": "#/AttributeId" },
-        "sectionFillPen": { "type": "integer" },
+        "sectionFillPen": { "type": "integer", "minimum": 1, "maximum": 255, "description": "Foreground pen of the section fill." },
         "sectionFillBackgroundPen": { "type": "integer" },
         "sectionContourPen": { "type": "integer" },
         "useObjectPens": { "type": "boolean" },
@@ -4344,6 +4345,8 @@ static GS::UniString BuildObjectLampDetailFields (bool isLamp)
 // through the same Printf call never crashed). Root cause not confirmed further (suspected fixed-size
 // internal buffer in GS::UniString::Printf/PrintfFwd's va_arg handling) - concatenating instead
 // avoids the vararg path entirely for the large piece.
+
+
 static GS::UniString BuildLibraryPartBasedSchema (const char* arrayFieldName,
                                                   const char* elementSingularName,
                                                   const char* libraryPartNameDescription,
@@ -4390,15 +4393,7 @@ static GS::UniString BuildLibraryPartBasedSchema (const char* arrayFieldName,
                         "parameters": {
                             "type": "array",
                             "description": "Optional GDL parameters to set by name, after dimensions. The value is a number, a boolean or a string; array parameters are not supported. A or B also set the size. An unknown name or a value of the wrong type fails the item, and nothing is created for it.",
-                            "items": {
-                                "type": "object",
-                                "properties": {
-                                    "name": { "type": "string" },
-                                    "value": { "description": "A number or a boolean for a numeric parameter, a string for a String or Title parameter." }
-                                },
-                                "additionalProperties": false,
-                                "required": ["name", "value"]
-                            }
+                            "items": {"$ref": "#/ElementGDLParameterData"}
                         },
                         "layerIndex": {
                             "type": "integer",
@@ -5357,12 +5352,12 @@ GS::Optional<GS::UniString> ModifyPicturesCommand::GetInputParametersSchema () c
                         },
                         "width": {
                             "type": "number",
-                            "exclusiveMinimum": 0,
+                            "minimum": 0, "exclusiveMinimum": true,
                             "description": "The new width of the picture in model units. When only width is given, the height changes in proportion, so the picture keeps its current proportions."
                         },
                         "height": {
                             "type": "number",
-                            "exclusiveMinimum": 0,
+                            "minimum": 0, "exclusiveMinimum": true,
                             "description": "The new height of the picture in model units. When only height is given, the width changes in proportion, so the picture keeps its current proportions."
                         },
                         "angle": {
@@ -6366,7 +6361,7 @@ GS::Optional<GS::UniString> CreateRailingsCommand::GetInputParametersSchema () c
                     },
                     "templateElementId": {
                         "$ref": "#/ElementId",
-                        "description": "Optional existing Railing whose settings the new railing takes instead of the tool defaults (or the favorite): its node and segment settings, from which the posts, rails, handrails, toprails, panels and balusters are generated, its story visibility, pens, bottom offset, layer and home story. floorIndex, bottomOffset and height given here override them. The reference line of a railing cannot be changed through the Archicad API, so a railing is given a new reference line by creating it again with itself as templateElementId and deleting the old one."
+                        "description": "Optional existing Railing whose settings the new railing takes instead of the tool defaults (or the favorite): its node and segment settings, from which the posts, rails, handrails, toprails, panels and balusters are generated, its story visibility, pens, bottom offset, layer, home story and renovation status. floorIndex, bottomOffset and height given here override them. The reference line of a railing cannot be changed through the Archicad API, so a railing is given a new reference line by creating it again with itself as templateElementId and deleting the old one."
                     },
                     "coordinates": {
                         "type": "array",
@@ -6387,7 +6382,7 @@ GS::Optional<GS::UniString> CreateRailingsCommand::GetInputParametersSchema () c
                     "height": {
                         "type": "number",
                         "description": "Optional height of the railing segments. When omitted, the segment height of the favorite (or of the Railing tool defaults) is kept.",
-                        "exclusiveMinimum": 0.0
+                        "minimum": 0.0, "exclusiveMinimum": true
                     }
                 },
                 "additionalProperties": false,
@@ -6461,11 +6456,15 @@ static GS::Optional<GS::ObjectState> ApplyRailingTemplate (const GS::ObjectState
         }
 
         // The new railing keeps the story link of the tool defaults (the template's would place it relative to the
-        // story it was created from), and takes the template's layer, bottom offset and home story.
+        // story it was created from), and takes the template's layer, bottom offset and home story. The renovation
+        // status is in the element header, which the tool defaults do not take over, so it is copied as well; without
+        // it the new railing got the renovation status of the tool defaults (#3146).
         element.railing.linkToSettings = previousDefaults.railing.linkToSettings;
         element.railing.bottomOffset = templ.railing.bottomOffset;
         element.header.layer = templ.header.layer;
         element.header.floorInd = templ.header.floorInd;
+        element.header.renovationStatus = templ.header.renovationStatus;
+        element.header.renovationFilterGuid = templ.header.renovationFilterGuid;
     }
     return {};
 }
@@ -6574,11 +6573,11 @@ GS::Optional<GS::UniString> CreateRailingsFromPolylineCommand::GetInputParameter
                     "height": {
                         "type": "number",
                         "description": "Optional height of the railing segments. When omitted, the segment height of the favorite (or of the Railing tool defaults) is kept.",
-                        "exclusiveMinimum": 0.0
+                        "minimum": 0.0, "exclusiveMinimum": true
                     },
                     "templateElementId": {
                         "$ref": "#/ElementId",
-                        "description": "Optional existing Railing whose settings the new railing takes instead of the tool defaults (or the favorite), as in CreateRailings: its node and segment settings, from which the posts, rails, handrails, toprails, panels and balusters are generated, its story visibility, pens, layer and home story. floorIndex and height given here override them. With itself as template, a railing is given a new 3D reference line by creating it again and deleting the old one."
+                        "description": "Optional existing Railing whose settings the new railing takes instead of the tool defaults (or the favorite), as in CreateRailings: its node and segment settings, from which the posts, rails, handrails, toprails, panels and balusters are generated, its story visibility, pens, layer, home story and renovation status. floorIndex and height given here override them. With itself as template, a railing is given a new 3D reference line by creating it again and deleting the old one."
                     }
                 },
                 "additionalProperties": false,
@@ -6684,7 +6683,7 @@ GS::Optional<GS::UniString> CreateCurtainWallsCommand::GetInputParametersSchema 
                     },
                     "templateElementId": {
                         "$ref": "#/ElementId",
-                        "description": "Optional existing Curtain Wall whose settings the new curtain wall takes instead of the tool defaults (or the favorite): its frame and panel classes, pattern, surfaces, boundary and corner frames, height, home story and base, layer and slant angle. The fields given here override them. With itself as template, a curtain wall is given a reference line with more or fewer segments by creating it again and deleting the old one (see RecreateCurtainWalls)."
+                        "description": "Optional existing Curtain Wall whose settings the new curtain wall takes instead of the tool defaults (or the favorite): its frame and panel classes, pattern, surfaces, boundary and corner frames, height, home story and base, layer, renovation status and slant angle. The fields given here override them. With itself as template, a curtain wall is given a reference line with more or fewer segments by creating it again and deleting the old one (see RecreateCurtainWalls)."
                     },
                     "id": {
                         "type": "string",
@@ -6709,13 +6708,13 @@ GS::Optional<GS::UniString> CreateCurtainWallsCommand::GetInputParametersSchema 
                     "height": {
                         "type": "number",
                         "description": "Optional height of the curtain wall. When omitted, the height of the favorite (or of the Curtain Wall tool defaults) is kept.",
-                        "exclusiveMinimum": 0.0
+                        "minimum": 0.0, "exclusiveMinimum": true
                     },
                     "angle": {
                         "type": "number",
                         "description": "Optional slant angle of the curtain wall plane in degrees, measured from the horizontal: 90 is vertical, less than 90 leans to the left of the reference line (seen from its first coordinate), more than 90 to the right. It is the value GetDetailsOfElements returns as angle. A slanted curtain wall needs a straight reference line (exactly 2 coordinates); height stays its vertical height, and zCoordinate the elevation of its reference line (Archicad raises the bottom of the panels by offset times the cosine of the angle). Give it even with a slanted favorite: Archicad does not take the slant of a favorite or of the tool defaults on creation, so without angle the curtain wall comes out vertical (seen in Archicad 29).",
-                        "exclusiveMinimum": 0.0,
-                        "exclusiveMaximum": 180.0
+                        "minimum": 0.0, "exclusiveMinimum": true,
+                        "maximum": 180.0, "exclusiveMaximum": true
                     },
                     "primaryPattern": {
                         "$ref": "#/CurtainWallPattern",
@@ -7031,6 +7030,9 @@ static GS::Optional<GS::ObjectState> ApplyCurtainWallTemplate (const API_Guid& t
     element.curtainWall.height = templ.curtainWall.height;
     element.header.layer = templ.header.layer;
     element.header.floorInd = templ.header.floorInd;
+    // The renovation status is in the element header, which the tool defaults do not take over (#3146).
+    element.header.renovationStatus = templ.header.renovationStatus;
+    element.header.renovationFilterGuid = templ.header.renovationFilterGuid;
     element.curtainWall.planeMatrix = {};
     element.curtainWall.planeMatrix.tmx[0] = 1.0;
     element.curtainWall.planeMatrix.tmx[5] = 1.0;
@@ -7247,11 +7249,11 @@ GS::Optional<GS::UniString> CreateLabelsCommand::GetInputParametersSchema () con
                     },
                     "text": {
                         "type": "string",
-                        "description": "The text content if the label is a text label. Newlines create multiple lines; Windows-style CRLF (and bare CR) line endings are normalized to LF. Ignored if 'runs' is also given. A text label needs 'text' or 'runs', unless favoriteName is given: then the label keeps the text content of the favorite, autotext included, with the fields of 'style' applied to it."
+                        "description": "The text content if the label is a text label. Newlines create multiple lines; Windows-style CRLF (and bare CR) line endings are normalized to LF. Ignored if 'runs' is also given. Without 'text' and 'runs' the label keeps the text content of the favorite given in favoriteName, or else of the Label tool's current settings, autotext included, with the fields of 'style' applied to it, as Document > Label Selected Items does; the item fails when that content is empty."
                     },
                     "runs": {
                         "type": "array",
-                        "description": "Multi-style text content for a text label: an array of styled runs, concatenated in order. Takes precedence over 'text' if both are given. Like 'text', it replaces the content of the favorite given in favoriteName.",
+                        "description": "Multi-style text content for a text label: an array of styled runs, concatenated in order. Takes precedence over 'text' if both are given. Like 'text', it replaces the content of the favorite given in favoriteName or of the Label tool's current settings.",
                         "items": { "$ref": "#/TextRunDetails" },
                         "minItems": 1
                     },
@@ -8796,14 +8798,18 @@ GS::Optional<GS::ObjectState> CreateLabelsCommand::SetTypeSpecificParameters (AP
             }
         }
 
-        // A favorite carries the content of its label, autotext included, in the memo of the
-        // defaults it was applied to (the DevKit's Element_Test example creates its labels from
-        // that memo too). Without 'text' and 'runs' that content is kept as it is (#2946).
+        // The Label tool defaults, or a favorite applied to them, carry the content of their label,
+        // autotext included, in the memo read with the autotext flag off (CreateElementsCommandBase;
+        // the DevKit's Element_Test example creates its labels from that memo too, and PlaceLabelOn
+        // of its MEP_Test example labels elements from the defaults the same way, as Document >
+        // Label Selected Items does). Without 'text' and 'runs' that content is kept as it is
+        // (#2946, #2877).
         GS::UniString favoriteName;
         const bool fromFavorite = parameters.Get ("favoriteName", favoriteName) && !favoriteName.IsEmpty ();
-        if (fromFavorite && !parameters.Contains ("text") && !parameters.Contains ("runs")) {
+        if (!parameters.Contains ("text") && !parameters.Contains ("runs")) {
             if (!HasTextContent (memo)) {
-                return CreateErrorResponse (APIERR_BADPARS, "Missing 'text' (or 'runs') parameter: the favorite '" + favoriteName + "' has no text content to keep.");
+                return CreateErrorResponse (APIERR_BADPARS, GS::UniString ("Missing 'text' (or 'runs') parameter: ") +
+                    (fromFavorite ? "the favorite '" + favoriteName + "'" : GS::UniString ("the Label tool default")) + " has no text content to keep.");
             }
             KeepTextContentWithStyle (memo, textBeforeStyle, element.label.u.text);
             return {};
@@ -8997,7 +9003,7 @@ GS::Optional<GS::UniString> CreateTextsCommand::GetInputParametersSchema () cons
                     },
                     "width": {
                         "type": "number",
-                        "exclusiveMinimum": 0.0,
+                        "minimum": 0.0, "exclusiveMinimum": true,
                         "description": "Optional box width in mm (paper size, like height). Turns word wrap on: the text wraps within this width ('Wrap Text' in the Text settings, nonBreaking false). When omitted the text is auto-width (word wrap off) and grows with its content. Read back by GetDetailsOfElements with the same key (width), and as style.boxWidth with style.nonBreaking false."
                     },
                     "floorIndex": {
@@ -9141,7 +9147,7 @@ static const char* LevelDimensionSettingsSchemaProperties = R"(
                     },
                     "textHeight": {
                         "type": "number",
-                        "exclusiveMinimum": 0,
+                        "minimum": 0, "exclusiveMinimum": true,
                         "description": "Height of the dimension text in millimeters (paper size), applied to both texts of the marker. Optional parameter."
                     },
                     "textPen": {
@@ -9162,7 +9168,7 @@ static const char* LevelDimensionSettingsSchemaProperties = R"(
                     },
                     "markerSize": {
                         "type": "number",
-                        "exclusiveMinimum": 0,
+                        "minimum": 0, "exclusiveMinimum": true,
                         "description": "Size of the marker in millimeters (paper size). Optional parameter."
                     },
                     "angle": {
@@ -9214,6 +9220,14 @@ static const char* LevelDimensionSettingsSchemaProperties = R"(
                     "secondCustomText": {
                         "type": "string",
                         "description": "The custom content of the second text, own text and Autotext keys as for customText. Sets secondTextContent to 'Custom'; fails together with secondTextContent 'Measured'. Optional parameter."
+                    },
+                    "textBox": {
+                        "$ref": "#/DimensionNote",
+                        "description": "The text box of the dimension text: its angle, background and frame (textAngle, opaque, frame, backgroundPen, framePen). Only the fields given change. A level dimension text has no leader line and no multiline alignment, so any other DimensionNote field is refused (#3059). The level dimension is read back, and an item fails, naming the field, when Archicad did not keep one. Optional parameter."
+                    },
+                    "secondTextBox": {
+                        "$ref": "#/DimensionNote",
+                        "description": "The text box of the second text, shown by the marker types with two texts, with the fields textBox takes. Optional parameter."
                     })";
 
 GS::UniString LevelDimensionContentTypeToString (API_NoteContentType contentType)
@@ -9259,6 +9273,59 @@ static GS::Optional<GS::ObjectState> ApplyLevelDimensionNoteContent (
         textChanged = true;
     }
     return {};
+}
+
+// The text box of a dimension text (#/DimensionNote), defined with the angle dimension commands below.
+static GS::ObjectState CreateDimensionTextBoxObjectState (const API_NoteType& note);
+GS::Optional<GS::ObjectState> ApplyDimensionNote (const GS::ObjectState& noteOS, const GS::UniString& path, API_NoteType& note, API_NoteType* noteMask);
+GS::UniString GetDimensionNoteNotKept (const GS::ObjectState& noteOS, const API_NoteType& wanted, const API_NoteType& got, const GS::UniString& path);
+
+// The #/DimensionNote fields the #/DimensionNote of a level dimension text does not take (#3133):
+// the alignment of a multiline text and the leader line, which the DevKit gives only to angle
+// dimensions, floor plan dimensions and hatches (API_NoteType) and Archicad refuses on level
+// dimensions (#3059). A level dimension text takes textAngle, opaque, frame, backgroundPen and framePen.
+static const char* const LevelDimensionTextBoxRefusedKeys[] = {
+    "justification", "anchorRow", "anchorPoint", "anchorAtTextEnd", "leaderPen", "leaderLineTypeId",
+    "leaderShape", "arrowType", "arrowVisible", "arrowPen", "arrowSize"
+};
+
+// Writes the text box given under key (textBox for the main text, note1; secondTextBox for the
+// second text, note2) to note, and marks it in noteMask when it is not nullptr.
+static GS::Optional<GS::ObjectState> ApplyLevelDimensionTextBox (const GS::ObjectState& parameters, const char* key, API_NoteType& note, API_NoteType* noteMask)
+{
+    const GS::ObjectState* textBox = parameters.Get (key);
+    if (textBox == nullptr) {
+        return {};
+    }
+    for (const char* refusedKey : LevelDimensionTextBoxRefusedKeys) {
+        if (textBox->Contains (refusedKey)) {
+            return CreateErrorResponse (APIERR_BADPARS, GS::UniString ("'") + key + "." + refusedKey +
+                "' cannot be set on a level dimension: its texts take only textAngle, opaque, frame, backgroundPen and framePen (no leader line, #3059).");
+        }
+    }
+    return ApplyDimensionNote (*textBox, key, note, noteMask);
+}
+
+void AddLevelDimensionTextBoxDetails (const API_LevelDimensionType& levelDimension, GS::ObjectState& details)
+{
+    details.Add ("textBox", CreateDimensionTextBoxObjectState (levelDimension.note1));
+    details.Add ("secondTextBox", CreateDimensionTextBoxObjectState (levelDimension.note2));
+}
+
+// Names (each with a leading space) the fields of textBox and secondTextBox in parameters that
+// Archicad did not keep: got is the level dimension read back, wanted the one written.
+static GS::UniString GetLevelDimensionTextBoxesNotKept (const GS::ObjectState& parameters, const API_LevelDimensionType& wanted, const API_LevelDimensionType& got)
+{
+    GS::UniString notKept;
+    const GS::ObjectState* textBox = parameters.Get ("textBox");
+    if (textBox != nullptr) {
+        notKept += GetDimensionNoteNotKept (*textBox, wanted.note1, got.note1, "textBox");
+    }
+    const GS::ObjectState* secondTextBox = parameters.Get ("secondTextBox");
+    if (secondTextBox != nullptr) {
+        notKept += GetDimensionNoteNotKept (*secondTextBox, wanted.note2, got.note2, "secondTextBox");
+    }
+    return notKept;
 }
 
 GS::Optional<GS::ObjectState> ApplyLevelDimensionSettings (const GS::ObjectState& parameters, API_Element& element, API_Element* mask, LevelDimensionTexts& texts)
@@ -9417,6 +9484,16 @@ GS::Optional<GS::ObjectState> ApplyLevelDimensionSettings (const GS::ObjectState
     if (mask != nullptr && textChanged) {
         ACAPI_ELEMENT_MASK_SET (*mask, API_LevelDimensionType, note2.content);
         ACAPI_ELEMENT_MASK_SET (*mask, API_LevelDimensionType, note2.contentUStr);
+    }
+
+    // The text box (angle, background and frame) of each text (#3133).
+    auto textBoxErr = ApplyLevelDimensionTextBox (parameters, "textBox", element.levelDimension.note1, mask != nullptr ? &mask->levelDimension.note1 : nullptr);
+    if (textBoxErr.HasValue ()) {
+        return textBoxErr;
+    }
+    textBoxErr = ApplyLevelDimensionTextBox (parameters, "secondTextBox", element.levelDimension.note2, mask != nullptr ? &mask->levelDimension.note2 : nullptr);
+    if (textBoxErr.HasValue ()) {
+        return textBoxErr;
     }
 
     return {};
@@ -9589,14 +9666,65 @@ GS::Optional<GS::ObjectState> CreateLevelDimensionsCommand::SetTypeSpecificParam
     return ApplyLevelDimensionSettings (parameters, element, nullptr, customTexts);
 }
 
+// The new level dimension is read back, so a text box setting Archicad did not keep fails the item
+// (#3133).
+GS::UniString CreateLevelDimensionsCommand::GetSettingsNotKept (const API_Element& requestedElement, const API_Guid& newElementGuid, const GS::ObjectState& parameters) const
+{
+    if (!parameters.Contains ("textBox") && !parameters.Contains ("secondTextBox")) {
+        return {};
+    }
+    API_Element created = {};
+    created.header.guid = newElementGuid;
+    if (ACAPI_Element_Get (&created) != NoError) {
+        return " (the new level dimension could not be read back)";
+    }
+    return GetLevelDimensionTextBoxesNotKept (parameters, requestedElement.levelDimension, created.levelDimension);
+}
+
 CreateAngleDimensionsCommand::CreateAngleDimensionsCommand () :
     CreateElementsCommandBase ("CreateAngleDimensions", API_AngleDimensionID, "angleDimensionsData")
 {
 }
 
+// The settings of the Angle Dimension Settings that CreateAngleDimensions and ModifyAngleDimensions
+// both take with the same keys and GetDetailsOfElements returns (#3133), written by
+// ApplyAngleDimensionSettings.
+static const char* AngleDimensionSettingsSchemaProperties = R"(
+                    "onlyDimensionText": {
+                        "type": "boolean",
+                        "description": "Show only the dimension text, without the dimension arc and the witness lines (API onlyDimensionText). Optional parameter."
+                    },
+                    "textPosition": {
+                        "$ref": "#/AngleDimensionTextPosition",
+                        "description": "Where the dimension text is: above, in or below the dimension arc (API textPos). Optional parameter."
+                    },
+                    "textDirection": {
+                        "type": "string",
+                        "enum": ["Parallel", "Horizontal", "Perpendicular"],
+                        "description": "The direction of the dimension text: parallel or perpendicular to the dimension arc, or horizontal (API textWay). Optional parameter."
+                    },
+                    "witnessForm": {
+                        "type": "string",
+                        "enum": ["None", "Small", "Large", "Fix"],
+                        "description": "The witness line form: none, small, large (witnessValue is their length) or fixed gap (witnessValue is the gap) (API witnessForm). Optional parameter."
+                    },
+                    "witnessValue": {
+                        "type": "number",
+                        "minimum": 0,
+                        "description": "The gap (witnessForm Fix) or the length (witnessForm Large) of the witness lines, as GetDetailsOfElements returns it (API witnessVal). Optional parameter."
+                    },
+                    "marker": {
+                        "$ref": "#/DimensionMarker",
+                        "description": "The marker at the ends of the dimension arc. Only the fields given change. Optional parameter."
+                    },
+                    "textBox": {
+                        "$ref": "#/DimensionNote",
+                        "description": "The text box of the dimension text: angle, background, frame, alignment and the leader line style. Only the fields given change. Optional parameter."
+                    })";
+
 GS::Optional<GS::UniString> CreateAngleDimensionsCommand::GetInputParametersSchema () const
 {
-    return R"({
+    return GS::UniString (R"({
     "type": "object",
     "properties": {
         "angleDimensionsData": {
@@ -9646,7 +9774,7 @@ GS::Optional<GS::UniString> CreateAngleDimensionsCommand::GetInputParametersSche
                     },
                     "textHeight": {
                         "type": "number",
-                        "exclusiveMinimum": 0,
+                        "minimum": 0, "exclusiveMinimum": true,
                         "description": "Height of the dimension text in millimeters (paper size). Optional parameter."
                     },
                     "textPen": {
@@ -9654,7 +9782,7 @@ GS::Optional<GS::UniString> CreateAngleDimensionsCommand::GetInputParametersSche
                         "minimum": 1,
                         "maximum": 255,
                         "description": "Pen index of the dimension text. Optional parameter."
-                    }
+                    },)") + AngleDimensionSettingsSchemaProperties + R"(
                 },
                 "additionalProperties": false,
                 "required": [
@@ -9722,8 +9850,377 @@ static GS::Optional<GS::ObjectState> SetAngleDimensionGeometry (API_Element& ele
     return {};
 }
 
+// The names of the text positions (API_TextPosID) and text directions (API_DirID, of which the
+// DevKit gives angle dimensions APIDir_Parallel, APIDir_Horizontal and APIDir_Perpendicular) of an
+// angle dimension, as #/AngleDimensionTextPosition and textDirection name them.
+static const char* AngleDimensionTextPositionToString (API_TextPosID textPos)
+{
+    switch (textPos) {
+        case APIPos_In:    return "In";
+        case APIPos_Below: return "Below";
+        default:           return "Above";
+    }
+}
+
+static bool ParseAngleDimensionTextPosition (const GS::UniString& name, API_TextPosID& result)
+{
+    const API_TextPosID positions[] = { APIPos_Above, APIPos_In, APIPos_Below };
+    for (API_TextPosID position : positions) {
+        if (name == AngleDimensionTextPositionToString (position)) {
+            result = position;
+            return true;
+        }
+    }
+    return false;
+}
+
+static const char* AngleDimensionTextDirectionToString (API_DirID textWay)
+{
+    switch (textWay) {
+        case APIDir_Parallel:      return "Parallel";
+        case APIDir_Horizontal:    return "Horizontal";
+        case APIDir_Perpendicular: return "Perpendicular";
+        default:                   return "Unknown";
+    }
+}
+
+static bool ParseAngleDimensionTextDirection (const GS::UniString& name, API_DirID& result)
+{
+    const API_DirID directions[] = { APIDir_Parallel, APIDir_Horizontal, APIDir_Perpendicular };
+    for (API_DirID direction : directions) {
+        if (name == AngleDimensionTextDirectionToString (direction)) {
+            result = direction;
+            return true;
+        }
+    }
+    return false;
+}
+
+static bool ParseNoteJustification (const GS::UniString& name, API_JustID& result)
+{
+    const API_JustID justifications[] = { APIJust_Left, APIJust_Center, APIJust_Right, APIJust_Full };
+    for (API_JustID just : justifications) {
+        if (name == JustificationToString (just)) {
+            result = just;
+            return true;
+        }
+    }
+    return false;
+}
+
+static bool ParseNoteAnchorPoint (const GS::UniString& name, API_LblAnchorID& result)
+{
+    const API_LblAnchorID anchors[] = { APILbl_MiddleAnchor, APILbl_TopAnchor, APILbl_BottomAnchor, APILbl_Underlined };
+    for (API_LblAnchorID anchor : anchors) {
+        if (name == LabelAnchorPointToString (anchor)) {
+            result = anchor;
+            return true;
+        }
+    }
+    return false;
+}
+
+static bool ParseArrowTypeName (const GS::UniString& name, API_ArrowID& result)
+{
+    for (int i = 0; i < kArrowTypeCount; ++i) {
+        if (name == kArrowTypeNames[i]) {
+            result = static_cast<API_ArrowID> (i);
+            return true;
+        }
+    }
+    return false;
+}
+
+static bool GetNoteArrowVisible (const API_NoteType& note)
+{
+#ifdef ServerMainVers_2900
+    return note.arrowData.arrowVisibility;
+#else
+    // As for a label's leader line (AddLabelLeaderLineDetails): the arrowhead sits at the
+    // leader line's beginning.
+    return note.arrowData.begArrow;
+#endif
+}
+
+// The fields of a #/DimensionNote every dimension text has, also the texts of a level dimension:
+// its angle, background and frame (LevelDimensionTextBoxKeys).
+static GS::ObjectState CreateDimensionTextBoxObjectState (const API_NoteType& note)
+{
+    GS::ObjectState os;
+    os.Add ("textAngle", note.noteAngle);
+    os.Add ("opaque", note.opaque);
+    os.Add ("frame", note.frame);
+    os.Add ("backgroundPen", static_cast<Int32> (note.backgroundPen));
+    os.Add ("framePen", static_cast<Int32> (note.framePen));
+    return os;
+}
+
+// The text box of a dimension text as #/DimensionNote returns it, with all of its fields. Also used
+// by the radial dimension commands (ExtendedElementCommands.cpp).
+GS::ObjectState CreateDimensionNoteObjectState (const API_NoteType& note)
+{
+    GS::ObjectState os = CreateDimensionTextBoxObjectState (note);
+    os.Add ("justification", JustificationToString (note.just));
+    os.Add ("anchorRow", note.rowAnchor == 1 ? "Last" : "First");
+    os.Add ("anchorPoint", LabelAnchorPointToString (note.anchorPoint));
+    os.Add ("anchorAtTextEnd", note.anchorAtTextEnd);
+    os.Add ("leaderPen", static_cast<Int32> (note.leaderPen));
+    os.Add ("leaderLineTypeId", CreateGuidObjectState (GetAttributeGuidFromIndex (API_LinetypeID, note.leaderLineType)));
+    os.Add ("leaderShape", LeaderShapeToString (note.leaderShape));
+    os.Add ("arrowType", ArrowTypeToString (note.arrowData.arrowType));
+    os.Add ("arrowVisible", GetNoteArrowVisible (note));
+    os.Add ("arrowPen", static_cast<Int32> (note.arrowData.arrowPen));
+    os.Add ("arrowSize", note.arrowData.arrowSize);
+    return os;
+}
+
+static GS::Optional<GS::ObjectState> GetPenOfObjectState (const GS::ObjectState& os, const char* name, const GS::UniString& path, Int32 minimum, short& pen, bool& given)
+{
+    Int32 value = 0;
+    given = os.Get (name, value);
+    if (!given) {
+        return {};
+    }
+    if (value < minimum || value > 255) {
+        return CreateErrorResponse (APIERR_BADPARS, GS::UniString ("'") + path + GS::UniString::Printf ("' must be between %d and 255.", minimum));
+    }
+    pen = static_cast<short> (value);
+    return {};
+}
+
+// Writes the fields of a #/DimensionNote given in noteOS to note (a dimension's API_NoteType), and
+// marks them in noteMask, the same note in the element mask, when it is not nullptr. path is the key
+// of noteOS (textBox, secondTextBox), named in the error messages. The arrowhead is written as a
+// whole, as ApplyLabelLeaderLineSettableDetails does: Archicad drops a change of one arrowData field
+// unless all of them are masked. Returns the error response of an invalid value. Also used by the
+// radial dimension commands (ExtendedElementCommands.cpp).
+GS::Optional<GS::ObjectState> ApplyDimensionNote (const GS::ObjectState& noteOS, const GS::UniString& path, API_NoteType& note, API_NoteType* noteMask)
+{
+    if (noteOS.Get ("textAngle", note.noteAngle) && noteMask != nullptr) {
+        ACAPI_ELEMENT_MASK_SET (*noteMask, API_NoteType, noteAngle);
+    }
+    if (noteOS.Get ("opaque", note.opaque) && noteMask != nullptr) {
+        ACAPI_ELEMENT_MASK_SET (*noteMask, API_NoteType, opaque);
+    }
+    if (noteOS.Get ("frame", note.frame) && noteMask != nullptr) {
+        ACAPI_ELEMENT_MASK_SET (*noteMask, API_NoteType, frame);
+    }
+
+    bool given = false;
+    auto penError = GetPenOfObjectState (noteOS, "backgroundPen", path + ".backgroundPen", -1, note.backgroundPen, given);
+    if (penError.HasValue ()) {
+        return penError;
+    }
+    if (given && noteMask != nullptr) {
+        ACAPI_ELEMENT_MASK_SET (*noteMask, API_NoteType, backgroundPen);
+    }
+    penError = GetPenOfObjectState (noteOS, "framePen", path + ".framePen", 1, note.framePen, given);
+    if (penError.HasValue ()) {
+        return penError;
+    }
+    if (given && noteMask != nullptr) {
+        ACAPI_ELEMENT_MASK_SET (*noteMask, API_NoteType, framePen);
+    }
+
+    GS::UniString name;
+    if (noteOS.Get ("justification", name)) {
+        if (!ParseNoteJustification (name, note.just)) {
+            return CreateErrorResponse (APIERR_BADPARS, "Unknown '" + path + ".justification' value: " + name);
+        }
+        if (noteMask != nullptr) {
+            ACAPI_ELEMENT_MASK_SET (*noteMask, API_NoteType, just);
+        }
+    }
+    if (noteOS.Get ("anchorRow", name)) {
+        if (name == "First") {
+            note.rowAnchor = 0;
+        } else if (name == "Last") {
+            note.rowAnchor = 1;
+        } else {
+            return CreateErrorResponse (APIERR_BADPARS, "Unknown '" + path + ".anchorRow' value: " + name);
+        }
+        if (noteMask != nullptr) {
+            ACAPI_ELEMENT_MASK_SET (*noteMask, API_NoteType, rowAnchor);
+        }
+    }
+    if (noteOS.Get ("anchorPoint", name)) {
+        if (!ParseNoteAnchorPoint (name, note.anchorPoint)) {
+            return CreateErrorResponse (APIERR_BADPARS, "Unknown '" + path + ".anchorPoint' value: " + name);
+        }
+        if (noteMask != nullptr) {
+            ACAPI_ELEMENT_MASK_SET (*noteMask, API_NoteType, anchorPoint);
+        }
+    }
+    if (noteOS.Get ("anchorAtTextEnd", note.anchorAtTextEnd) && noteMask != nullptr) {
+        ACAPI_ELEMENT_MASK_SET (*noteMask, API_NoteType, anchorAtTextEnd);
+    }
+
+    penError = GetPenOfObjectState (noteOS, "leaderPen", path + ".leaderPen", 1, note.leaderPen, given);
+    if (penError.HasValue ()) {
+        return penError;
+    }
+    if (given && noteMask != nullptr) {
+        ACAPI_ELEMENT_MASK_SET (*noteMask, API_NoteType, leaderPen);
+    }
+    const GS::ObjectState* lineTypeId = noteOS.Get ("leaderLineTypeId");
+    if (lineTypeId != nullptr) {
+        if (!ResolveAttributeIndex (*lineTypeId, API_LinetypeID, note.leaderLineType)) {
+            return CreateErrorResponse (APIERR_BADPARS, "'" + path + ".leaderLineTypeId' is not an existing line type.");
+        }
+        if (noteMask != nullptr) {
+            ACAPI_ELEMENT_MASK_SET (*noteMask, API_NoteType, leaderLineType);
+        }
+    }
+    if (noteOS.Get ("leaderShape", name)) {
+        if (name == "Segmented") {
+            note.leaderShape = API_Segmented;
+        } else if (name == "Splinear") {
+            note.leaderShape = API_Splinear;
+        } else {
+            return CreateErrorResponse (APIERR_BADPARS, "Unknown '" + path + ".leaderShape' value: " + name + " (a dimension text takes Segmented or Splinear).");
+        }
+        if (noteMask != nullptr) {
+            ACAPI_ELEMENT_MASK_SET (*noteMask, API_NoteType, leaderShape);
+        }
+    }
+
+    bool arrowTouched = false;
+    if (noteOS.Get ("arrowType", name)) {
+        if (!ParseArrowTypeName (name, note.arrowData.arrowType)) {
+            return CreateErrorResponse (APIERR_BADPARS, "Unknown '" + path + ".arrowType' value: " + name);
+        }
+        arrowTouched = true;
+    }
+    bool arrowVisible = false;
+    if (noteOS.Get ("arrowVisible", arrowVisible)) {
+#ifdef ServerMainVers_2900
+        note.arrowData.arrowVisibility = arrowVisible;
+#else
+        note.arrowData.begArrow = arrowVisible;
+#endif
+        arrowTouched = true;
+    }
+    penError = GetPenOfObjectState (noteOS, "arrowPen", path + ".arrowPen", 1, note.arrowData.arrowPen, given);
+    if (penError.HasValue ()) {
+        return penError;
+    }
+    arrowTouched |= given;
+    double arrowSize = 0.0;
+    if (noteOS.Get ("arrowSize", arrowSize)) {
+        if (arrowSize <= 0.0) {
+            return CreateErrorResponse (APIERR_BADPARS, "'" + path + ".arrowSize' must be greater than 0.");
+        }
+        note.arrowData.arrowSize = arrowSize;
+        arrowTouched = true;
+    }
+    if (arrowTouched && noteMask != nullptr) {
+        ACAPI_ELEMENT_MASK_SET (*noteMask, API_NoteType, arrowData.arrowType);
+#ifdef ServerMainVers_2900
+        ACAPI_ELEMENT_MASK_SET (*noteMask, API_NoteType, arrowData.arrowVisibility);
+#else
+        ACAPI_ELEMENT_MASK_SET (*noteMask, API_NoteType, arrowData.begArrow);
+        ACAPI_ELEMENT_MASK_SET (*noteMask, API_NoteType, arrowData.endArrow);
+#endif
+        ACAPI_ELEMENT_MASK_SET (*noteMask, API_NoteType, arrowData.arrowPen);
+        ACAPI_ELEMENT_MASK_SET (*noteMask, API_NoteType, arrowData.arrowSize);
+    }
+
+    return {};
+}
+
+// Names (each with a leading space, prefixed with path) the fields of a #/DimensionNote given in
+// noteOS that Archicad did not keep: got is the note read back, wanted the note as written. Also
+// used by the radial dimension commands (ExtendedElementCommands.cpp).
+GS::UniString GetDimensionNoteNotKept (const GS::ObjectState& noteOS, const API_NoteType& wanted, const API_NoteType& got, const GS::UniString& path)
+{
+    const double tolerance = 1e-6;
+    GS::UniString notKept;
+    auto check = [&] (const char* name, bool differs) {
+        if (noteOS.Contains (name) && differs) {
+            notKept += " " + path + "." + name;
+        }
+    };
+    check ("textAngle", std::abs (got.noteAngle - wanted.noteAngle) > tolerance);
+    check ("opaque", got.opaque != wanted.opaque);
+    check ("frame", got.frame != wanted.frame);
+    check ("backgroundPen", got.backgroundPen != wanted.backgroundPen);
+    check ("framePen", got.framePen != wanted.framePen);
+    check ("justification", got.just != wanted.just);
+    check ("anchorRow", got.rowAnchor != wanted.rowAnchor);
+    check ("anchorPoint", got.anchorPoint != wanted.anchorPoint);
+    check ("anchorAtTextEnd", got.anchorAtTextEnd != wanted.anchorAtTextEnd);
+    check ("leaderPen", got.leaderPen != wanted.leaderPen);
+    check ("leaderLineTypeId", got.leaderLineType != wanted.leaderLineType);
+    check ("leaderShape", got.leaderShape != wanted.leaderShape);
+    check ("arrowType", got.arrowData.arrowType != wanted.arrowData.arrowType);
+    check ("arrowVisible", GetNoteArrowVisible (got) != GetNoteArrowVisible (wanted));
+    check ("arrowPen", got.arrowData.arrowPen != wanted.arrowData.arrowPen);
+    check ("arrowSize", std::abs (got.arrowData.arrowSize - wanted.arrowData.arrowSize) > tolerance);
+    return notKept;
+}
+
+void AddAngleDimensionSettingsDetails (const API_AngleDimensionType& angleDimension, GS::ObjectState& details)
+{
+    details.Add ("onlyDimensionText", angleDimension.onlyDimensionText);
+    details.Add ("textPosition", AngleDimensionTextPositionToString (angleDimension.textPos));
+    details.Add ("textDirection", AngleDimensionTextDirectionToString (angleDimension.textWay));
+    details.Add ("witnessForm", WitnessFormToString (angleDimension.witnessForm));
+    details.Add ("witnessValue", angleDimension.witnessVal);
+    details.Add ("marker", GS::ObjectState (
+        "type", DimensionMarkerName (angleDimension.markerData.markerType),
+        "pen", static_cast<Int32> (angleDimension.markerData.markerPen),
+        "size", angleDimension.markerData.markerSize));
+    details.Add ("textBox", CreateDimensionNoteObjectState (angleDimension.note));
+}
+
+// Names (each with a leading space) the settings of parameters, as ApplyAngleDimensionSettings
+// takes them, that Archicad did not keep: got is the angle dimension read back, wanted the one
+// written. smallArc is only checked when checkSmallArc is true (ModifyAngleDimensions), as a new
+// dimension may measure the other angle at its arc position.
+static GS::UniString GetAngleDimensionSettingsNotKept (const GS::ObjectState& parameters, const API_AngleDimensionType& wanted, const API_AngleDimensionType& got, bool checkSmallArc)
+{
+    const double tolerance = 1e-6;
+    GS::UniString notKept;
+    auto check = [&] (const char* name, bool differs) {
+        if (parameters.Contains (name) && differs) {
+            notKept += GS::UniString (" ") + name;
+        }
+    };
+    if (checkSmallArc) {
+        check ("smallArc", got.smallArc != wanted.smallArc);
+    }
+    check ("pen", got.linPen != wanted.linPen);
+    check ("textHeight", std::abs (got.note.noteSize - wanted.note.noteSize) > tolerance);
+    check ("textPen", got.note.notePen != wanted.note.notePen);
+    check ("onlyDimensionText", got.onlyDimensionText != wanted.onlyDimensionText);
+    check ("textPosition", got.textPos != wanted.textPos);
+    check ("textDirection", got.textWay != wanted.textWay);
+    check ("witnessForm", got.witnessForm != wanted.witnessForm);
+    check ("witnessValue", std::abs (got.witnessVal - wanted.witnessVal) > tolerance);
+
+    const GS::ObjectState* marker = parameters.Get ("marker");
+    if (marker != nullptr) {
+        if (marker->Contains ("type") && got.markerData.markerType != wanted.markerData.markerType) {
+            notKept += " marker.type";
+        }
+        if (marker->Contains ("pen") && got.markerData.markerPen != wanted.markerData.markerPen) {
+            notKept += " marker.pen";
+        }
+        if (marker->Contains ("size") && std::abs (got.markerData.markerSize - wanted.markerData.markerSize) > tolerance) {
+            notKept += " marker.size";
+        }
+    }
+
+    const GS::ObjectState* textBox = parameters.Get ("textBox");
+    if (textBox != nullptr) {
+        notKept += GetDimensionNoteNotKept (*textBox, wanted.note, got.note, "textBox");
+    }
+    return notKept;
+}
+
 // The settings CreateAngleDimensions and ModifyAngleDimensions both take beside the geometry:
-// smallArc, pen, textHeight and textPen. Sets their bits in mask when it is not nullptr.
+// smallArc, pen, textHeight and textPen, and those of AngleDimensionSettingsSchemaProperties (#3133).
+// Sets their bits in mask when it is not nullptr.
 static GS::Optional<GS::ObjectState> ApplyAngleDimensionSettings (const GS::ObjectState& parameters, API_Element& element, API_Element* mask)
 {
     if (parameters.Get ("smallArc", element.angleDimension.smallArc) && mask != nullptr) {
@@ -9760,6 +10257,85 @@ static GS::Optional<GS::ObjectState> ApplyAngleDimensionSettings (const GS::Obje
         element.angleDimension.note.notePen = static_cast<short> (textPen);
         if (mask != nullptr) {
             ACAPI_ELEMENT_MASK_SET (*mask, API_AngleDimensionType, note.notePen);
+        }
+    }
+
+    API_AngleDimensionType& angleDimension = element.angleDimension;
+    if (parameters.Get ("onlyDimensionText", angleDimension.onlyDimensionText) && mask != nullptr) {
+        ACAPI_ELEMENT_MASK_SET (*mask, API_AngleDimensionType, onlyDimensionText);
+    }
+
+    GS::UniString name;
+    if (parameters.Get ("textPosition", name)) {
+        if (!ParseAngleDimensionTextPosition (name, angleDimension.textPos)) {
+            return CreateErrorResponse (APIERR_BADPARS, "Unknown 'textPosition' value: " + name);
+        }
+        if (mask != nullptr) {
+            ACAPI_ELEMENT_MASK_SET (*mask, API_AngleDimensionType, textPos);
+        }
+    }
+    if (parameters.Get ("textDirection", name)) {
+        if (!ParseAngleDimensionTextDirection (name, angleDimension.textWay)) {
+            return CreateErrorResponse (APIERR_BADPARS, "Unknown 'textDirection' value: " + name);
+        }
+        if (mask != nullptr) {
+            ACAPI_ELEMENT_MASK_SET (*mask, API_AngleDimensionType, textWay);
+        }
+    }
+    if (parameters.Get ("witnessForm", name)) {
+        if (!ParseWitnessFormString (name, angleDimension.witnessForm)) {
+            return CreateErrorResponse (APIERR_BADPARS, "Unknown 'witnessForm' value: " + name);
+        }
+        if (mask != nullptr) {
+            ACAPI_ELEMENT_MASK_SET (*mask, API_AngleDimensionType, witnessForm);
+        }
+    }
+    double witnessValue = 0.0;
+    if (parameters.Get ("witnessValue", witnessValue)) {
+        if (witnessValue < 0.0) {
+            return CreateErrorResponse (APIERR_BADPARS, "'witnessValue' must not be negative.");
+        }
+        angleDimension.witnessVal = witnessValue;
+        if (mask != nullptr) {
+            ACAPI_ELEMENT_MASK_SET (*mask, API_AngleDimensionType, witnessVal);
+        }
+    }
+
+    const GS::ObjectState* marker = parameters.Get ("marker");
+    if (marker != nullptr) {
+        if (marker->Get ("type", name)) {
+            if (!ParseDimensionMarkerName (name, angleDimension.markerData.markerType)) {
+                return CreateErrorResponse (APIERR_BADPARS, "Unknown 'marker.type' value: " + name);
+            }
+            if (mask != nullptr) {
+                ACAPI_ELEMENT_MASK_SET (*mask, API_AngleDimensionType, markerData.markerType);
+            }
+        }
+        bool given = false;
+        auto penError = GetPenOfObjectState (*marker, "pen", "marker.pen", 1, angleDimension.markerData.markerPen, given);
+        if (penError.HasValue ()) {
+            return penError;
+        }
+        if (given && mask != nullptr) {
+            ACAPI_ELEMENT_MASK_SET (*mask, API_AngleDimensionType, markerData.markerPen);
+        }
+        double markerSize = 0.0;
+        if (marker->Get ("size", markerSize)) {
+            if (markerSize <= 0.0) {
+                return CreateErrorResponse (APIERR_BADPARS, "'marker.size' must be greater than 0.");
+            }
+            angleDimension.markerData.markerSize = markerSize;
+            if (mask != nullptr) {
+                ACAPI_ELEMENT_MASK_SET (*mask, API_AngleDimensionType, markerData.markerSize);
+            }
+        }
+    }
+
+    const GS::ObjectState* textBox = parameters.Get ("textBox");
+    if (textBox != nullptr) {
+        auto noteError = ApplyDimensionNote (*textBox, "textBox", angleDimension.note, mask != nullptr ? &mask->angleDimension.note : nullptr);
+        if (noteError.HasValue ()) {
+            return noteError;
         }
     }
 
@@ -9816,6 +10392,17 @@ GSErrCode CreateAngleDimensionsCommand::AfterCreate (const API_Element& /*reques
     return ACAPI_Element_Get (&created) == NoError ? NoError : APIERR_GENERAL;
 }
 
+// The new angle dimension is read back, so a setting Archicad did not keep fails the item (#3133).
+GS::UniString CreateAngleDimensionsCommand::GetSettingsNotKept (const API_Element& requestedElement, const API_Guid& newElementGuid, const GS::ObjectState& parameters) const
+{
+    API_Element created = {};
+    created.header.guid = newElementGuid;
+    if (ACAPI_Element_Get (&created) != NoError) {
+        return " (the new angle dimension could not be read back)";
+    }
+    return GetAngleDimensionSettingsNotKept (parameters, requestedElement.angleDimension, created.angleDimension, false);
+}
+
 ModifyAngleDimensionsCommand::ModifyAngleDimensionsCommand () :
     CommandBase (CommonSchema::Used)
 {
@@ -9828,7 +10415,7 @@ GS::String ModifyAngleDimensionsCommand::GetName () const
 
 GS::Optional<GS::UniString> ModifyAngleDimensionsCommand::GetInputParametersSchema () const
 {
-    return R"({
+    return GS::UniString (R"({
     "type": "object",
     "properties": {
         "angleDimensionsWithDetails": {
@@ -9852,7 +10439,7 @@ GS::Optional<GS::UniString> ModifyAngleDimensionsCommand::GetInputParametersSche
                     },
                     "textHeight": {
                         "type": "number",
-                        "exclusiveMinimum": 0,
+                        "minimum": 0, "exclusiveMinimum": true,
                         "description": "Height of the dimension text in millimeters (paper size). Optional parameter."
                     },
                     "textPen": {
@@ -9860,7 +10447,7 @@ GS::Optional<GS::UniString> ModifyAngleDimensionsCommand::GetInputParametersSche
                         "minimum": 1,
                         "maximum": 255,
                         "description": "Pen index of the dimension text. Optional parameter."
-                    }
+                    },)") + AngleDimensionSettingsSchemaProperties + R"(
                 },
                 "additionalProperties": false,
                 "required": [
@@ -9951,20 +10538,7 @@ GS::ObjectState ModifyAngleDimensionsCommand::Execute (const GS::ObjectState& pa
                 executionResults (CreateFailedExecutionResult (err, "Failed to read the angle dimension back after the change."));
                 continue;
             }
-            const double tolerance = 1e-6;
-            GS::UniString notApplied;
-            if (item.Contains ("smallArc") && changed.angleDimension.smallArc != element.angleDimension.smallArc) {
-                notApplied += " smallArc";
-            }
-            if (item.Contains ("pen") && changed.angleDimension.linPen != element.angleDimension.linPen) {
-                notApplied += " pen";
-            }
-            if (item.Contains ("textHeight") && std::abs (changed.angleDimension.note.noteSize - element.angleDimension.note.noteSize) > tolerance) {
-                notApplied += " textHeight";
-            }
-            if (item.Contains ("textPen") && changed.angleDimension.note.notePen != element.angleDimension.note.notePen) {
-                notApplied += " textPen";
-            }
+            const GS::UniString notApplied = GetAngleDimensionSettingsNotKept (item, element.angleDimension, changed.angleDimension, true);
             if (!notApplied.IsEmpty ()) {
                 executionResults (CreateFailedExecutionResult (APIERR_GENERAL, "Archicad did not apply:" + notApplied + "."));
                 continue;
@@ -10249,6 +10823,7 @@ GS::ObjectState ModifyLevelDimensionsCommand::Execute (const GS::ObjectState& pa
             if ((item.Contains ("secondTextContent") || item.Contains ("secondCustomText")) && changed.levelDimension.note2.contentType != element.levelDimension.note2.contentType) {
                 notApplied += " secondTextContent";
             }
+            notApplied += GetLevelDimensionTextBoxesNotKept (item, element.levelDimension, changed.levelDimension);
             // The custom text itself is not compared: Archicad may write an Autotext key differently
             // from how it was given. GetDetailsOfElements reads it back in customText.
             if (!notApplied.IsEmpty ()) {
