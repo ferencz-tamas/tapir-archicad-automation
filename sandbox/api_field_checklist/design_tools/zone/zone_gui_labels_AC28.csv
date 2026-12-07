@@ -1,0 +1,157 @@
+﻿Page,Dialog.Control,Kind,English,Hungarian,Proposed API field,Confidence,Basis
+Zone Tool Strings,STRS.22100.1,label,Zone,Helyiség,zone.catInd (categoryAttributeId) / zone.roomHeight,auto-low,auto: words match DB name 'ZoneCategory' (0.67)
+Zone Tool Strings,STRS.22100.2,label,Zone Tool,Helyiség eszköz,,,
+Zone Tool Strings,STRS.22100.3,label,Cover Fill,Fedő kitöltés,zone.fillAngle / zone.locOrigo / zone.floorFillPen,auto-med,auto: words match DB name 'CoverFillAngle' (0.80)
+Zone Tool Strings,STRS.22100.4,label,Zone Default Settings,Helyiség alapbeállításai,,,
+Zone Tool Strings,STRS.22100.5,label,Zone Selection Settings,Kijelölt helyiségek beállításai,,,
+Zone Tool Strings,STRS.22100.6,label,Zone Category,Helyiségkategória,zone.catInd (categoryAttributeId),auto-med,auto: words match DB name 'ZoneCategory' (1.00)
+Zone Tool Strings,STRS.22100.7,label,Zone Name And Number,Helyiség neve és száma,,,
+Zone Tool Strings,STRS.22100.8,label,Zone Height And Level,Belmagasság és szint,zone.roomHeight,auto-med,auto: words match DB name 'ZoneHeight' (0.80)
+Zone Tool Strings,STRS.22100.9,label,Zone Subfloor Thickness,Helyiség padlószerkezet-vastagsága,,,
+Zone Tool Strings,STRS.22100.10,label,Zone Polygon Area,Helyiségpoligon területe,,,
+Zone Tool Strings,STRS.22100.11,label,Zone Stamp Rotation,Helyiségpecsét elforgatása,zone.stampAngle,auto-low,auto: words match DB name 'StampRotationAngle' (0.67)
+Zone Tool Strings,STRS.22100.12,label,Zone Stamp,Helyiségpecsét,zone.stampGuid,auto-low,auto: words match DB name 'ZoneStampObjectGUID' (0.67)
+Zone Tool Strings,STRS.22100.13,label,Zone Area Calculation,Helyiségterület-számítás,,,
+Zone Tool Strings,STRS.22100.14,label,Zone Area Reduction,Helyiség területcsökkentése,zone.reducePercent,auto-med,auto: words match DB name 'AreaReduction(%)' (0.80)
+Zone Tool Strings,STRS.22100.15,label,Use this Surface on All Zone Faces,E felület használata a helyiség minden oldalán,,,
+Zone Tool Strings,STRS.22100.16,label,Inherit Boundary Wall and Cropping Element Surfaces,Határoló falak és vágóelemek felületének átvétele,,,
+Zone Tool Strings,STRS.22100.17,label,Undo All Crops,Minden vágás visszavonása,,,
+Zone Tool Strings,STRS.22100.19,label,Use Contour Line,Kontúr használata,zone.floorContLType / zone.useContourLine / zone.floorContLPen,auto-low,auto: words match DB name 'ContourLineType' (0.67)
+Zone Tool Strings,STRS.22100.20,label,Floor Plan Contour Line,Kontúr az alaprajzon,,,
+Zone Tool Strings,STRS.22100.21,label,Contour Line Pen,Kontúrvonal tolla,zone.floorContLPen,auto-med,auto: words match DB name 'ContourLinePen' (1.00)
+Zone Tool Strings,STRS.22100.22,label,Name and Positioning,Név és elhelyezés,zone.roomName,auto-low,auto: words match DB name 'Name' (0.67)
+Zone Tool Strings,STRS.22100.23,label,Floor Plan,Alaprajz,,,
+Zone Tool Strings,STRS.22100.25,label,Model,Modell,,,
+Zone Tool Strings,STRS.22100.26,label,Area Calculation,Területszámítás,,,
+Zone Tool Strings,STRS.22100.27,label,Zone Stamp Pen,Helyiségpecsét tolla,zone.pen,auto-med,auto: words match DB name 'StampPen' (0.80)
+Zone Tool Strings,STRS.22100.28,label,Category,Kategória,zone.catInd (categoryAttributeId),auto-low,auto: words match DB name 'ZoneCategory' (0.67)
+Zone Tool Strings,STRS.22100.29,label,Cover Fill Pens,Fedő kitöltés tolla,zone.floorFillPen,auto-med,auto: words match DB name 'CoverFillPen' (1.00)
+Zone Tool Strings,STRS.22100.30,label,Cover Fill Orientation,Fedő kitöltés helyzete,zone.fillAngle / zone.locOrigo / zone.floorFillPen,auto-low,auto: words match DB name 'CoverFillAngle' (0.67)
+Zone Tool Strings,STRS.22100.31,label,Zone Favorite Settings,Helyiség kedvenc beállításai,,,
+Zone Tool Strings,STRS.22100.32,label,Stamp Custom Settings,Pecsét egyéni beállításai,,,
+Zone Tool Strings,STRS.22100.33,label,Uniform Stamp Pen,Egységes pecséttoll,zone.pen,auto-med,auto: words match DB name 'StampPen' (0.80)
+Zone Tool Strings,STRS.22100.34,label,Annotation,Megjegyzés,,,
+Zone Tool Strings,STRS.22100.35,label,Place Label,Címke lehelyezése,,,
+Zone Tool Strings,STRS.22100.36,label,Label Favorites,Címke kedvencek,,,
+Common (all tools),STRS.20160.1,label,Selection Info and Favorites,Kijelölés infó és kedvencek,,,
+Common (all tools),STRS.20160.2,label,Listing,Listázás,,,
+Common (all tools),STRS.20160.3,label,Layer,Fólia,zone.head.layer,auto-med,auto: words match DB name 'Layer' (1.00)
+Common (all tools),STRS.20160.4,label,Marker and Witness Line Options,Méret nyílhegy- és méretsegédvonal-beállításai,,,
+Common (all tools),STRS.20160.6,label,Custom Settings,Egyéni beállítások,,,
+Common (all tools),STRS.20160.7,label,Marker Custom Settings,Jel egyéni beállításai,,,
+Common (all tools),STRS.20160.8,label,Library Browser and Favorites,Könyvtárböngésző és kedvencek,,,
+Common (all tools),STRS.20160.9,label,Found %d%T library part(s):,%d%T talált könyvtári elem:,,,
+Common (all tools),STRS.20160.10,label,No library parts found,Könyvtárelem nem található,,,
+Common (all tools),STRS.20160.11,label,Found library parts:,Talált könyvtárelemek:,,,
+Common (all tools),STRS.20160.12,label,All libraries,Valamennyi könyvtár,,,
+Common (all tools),STRS.20160.13,label,Apply Structure's Settings,Km. saját beállításainak alkalmazása,,,
+Common (all tools),STRS.20160.14,label,Complex structure,Összetett szerkezet,,,
+Common (all tools),STRS.20160.15,label,Cut Fill,Metszeti kitöltés,,,
+Common (all tools),STRS.20160.16,label,Composite Structure,Réteges szerkezet,,,
+Common (all tools),STRS.20160.17,label,Classification and Properties,Osztályozás és tulajdonságok,,,
+Common (all tools),STRS.20160.18,label,ID,ID,memo.elemInfoString,auto-med,auto: words match DB name 'ID(Element ID string)' (1.00)
+Common (all tools),STRS.20160.19,label,Renovation,Átépítés,,,
+Common (all tools),STRS.20160.20,label,Line Category,Vonalkategória,,,
+Common (all tools),STRS.20160.21,label,Drafting Line,Vázlatvonal,,,
+Common (all tools),STRS.20160.22,label,Cut Line,Metszeti vonal,,,
+Common (all tools),STRS.20160.23,label,Skin Separator Line,Réteges szerkezet elválasztó vonala,,,
+Common (all tools),STRS.20160.24,label,Fill Category,Kitöltéskategória,,,
+Common (all tools),STRS.20160.25,label,Drafting Fill,Vázlatkitöltés,,,
+Common (all tools),STRS.20160.27,label,IFC Properties,IFC tulajdonságok,,,
+Common (all tools),STRS.20160.28,label,IFC Element Type Properties,IFC elemtípus tulajdonságok,zone.head.type.typeID,auto-low,auto: words match DB name 'ElementType' (0.67)
+Common (all tools),STRS.20160.30,label,IFC Type,IFC típus,,,
+Common (all tools),STRS.20160.31,label,use Palette to set default,Az alapértéket a palettán adhatja meg.,,,
+Common (all tools),STRS.20160.33,label,Location: %T,Hely: %T,,,
+Common (all tools),STRS.20160.34,label,%T,%T,,,
+Common (all tools),STRS.20160.37,label,Author: %T,Szerző: %T,,,
+Common (all tools),STRS.20160.38,label,License: %T,Licenc: %T,,,
+Common (all tools),STRS.20160.39,label,Download and Embed,Letöltés és beágyazás,,,
+Common (all tools),STRS.20160.40,label,Share GDL Object,GDL tárgy megosztása,,,
+Common (all tools),STRS.20160.41,label,Searching...,Keresés...,,,
+Common (all tools),STRS.20160.42,label,OR,VAGY,,,
+Common (all tools),STRS.20160.43,label,Bottom Elevation to %T,Alsó magasság: %Tig,,,
+Common (all tools),STRS.20160.44,label,Elevation to %T,Magasság e szinttől: %T,,,
+Common (all tools),STRS.20160.45,label,Pivot Line Elevation to %T,Vezérvonal magassága ettől: %T,,,
+Common (all tools),STRS.20160.46,label,Reference Line Elevation to %T,Referenciavonal magassága %T,,,
+Common (all tools),STRS.20160.47,label,Reference Plane Elevation to %T,Referenciasík magassága %T,,,
+Common (all tools),STRS.20160.48,label,Building Material,Építőanyag,,,
+Common (all tools),STRS.20160.49,label,Surface:,Felület:,zone.material,auto-low,auto: words match DB name 'SurfaceMaterial' (0.67)
+Common (all tools),STRS.20160.50,label,Surfaces:,Felületek:,zone.material,auto-low,auto: words match DB name 'SurfaceMaterial' (0.67)
+Common (all tools),STRS.20160.51,label,Archicad IFC ID,Archicad IFC azonosító,,,
+Common (all tools),STRS.20160.52,label,External IFC ID,Külső IFC azonosító,,,
+Common (all tools),STRS.20160.53,heading,ID AND CATEGORIES,ID ÉS KATEGÓRIÁK,,,
+Common (all tools),STRS.20160.54,label,Manage IFC Properties...,IFC tulajdonságok kezelése...,,,
+Common (all tools),STRS.20160.55,label,Attributes,Attribútumok,,,
+Common (all tools),STRS.20160.56,label,Open Library Manager...,Könyvtárkezelő megnyitása...,,,
+Common (all tools),STRS.20160.57,label,Load Other Object...,Másik tárgy betöltése...,,,
+Common (all tools),STRS.20160.58,label,Go To BIM Components Portal...,BIM Components portál megnyitása...,,,
+Common (all tools),STRS.20160.59,label,Share GDL Object...,GDL tárgy megosztása...,,,
+Common (all tools),STRS.20160.60,label,Apply Transfer Settings,Átviteli beállítások alkalmazása,,,
+Common (all tools),STRS.20160.63,label,(Favorites only) Apply Settings Only,(Csak kedvencek) beállításainak alkalmazása,,,
+Common (all tools),STRS.20160.64,label,Search Active Library,Keresés az aktív könyvtárban,,,
+Common (all tools),STRS.20160.65,label,Search Favorites,Keresés a kedvencekben,,,
+Common (all tools),STRS.20160.66,label,Search BIM Components Portal,Keresés a BIM Components portálon,,,
+Common (all tools),STRS.20160.67,label,2D Favorite Previews,2D kedvenc előnézetek,,,
+Common (all tools),STRS.20160.68,label,3D Favorite Previews,3D kedvenc előnézetek,,,
+Common (all tools),STRS.20160.69,label,Clear Search,Keresés törlése,,,
+Common (all tools),STRS.20160.70,label,400,400,,,
+Common (all tools),STRS.20160.71,label,List,Lista,,,
+Common (all tools),STRS.20160.72,label,Medium Icons,Közepes ikonok,,,
+Common (all tools),STRS.20160.73,label,Large Icons,Nagy ikonok,,,
+Common (all tools),STRS.20160.74,label,Select in Library,Kiválasztás könyvtárból,,,
+Common (all tools),STRS.20160.75,label,Selection Info,Kijelölés infó,,,
+Common (all tools),STRS.20160.77,label,Tree View Above,Fa nézet fent,,,
+Common (all tools),STRS.20160.78,label,Tree View on Left,Fa nézet balra,,,
+Common (all tools),STRS.20160.79,label,Filter Empty Folders,Üres mappák szűrése,,,
+Common (all tools),STRS.20160.80,label,Waiting for Search Entry,Keresési feltételre vár,,,
+Common (all tools),STRS.20160.81,heading,RENOVATION,ÁTÉPÍTÉS,,,
+Common (all tools),STRS.20160.82,heading,IFC PROPERTIES,IFC TULAJDONSÁGOK,,,
+Common (all tools),STRS.20160.83,label,Redefine Favorite,Kedvenc újradefiniálása,,,
+Common (all tools),STRS.20160.84,label,Rename Favorite...,Kedvenc átnevezése...,,,
+Common (all tools),STRS.20160.85,label,Delete Favorite...,Kedvenc törlése...,,,
+Common (all tools),STRS.20160.86,label,Rename Folder...,Mappa átnevezése...,,,
+Common (all tools),STRS.20160.87,label,Delete Folder...,Mappa törlése...,,,
+Common (all tools),STRS.20160.88,label,Related Favorites,Kapcsolódó Kedvencek,,,
+Common (all tools),STRS.20160.89,label,Text Style,Szövegstílus,,,
+Common (all tools),STRS.20160.90,label,Classifications,Osztályozások,,,
+Common (all tools),STRS.20160.91,label,Various,Különböző,,,
+Common (all tools),STRS.20160.92,label,Properties,Tulajdonságok,,,
+Common (all tools),STRS.20160.93,label,Loaded Add-ons can control the number of Properties displayed. All Properties are displayed.,A betöltött kiegészítők befolyásolhatják a megjelenített tulajdonságok számát. Minden tulajdonság látható.,,,
+Common (all tools),STRS.20160.94,label,Loaded Add-ons can control the number of Properties displayed. Some properties are hidden.,A betöltött kiegészítők befolyásolhatják a megjelenített tulajdonságok számát. Néhány tulajdonság rejtve van.,,,
+Common (all tools),STRS.20160.95,label,Marker Text Style,Jel szövegstílusa,,,
+Common (all tools),STRS.20160.96,label,Story Levels Text Style,Emeleti szintek szövegstílusa,,,
+Common (all tools),STRS.20160.97,label,Title Text Style,Cím szövegstílusa,,,
+Common (all tools),STRS.20160.98,label,Stamp Text Style,Pecsét szövegstílusa,zone.roomLSize,auto-low,auto: words match DB name 'StampTextSize' (0.67)
+Common (all tools),STRS.20160.99,label,Name,Név,zone.roomName,auto-med,auto: words match DB name 'Name' (1.00)
+Common (all tools),STRS.20160.100,label,Nominal:,Névleges:,,,
+Common (all tools),STRS.20160.101,label,Total:,Összesen:,,,
+Common (all tools),STRS.20160.102,label,Reset to Default Settings,Visszaállítás az alapértékekre,,,
+Common (all tools),STRS.20160.103,label,Search Library Parts,Könyvtári elemek keresése,,,
+Common (all tools),STRS.20160.104,label,Folder View,Mappanézet,,,
+Common (all tools),STRS.20160.105,label,Folder View (with sources),Mappanézet (forrásokkal),,,
+Common (all tools),STRS.20160.106,label,SubType View,Altípus-nézet,,,
+Zone Settings - Name and Positioning,22150.LeftText_0,label,Top Link:,Felső kapcsolat:,,,
+Zone Settings - Name and Positioning,22150.LeftText_1,label,Home Story:,Honszint:,zone.head.floorInd,auto-low,auto: words match DB name 'Story' (0.67)
+Zone Settings - Name and Positioning,22150.LeftText_2,label,Number:,Szám:,zone.roomNoStr,auto-med,auto: words match DB name 'Number' (1.00)
+Zone Settings - Name and Positioning,22150.LeftText_3,label,Zone Polygon:,Helyiségpoligon:,,,
+Zone Settings - Name and Positioning,22150.LeftText_5,label,Name:,Név:,zone.roomName,auto-med,auto: words match DB name 'Name' (1.00)
+Zone Settings - Name and Positioning,22150.LeftText_6,label,Category:,Kategória:,zone.catInd (categoryAttributeId),auto-low,auto: words match DB name 'ZoneCategory' (0.67)
+Zone Settings - Name and Positioning,22150.PopUp_0.3,option,Select Story...,Szint kiválasztása...,zone.head.floorInd,auto-low,auto: words match DB name 'Story' (0.67)
+Zone Settings - Name and Positioning,22150.PopUp_1.1,option,%d. Story,%d. szint,zone.head.floorInd,auto-low,auto: words match DB name 'Story' (0.67)
+Zone Settings - Name and Positioning,22150.PopUp_1.3,option,Select Story...,Szint kiválasztása...,zone.head.floorInd,auto-low,auto: words match DB name 'Story' (0.67)
+Zone Settings - Name and Positioning,22150.RadioButton_0,label,Gross,Bruttó,,,
+Zone Settings - Name and Positioning,22150.RadioButton_1,label,Net,Nettó,,,
+Zone Settings - Name and Positioning,22150.RightText_0,label,Subfloor Thickness:,Padlószerkezet vastagsága:,,,
+Zone Settings - Name and Positioning,22150.RightText_3,label,to Project Zero,"Terv 0,00-tól",,,
+Zone Settings - Floor Plan,22151.CheckBox_0,label,Use Fill from Surface,Kitöltés használata a felületről,zone.useFloorFill,auto-low,auto: words match DB name 'UseCoverFill' (0.67)
+Zone Settings - Zone Stamp,22152.LeftText_2,label,Zone Stamp Angle:,Helyiségpecsét szöge:,zone.fixedAngle / zone.stampAngle,auto-low,auto: words match DB name 'FixedStampAngle' (0.67)
+Zone Settings - Zone Stamp,22152.RightText_4,label,Relative,Relatív,,,
+Zone Settings - Zone Stamp,22152.RightText_5,label,Dummy LeftText,Dummy LeftText,,,
+Zone Settings - Area and Calculation,22154.CheckBox_0,label,Reduce by,Százalékos csökkentés:,,,
+Zone Settings - Area and Calculation,22154.LeftText_0,label,Measured Net Area:,Mért nettó terület:,,,
+Zone Settings - Area and Calculation,22154.LeftText_1,label,Area Subtraction:,Terület csökkentése:,,,
+Zone Settings - Area and Calculation,22154.LeftText_2,label,Reduced Area:,Csökkentett terület:,,,
+Zone Settings - Area and Calculation,22154.LeftText_3,label,%,%,,,
+Zone Settings - Area and Calculation,22154.LeftText_4,label,Calculated Area:,Számított terület:,,,
+Zone Settings - Area and Calculation,22154.LeftText_5,label,Any changes will take effect if zones are updated.,A változtatások csak a helyiség frissítése után lépnek életbe.,,,
+Zone Settings - Area and Calculation,22154.RightText_0,label,Measured Area:,Mért terület:,,,

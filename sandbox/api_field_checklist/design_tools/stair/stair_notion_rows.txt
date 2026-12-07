@@ -1,0 +1,36 @@
+stairType.baselineOffset|BaselineOffset|g|N
+stairType.walkingLineOffset|WalkingLineOffset|g|N
+stairType.topOffset|TopOffset|g|N
+stairType.totalHeight|TotalHeight|g|N
+stairType.flightWidth|FlightWidth|g|N
+stairType.structureVisibility|StructureVisible|f|N
+stairType.extraTopTread|ExtraTopTread|g|N
+stairType.extraBottomTread|ExtraBottomTread|g|N
+stairType.tread[] / riser[] / structure[][] + real Tread/Riser/Structure sub-elements|SubElements(out of scope)|Sub-elements (out of scope)|N
+stairType.totalHeightLocked|TotalHeightLocked|g|N
+stairType.stairHeadroomData|HeadroomSettings|g|N
+stairType.fpdLayout / nFPDMarkers|FloorPlanDisplayLayout|f|N
+stairType.uniformFinish|UniformFinish(Flight/Landing)|m|N
+stairType.head.layer|Layer|i|GS
+stairType.walkingLinePosition|WalkingLinePosition|g|N
+stairType.finishVisible|FinishVisible|m|N
+stairType.uniformDrainings|UniformDrainings|m|N
+stairType.inputDirection|Walking(Input)Direction|g|N
+stairType.head + memo elemInfoString|ID/InfoString|i|G
+stairType.baselinePosition|BaselinePosition|g|N
+stairType.uniformMonolithAttributes|UniformMonolithicAttributes|m|N
+stairType.linkToSettings / relativeTopStory|TopLinkStory|f|N
+stairType.rules|StairRules/Standard|g|N
+stairType.uniformLeftRightSideSupports[]|UniformLeft/RightSideSupports|m|N
+stairType.head.floorInd|HomeStory|i|GS
+stairType.numberingType|NumberingType|f|N
+stairType.structSymbData / monolithStructureSymbolData / structureVisibilityOnStories / walkLineSymbPos|StructureSymbol/WalkingLineSymbolData(2D)|f|N
+stairType.treadDepthLocked|GoingLocked|g|N
+stairType.treadNum|NumberOfTreads|g|N
+stairType.riserHeight|RiserHeight|g|N
+stairType.basePlane|BasePlane|g|N
+stairType.stairDisplayType|StairDisplayType|f|N
+stairType.stepNum|NumberOfSteps|g|N
+stairType.head.drwIndex|DrawIndex|i|GS
+stairType.treadDepth|Going/TreadDepth|g|N
+stairType.rcpdLayout / nRCPDMarkers|ReflectedCeilingPlanDisplayLayout|f|N

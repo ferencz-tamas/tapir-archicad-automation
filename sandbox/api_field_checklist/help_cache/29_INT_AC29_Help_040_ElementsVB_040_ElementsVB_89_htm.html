@@ -1,0 +1,298 @@
+<!DOCTYPE HTML>
+<html>
+<head>
+
+ <meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+ <title>Create Special Roof Objects with RoofMaker</title>
+
+ <meta name="generator" content="Adobe RoboHelp 2019" />
+ <meta name="Originator" content="ImportMif" />
+ <meta name="OriginalFile" content="D:\_Munka_\AC29\INT_AC29_UP1_20260318_Current\040_ElementsVB.fm" />
+ <link rel="stylesheet" href="../../Archicad29.css" type="text/css" />
+
+ <script type="text/javascript" language="JavaScript">
+//<![CDATA[
+function reDo() {
+  if (innerWidth != origWidth || innerHeight != origHeight)
+     location.reload();
+}
+if ((parseInt(navigator.appVersion) == 4) && (navigator.appName == "Netscape")) {
+	origWidth = innerWidth;
+	origHeight = innerHeight;
+	onresize = reDo;
+}
+onerror = null; 
+//]]>
+</script>
+<style type="text/css">
+<!--
+div.WebHelpPopupMenu { position:absolute;
+left:0px;
+top:0px;
+z-index:4;
+visibility:hidden; }
+p.WebHelpNavBar { text-align:right; }
+-->
+</style>
+
+<script type="text/javascript" src="../../template/scripts/rh.min.js"></script>
+<script type="text/javascript" src="../../template/scripts/common.min.js"></script>
+<script type="text/javascript" src="../../template/scripts/topic.min.js"></script>
+<script type="text/javascript" src="../../template/scripts/constants.js"></script>
+<script type="text/javascript" src="../../template/scripts/utils.js"></script>
+<script type="text/javascript" src="../../template/scripts/mhutils.js"></script>
+<script type="text/javascript" src="../../template/scripts/mhlang.js"></script>
+<script type="text/javascript" src="../../template/scripts/mhver.js"></script>
+<script type="text/javascript" src="../../template/scripts/settings.js"></script>
+<script type="text/javascript" src="../../template/scripts/XmlJsReader.js"></script>
+<script type="text/javascript" src="../../template/scripts/loadparentdata.js"></script>
+<script type="text/javascript" src="../../template/scripts/loadscreen.js"></script>
+<script type="text/javascript" src="../../template/scripts/loadprojdata.js"></script>
+<script type="text/javascript" src="../../template/scripts/mhtopic.js"></script>
+ <link rel="stylesheet" type="text/css" href="../../template/styles/widgets.min.css">
+ <link rel="stylesheet" type="text/css" href="../../template/styles/topic.min.css">
+<script type="text/javascript" >
+gRootRelPath = "../..";
+gCommonRootRelPath = "../..";
+gTopicId = "";
+</script>
+ <meta name="brsprev" value="_AC29_Help/040_ElementsVB/040_ElementsVB-88.htm">
+ <meta name="brsnext" value="_AC29_Help/040_ElementsVB/040_ElementsVB-90.htm">
+ <meta name="topic-breadcrumbs" content="Elements of the Virtual Building > Construction Elements > Roofs" />
+</head>
+
+<body dir="ltr">
+<script type="text/javascript" src="../../ehlpdhtm.js"></script>
+<div style="width: 100%; position: relative;" id="header">
+	<div class="breadcrumb">
+		<div><script type="text/javascript" language="javascript">//<![CDATA[
+document.write("<p  style=\"text-align:left;font-weight: normal;font-style: normal;text-decoration: none;\">");
+AddMasterBreadcrumbs("../../index.htm", "font-weight: normal;font-style: normal;text-decoration: none;", "&gt;", "Home", "../001_GettingHelp/001_GettingHelp-1.htm");
+document.write("<a style=\"font-weight: normal;font-style: normal;text-decoration: none;\" href=\"040_ElementsVB-1.htm\">Elements of the Virtual Building<\/a> &gt; <a style=\"font-weight: normal;font-style: normal;text-decoration: none;\" href=\"040_ElementsVB-2.htm\">Construction Elements<\/a> &gt; <a style=\"font-weight: normal;font-style: normal;text-decoration: none;\" href=\"040_ElementsVB-59.htm\">Roofs<\/a> &gt; Create Special Roof Objects with RoofMaker<\/p>");
+//]]></script>
+  </div>
+	</div>
+</div>
+
+
+ <p dir="ltr" class="FM_Heading4"><a name="TOC_Create_Special_Roof"></a>Create Special Roof Objects with <a name="CSH_362"></a><a name="XREF_11463_RoofMaker_Add_On"></a>RoofMaker</p>
+
+ <p dir="ltr" class="FM_Body">RoofMaker allows you to add GDL Object-based elements to specific parts of your design in order to enhance them in 3D views and Section/Elevation/IE windows. RoofMaker can be accessed from the <span style="font-weight : bold; ">Design</span>&#160;&gt; <span style="font-weight : bold; ">Roof Extras</span> menu. Technically, RoofMaker is an Archicad Add-on and is loaded with Archicad on startup.</p>
+
+ <p dir="ltr" class="FM_Body">After placement, roof construction elements behave like ordinary Objects and can be modified.</p>
+
+ <p dir="ltr" class="FM_Body">The Roof Wizard is a RoofMaker function that allows you to create entire roof constructions quickly and easily.</p>
+
+ <p dir="ltr" class="FM_Seealso">For more information, see <span style="text-decoration : underline; "></span><a href="#XREF_57675_Using_the_Roof"><span style="text-decoration : underline; ">Using the Roof Wizard</span></a><span style="text-decoration : underline; "></span>.</p>
+
+ <p dir="ltr" class="FM_Body">We recommend that you begin modeling the roof construction with the purlins and continue with the hip rafters/valley rafters before placing the rafters. This way you can easily keep track of all the connecting elements. (When placing ridges, you already know the thickness of the purlin; when placing rafters you already know the thickness of purlins, hip and valley rafters, etc.)</p>
+
+ <div align="right"><img alt="metszet.PNG" style=" width:100%; margin-bottom:0.000pt; max-width:283.500pt;" id="image334" src="metszet.PNG" />
+ </div>
+ <p dir="ltr" class="FM_Illustration">&nbsp;</p>
+
+ <p dir="ltr" class="FM_Body">To place <span style="font-weight : bold; ">rafters</span>, <span style="font-weight : bold; ">ridges </span>or <span style="font-weight : bold; ">purlins </span>(beams), select a roof surface or Multi-plane roof.</p>
+
+ <p dir="ltr" class="FM_Body">If single-plane roofs are grouped, you must first ungroup them (<span style="font-weight : bold; ">Edit &gt;&#160;Grouping &gt; Ungroup)</span>, or Suspend Groups <span style="font-weight : bold; ">(Edit &gt;&#160;Grouping &gt; Suspend Groups)</span>. You will then be able to select roof surfaces individually.</p>
+
+ <p dir="ltr" class="FM_Body">Although the placement of roof construction elements using RoofMaker works using other methods, we strongly recommend setting the reference line of the roof to the upper exterior edge of the wall beneath (as handled by Archicad’s Complex Roof Placement Method). The definition of elements, with or without overhang, uses this reference line as a basis.</p>
+
+ <p dir="ltr" class="FM_Body">We recommend setting the roof thickness equal to the general cross-section height of the rafters. This way, you can use the roof to cut elements that are standing upon the rafters (e.g., Posts).</p>
+
+ <p dir="ltr" class="FM_Body">To place a <span style="font-weight : bold; ">trimmer </span>(blocking), a <span style="font-weight : bold; ">collar beam </span>or a <span style="font-weight : bold; ">tie beam</span>, two corresponding rafters must be selected (opposite rafters for a collar beam or a tie beam, and rafters in the same roof surface for a trimmer).</p>
+
+ <p dir="ltr" class="FM_Body">After choosing the command for the placement of an object, a dialog box opens in which certain parameters concerning the object itself can be set. Surfaces and a layer can be assigned to all elements. The current pencolor set for the Object is used by default. If you change the current pencolor, all the subsequently placed elements will have the new color.</p>
+
+ <p dir="ltr" class="FM_Body">The object is then placed with one or more clicks, or is placed automatically, depending on the object type.</p>
+
+ <p dir="ltr" class="FM_Body">To display the RoofMaker commands in a separate floating toolbox, choose <span style="font-weight : bold; ">Design</span>&#160;&gt; <span style="font-weight : bold; ">Roof Extras</span>&#160;&gt; <span style="font-weight : bold; ">RoofMaker &gt; Show RoofMaker Toolbox</span>.</p>
+
+ <div align="right"><img alt="RoofMakerTB.png" style=" width:100%; margin-bottom:0.000pt; max-width:15.000pt;" id="image335" src="RoofMakerTB.png" />
+ </div>
+ <p dir="ltr" class="FM_Illustration">&nbsp;</p>
+
+ <p dir="ltr" class="FM_Body">Each command is described in the sections below:</p>
+
+ <p dir="ltr" class="FM_CrossRef"><a href="#XREF_26219_Create_a_rafter">Create a rafter</a></p>
+
+ <p dir="ltr" class="FM_CrossRef"><a href="#XREF_41177_Create_multiple">Create multiple rafters</a></p>
+
+ <p dir="ltr" class="FM_CrossRef"><a href="#XREF_96203_Create_hip_or">Create hip or valley rafter</a></p>
+
+ <p dir="ltr" class="FM_CrossRef"><a href="#XREF_88715_Create_a_trimmer">Create a trimmer</a></p>
+
+ <p dir="ltr" class="FM_CrossRef"><a href="#XREF_57562_Create_a_purlin">Create a purlin</a></p>
+
+ <p dir="ltr" class="FM_CrossRef"><a href="#XREF_15706_Create_an_eaves">Create an eaves purlin</a></p>
+
+ <p dir="ltr" class="FM_CrossRef"><a href="#XREF_47960_Create_collar_beams">Create collar beams</a></p>
+
+ <p dir="ltr" class="FM_CrossRef"><a href="#XREF_97776_Create_tie_beams">Create tie beams</a></p>
+
+ <p dir="ltr" class="FM_CrossRef"><a href="#XREF_57675_Using_the_Roof">Using the Roof Wizard</a></p>
+
+ <p dir="ltr" class="FM_BodyTitle"><a name="CSH_363"></a><a name="XREF_26219_Create_a_rafter"></a>Create a rafter</p>
+
+ <p dir="ltr" class="FM_Body">When creating rafters, the bottom plane of the roof serves as a reference plane. Rafters will be automatically placed on top of it.</p>
+
+ <p dir="ltr" class="FM_Body">Select a reference roof surface on the floor plan. Choose <span style="font-weight : bold; ">Create a rafter </span>from the <span style="font-weight : bold; ">Design</span>&#160;&gt; <span style="font-weight : bold; ">Roof Extras</span>&#160;&gt; <span style="font-weight : bold; ">RoofMaker</span> menu (or select the first icon from the RoofMaker toolbox).</p>
+
+ <p dir="ltr" class="FM_Body">Use the appearing Rafter Settings dialog box to set parameters.</p>
+
+ <p dir="ltr" class="FM_Seealso">See <span style="text-decoration : underline; "></span><a href="../140_UserInterfaceDialogBoxes/140_UserInterfaceDialogBoxes-52.htm#XREF_71517_Rafter_Settings"><span style="text-decoration : underline; ">Rafter Settings Dialog Box</span></a><span style="text-decoration : underline; "></span>.</p>
+
+ <p dir="ltr" class="FM_Body">Clicking OK returns you to the floor plan with the reference roof surface still selected. Click inside the selected roof surface. (If you click outside, an error message appears.)</p>
+
+ <p dir="ltr" class="FM_Body">A rafter is placed with its axis going through the specified point. By definition, rafters are perpendicular to the reference line of the roof.</p>
+
+ <p dir="ltr" class="FM_Body">After the rafter is placed, you can select it and open its Object Settings dialog box. Among others, the parameters include profile and profile thickness. The rafter may have a rectangular (default) profile as well as I-beam, L-beam or C-beam profiles.</p>
+
+ <p dir="ltr" class="FM_BodyTitle"><a name="XREF_41177_Create_multiple"></a>Create multiple rafters</p>
+
+ <p dir="ltr" class="FM_Body">Select a reference roof surface on the floor plan. Choose <span style="font-weight : bold; ">Create multiple rafters </span>from the <span style="font-weight : bold; ">Design</span>&#160;&gt; <span style="font-weight : bold; ">Roof Extras</span>&#160;&gt; <span style="font-weight : bold; ">RoofMaker</span> menu (or select the second icon from the RoofMaker toolbox.</p>
+
+ <p dir="ltr" class="FM_Body">Set the desired parameters. You will set the same controls as for a single rafter, but the placement controls for multiple rafters are also active.</p>
+
+ <p dir="ltr" class="FM_Seealso">See <span style="text-decoration : underline; "></span><a href="../140_UserInterfaceDialogBoxes/140_UserInterfaceDialogBoxes-52.htm#XREF_93665_Multiple_Rafters"><span style="text-decoration : underline; ">Multiple Rafters Dialog Box</span></a><span style="text-decoration : underline; "></span>.</p>
+
+ <p dir="ltr" class="FM_Body">Clicking <span style="font-weight : bold; ">OK</span>&#160;returns you to the floor plan with the reference roof surface still selected. Click twice inside the selected roof surface to define a placement line. (If you click outside, an error message appears.)</p>
+
+ <p dir="ltr" class="FM_Body">Several rafters are placed along the placement line, with the axis of the first rafter going through the point defined with the first click, and the axis of the last rafter going through the point defined with the second click. By definition, rafters are perpendicular to the reference line of the roof.</p>
+
+ <p dir="ltr" class="FM_BodyTitle"><a name="CSH_364"></a><a name="XREF_96203_Create_hip_or"></a>Create hip or valley rafter</p>
+
+ <p dir="ltr" class="FM_Body">The hip rafter usually lies between two neighboring roof polygons. Select the roof surface where the hip rafter connects to a purlin instead of another hip rafter; other methods may cause errors.</p>
+
+ <p dir="ltr" class="FM_Body">Choose <span style="font-weight : bold; ">Create a hip rafter or valley rafter </span>from the <span style="font-weight : bold; ">Design</span>&#160;&gt; <span style="font-weight : bold; ">Roof Extras</span>&#160;&gt; <span style="font-weight : bold; ">RoofMaker</span>&#160;menu (or click the third icon of the RoofMaker toolbox).</p>
+
+ <p dir="ltr" class="FM_Seealso">See <span style="text-decoration : underline; "></span><a href="../140_UserInterfaceDialogBoxes/140_UserInterfaceDialogBoxes-52.htm#XREF_20122_Hip_or_Valley"><span style="text-decoration : underline; ">Hip or Valley Rafter Settings</span></a><span style="text-decoration : underline; "></span>.</p>
+
+ <p dir="ltr" class="FM_Body">After adjusting those settings, click OK to return to the floor plan with the reference roof surface still selected. Click along one of the edges of the selected roof that is NOT parallel or perpendicular to the reference line.</p>
+
+ <p dir="ltr" class="FM_Body">A Hip or a Valley Rafter (or a Valley Rafter without Overhang) is placed along the specified edge of the roof, depending on the position of the edge to the roof’s reference line.</p>
+
+ <p dir="ltr" class="FM_Body">Hip and Valley Rafters can also be placed with two roof surfaces selected previously. It is then not necessary to click afterwards to specify an edge; the object will be placed along the common edge of the two surfaces. The difference between the two methods lies in the shape of the resulting objects; the top cut in the latter method makes the object suitable for steeple type roofs.</p>
+
+ <p dir="ltr" class="FM_BodyTitle"><a name="CSH_365"></a><a name="XREF_88715_Create_a_trimmer"></a>Create a trimmer</p>
+
+ <p dir="ltr" class="FM_Body">In order to place a trimmer, you must first select the two rafters the trimmer is going to be placed between. The two rafters have to be within the same roof polygon. (This also means that they have the same pitch angle and they are both perpendicular to the reference line of the roof.)</p>
+
+ <p dir="ltr" class="FM_Body">Choose <span style="font-weight : bold; ">Create a Trimmer </span>from the <span style="font-weight : bold; ">Design</span>&#160;&gt; <span style="font-weight : bold; ">Roof Extras</span>&#160;&gt; <span style="font-weight : bold; ">RoofMaker</span>&#160;menu. The Trimmer Settings dialog box appears.</p>
+
+ <p dir="ltr" class="FM_Seealso">For more information, see <span style="text-decoration : underline; "></span><a href="../140_UserInterfaceDialogBoxes/140_UserInterfaceDialogBoxes-52.htm#XREF_74669_Create_a_Trimmer"><span style="text-decoration : underline; ">Create a Trimmer (or Blocking)</span></a><span style="text-decoration : underline; "></span>.</p>
+
+ <p dir="ltr" class="FM_Body">A trimmer is placed at the same height as the rafters. It can be vertical or rotated to a position perpendicular to the pitch angle of the roof. The 2D symbol also shows the current position.</p>
+
+ <p dir="ltr" class="FM_Body">Clicking <span style="font-weight : bold; ">OK</span>, you return to the floor plan with the two rafters still selected. Click between the rafters. (If you click outside them, an error message will appear.)</p>
+
+ <p dir="ltr" class="FM_Body">A trimmer is placed between the two rafters, the axis going through the specified point. Trimmers are always parallel to the reference line of the roof and thus perpendicular to the rafters.</p>
+
+ <p dir="ltr" class="FM_BodyTitle"><a name="CSH_366"></a><a name="XREF_57562_Create_a_purlin"></a>Create a purlin</p>
+
+ <p dir="ltr" class="FM_Body">Select a reference roof surface on the floor plan and choose <span style="font-weight : bold; ">Create a Purlin </span>from the <span style="font-weight : bold; ">Design &gt; Roof Extras &gt; RoofMaker</span>&#160;menu (or click the fifth icon from the RoofMaker toolbox). The Purlin Settings dialog box appears in which purlin parameters can be set.</p>
+
+ <p dir="ltr" class="FM_Seealso">For more information, see <span style="text-decoration : underline; "></span><a href="../140_UserInterfaceDialogBoxes/140_UserInterfaceDialogBoxes-52.htm#XREF_92855_Create_a_Purlin_or"><span style="text-decoration : underline; ">Create a Purlin (or Beam)</span></a><span style="text-decoration : underline; "></span>.</p>
+
+ <p dir="ltr" class="FM_Body">By default, the purlin is placed under the reference plane defined by the roof, since a purlin generally supports the rafters from below. However, an elevation value can be set for the purlin so that it can be higher or lower than the reference plane. Set the values for the width and the height of the cross-section.</p>
+
+ <p dir="ltr" class="FM_Body">The purlin can also be perpendicular to the rafters and be on the top of them as well. If the purlin is placed on top, the cross section height of the rafters has to be set.</p>
+
+ <p dir="ltr" class="FM_Body">Clicking OK returns you to the floor plan with the reference roof surface still selected. Click either an edge of the selected roof, or inside the roof polygon. (Clicking outside the polygon produces an error message.)</p>
+
+ <p dir="ltr" class="FM_Body">If you click on an edge, a purlin is placed with its axis along the edge. If the edge is not parallel to the reference line of the roof, the endpoints of the axis of the purlin will be at different heights - as indicated in the “Height difference” parameter of the library part - and the purlin will be inclined.</p>
+
+ <p dir="ltr" class="FM_Body">If you click inside the polygon, the axis of the beam will pass through the clicked point parallel to the reference line of the roof.</p>
+
+ <p dir="ltr" class="FM_BodyTitle"><a name="CSH_367"></a><a name="XREF_15706_Create_an_eaves"></a>Create an eaves purlin</p>
+
+ <p dir="ltr" class="FM_Body">Select a reference roof surface on the floor plan and choose <span style="font-weight : bold; ">Create an eaves purlin </span>from the <span style="font-weight : bold; ">Design &gt; Roof Extras &gt; RoofMaker</span>&#160;menu (or click the sixth icon in the RoofMaker toolbox). The Eaves Purlin Settings dialog box appears in which eaves purlin parameters can be set.</p>
+
+ <p dir="ltr" class="FM_Seealso">For more information, see <span style="text-decoration : underline; "></span><a href="../140_UserInterfaceDialogBoxes/140_UserInterfaceDialogBoxes-52.htm#XREF_18052_Create_an_Eaves"><span style="text-decoration : underline; ">Create an Eaves Purlin (or Plate Beam)</span></a><span style="text-decoration : underline; "></span>.</p>
+
+ <p dir="ltr" class="FM_Body">This type of purlin is placed under the reference plane defined by the roof, supporting the rafters from below. However, an elevation value can be set for the eaves purlin so that it can be higher or lower than the reference plane. You can also set the values for the width and the height of the cross section.</p>
+
+ <p dir="ltr" class="FM_Body">Clicking OK returns you to the floor plan, with the reference roof surface still selected. You need to click either one of the edges of the selected roof, or inside the roof polygon. (If you click outside the polygon, an error message appears.)</p>
+
+ <p dir="ltr" class="FM_Body">If you click on an edge, the purlin is placed inside the polygon, with its side along the edge. If the edge is not parallel to the reference line of the roof, the two endpoints of the axis of the purlin will be at different heights, as indicated in the “Height difference” parameter of the library part, and the purlin will be inclined.</p>
+
+ <p dir="ltr" class="FM_Body">If you click inside the polygon, the axis of the purlin will pass through the clicked point, parallel to the reference line of the roof surface.</p>
+
+ <p dir="ltr" class="FM_Body">By default, a background fill is assigned to the 2D symbol of purlins because purlins usually have to cover posts placed underneath. These posts are generally displayed as a larger circle to indicate that there is some kind of supporting structure. You can use the <span style="font-weight : bold; ">Bring to Front </span>and<span style="font-weight : bold; "> Send to Back</span>&#160;commands to ensure the accurate positioning of elements.</p>
+
+ <p dir="ltr" class="FM_BodyTitle"><a name="CSH_368"></a><a name="XREF_47960_Create_collar_beams"></a>Create collar beams</p>
+
+ <p dir="ltr" class="FM_Body">In order to place a collar beam you must first select two rafters to place it between. The axes of the two rafters must be along the same line and meet at the top, otherwise you will get an error message.</p>
+
+ <p dir="ltr" class="FM_Body">Choose <span style="font-weight : bold; ">Create a collar beam </span>from the <span style="font-weight : bold; ">Design</span>&#160;&gt; <span style="font-weight : bold; ">Roof Extras</span>&#160;&gt; <span style="font-weight : bold; ">RoofMaker</span>&#160;menu (or the seventh icon in the RoofMaker toolbox). The Collar Beam Settings dialog box appears in which different parameters of the collar beam can be set.</p>
+
+ <p dir="ltr" class="FM_Seealso">For more information, see <span style="text-decoration : underline; "></span><a href="../140_UserInterfaceDialogBoxes/140_UserInterfaceDialogBoxes-52.htm#XREF_61577_Create_Collar_Beams"><span style="text-decoration : underline; ">Create Collar Beams</span></a><span style="text-decoration : underline; "></span>.</p>
+
+ <p dir="ltr" class="FM_Body">A collar beam can be double- or single-sided. Set its cross-section dimensions and elevation, calculated either from Project Zero or the current story elevation.</p>
+
+ <p dir="ltr" class="FM_Body">Clicking <span style="font-weight : bold; ">OK</span>&#160;returns you to the floor plan with the two rafters still selected. If a double-sided collar beam has been selected, it is placed automatically in the appropriate position. If a single-sided collar beam is selected, click once more to determine on which side of the rafters the collar beam will be placed.</p>
+
+ <p dir="ltr" class="FM_BodyTitle"><a name="CSH_369"></a><a name="XREF_97776_Create_tie_beams"></a>Create tie beams</p>
+
+ <p dir="ltr" class="FM_Body">In order to place a tie beam, you must first select two rafters to place it between. The axes of the two rafters must be along the same line and meet at the top, otherwise you will get an error message.</p>
+
+ <p dir="ltr" class="FM_Body">Choose <span style="font-weight : bold; ">Create a tie beam </span>from the <span style="font-weight : bold; ">Design</span>&#160;&gt; <span style="font-weight : bold; ">Roof Extras</span>&#160;&gt; <span style="font-weight : bold; ">RoofMaker</span>&#160;menu (or eighth icon in RoofMaker Toolbox). The Tie Beam Settings dialog box appears in which different parameters of the tie beam can be set.</p>
+
+ <p dir="ltr" class="FM_Seealso">For more information, see <span style="text-decoration : underline; "></span><a href="../140_UserInterfaceDialogBoxes/140_UserInterfaceDialogBoxes-52.htm#XREF_38053_Create_Tie_Beams"><span style="text-decoration : underline; ">Create Tie Beams</span></a><span style="text-decoration : underline; "></span>.</p>
+
+ <p dir="ltr" class="FM_Body">In addition to the dimensions of the cross section, an elevation value must be set, calculated either from Project Zero or the current story elevation.</p>
+
+ <p dir="ltr" class="FM_Body">Clicking <span style="font-weight : bold; ">OK</span>&#160;returns you to the floor plan with the two rafters still selected. The tie beam is placed automatically in the appropriate position.</p>
+
+ <p dir="ltr" class="FM_BodyTitle"><a name="XREF_57675_Using_the_Roof"></a>Using the Roof Wizard</p>
+
+ <p dir="ltr" class="FM_Body">The Roof Wizard allows you to create entire roof constructions quickly and easily. You can place rafters, purlins, trimmers, collar or tie beams in one step.</p>
+
+ <p dir="ltr" class="FM_Body">To begin, select all the roof surfaces in the project that you wish to add structural elements to. Choose the <span style="font-weight : bold; ">Roof Wizard </span>command from the <span style="font-weight : bold; ">Design</span>&#160;&gt; <span style="font-weight : bold; ">Roof Extras</span>&#160;&gt; <span style="font-weight : bold; ">RoofMaker </span>menu (or the last icon in the RoofMaker Toolbox).</p>
+
+ <p dir="ltr" class="FM_Seealso">See <span style="text-decoration : underline; "></span><a href="../140_UserInterfaceDialogBoxes/140_UserInterfaceDialogBoxes-52.htm#XREF_90199_Roof_Wizard_Dialog"><span style="text-decoration : underline; ">Roof Wizard Dialog Box</span></a><span style="text-decoration : underline; "></span>.</p>
+
+ <div align="center"><img alt="RoofWizard.png" style=" width:100%; margin-bottom:0.000pt; max-width:305.250pt;" id="image336" src="RoofWizard.png" />
+ </div>
+ <p dir="ltr" class="FM_Illustration">&nbsp;</p>
+
+ <p dir="ltr" class="FM_Body">Clicking OK returns you to the floor plan. The roof construction elements you have specified are placed automatically in the appropriate position.</p>
+
+ <div align="center"><img alt="RWplaced2D.PNG" style=" width:100%; margin-bottom:0.000pt; max-width:275.250pt;" id="image337" src="RWplaced2D.PNG" />
+ </div>
+ <p dir="ltr" class="FM_Illustration">&nbsp;</p>
+
+ <div align="right"><img alt="RWplaced.PNG" style=" width:100%; margin-bottom:0.000pt; max-width:468.750pt;" id="image338" src="RWplaced.PNG" />
+ </div>
+ <p dir="ltr" class="FM_Illustration">&nbsp;</p>
+
+ <p dir="ltr" class="FM_Body">The placement of the rafters is optimized to meet the specified requirements. The objects now behave as ordinary Objects and can be modified as such.</p>
+
+ <div style="width: 100%; position: relative;" id="footer">
+	<div class="footer">
+		Copyright © 2026 by <a href="https://www.graphisoft.com">Graphisoft</a>.
+		All rights reserved. <span>Graphisoft is part of the <a 
+		 href="https://www.nemetschek.com">Nemetschek Group</a></span>
+	</div>
+<script type="text/javascript">
+if (location.href.substr(0,4) == "http") {
+	var vs = document.getElementsByClassName('FM_XVideo');
+	var vsl = vs.length;
+	for (var i = vsl - 1; i >= 0; i--) {
+	var v = vs[i];
+	try {
+	var href = v.getElementsByTagName('a')[0].href;
+	} catch(err) {
+		continue;
+	}
+	var ytid = href.replace("https://youtu.be/", "");
+	var vt = '<iframe id="ytplayer" type="text/html" width="640" height="360" src="https://www.youtube.com/embed/' + 
+	ytid + '?autoplay=0" frameborder="0"></iframe>';
+	v.innerHTML = vt;
+	};
+}
+</script>
+	
+
+</div>
+</body>
+</html>

@@ -1,0 +1,4 @@
+﻿Tool,API Field (ours),Match,Label EN (help),Label HU (help),HU status,Group (help),Subgroup (help),Source,Screenshot,Screenshot EN url,Screenshot HU url
+worksheet,detailIdStr,auto 1.00,Reference ID,Részlet jele,paired,General,,"https://help.graphisoft.com/AC/29/INT/_AC29_Help/150_UserInterfaceToolSettings/150_UserInterfaceToolSettings-35.htm (text ""Reference ID"")",,,
+worksheet,detailName,auto 1.00,Name,Név,paired,General,,"https://help.graphisoft.com/AC/29/INT/_AC29_Help/150_UserInterfaceToolSettings/150_UserInterfaceToolSettings-35.htm (text ""Name"")",,,
+worksheet,angle,auto 0.80,Marker Angle,Jel szöge,paired,Marker,,"https://help.graphisoft.com/AC/29/INT/_AC29_Help/150_UserInterfaceToolSettings/150_UserInterfaceToolSettings-35.htm (text ""Marker Angle"")",,,

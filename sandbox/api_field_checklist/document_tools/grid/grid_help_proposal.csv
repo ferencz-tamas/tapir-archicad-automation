@@ -1,0 +1,5 @@
+﻿Tool,API Field (ours),Match,Label EN (help),Label HU (help),HU status,Group (help),Subgroup (help),Source,Screenshot,Screenshot EN url,Screenshot HU url
+grid,gridColor,auto 1.00,Grid Line,Hálóvonal,paired,Grid Tool Floor Plan,,"https://help.graphisoft.com/AC/29/INT/_AC29_Help/150_UserInterfaceToolSettings/150_UserInterfaceToolSettings-37.htm (text ""Grid Line"")",,,
+grid,gridColor,auto 1.00,Grid Line,Hálóvonal,paired,Grid Tool Section/Elevation,,"https://help.graphisoft.com/AC/29/INT/_AC29_Help/150_UserInterfaceToolSettings/150_UserInterfaceToolSettings-37.htm (text ""Grid Line"")",,,
+grid,gridColor,auto 0.80,Connect Grid Line to,Hálóvonal csatlakoztatása,paired,Grid Tool Marker,,"https://help.graphisoft.com/AC/29/INT/_AC29_Help/150_UserInterfaceToolSettings/150_UserInterfaceToolSettings-37.htm (text ""Connect Grid Line to"")",,,
+grid,gridColor,auto 0.80,Grid Line Surface,Hálóvonal felülete,paired,Grid Tool 3D View,,"https://help.graphisoft.com/AC/29/INT/_AC29_Help/150_UserInterfaceToolSettings/150_UserInterfaceToolSettings-37.htm (text ""Grid Line Surface"")",,,

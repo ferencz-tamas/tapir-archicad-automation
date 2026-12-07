@@ -1,0 +1,125 @@
+<!DOCTYPE HTML>
+<html>
+<head>
+
+ <meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+ <title>About GDL Object Subtypes</title>
+
+ <meta name="generator" content="Adobe RoboHelp 2019" />
+ <meta name="Originator" content="ImportMif" />
+ <meta name="OriginalFile" content="D:\_Munka_\AC29\INT_AC29_UP1_20260318_Current\040_ElementsVB.fm" />
+ <link rel="stylesheet" href="../../Archicad29.css" type="text/css" />
+
+ <script type="text/javascript" language="JavaScript">
+//<![CDATA[
+function reDo() {
+  if (innerWidth != origWidth || innerHeight != origHeight)
+     location.reload();
+}
+if ((parseInt(navigator.appVersion) == 4) && (navigator.appName == "Netscape")) {
+	origWidth = innerWidth;
+	origHeight = innerHeight;
+	onresize = reDo;
+}
+onerror = null; 
+//]]>
+</script>
+<style type="text/css">
+<!--
+div.WebHelpPopupMenu { position:absolute;
+left:0px;
+top:0px;
+z-index:4;
+visibility:hidden; }
+p.WebHelpNavBar { text-align:right; }
+-->
+</style>
+
+<script type="text/javascript" src="../../template/scripts/rh.min.js"></script>
+<script type="text/javascript" src="../../template/scripts/common.min.js"></script>
+<script type="text/javascript" src="../../template/scripts/topic.min.js"></script>
+<script type="text/javascript" src="../../template/scripts/constants.js"></script>
+<script type="text/javascript" src="../../template/scripts/utils.js"></script>
+<script type="text/javascript" src="../../template/scripts/mhutils.js"></script>
+<script type="text/javascript" src="../../template/scripts/mhlang.js"></script>
+<script type="text/javascript" src="../../template/scripts/mhver.js"></script>
+<script type="text/javascript" src="../../template/scripts/settings.js"></script>
+<script type="text/javascript" src="../../template/scripts/XmlJsReader.js"></script>
+<script type="text/javascript" src="../../template/scripts/loadparentdata.js"></script>
+<script type="text/javascript" src="../../template/scripts/loadscreen.js"></script>
+<script type="text/javascript" src="../../template/scripts/loadprojdata.js"></script>
+<script type="text/javascript" src="../../template/scripts/mhtopic.js"></script>
+ <link rel="stylesheet" type="text/css" href="../../template/styles/widgets.min.css">
+ <link rel="stylesheet" type="text/css" href="../../template/styles/topic.min.css">
+<script type="text/javascript" >
+gRootRelPath = "../..";
+gCommonRootRelPath = "../..";
+gTopicId = "7.2.0_11";
+</script>
+ <meta name="brsprev" value="_AC29_Help/040_ElementsVB/040_ElementsVB-288.htm">
+ <meta name="brsnext" value="_AC29_Help/040_ElementsVB/040_ElementsVB-290.htm">
+ <meta name="topic-breadcrumbs" content="Elements of the Virtual Building > Parametric Objects" />
+</head>
+
+<body dir="ltr">
+<script type="text/javascript" src="../../ehlpdhtm.js"></script>
+<div style="width: 100%; position: relative;" id="header">
+	<div class="breadcrumb">
+		<div><script type="text/javascript" language="javascript">//<![CDATA[
+document.write("<p  style=\"text-align:left;font-weight: normal;font-style: normal;text-decoration: none;\">");
+AddMasterBreadcrumbs("../../index.htm", "font-weight: normal;font-style: normal;text-decoration: none;", "&gt;", "Home", "../001_GettingHelp/001_GettingHelp-1.htm");
+document.write("<a style=\"font-weight: normal;font-style: normal;text-decoration: none;\" href=\"040_ElementsVB-1.htm\">Elements of the Virtual Building<\/a> &gt; <a style=\"font-weight: normal;font-style: normal;text-decoration: none;\" href=\"040_ElementsVB-278.htm\">Parametric Objects<\/a> &gt; About GDL Object Subtypes<\/p>");
+//]]></script>
+  </div>
+	</div>
+</div>
+
+
+ <p dir="ltr" class="FM_Heading3"><a name="XREF_82103_About_GDL_Object"></a>About GDL Object Subtypes</p>
+ <p dir="ltr" class="FM_Body">All GDL Objects have a subtype, organized in a tree hierarchy that generally corresponds to the IFC (Industry Foundation Classes) entity structure.</p>
+ <p dir="ltr" class="FM_Note"><span style="font-weight : bold; ">Note: </span>IFC stands for Industry Foundation Classes. To read more about IFC, see <span style="font-style : italic; color   : #0000ff; text-decoration : underline; "></span><a href="../121_IFC/121_IFC-1.htm#XREF_10321_IFC"><span style="font-style : italic; color   : #0000ff; text-decoration : underline; ">Working with IFC</span></a><span style="font-style : italic; color   : #0000ff; text-decoration : underline; "></span></p>
+ <p dir="ltr" class="FM_Body">Subtypes allow you to organize your library parts into a logical system. Add-ons also use subtypes to identify their corresponding library parts.</p>
+ <p dir="ltr" class="FM_BodyTitle">Locate Element by Subtype</p>
+ <p dir="ltr" class="FM_Body">In the Object Settings dialog box, select <span style="font-weight : bold; ">Subtype View</span> to browse by object subtype.</p>
+ <p dir="ltr" class="FM_Illustration"><img alt="SubtypeView.png" style=" width:100%; margin-bottom:0.000pt; max-width:253.500pt;" id="image1523" src="SubtypeView.png" />&nbsp;</p>
+ <p dir="ltr" class="FM_BodyTitle">Changing an Object’s Subtype</p>
+ <p dir="ltr" class="FM_Body">To change the subtype of a placed object, select it, open it (<span style="font-weight : bold; ">File &gt;&#160;Libraries and Objects &gt; Open Object</span>) and click the <span style="font-weight : bold; ">Select Subtype</span> button at the top of the dialog box.</p>
+ <p dir="ltr" class="FM_Body">Changing the Object’s subtype modifies its behavior and adds the parameters and functionality needed for the new subtype.</p>
+ <p dir="ltr" class="FM_BodyTitle">More about Subtypes </p>
+ <p dir="ltr" class="FM_Body">Subtypes are controlled by subtype object templates. When you create a new GDL Object, Archicad&#160;will allow you to choose one of the available subtypes for your element.</p>
+ <p dir="ltr" class="FM_Body">Each subtype has a set of compulsory parameters that define the behavior or functionality of the elements that belong to it. When you use the Parameter Transfer between objects, this will only work between two objects of the same subtype.</p>
+ <p dir="ltr" class="FM_Seealso">See <span style="text-decoration : underline; "></span><a href="040_ElementsVB-286.htm#XREF_75367_Parameter_Transfer"><span style="text-decoration : underline; ">Parameter Transfer Between Objects</span></a><span style="text-decoration : underline; "></span>.</p>
+ <p dir="ltr" class="FM_Body">Some of the subtypes include additional features called handlers. These define whether the elements that belong to the subtype can be accessed as general objects by clicking the Object tool’s icon and choosing them in the Object Settings dialog box, or as specific objects that either have their own tool icon in the Toolbox (for example Door, Window, Corner Window, Skylight, Label) or are placed by special commands or functions (for example Zone Stamps and RoofMaker objects).</p>
+ <p dir="ltr" class="FM_RelatedTopics">Related topics:</p>
+ <p dir="ltr" class="FM_CrossRef"><a href="../140_UserInterfaceDialogBoxes/140_UserInterfaceDialogBoxes-67.htm#XREF_94766_Subtype_Hierarchy">Subtype Hierarchy Dialog Box (GDL Master Window)</a></p>
+ <p dir="ltr" class="FM_CrossRef"><a href="../150_UserInterfaceToolSettings/150_UserInterfaceToolSettings-10.htm#XREF_43565_Object_Settings_of">Settings of Library Part Elements</a></p>
+ <p dir="ltr" class="FM_CrossRef"><a href="040_ElementsVB-282.htm#XREF_66010_Search_for_Library">Search for Library Part</a></p>
+ <div style="width: 100%; position: relative;" id="footer">
+	<div class="footer">
+		Copyright © 2026 by <a href="https://www.graphisoft.com">Graphisoft</a>.
+		All rights reserved. <span>Graphisoft is part of the <a 
+		 href="https://www.nemetschek.com">Nemetschek Group</a></span>
+	</div>
+<script type="text/javascript">
+if (location.href.substr(0,4) == "http") {
+	var vs = document.getElementsByClassName('FM_XVideo');
+	var vsl = vs.length;
+	for (var i = vsl - 1; i >= 0; i--) {
+	var v = vs[i];
+	try {
+	var href = v.getElementsByTagName('a')[0].href;
+	} catch(err) {
+		continue;
+	}
+	var ytid = href.replace("https://youtu.be/", "");
+	var vt = '<iframe id="ytplayer" type="text/html" width="640" height="360" src="https://www.youtube.com/embed/' + 
+	ytid + '?autoplay=0" frameborder="0"></iframe>';
+	v.innerHTML = vt;
+	};
+}
+</script>
+	
+
+</div>
+</body>
+</html>

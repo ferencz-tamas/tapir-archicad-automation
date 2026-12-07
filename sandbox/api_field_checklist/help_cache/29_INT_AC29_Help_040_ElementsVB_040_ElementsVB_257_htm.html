@@ -1,0 +1,132 @@
+<!DOCTYPE HTML>
+<html>
+<head>
+
+ <meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+ <title>Fix Modeling Errors: Check and Solidify Morphs</title>
+
+ <meta name="generator" content="Adobe RoboHelp 2019" />
+ <meta name="Originator" content="ImportMif" />
+ <meta name="OriginalFile" content="D:\_Munka_\AC29\INT_AC29_UP1_20260318_Current\040_ElementsVB.fm" />
+ <link rel="stylesheet" href="../../Archicad29.css" type="text/css" />
+
+ <script type="text/javascript" language="JavaScript">
+//<![CDATA[
+function reDo() {
+  if (innerWidth != origWidth || innerHeight != origHeight)
+     location.reload();
+}
+if ((parseInt(navigator.appVersion) == 4) && (navigator.appName == "Netscape")) {
+	origWidth = innerWidth;
+	origHeight = innerHeight;
+	onresize = reDo;
+}
+onerror = null; 
+//]]>
+</script>
+<style type="text/css">
+<!--
+div.WebHelpPopupMenu { position:absolute;
+left:0px;
+top:0px;
+z-index:4;
+visibility:hidden; }
+p.WebHelpNavBar { text-align:right; }
+-->
+</style>
+
+<script type="text/javascript" src="../../template/scripts/rh.min.js"></script>
+<script type="text/javascript" src="../../template/scripts/common.min.js"></script>
+<script type="text/javascript" src="../../template/scripts/topic.min.js"></script>
+<script type="text/javascript" src="../../template/scripts/constants.js"></script>
+<script type="text/javascript" src="../../template/scripts/utils.js"></script>
+<script type="text/javascript" src="../../template/scripts/mhutils.js"></script>
+<script type="text/javascript" src="../../template/scripts/mhlang.js"></script>
+<script type="text/javascript" src="../../template/scripts/mhver.js"></script>
+<script type="text/javascript" src="../../template/scripts/settings.js"></script>
+<script type="text/javascript" src="../../template/scripts/XmlJsReader.js"></script>
+<script type="text/javascript" src="../../template/scripts/loadparentdata.js"></script>
+<script type="text/javascript" src="../../template/scripts/loadscreen.js"></script>
+<script type="text/javascript" src="../../template/scripts/loadprojdata.js"></script>
+<script type="text/javascript" src="../../template/scripts/mhtopic.js"></script>
+ <link rel="stylesheet" type="text/css" href="../../template/styles/widgets.min.css">
+ <link rel="stylesheet" type="text/css" href="../../template/styles/topic.min.css">
+<script type="text/javascript" >
+gRootRelPath = "../..";
+gCommonRootRelPath = "../..";
+gTopicId = "7.1.16.0_11";
+</script>
+ <meta name="brsprev" value="_AC29_Help/040_ElementsVB/040_ElementsVB-256.htm">
+ <meta name="brsnext" value="_AC29_Help/040_ElementsVB/040_ElementsVB-258.htm">
+ <meta name="topic-breadcrumbs" content="Elements of the Virtual Building > Construction Elements > Morphs" />
+</head>
+
+<body dir="ltr">
+<script type="text/javascript" src="../../ehlpdhtm.js"></script>
+<div style="width: 100%; position: relative;" id="header">
+	<div class="breadcrumb">
+		<div><script type="text/javascript" language="javascript">//<![CDATA[
+document.write("<p  style=\"text-align:left;font-weight: normal;font-style: normal;text-decoration: none;\">");
+AddMasterBreadcrumbs("../../index.htm", "font-weight: normal;font-style: normal;text-decoration: none;", "&gt;", "Home", "../001_GettingHelp/001_GettingHelp-1.htm");
+document.write("<a style=\"font-weight: normal;font-style: normal;text-decoration: none;\" href=\"040_ElementsVB-1.htm\">Elements of the Virtual Building<\/a> &gt; <a style=\"font-weight: normal;font-style: normal;text-decoration: none;\" href=\"040_ElementsVB-2.htm\">Construction Elements<\/a> &gt; <a style=\"font-weight: normal;font-style: normal;text-decoration: none;\" href=\"040_ElementsVB-230.htm\">Morphs<\/a> &gt; Fix Modeling Errors: Check and Solidify Morphs<\/p>");
+//]]></script>
+  </div>
+	</div>
+</div>
+
+
+ <p dir="ltr" class="FM_Heading4"><a name="XREF_99388_Check_and_Solidify"></a><a name="CSH_629"></a>Fix Modeling Errors: Check and Solidify Morphs</p>
+ <p dir="ltr" class="FM_BodyTitle">What is a Non-Solid Morph?</p>
+ <p dir="ltr" class="FM_Body">A Morph is non-solid if it includes any edge segment that is not adjoined by exactly two faces. A Morph with a free-standing edge, or faces that do not connect precisely, will be non-solid.</p>
+ <p dir="ltr" class="FM_Body">Often, you cannot see the non-solid error if you are looking at a complex model.</p>
+ <p dir="ltr" class="FM_Body">This may cause problems:</p>
+ <p dir="ltr" class="FM_Bulleted">•<span style="padding-left: 14pt;" class="FMAutoNumber_1"></span>if you calculate Morph volume in lists, a non-solid Morph will have a volume of zero;</p>
+ <p dir="ltr" class="FM_Bulleted">•<span style="padding-left: 14pt;" class="FMAutoNumber_1"></span>only solid Morphs can have a cut fill; a non-solid Morph in Section is shown without a fill.</p>
+ <p dir="ltr" class="FM_BodyTitle">How To Fix a Non-Solid Morph: Use Solidify Command</p>
+ <p dir="ltr" class="FM_Body">To find and fix such modeling problems, do the following:</p>
+ <p dir="ltr" class="FM_Bulleted">•<span style="padding-left: 14pt;" class="FMAutoNumber_1"></span><a name="CSH_630"></a>Check the Info Box or Settings of any selected Morphs to see if they are solid.</p>
+ <p dir="ltr" class="FM_Illustration"><img alt="SolidSelectionsInfo.png" style=" width:100%; margin-bottom:0.000pt; max-width:177.000pt;" id="image1401" src="SolidSelectionsInfo.png" />&nbsp;&nbsp;&nbsp;<img alt="SolidSelectionsInfo2.png" style=" width:100%; margin-bottom:0.000pt; max-width:171.750pt;" id="image1402" src="SolidSelectionsInfo2.png" /></p>
+ <p dir="ltr" class="FM_Illustration"><img alt="SolidSelectionsSettings.png" style=" width:100%; margin-bottom:0.000pt; max-width:246.000pt;" id="image1403" src="SolidSelectionsSettings.png" />&nbsp;</p>
+ <p dir="ltr" class="FM_Bulleted">•<span style="padding-left: 14pt;" class="FMAutoNumber_1"></span>Select any or all Morphs, then use the<span style="font-weight : bold; "> Check Solidity</span>&#160;command from the context menu (or the same command from Design &gt; Modify Morph).</p>
+ <p dir="ltr" class="FM_Illustration"><img alt="CheckMorphs.png" style=" width:100%; margin-bottom:0.000pt; max-width:224.250pt;" id="image1404" src="CheckMorphs.png" />&nbsp;</p>
+ <p dir="ltr" class="FM_Bulleted">•<span style="padding-left: 14pt;" class="FMAutoNumber_1"></span><a name="CSH_631"></a>If any of the selected Morphs is not solid, you get a warning, and the problematic Morphs and edges are highlighted in the model, as shown in the image below.</p>
+ <p dir="ltr" class="FM_BulletedNext">•<span style="padding-left: 14pt;" class="FMAutoNumber_1"></span>To try to fix the error, click <span style="font-weight : bold; ">Solidify.</span></p>
+ <p dir="ltr" class="FM_Illustration"><img alt="NonSolid.png" style=" width:100%; margin-bottom:0.000pt; max-width:170.250pt;" id="image1405" src="NonSolid.png" />&nbsp;</p>
+ <p dir="ltr" class="FM_BodyTitle">If the Solidify Command Cannot Fix The Error</p>
+ <p dir="ltr" class="FM_Body">If the Solidify command could not fix the non-solid Morph automatically, you get a warning.</p>
+ <p dir="ltr" class="FM_Illustration"><img alt="SolidifyFailed.png" style=" width:100%; margin-bottom:0.000pt; max-width:173.250pt;" id="image1406" src="SolidifyFailed.png" />&nbsp;</p>
+ <p dir="ltr" class="FM_Body">The problematic Morphs and edges are highlighted in the model.</p>
+ <p dir="ltr" class="FM_Body">Try to fix the problem with graphical editing, adding Morph edges to fill in the gaps:</p>
+ <p dir="ltr" class="FM_Bulleted">•<span style="padding-left: 14pt;" class="FMAutoNumber_1"></span>Use the<span style="font-weight : bold; "> Add to Morph</span>&#160;command (pencil icon) from the pet palette to add one or more new Edges where the gap is. Each time you add a new Edge, the program will automatically try to create adjoining solid faces within the Morph.</p>
+ <p dir="ltr" class="FM_Bulleted">•<span style="padding-left: 14pt;" class="FMAutoNumber_1"></span>In some cases, it is useful to draw another Edge on top of an existing Edge where the gap is, to generate automatic faces.</p>
+ <p dir="ltr" class="FM_Bulleted">•<span style="padding-left: 14pt;" class="FMAutoNumber_1"></span>When you are done adding edges, select the Morph and use <span style="font-weight : bold; ">Check Solidify</span>&#160;again to see if the edits worked.</p>
+ <p dir="ltr" class="FM_XVideo"><a href="https://youtu.be/lTyRVyUNEs4">Watch the Video</a></p>
+ <div style="width: 100%; position: relative;" id="footer">
+	<div class="footer">
+		Copyright © 2026 by <a href="https://www.graphisoft.com">Graphisoft</a>.
+		All rights reserved. <span>Graphisoft is part of the <a 
+		 href="https://www.nemetschek.com">Nemetschek Group</a></span>
+	</div>
+<script type="text/javascript">
+if (location.href.substr(0,4) == "http") {
+	var vs = document.getElementsByClassName('FM_XVideo');
+	var vsl = vs.length;
+	for (var i = vsl - 1; i >= 0; i--) {
+	var v = vs[i];
+	try {
+	var href = v.getElementsByTagName('a')[0].href;
+	} catch(err) {
+		continue;
+	}
+	var ytid = href.replace("https://youtu.be/", "");
+	var vt = '<iframe id="ytplayer" type="text/html" width="640" height="360" src="https://www.youtube.com/embed/' + 
+	ytid + '?autoplay=0" frameborder="0"></iframe>';
+	v.innerHTML = vt;
+	};
+}
+</script>
+	
+
+</div>
+</body>
+</html>

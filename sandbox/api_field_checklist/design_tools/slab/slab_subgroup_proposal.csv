@@ -1,0 +1,38 @@
+﻿API Field,Name,Group,Proposed Subgroup,GUI heading,Basis
+slabType.floorFillBGPen,CoverFillBackgroundPen,Model,CoverFills,COVER FILLS,Name matches /CoverFill|FloorPlanFill|UseFillFromSurface|UseFloorPlanFill|UseVectorial3DHatch|FillFromSurface/ -> heading 'COVER FILLS'
+slabType.hiddenContourLineType,HiddenLinesLineType,Floor Plan and Section,Outlines,OUTLINES,Name matches /Uncut|Overhead|Hidden|Outline|^ContourPen|^ContourLine|ShowContour|ContourLine/ -> heading 'OUTLINES'
+slabType.offsetFromTop,DistanceFromReferencePlaneToTop,Geometry and Positioning,,,
+slabType.topMat,TopMaterial,Model,,,
+slabType.pen,OutlinePen,Floor Plan and Section,Outlines,OUTLINES,Name matches /Uncut|Overhead|Hidden|Outline|^ContourPen|^ContourLine|ShowContour|ContourLine/ -> heading 'OUTLINES'
+slabType.sectContPen,CutLinePen,Floor Plan and Section,CutSurfaces,CUT SURFACES,Name matches /^Core|Cut(Fill|Line)|Core\(Cut\)|Separator|^SectionContour|^SectionFill|^SectionLine|CutFillType/ -> heading 'CUT SURFACES'
+slabType.hiddenContourLinePen,HiddenLinesPen,Floor Plan and Section,Outlines,OUTLINES,Name matches /Uncut|Overhead|Hidden|Outline|^ContourPen|^ContourLine|ShowContour|ContourLine/ -> heading 'OUTLINES'
+memo.elemInfoString,ElementID(text),Identity / General,,,
+slabType.linkToSettings,LinkToStory,Floor Plan and Section,,,
+head.groupGuid,GroupMembership,Identity / General,,,
+slabType.botMat,BottomMaterial,Model,,,
+head.renovationFilterGuid,RenovationFilter,Identity / General,,,
+slabType.ltypeInd,OutlineLineType,Floor Plan and Section,Outlines,OUTLINES,Name matches /Uncut|Overhead|Hidden|Outline|^ContourPen|^ContourLine|ShowContour|ContourLine/ -> heading 'OUTLINES'
+slabType.poly (memo),PolygonOutline/Holes,Geometry and Positioning,,,
+slabType.sectContLtype,CutLineType,Floor Plan and Section,CutSurfaces,CUT SURFACES,Name matches /^Core|Cut(Fill|Line)|Core\(Cut\)|Separator|^SectionContour|^SectionFill|^SectionLine|CutFillType/ -> heading 'CUT SURFACES'
+slabType.cutFillBackgroundPen,CutFillBackgroundPen,Floor Plan and Section,CutSurfaces,CUT SURFACES,Name matches /^Core|Cut(Fill|Line)|Core\(Cut\)|Separator|^SectionContour|^SectionFill|^SectionLine|CutFillType/ -> heading 'CUT SURFACES'
+slabType.useFloorFill,UseFloorPlanFill,Model,CoverFills,COVER FILLS,Name matches /CoverFill|FloorPlanFill|UseFillFromSurface|UseFloorPlanFill|UseVectorial3DHatch|FillFromSurface/ -> heading 'COVER FILLS'
+slabType.sideMat,SideMaterial,Model,,,
+slabType.referencePlaneLocation,ReferencePlane,Geometry and Positioning,,,
+slabType.visibilityFill,ShowCoverFillOnStories,Floor Plan and Section,CoverFills,COVER FILLS,Name matches /CoverFill|FloorPlanFill|UseFillFromSurface|UseFloorPlanFill|UseVectorial3DHatch|FillFromSurface/ -> heading 'COVER FILLS'
+slabType.use3DHatching,UseVectorial3DHatch,Model,CoverFills,COVER FILLS,Name matches /CoverFill|FloorPlanFill|UseFillFromSurface|UseFloorPlanFill|UseVectorial3DHatch|FillFromSurface/ -> heading 'COVER FILLS'
+slabType.level,Level,Geometry and Positioning,,,
+head.renovationStatus,RenovationStatus,Identity / General,,,
+head.guid,ElementID(GUID),Identity / General,,,
+slabType.thickness,Thickness,Geometry and Positioning,,,
+slabType.composite,CompositeStructure,Model,Structure,STRUCTURE,Name matches /^Structure|Composite|^Profile$|^BuildingMaterial|CrossSectionProfile/ -> heading 'STRUCTURE'
+slabType.visibilityCont,ShowContourOnStories,Floor Plan and Section,Outlines,OUTLINES,Name matches /Uncut|Overhead|Hidden|Outline|^ContourPen|^ContourLine|ShowContour|ContourLine/ -> heading 'OUTLINES'
+slabType.floorFillPen,CoverFillForegroundPen,Model,CoverFills,COVER FILLS,Name matches /CoverFill|FloorPlanFill|UseFillFromSurface|UseFloorPlanFill|UseVectorial3DHatch|FillFromSurface/ -> heading 'COVER FILLS'
+slabType.cutFillPen,CutFillPen,Floor Plan and Section,CutSurfaces,CUT SURFACES,Name matches /^Core|Cut(Fill|Line)|Core\(Cut\)|Separator|^SectionContour|^SectionFill|^SectionLine|CutFillType/ -> heading 'CUT SURFACES'
+slabType.materialsChained,MaterialsChained,Model,,,
+slabType.floorFillInd,CoverFillType,Model,CoverFills,COVER FILLS,Name matches /CoverFill|FloorPlanFill|UseFillFromSurface|UseFloorPlanFill|UseVectorial3DHatch|FillFromSurface/ -> heading 'COVER FILLS'
+slabType.buildingMaterial,BuildingMaterial,Model,Structure,STRUCTURE,Name matches /^Structure|Composite|^Profile$|^BuildingMaterial|CrossSectionProfile/ -> heading 'STRUCTURE'
+head.floorInd,Story,Identity / General,,,
+head.drwIndex,DrawIndex,Identity / General,,,
+slabType.modelElemStructureType,StructureType,Model,Structure,STRUCTURE,Name matches /^Structure|Composite|^Profile$|^BuildingMaterial|CrossSectionProfile/ -> heading 'STRUCTURE'
+slabType.hatchOrientation,CoverFillOrientation,Model,CoverFills,COVER FILLS,Name matches /CoverFill|FloorPlanFill|UseFillFromSurface|UseFloorPlanFill|UseVectorial3DHatch|FillFromSurface/ -> heading 'COVER FILLS'
+head.layer,Layer,Identity / General,,,

@@ -1,0 +1,196 @@
+﻿Page,Dialog.Control,Kind,English,Hungarian,Proposed API field,Confidence,Basis
+Roof Tool Strings,STRS.21300.1,label,Roof,Tető,roofClass,auto-low,auto: words match DB name 'RoofClass(Single-plane / Multi-plane)' (0.67)
+Roof Tool Strings,STRS.21300.2,label,Roof Tool,Tető eszköz,,,
+Roof Tool Strings,STRS.21300.4,label,Roof Default Settings,Tető alapbeállításai,,,
+Roof Tool Strings,STRS.21300.5,label,Roof Selection Settings,Kijelölt tetők beállításai,,,
+Roof Tool Strings,STRS.21300.6,label,Roof Pivot Height and Pitch,Tető alapvonal magassága és hajlása,,,
+Roof Tool Strings,STRS.21300.7,label,Roof Edge Angle,Tető él szöge,u.planeRoof.angle,auto-low,auto: words match DB name 'RoofPlaneAngle(Single-plane)' (0.67)
+Roof Tool Strings,STRS.21300.8,label,Align with Pitch,Illesztés hajláshoz,,,
+Roof Tool Strings,STRS.21300.9,label,Geometry and Positioning,Geometria és elhelyezés,,,
+Roof Tool Strings,STRS.21300.10,label,Floor Plan and Section,Alaprajz és metszet,,,
+Roof Tool Strings,STRS.21300.12,label,Model,Modell,,,
+Roof Tool Strings,STRS.21300.13,label,Overhead Line,Metszősík fölötti vonal,shellBase.aboveViewLinePen / shellBase.aboveViewLineType,auto-med,auto: words match DB name 'OverheadLinePen' (0.80)
+Roof Tool Strings,STRS.21300.14,label,Overhead Line Pen,Metszősík fölötti vonalak tolla,shellBase.aboveViewLinePen,auto-med,auto: words match DB name 'OverheadLinePen' (1.00)
+Roof Tool Strings,STRS.21300.15,heading,STRUCTURE,KERESZTMETSZET,,,
+Roof Tool Strings,STRS.21300.20,heading,CUT SURFACES,METSZETI FELÜLETEK,,,
+Roof Tool Strings,STRS.21300.23,label,Cut Line,Metszeti vonalak,,,
+Roof Tool Strings,STRS.21300.24,label,Cut Line Pen,Metszeti vonalak tolla,shellBase.cutFillPen / shellBase.aboveViewLinePen,auto-low,auto: words match DB name 'CutFillPen' (0.67)
+Roof Tool Strings,STRS.21300.25,label,Separator Line,Rétegelválasztó vonalak,,,
+Roof Tool Strings,STRS.21300.26,label,Separator Line Pen,Rétegelválasztó vonalak tolla,shellBase.aboveViewLinePen,auto-low,auto: words match DB name 'OverheadLinePen' (0.67)
+Roof Tool Strings,STRS.21300.27,heading,OUTLINES,KONTÚR,,,
+Roof Tool Strings,STRS.21300.28,label,Uncut Line,Nézetvonalak,,,
+Roof Tool Strings,STRS.21300.29,label,Uncut Line Pen,Nézetvonalak tolla,shellBase.aboveViewLinePen,auto-low,auto: words match DB name 'OverheadLinePen' (0.67)
+Roof Tool Strings,STRS.21300.30,label,Overhead Lines,Metszősík fölötti vonalak,shellBase.aboveViewLinePen / shellBase.aboveViewLineType,auto-med,auto: words match DB name 'OverheadLinePen' (0.80)
+Roof Tool Strings,STRS.21300.32,heading,COVER FILLS,FEDŐ KITÖLTÉSEK,,,
+Roof Tool Strings,STRS.21300.33,label,Cover Fill,Fedő kitöltés,shellBase.floorFillInd / shellBase.floorFillPen / shellBase.useFloorFill,auto-med,auto: words match DB name 'CoverFillType' (0.80)
+Roof Tool Strings,STRS.21300.34,label,Cover Fill Foreground Pen,Fedő kitöltésminta tolla,shellBase.floorFillPen,auto-med,auto: words match DB name 'CoverFillPen' (0.86)
+Roof Tool Strings,STRS.21300.35,label,Cover Fill Background Pen,Fedő kitöltésháttér tolla,shellBase.floorFillBGPen,auto-med,auto: words match DB name 'CoverFillBackgroundPen' (1.00)
+Roof Tool Strings,STRS.21300.36,label,Cover Fill Orientation,Fedő kitöltés helyzete,shellBase.hatchOrientation,auto-med,auto: words match DB name 'CoverFillOrientation/Distortion' (0.86)
+Roof Tool Strings,STRS.21300.37,label,Link to Project Origin,Terv alapján,,,
+Roof Tool Strings,STRS.21300.38,label,Link to Fill Origin,Vezérvonal alapján,,,
+Roof Tool Strings,STRS.21300.39,label,Link to Roof Pitch,Kapcsolás tetőlejtéshez,,,
+Roof Tool Strings,STRS.21300.40,label,Link to Roof Pitch with Distortion,Kapcsolás tetőlejtéshez torzítással,,,
+Roof Tool Strings,STRS.21300.41,label,Use Fill from Surface,Kitöltés használata a felületről,shellBase.useFloorFill,auto-low,auto: words match DB name 'UseCoverFill' (0.67)
+Roof Tool Strings,STRS.21300.42,label,Pivot Line Elevation,Vezérvonal magassága,u.planeRoof.baseLine,auto-med,auto: words match DB name 'Pivot(Base)Line(Single-plane)' (0.80)
+Roof Tool Strings,STRS.21300.43,label,Roof Pitch,Tetőlejtés,,,
+Roof Tool Strings,STRS.21300.44,heading,FLOOR PLAN DISPLAY,ALAPRAJZI MEGJELENÍTÉS,,,
+Roof Tool Strings,STRS.21300.45,label,Show on Stories,Megjelenítés ezen szinteken,,,
+Roof Tool Strings,STRS.21300.46,label,Home Story Only,Csak a honszinten,,,
+Roof Tool Strings,STRS.21300.47,label,Home & One Story Up,Honszinten és egy szinttel feljebb,,,
+Roof Tool Strings,STRS.21300.48,label,Home & One Story Down,Honszinten és egy szinttel lejjebb,,,
+Roof Tool Strings,STRS.21300.49,label,Home & One Story Up & Down,Honszinten és egy szinttel feljebb és lejjebb,,,
+Roof Tool Strings,STRS.21300.50,label,All Stories,Minden szinten,,,
+Roof Tool Strings,STRS.21300.51,label,All Relevant Stories,Minden kapcsolódó szinten,,,
+Roof Tool Strings,STRS.21300.52,label,Custom,Egyedi,,,
+Roof Tool Strings,STRS.21300.53,label,Edit Custom...,Egyéni módosítása...,,,
+Roof Tool Strings,STRS.21300.54,label,Floor Plan Display,Alaprajzi megjelenítés,shellBase.displayOption,auto-med,auto: words match DB name 'FloorPlanDisplayOption' (0.86)
+Roof Tool Strings,STRS.21300.55,label,Projected,Vetület,,,
+Roof Tool Strings,STRS.21300.56,label,Projected with Overhead,Vetület + metszősík fölötti részek,,,
+Roof Tool Strings,STRS.21300.57,label,Cut Only,Csak az elmetszett rész,,,
+Roof Tool Strings,STRS.21300.58,label,Outlines Only,Mindent nézetvonallal,,,
+Roof Tool Strings,STRS.21300.59,label,Overhead All,Mindent metszősík fölöttiként,,,
+Roof Tool Strings,STRS.21300.60,label,Show Projection,Vetület megjelenítése,,,
+Roof Tool Strings,STRS.21300.61,label,To Floor Plan Range,A szinttartományban,,,
+Roof Tool Strings,STRS.21300.62,label,To Absolute Display Limit,Az abszolút alsó határ felett,,,
+Roof Tool Strings,STRS.21300.63,label,Entire Element,Teljes elem,,,
+Roof Tool Strings,STRS.21300.64,label,Resolution,Felbontás,,,
+Roof Tool Strings,STRS.21300.65,label,Multi-plane Geometry,Összetett geometria,,,
+Roof Tool Strings,STRS.21300.66,label,Pitch,Lejtés,,,
+Roof Tool Strings,STRS.21300.67,label,Elevation,Magasság,,,
+Roof Tool Strings,STRS.21300.68,label,Perpendicular,Merőleges,,,
+Roof Tool Strings,STRS.21300.69,label,Vertical,Függőleges,,,
+Roof Tool Strings,STRS.21300.70,label,Deviation from Curves:,Eltérés az ívtől:,,,
+Roof Tool Strings,STRS.21300.73,label,#,#,,,
+Roof Tool Strings,STRS.21300.74,label,Connection Priority,Kapcsolódási prioritás,shellBase.cutBodyType,auto-low,auto: words match DB name 'Connections(Cut Body Type)' (0.67)
+Roof Tool Strings,STRS.21300.75,label,Horizontal,Vízszintes,,,
+Roof Tool Strings,STRS.21300.76,label,Segmentation,Szegmentálás,,,
+Roof Tool Strings,STRS.21300.77,label,Treat segments as curves,Szakaszok értelmezése ívként,,,
+Roof Tool Strings,STRS.21300.78,label,Top Surface,Felső felület,,,
+Roof Tool Strings,STRS.21300.79,label,Edge Surface,Élfelület,,,
+Roof Tool Strings,STRS.21300.80,label,Bottom Surface,Alsó felület,,,
+Roof Tool Strings,STRS.21300.81,label,Roof Favorite Settings,Tető kedvenc beállításai,,,
+Shell Base Tool Strings,STRS.24900.21,label,Cut Fill Pen,Metszeti kitöltés tolla,shellBase.cutFillPen,auto-med,auto: words match DB name 'CutFillPen' (1.00)
+Shell Base Tool Strings,STRS.24900.22,label,Cut Fill Background Pen,Metszeti kitöltésháttér tolla,shellBase.cutFillBackgroundPen,auto-med,auto: words match DB name 'CutFillBackgroundPen' (1.00)
+Shell Base Tool Strings,STRS.24900.73,label,Level,Szint,u.polyRoof.levelNum,auto-low,auto: words match DB name 'NumberOfLevels(Multi-plane)' (0.67)
+Shell Base Tool Strings,STRS.24900.77,label,Trimming Body,Vágótest,,,
+Shell Base Tool Strings,STRS.24900.78,label,Texture,Textúra,,,
+Common (all tools),STRS.20160.1,label,Selection Info and Favorites,Kijelölés infó és kedvencek,,,
+Common (all tools),STRS.20160.2,label,Listing,Listázás,,,
+Common (all tools),STRS.20160.3,label,Layer,Fólia,head.layer,auto-med,auto: words match DB name 'Layer' (1.00)
+Common (all tools),STRS.20160.4,label,Marker and Witness Line Options,Méret nyílhegy- és méretsegédvonal-beállításai,,,
+Common (all tools),STRS.20160.6,label,Custom Settings,Egyéni beállítások,,,
+Common (all tools),STRS.20160.7,label,Marker Custom Settings,Jel egyéni beállításai,,,
+Common (all tools),STRS.20160.8,label,Library Browser and Favorites,Könyvtárböngésző és kedvencek,,,
+Common (all tools),STRS.20160.9,label,Found %d%T library part(s):,%d%T talált könyvtári elem:,,,
+Common (all tools),STRS.20160.10,label,No library parts found,Könyvtárelem nem található,,,
+Common (all tools),STRS.20160.11,label,Found library parts:,Talált könyvtárelemek:,,,
+Common (all tools),STRS.20160.12,label,All libraries,Valamennyi könyvtár,,,
+Common (all tools),STRS.20160.13,label,Apply Structure's Settings,Km. saját beállításainak alkalmazása,,,
+Common (all tools),STRS.20160.14,label,Complex structure,Összetett szerkezet,,,
+Common (all tools),STRS.20160.15,label,Cut Fill,Metszeti kitöltés,shellBase.cutFillPen,auto-med,auto: words match DB name 'CutFillPen' (0.80)
+Common (all tools),STRS.20160.16,label,Composite Structure,Réteges szerkezet,shellBase.composite,auto-med,auto: words match DB name 'CompositeStructure' (1.00)
+Common (all tools),STRS.20160.17,label,Classification and Properties,Osztályozás és tulajdonságok,,,
+Common (all tools),STRS.20160.18,label,ID,ID,head.guid / memo.elemInfoString,auto-low,auto: words match DB name 'UniqueID(GUID)' (0.67)
+Common (all tools),STRS.20160.19,label,Renovation,Átépítés,head.renovationStatus / head.renovationFilterGuid,auto-low,auto: words match DB name 'RenovationStatus' (0.67)
+Common (all tools),STRS.20160.20,label,Line Category,Vonalkategória,,,
+Common (all tools),STRS.20160.21,label,Drafting Line,Vázlatvonal,,,
+Common (all tools),STRS.20160.23,label,Skin Separator Line,Réteges szerkezet elválasztó vonala,,,
+Common (all tools),STRS.20160.24,label,Fill Category,Kitöltéskategória,,,
+Common (all tools),STRS.20160.25,label,Drafting Fill,Vázlatkitöltés,,,
+Common (all tools),STRS.20160.27,label,IFC Properties,IFC tulajdonságok,,,
+Common (all tools),STRS.20160.28,label,IFC Element Type Properties,IFC elemtípus tulajdonságok,head.type,auto-low,auto: words match DB name 'ElementType' (0.67)
+Common (all tools),STRS.20160.30,label,IFC Type,IFC típus,,,
+Common (all tools),STRS.20160.31,label,use Palette to set default,Az alapértéket a palettán adhatja meg.,,,
+Common (all tools),STRS.20160.33,label,Location: %T,Hely: %T,,,
+Common (all tools),STRS.20160.34,label,%T,%T,,,
+Common (all tools),STRS.20160.37,label,Author: %T,Szerző: %T,,,
+Common (all tools),STRS.20160.38,label,License: %T,Licenc: %T,,,
+Common (all tools),STRS.20160.39,label,Download and Embed,Letöltés és beágyazás,,,
+Common (all tools),STRS.20160.40,label,Share GDL Object,GDL tárgy megosztása,,,
+Common (all tools),STRS.20160.41,label,Searching...,Keresés...,,,
+Common (all tools),STRS.20160.42,label,OR,VAGY,,,
+Common (all tools),STRS.20160.43,label,Bottom Elevation to %T,Alsó magasság: %Tig,,,
+Common (all tools),STRS.20160.44,label,Elevation to %T,Magasság e szinttől: %T,,,
+Common (all tools),STRS.20160.45,label,Pivot Line Elevation to %T,Vezérvonal magassága ettől: %T,u.planeRoof.baseLine,auto-low,auto: words match DB name 'Pivot(Base)Line(Single-plane)' (0.67)
+Common (all tools),STRS.20160.46,label,Reference Line Elevation to %T,Referenciavonal magassága %T,,,
+Common (all tools),STRS.20160.47,label,Reference Plane Elevation to %T,Referenciasík magassága %T,,,
+Common (all tools),STRS.20160.48,label,Building Material,Építőanyag,shellBase.buildingMaterial,auto-med,auto: words match DB name 'BuildingMaterial' (1.00)
+Common (all tools),STRS.20160.49,label,Surface:,Felület:,,,
+Common (all tools),STRS.20160.50,label,Surfaces:,Felületek:,,,
+Common (all tools),STRS.20160.51,label,Archicad IFC ID,Archicad IFC azonosító,,,
+Common (all tools),STRS.20160.52,label,External IFC ID,Külső IFC azonosító,,,
+Common (all tools),STRS.20160.53,heading,ID AND CATEGORIES,ID ÉS KATEGÓRIÁK,,,
+Common (all tools),STRS.20160.54,label,Manage IFC Properties...,IFC tulajdonságok kezelése...,,,
+Common (all tools),STRS.20160.55,label,Attributes,Attribútumok,,,
+Common (all tools),STRS.20160.56,label,Open Library Manager...,Könyvtárkezelő megnyitása...,,,
+Common (all tools),STRS.20160.57,label,Load Other Object...,Másik tárgy betöltése...,,,
+Common (all tools),STRS.20160.58,label,Go To BIM Components Portal...,BIM Components portál megnyitása...,,,
+Common (all tools),STRS.20160.59,label,Share GDL Object...,GDL tárgy megosztása...,,,
+Common (all tools),STRS.20160.60,label,Apply Transfer Settings,Átviteli beállítások alkalmazása,,,
+Common (all tools),STRS.20160.63,label,(Favorites only) Apply Settings Only,(Csak kedvencek) beállításainak alkalmazása,,,
+Common (all tools),STRS.20160.64,label,Search Active Library,Keresés az aktív könyvtárban,,,
+Common (all tools),STRS.20160.65,label,Search Favorites,Keresés a kedvencekben,,,
+Common (all tools),STRS.20160.66,label,Search BIM Components Portal,Keresés a BIM Components portálon,,,
+Common (all tools),STRS.20160.67,label,2D Favorite Previews,2D kedvenc előnézetek,,,
+Common (all tools),STRS.20160.68,label,3D Favorite Previews,3D kedvenc előnézetek,,,
+Common (all tools),STRS.20160.69,label,Clear Search,Keresés törlése,,,
+Common (all tools),STRS.20160.70,label,400,400,,,
+Common (all tools),STRS.20160.71,label,List,Lista,,,
+Common (all tools),STRS.20160.72,label,Medium Icons,Közepes ikonok,,,
+Common (all tools),STRS.20160.73,label,Large Icons,Nagy ikonok,,,
+Common (all tools),STRS.20160.74,label,Select in Library,Kiválasztás könyvtárból,,,
+Common (all tools),STRS.20160.75,label,Selection Info,Kijelölés infó,,,
+Common (all tools),STRS.20160.77,label,Tree View Above,Fa nézet fent,,,
+Common (all tools),STRS.20160.78,label,Tree View on Left,Fa nézet balra,,,
+Common (all tools),STRS.20160.79,label,Filter Empty Folders,Üres mappák szűrése,,,
+Common (all tools),STRS.20160.80,label,Waiting for Search Entry,Keresési feltételre vár,,,
+Common (all tools),STRS.20160.81,heading,RENOVATION,ÁTÉPÍTÉS,,,
+Common (all tools),STRS.20160.82,heading,IFC PROPERTIES,IFC TULAJDONSÁGOK,,,
+Common (all tools),STRS.20160.83,label,Redefine Favorite,Kedvenc újradefiniálása,,,
+Common (all tools),STRS.20160.84,label,Rename Favorite...,Kedvenc átnevezése...,,,
+Common (all tools),STRS.20160.85,label,Delete Favorite...,Kedvenc törlése...,,,
+Common (all tools),STRS.20160.86,label,Rename Folder...,Mappa átnevezése...,,,
+Common (all tools),STRS.20160.87,label,Delete Folder...,Mappa törlése...,,,
+Common (all tools),STRS.20160.88,label,Related Favorites,Kapcsolódó Kedvencek,,,
+Common (all tools),STRS.20160.89,label,Text Style,Szövegstílus,,,
+Common (all tools),STRS.20160.90,label,Classifications,Osztályozások,,,
+Common (all tools),STRS.20160.91,label,Various,Különböző,,,
+Common (all tools),STRS.20160.92,label,Properties,Tulajdonságok,,,
+Common (all tools),STRS.20160.93,label,Loaded Add-ons can control the number of Properties displayed. All Properties are displayed.,A betöltött kiegészítők befolyásolhatják a megjelenített tulajdonságok számát. Minden tulajdonság látható.,,,
+Common (all tools),STRS.20160.94,label,Loaded Add-ons can control the number of Properties displayed. Some properties are hidden.,A betöltött kiegészítők befolyásolhatják a megjelenített tulajdonságok számát. Néhány tulajdonság rejtve van.,,,
+Common (all tools),STRS.20160.95,label,Marker Text Style,Jel szövegstílusa,,,
+Common (all tools),STRS.20160.96,label,Story Levels Text Style,Emeleti szintek szövegstílusa,,,
+Common (all tools),STRS.20160.97,label,Title Text Style,Cím szövegstílusa,,,
+Common (all tools),STRS.20160.98,label,Stamp Text Style,Pecsét szövegstílusa,,,
+Common (all tools),STRS.20160.99,label,Name,Név,,,
+Common (all tools),STRS.20160.100,label,Nominal:,Névleges:,,,
+Common (all tools),STRS.20160.101,label,Total:,Összesen:,,,
+Common (all tools),STRS.20160.102,label,Reset to Default Settings,Visszaállítás az alapértékekre,,,
+Common (all tools),STRS.20160.103,label,Search Library Parts,Könyvtári elemek keresése,,,
+Common (all tools),STRS.20160.104,label,Folder View,Mappanézet,,,
+Common (all tools),STRS.20160.105,label,Folder View (with sources),Mappanézet (forrásokkal),,,
+Common (all tools),STRS.20160.106,label,SubType View,Altípus-nézet,,,
+Roof Settings - Geometry and Positioning,21350.LeftText_0,label,Home Story:,Honszint:,head.floorInd,auto-low,auto: words match DB name 'Story' (0.67)
+Roof Settings - Geometry and Positioning,21350.PopUp_0.1,option,%d. Story,%d. szint,head.floorInd,auto-low,auto: words match DB name 'Story' (0.67)
+Roof Settings - Geometry and Positioning,21350.PopUp_0.3,option,Select Story...,Szint kiválasztása...,head.floorInd,auto-low,auto: words match DB name 'Story' (0.67)
+Roof Settings - Geometry and Positioning,21350.PushCheck_0,label,Composite,Réteges szerkezet,shellBase.composite,auto-low,auto: words match DB name 'CompositeStructure' (0.67)
+Roof Settings - Geometry and Positioning,21350.RightText_0,label,to Story,Szinttől:,head.floorInd,auto-med,auto: words match DB name 'Story' (1.00)
+Roof Settings - Geometry and Positioning,21350.RightText_1,label,to Project Zero,"Terv 0,00-tól",,,
+Roof Settings - Geometry and Positioning,21350.RightText_2,label,°,°,,,
+Roof Settings - Model,21353.LeftText_0,label,Override Surfaces:,Felületek felülírása:,,,
+Roof Settings - Model,21353.LeftText_1,label,Junction Order:,Csatlakozási sorrend:,shellBase.compositionPriority,auto-med,auto: words match DB name 'JunctionOrder(legacy)' (1.00)
+Roof Settings - Model,21353.LeftText_2,label,Custom Texture Alignment:,Egyéni 3D-textúraillesztés:,,,
+Roof Settings - Model,21353.LeftText_3,label,Trimming Body:,Vágótest:,,,
+Roof Settings - Model,21353.PopUp_0.1,option,Contours down,Kontúrok lefelé,,,
+Roof Settings - Model,21353.PopUp_0.2,option,Pivot Lines down,Vezérvonalak lent,u.planeRoof.baseLine,auto-med,auto: words match DB name 'Pivot(Base)Line(Single-plane)' (0.80)
+Roof Settings - Model,21353.PushCheck_3,label,Reset Texture,Textúra visszaállítása,,,
+Roof Settings - Multi-plane Geometry,21355.Button_0,label,Add,Hozzáadás,,,
+Roof Settings - Multi-plane Geometry,21355.Button_1,label,Remove,Eltávolítás,,,
+Roof Settings - Multi-plane Geometry,21355.CheckBox_0,label,Skylights and Openings treat segments as curves,A tetőablakok és a nyílások ívként kezelik a szakaszokat,,,
+Roof Settings - Multi-plane Geometry,21355.LeftText_0,label,Roof Levels:,Tetőszintek:,,,
+Roof Settings - Multi-plane Geometry,21355.LeftText_1,label,Eaves Overhang:,Eresztúlnyúlás:,u.polyRoof.overHangType / u.polyRoof.eavesOverHang,auto-med,auto: words match DB name 'EavesOverhangType' (0.80)
+Roof Settings - Multi-plane Geometry,21355.LeftText_2,label,Curve Resolution:,Ívfelbontás:,,,
+Roof Settings - Multi-plane Geometry,21355.RadioButton_0,label,Offset,Eltolás,,,
+Roof Settings - Multi-plane Geometry,21355.RadioButton_1,label,Manual,Kézi,,,
+Roof Settings - Multi-plane Geometry,21355.RadioButton_2,label,By arc,Ív alapján,u.polyRoof.segmentsByArc,auto-low,auto: words match DB name 'SegmentsByArc' (0.67)
+Roof Settings - Multi-plane Geometry,21355.RadioButton_3,label,By circle,Kör alapján,u.polyRoof.segmentsByCircle,auto-low,auto: words match DB name 'SegmentsByCircle' (0.67)

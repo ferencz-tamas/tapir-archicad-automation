@@ -1,0 +1,50 @@
+textPos|TextPositionRelativeToLine|Text / Marker|N
+note.anchorPoint|NoteLeaderAnchorPoint|Text / Marker|N
+note.contentType|NoteContentType|Text / Marker|N
+note.pos|NotePosition|Text / Marker|N
+note.arrowData.*|NoteLeaderArrow|Text / Marker|N
+memo.elemInfoString|ElementID(Info String)|i|G
+note.noteLayer|NoteLayer|Text / Marker|N
+textWay|TextDirection|Text / Marker|N
+note.useLeaderLine|NoteHasLeaderLine|Text / Marker|N
+markerData.markerType|MarkerType|Text / Marker|N
+base.loc3D|Base/OriginPointLocation(3D)|g|N
+note.notePen|NotePen|Text / Marker|N
+note.fixPos|NoteFixedPosition|Text / Marker|N
+markerData.markerPen|MarkerPen|Text / Marker|N
+head.renovationFilterGuid|RenovationFilter|i|N
+prefixUStr|RadiusPrefixText(Unicode)|Text / Marker|N
+note.content / contentUStr|NoteTextContent|Text / Marker|N
+note.opaque|NoteHasBackground|Text / Marker|N
+linPen|LinePen|Text / Marker|N
+head.layer|Layer|i|GS
+note.leaderPen|NoteLeaderPen|Text / Marker|N
+note.noteAngle|NoteRotationAngle|Text / Marker|N
+note.framePen|NoteFramePen|Text / Marker|N
+head.renovationStatus|RenovationStatus|i|N
+note.noteSize|NoteTextSize|Text / Marker|N
+note.spacingFactor|NoteSpacingFactor|Text / Marker|N
+head.guid|GUID|i|N
+onlyDimensionText|ShowOnlyDimensionText|Text / Marker|N
+showOrigo|ShowArcsOrigin|Text / Marker|N
+note.widthFactor|NoteWidthFactor|Text / Marker|N
+note.faceBits|NoteStyle|Text / Marker|N
+head.groupGuid|Group|i|N
+note.frame|NoteHasFrame|Text / Marker|N
+note.leaderShape|NoteLeaderShape|Text / Marker|N
+endC|EndPointOfRadialDimensionLine|g|N
+note.anchorAtTextEnd|NoteLeaderAnchoredAtTextEnd|Text / Marker|N
+base.base.guid|ReferencedCircle/ArcElement|g|N
+note.rowAnchor|NoteRowAnchor|Text / Marker|N
+note.backgroundPen|NoteBackgroundPen|Text / Marker|N
+note.noteFont|NoteFont|Text / Marker|N
+head.floorInd|HomeStory(Floor Index)|i|GS
+base.loc|Base/OriginPointLocation(2D)|g|N
+note.effectBits|NoteTextEffects|Text / Marker|N
+markerData.markerSize|MarkerSize|Text / Marker|N
+note.leaderLineType|NoteLeaderLineType|Text / Marker|N
+head.drwIndex|DrawOrderIndex|i|GS
+prefix|RadiusPrefixText|Text / Marker|N
+note.just|NoteTextJustification|Text / Marker|N
+dimVal|RadiusValue(computed)|g|N
+note.begC / midC / endC|NoteLeaderLinePoints|Text / Marker|N

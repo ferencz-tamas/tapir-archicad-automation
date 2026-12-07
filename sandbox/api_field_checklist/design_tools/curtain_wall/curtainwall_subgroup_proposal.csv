@@ -1,0 +1,37 @@
+﻿API Field,Name,Group,Proposed Subgroup,GUI heading,Basis
+curtainWallType.overheadLineType / overheadLinePen,OverheadLineType/Pen,Floor Plan and Section,Outlines,OUTLINES,Name matches /Uncut|Overhead|Hidden|Outline|^ContourPen|^ContourLine|ShowContour|ContourLine/ -> heading 'OUTLINES'
+curtainWallType.zoneRel,ZoneRelation,Identity / General,,,
+curtainWallType.angle,Angle,Geometry and Positioning,,,
+curtainWallType.planeOffset,PlaneOffset,Geometry and Positioning,,,
+curtainWallType.cutProjectionMode,CutProjectionMode,Floor Plan and Section,FloorPlanDisplay,FLOOR PLAN DISPLAY,Name matches /FloorPlanDisplay|^DisplayOption|ViewDepth|ShowOnStories|Projection|AutoOnStoryVisibility/ -> heading 'FLOOR PLAN DISPLAY'
+curtainWallType.distanceOutside,DistanceOutside,Geometry and Positioning,,,
+curtainWallType.linkToSettings,LinkToStory,Floor Plan and Section,,,
+curtainWallType.head.floorInd,HomeStory,Identity / General,,,
+curtainWallType.isAutoOnStoryVisibility,AutoOnStoryVisibility,Floor Plan and Section,FloorPlanDisplay,FLOOR PLAN DISPLAY,Name matches /FloorPlanDisplay|^DisplayOption|ViewDepth|ShowOnStories|Projection|AutoOnStoryVisibility/ -> heading 'FLOOR PLAN DISPLAY'
+curtainWallType.usePanelTypesAttributes,UsePanelTypesAttributes,Model,,,
+segmentData / cornerFrameData / boundaryFrameData / junctionData / accessoryData + real Frame/Panel/Junction/Accessory sub-elements,SubElements(out of scope),Sub-elements (out of scope),,,
+curtainWallType.storyRelLevel,BaseLevel,Geometry and Positioning,,,
+curtainWallType.displayOption,FloorPlanDisplayOption,Floor Plan and Section,FloorPlanDisplay,FLOOR PLAN DISPLAY,Name matches /FloorPlanDisplay|^DisplayOption|ViewDepth|ShowOnStories|Projection|AutoOnStoryVisibility/ -> heading 'FLOOR PLAN DISPLAY'
+curtainWallType.planeMatrix,PlaneMatrix,Geometry and Positioning,,,
+curtainWallType.frameCutLineType / frameCutLinePen,FrameCutLineType/Pen,Floor Plan and Section,CutElements,CUT ELEMENTS,Name matches /^Core|Cut(Fill|Line)|Core\(Cut\)|Separator|^SectionContour|^SectionFill|^SectionLine|CutFillType/ -> heading 'CUT ELEMENTS'
+curtainWallType.nominalWidth,NominalWidth,Geometry and Positioning,,,
+curtainWallType.head.layer,Layer,Identity / General,,,
+curtainWallType.boundaryFramePosition,BoundaryFramePosition,Geometry and Positioning,,,
+curtainWallType.flipped,Flipped,Geometry and Positioning,,,
+curtainWallType.distanceInside,DistanceInside,Geometry and Positioning,,,
+curtainWallType.height,Height,Geometry and Positioning,,,
+curtainWallType.pen,Pen,Floor Plan and Section,,,
+curtainWallType.cutFillBackgroundPen,CutFillBackgroundPen,Model,CutElements,CUT ELEMENTS,Name matches /^Core|Cut(Fill|Line)|Core\(Cut\)|Separator|^SectionContour|^SectionFill|^SectionLine|CutFillType/ -> heading 'CUT ELEMENTS'
+curtainWallType.head.drwIndex,DrawIndex,Identity / General,,,
+curtainWallType.viewDepthLimitation,ViewDepthLimitation,Floor Plan and Section,FloorPlanDisplay,FLOOR PLAN DISPLAY,Name matches /FloorPlanDisplay|^DisplayOption|ViewDepth|ShowOnStories|Projection|AutoOnStoryVisibility/ -> heading 'FLOOR PLAN DISPLAY'
+curtainWallType.overheadProjectionMode,OverheadProjectionMode,Floor Plan and Section,FloorPlanDisplay,FLOOR PLAN DISPLAY,Name matches /FloorPlanDisplay|^DisplayOption|ViewDepth|ShowOnStories|Projection|AutoOnStoryVisibility/ -> heading 'FLOOR PLAN DISPLAY'
+curtainWallType.polygon,BasePolygon,Geometry and Positioning,,,
+curtainWallType.visibility,StoryVisibility,Floor Plan and Section,,,
+curtainWallType.uncutProjectionMode,UncutProjectionMode,Floor Plan and Section,FloorPlanDisplay,FLOOR PLAN DISPLAY,Name matches /FloorPlanDisplay|^DisplayOption|ViewDepth|ShowOnStories|Projection|AutoOnStoryVisibility/ -> heading 'FLOOR PLAN DISPLAY'
+curtainWallType.offset,PanelOffsetToReferencePlane,Geometry and Positioning,,,
+curtainWallType.head + memo elemInfoString,ID/InfoString,Identity / General,,,
+curtainWallType.cutFillPen,CutFillPen,Model,CutElements,CUT ELEMENTS,Name matches /^Core|Cut(Fill|Line)|Core\(Cut\)|Separator|^SectionContour|^SectionFill|^SectionLine|CutFillType/ -> heading 'CUT ELEMENTS'
+curtainWallType.placementMethod,PlacementMethod,Geometry and Positioning,,,
+curtainWallType.panelCutLineType / panelCutLinePen,PanelCutLineType/Pen,Floor Plan and Section,CutElements,CUT ELEMENTS,Name matches /^Core|Cut(Fill|Line)|Core\(Cut\)|Separator|^SectionContour|^SectionFill|^SectionLine|CutFillType/ -> heading 'CUT ELEMENTS'
+curtainWallType.uncutLineType / uncutLinePen,UncutLineType/Pen,Floor Plan and Section,Outlines,OUTLINES,Name matches /Uncut|Overhead|Hidden|Outline|^ContourPen|^ContourLine|ShowContour|ContourLine/ -> heading 'OUTLINES'
+curtainWallType.useFrameTypesAttributes,UseFrameTypesAttributes,Model,,,

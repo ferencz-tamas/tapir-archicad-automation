@@ -1,0 +1,73 @@
+﻿API Field,Name,Group,Proposed Subgroup,GUI heading,Basis
+head.layer,Layer,Identity / General,,,
+memo.elemInfoString,ElementID(text),Identity / General,,,
+head.floorInd,Story,Identity / General,,,
+beamType.beamShape,BeamShape,Geometry and Positioning,,,
+beamType.endC,EndCoordinate,Reference Line,,,
+head.renovationFilterGuid,RenovationFilter,Identity / General,,,
+beamType.hiddenLineType,HiddenLinesLineType,Floor Plan and Section,Outlines,OUTLINES,Name matches /Uncut|Overhead|Hidden|Outline|^ContourPen|^ContourLine|ShowContour|ContourLine/ -> heading 'OUTLINES'
+segment.rightMaterial,RightSideMaterial,Model,,,
+beamType.offset,ReferenceLineOffset,Reference Line,,,
+beamType.cutFillPen,CutFillPen,Floor Plan and Section,CutSurfaces,CUT SURFACES,Name matches /^Core|Cut(Fill|Line)|Core\(Cut\)|Separator|^SectionContour|^SectionFill|^SectionLine|CutFillType/ -> heading 'CUT SURFACES'
+beamType.holeType,DefaultHoleType,Model,,,
+beamType.belowViewLineType,UncutLinesLineType,Floor Plan and Section,Outlines,OUTLINES,Name matches /Uncut|Overhead|Hidden|Outline|^ContourPen|^ContourLine|ShowContour|ContourLine/ -> heading 'OUTLINES'
+segment.assemblySegmentData.isWidthAndHeightLinked,WidthAndHeightLinked,Cross-Section (segment),,,
+beamType.coverFillOrientationComesFrom3D,CoverFillOrientationFrom3D,Model,,,
+beamType.cutContourLineType,CutLineType,Floor Plan and Section,CutSurfaces,CUT SURFACES,Name matches /^Core|Cut(Fill|Line)|Core\(Cut\)|Separator|^SectionContour|^SectionFill|^SectionLine|CutFillType/ -> heading 'CUT SURFACES'
+head.guid,ElementID(GUID),Identity / General,,,
+segment.leftMaterial,LeftSideMaterial,Model,,,
+beamType.curveAngle,ArcAngle(Curved Beam),Geometry and Positioning,,,
+segment.assemblySegmentData.endWidth,EndWidth,Cross-Section (segment),,,
+beamType.refLtype,ReferenceLineType,Reference Line,,,
+beamType.aboveViewLineType,OverheadLinesLineType,Floor Plan and Section,Outlines,OUTLINES,Name matches /Uncut|Overhead|Hidden|Outline|^ContourPen|^ContourLine|ShowContour|ContourLine/ -> heading 'OUTLINES'
+beamType.showContourLines,ShowContourLines,Floor Plan and Section,Outlines,OUTLINES,Name matches /Uncut|Overhead|Hidden|Outline|^ContourPen|^ContourLine|ShowContour|ContourLine/ -> heading 'OUTLINES'
+beamType.belowViewLinePen,UncutLinesPen,Floor Plan and Section,Outlines,OUTLINES,Name matches /Uncut|Overhead|Hidden|Outline|^ContourPen|^ContourLine|ShowContour|ContourLine/ -> heading 'OUTLINES'
+segment.assemblySegmentData.isHomogeneous,HomogeneousSegment,Cross-Section (segment),,,
+segment.topMaterial,TopMaterial,Model,,,
+beamType.holeWidth,DefaultHoleWidth,Model,,,
+beamType.coverFillType,CoverFillType,Model,,,
+head.drwIndex,DrawIndex,Identity / General,,,
+beamType.uncutProjectionMode,UncutProjectionMode,Floor Plan and Section,FloorPlanDisplay,FLOOR PLAN DISPLAY,Name matches /FloorPlanDisplay|^DisplayOption|ViewDepth|ShowOnStories|Projection|AutoOnStoryVisibility/ -> heading 'FLOOR PLAN DISPLAY'
+segment.assemblySegmentData.endHeight,EndHeight(cross-section),Cross-Section (segment),,,
+beamType.aboveViewLinePen,OverheadLinesPen,Floor Plan and Section,Outlines,OUTLINES,Name matches /Uncut|Overhead|Hidden|Outline|^ContourPen|^ContourLine|ShowContour|ContourLine/ -> heading 'OUTLINES'
+beamType.cutContourLinePen,CutLinePen,Floor Plan and Section,CutSurfaces,CUT SURFACES,Name matches /^Core|Cut(Fill|Line)|Core\(Cut\)|Separator|^SectionContour|^SectionFill|^SectionLine|CutFillType/ -> heading 'CUT SURFACES'
+beamType.isAutoOnStoryVisibility,AutoOnStoryVisibility,Geometry and Positioning,FloorPlanDisplay,FLOOR PLAN DISPLAY,Name matches /FloorPlanDisplay|^DisplayOption|ViewDepth|ShowOnStories|Projection|AutoOnStoryVisibility/ -> heading 'FLOOR PLAN DISPLAY'
+beamType.overheadProjectionMode,OverheadProjectionMode,Floor Plan and Section,FloorPlanDisplay,FLOOR PLAN DISPLAY,Name matches /FloorPlanDisplay|^DisplayOption|ViewDepth|ShowOnStories|Projection|AutoOnStoryVisibility/ -> heading 'FLOOR PLAN DISPLAY'
+beamType.coverFillForegroundPen,CoverFillForegroundPen,Model,,,
+head.groupGuid,GroupMembership,Identity / General,,,
+beamType.refPen,ReferenceLinePen,Reference Line,,,
+beamType.begC,BeginCoordinate,Reference Line,,,
+beamType.linkToSettings,LinkToStory,Geometry and Positioning,,,
+segment.assemblySegmentData.profileAttr,Profile,Cross-Section (segment),,,
+beamType.viewDepthLimitation,ViewDepthLimitation,Floor Plan and Section,FloorPlanDisplay,FLOOR PLAN DISPLAY,Name matches /FloorPlanDisplay|^DisplayOption|ViewDepth|ShowOnStories|Projection|AutoOnStoryVisibility/ -> heading 'FLOOR PLAN DISPLAY'
+beamType.isSlanted,SlantedBeam,Geometry and Positioning,,,
+segment.endsMaterial,EndsMaterial,Model,,,
+head.renovationStatus,RenovationStatus,Identity / General,,,
+segment.assemblySegmentData.nominalWidth,Width,Cross-Section (segment),,,
+beamType.profileAngle,ProfileRotationAngle,Geometry and Positioning,,,
+segment.materialsChained,MaterialsChained,Model,,,
+beamType.displayOption,DisplayOption,Floor Plan and Section,FloorPlanDisplay,FLOOR PLAN DISPLAY,Name matches /FloorPlanDisplay|^DisplayOption|ViewDepth|ShowOnStories|Projection|AutoOnStoryVisibility/ -> heading 'FLOOR PLAN DISPLAY'
+beamType.cutFillBackgroundPen,CutFillBackgroundPen,Floor Plan and Section,CutSurfaces,CUT SURFACES,Name matches /^Core|Cut(Fill|Line)|Core\(Cut\)|Separator|^SectionContour|^SectionFill|^SectionLine|CutFillType/ -> heading 'CUT SURFACES'
+beamType.anchorPoint,AnchorPoint,Reference Line,,,
+beamType.hiddenLinePen,HiddenLinesPen,Floor Plan and Section,Outlines,OUTLINES,Name matches /Uncut|Overhead|Hidden|Outline|^ContourPen|^ContourLine|ShowContour|ContourLine/ -> heading 'OUTLINES'
+beamType.useCoverFillFromSurface,UseFillFromSurface,Model,,,
+beamType.verticalCurveHeight,VerticalCurveHeight,Geometry and Positioning,,,
+beamType.sequence,Sequence,Geometry and Positioning,,,
+segment.extrusionMaterial,ExtrusionSurfaceMaterial,Model,,,
+segment.assemblySegmentData.circleBased,CrossSectionShape,Cross-Section (segment),,,
+beamType.coverFillBackgroundPen,CoverFillBackgroundPen,Model,,,
+beamType.holeContureOn,ShowHoleContourOnPlan,Model,,,
+beamType.level,Level,Geometry and Positioning,,,
+segment.bottomMaterial,BottomMaterial,Model,,,
+beamType.holeHeight,DefaultHoleHeight,Model,,,
+segment.assemblySegmentData.nominalHeight,Height(cross-section),Cross-Section (segment),,,
+beamType.coverFillTransformation,CoverFillTransformation,Model,,,
+beamType.coverFillTransformationType,CoverFillTransformationType,Model,,,
+segment.assemblySegmentData.modelElemStructureType,StructureType,Cross-Section (segment),,,
+beamType.visibility,ShowOnStories(Visibility),Geometry and Positioning,FloorPlanDisplay,FLOOR PLAN DISPLAY,Name matches /FloorPlanDisplay|^DisplayOption|ViewDepth|ShowOnStories|Projection|AutoOnStoryVisibility/ -> heading 'FLOOR PLAN DISPLAY'
+beamType.useCoverFill,UseFloorPlanFill,Model,,,
+beamType.slantAngle,SlantAngle,Geometry and Positioning,,,
+beamType.holeLevel,DefaultHoleLevel,Model,,,
+segment.assemblySegmentData.buildingMaterial,BuildingMaterial,Cross-Section (segment),,,
+beamType.isFlipped,Mirrored,Geometry and Positioning,,,
+beamType.showReferenceAxis,ShowReferenceLine,Reference Line,,,

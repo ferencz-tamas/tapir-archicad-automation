@@ -1,0 +1,147 @@
+<!DOCTYPE HTML>
+<html>
+<head>
+
+ <meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+ <title>Slab Reference Plane</title>
+
+ <meta name="generator" content="Adobe RoboHelp 2019" />
+ <meta name="Originator" content="ImportMif" />
+ <meta name="OriginalFile" content="D:\_Munka_\AC29\INT_AC29_UP1_20260318_Current\040_ElementsVB.fm" />
+ <link rel="stylesheet" href="../../Archicad29.css" type="text/css" />
+
+ <script type="text/javascript" language="JavaScript">
+//<![CDATA[
+function reDo() {
+  if (innerWidth != origWidth || innerHeight != origHeight)
+     location.reload();
+}
+if ((parseInt(navigator.appVersion) == 4) && (navigator.appName == "Netscape")) {
+	origWidth = innerWidth;
+	origHeight = innerHeight;
+	onresize = reDo;
+}
+onerror = null; 
+//]]>
+</script>
+<style type="text/css">
+<!--
+div.WebHelpPopupMenu { position:absolute;
+left:0px;
+top:0px;
+z-index:4;
+visibility:hidden; }
+p.WebHelpNavBar { text-align:right; }
+-->
+</style>
+
+<script type="text/javascript" src="../../template/scripts/rh.min.js"></script>
+<script type="text/javascript" src="../../template/scripts/common.min.js"></script>
+<script type="text/javascript" src="../../template/scripts/topic.min.js"></script>
+<script type="text/javascript" src="../../template/scripts/constants.js"></script>
+<script type="text/javascript" src="../../template/scripts/utils.js"></script>
+<script type="text/javascript" src="../../template/scripts/mhutils.js"></script>
+<script type="text/javascript" src="../../template/scripts/mhlang.js"></script>
+<script type="text/javascript" src="../../template/scripts/mhver.js"></script>
+<script type="text/javascript" src="../../template/scripts/settings.js"></script>
+<script type="text/javascript" src="../../template/scripts/XmlJsReader.js"></script>
+<script type="text/javascript" src="../../template/scripts/loadparentdata.js"></script>
+<script type="text/javascript" src="../../template/scripts/loadscreen.js"></script>
+<script type="text/javascript" src="../../template/scripts/loadprojdata.js"></script>
+<script type="text/javascript" src="../../template/scripts/mhtopic.js"></script>
+ <link rel="stylesheet" type="text/css" href="../../template/styles/widgets.min.css">
+ <link rel="stylesheet" type="text/css" href="../../template/styles/topic.min.css">
+<script type="text/javascript" >
+gRootRelPath = "../..";
+gCommonRootRelPath = "../..";
+gTopicId = "7.1.10.0_1";
+</script>
+ <meta name="brsprev" value="_AC29_Help/040_ElementsVB/040_ElementsVB-125.htm">
+ <meta name="brsnext" value="_AC29_Help/040_ElementsVB/040_ElementsVB-127.htm">
+ <meta name="topic-breadcrumbs" content="Elements of the Virtual Building > Construction Elements > Slabs" />
+</head>
+
+<body dir="ltr">
+<script type="text/javascript" src="../../ehlpdhtm.js"></script>
+<div style="width: 100%; position: relative;" id="header">
+	<div class="breadcrumb">
+		<div><script type="text/javascript" language="javascript">//<![CDATA[
+document.write("<p  style=\"text-align:left;font-weight: normal;font-style: normal;text-decoration: none;\">");
+AddMasterBreadcrumbs("../../index.htm", "font-weight: normal;font-style: normal;text-decoration: none;", "&gt;", "Home", "../001_GettingHelp/001_GettingHelp-1.htm");
+document.write("<a style=\"font-weight: normal;font-style: normal;text-decoration: none;\" href=\"040_ElementsVB-1.htm\">Elements of the Virtual Building<\/a> &gt; <a style=\"font-weight: normal;font-style: normal;text-decoration: none;\" href=\"040_ElementsVB-2.htm\">Construction Elements<\/a> &gt; <a style=\"font-weight: normal;font-style: normal;text-decoration: none;\" href=\"040_ElementsVB-125.htm\">Slabs<\/a> &gt; Slab Reference Plane<\/p>");
+//]]></script>
+  </div>
+	</div>
+</div>
+
+
+ <p dir="ltr" class="FM_Heading4"><a name="XREF_22293_Slab_Reference"></a>Slab Reference Plane</p>
+ <p dir="ltr" class="FM_Body">Each Slab has a reference plane which plays a role in intersections with other elements. The ability to flexibly assign a Slab reference plane helps you to align intersections easier and to control the changes that result if you alter the Slab structure.</p>
+ <p dir="ltr" class="FM_Body">If you redefine an existing Slab’s reference plane, the entire Slab will change its position accordingly. This way, the connections previously made to the slab will remain intact.</p>
+ <p dir="ltr" class="FM_Note"><span style="font-weight : bold; ">Note: </span>To modify the Slab reference plane while keeping the Slab position <span style="font-style : italic; ">unchanged, </span>use the Modify Slab Reference Plane command.</p>
+ <p dir="ltr" class="FM_Seealso">See <span style="text-decoration : underline; "></span><a href="#XREF_83804_Modify_Slab"><span style="text-decoration : underline; ">Modify Slab Reference Plane</span></a><span style="text-decoration : underline; "></span>, below.</p>
+ <p dir="ltr" class="FM_BodyTitle"><a name="XREF_60743_Define_Slab"></a>Define Slab Reference Plane</p>
+ <p dir="ltr" class="FM_Body">Use the Info Box or Geometry and Positioning Panel of Slab Settings to choose a reference plane. Click the “C” shortcut to cycle through the reference plane options in the Slab Info Box.</p>
+ <p dir="ltr" class="FM_Body">A <span style="font-weight : bold; ">basic Slab</span>&#160;has two possible reference planes: either the top or the bottom plane. </p>
+ <p dir="ltr" class="FM_Illustration"><img alt="BasicSlabRefPlane.png" style=" width:100%; margin-bottom:0.000pt; max-width:245.250pt;" id="image594" src="BasicSlabRefPlane.png" />&nbsp;</p>
+ <p dir="ltr" class="FM_Body">A <span style="font-weight : bold; ">composite Slab</span>&#160;has four possible reference planes: the top or the bottom of the Slab core, or the top or bottom of the Slab.</p>
+ <p dir="ltr" class="FM_Note"><span style="font-weight : bold; ">Note: </span>If the chosen composite structure has no core, then the core-related reference plane choices are grayed out.</p>
+ <p dir="ltr" class="FM_Illustration"><img alt="CompSlabRefPlane.png" style=" width:100%; margin-bottom:0.000pt; max-width:245.250pt;" id="image595" src="CompSlabRefPlane.png" />&nbsp;</p>
+ <p dir="ltr" class="FM_BodyNext">For a composite Slab, the “top” surface is the first listed skin of the composite, in Composite Settings.</p>
+ <p dir="ltr" class="FM_BodyNext">Notice that the Info Box elevation icons and fields vary depending on the location of the Slab’s reference plane.</p>
+ <p dir="ltr" class="FM_Illustration"><img alt="SlabInfoBox.png" style=" width:100%; margin-bottom:0.000pt; max-width:433.500pt;" id="image596" src="SlabInfoBox.png" />&nbsp;</p>
+ <p dir="ltr" class="FM_Illustration"><img alt="SlabInfoBox2.png" style=" width:100%; margin-bottom:0.000pt; max-width:430.500pt;" id="image597" src="SlabInfoBox2.png" />&nbsp;</p>
+ <p dir="ltr" class="FM_Body">Thus, Walls can join Slabs by connecting to the top of the slab core, rather than the top of the Slab finish.</p>
+ <p dir="ltr" class="FM_Illustration"><img alt="WallToSlabFaces.png" style=" width:100%; margin-bottom:0.000pt; max-width:149.250pt;" id="image598" src="WallToSlabFaces.png" />&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<img alt="WallToSlabCoreBottom.png" style=" width:100%; margin-bottom:0.000pt; max-width:156.750pt;" id="image599" src="WallToSlabCoreBottom.png" /></p>
+ <p dir="ltr" class="FM_BodyTitle"><a name="XREF_15580_Use_Cases"></a>Use Cases</p>
+ <p dir="ltr" class="FM_Bulleted">•<span style="padding-left: 14pt;" class="FMAutoNumber_1"></span>When a Slab is used to model a ceiling: the reference plane can be placed at the Slab base, rather than the top.</p>
+ <p dir="ltr" class="FM_Bulleted">•<span style="padding-left: 14pt;" class="FMAutoNumber_1"></span>If you redefine an existing Slab’s Reference Plane from Core Top to Core Bottom, the entire Slab will change its position accordingly. This way, the connections previously made to the slab will remain intact.</p>
+ <p dir="ltr" class="FM_Note">Here, the Walls are connected to the Slab’s Core Top and Bottom, respectively.</p>
+ <p dir="ltr" class="FM_Illustration"><img alt="Slab_Ref_Line_Variations.png" style=" width:100%; margin-bottom:0.000pt; max-width:388.500pt;" id="image600" src="Slab_Ref_Line_Variations.png" />&nbsp;</p>
+ <p dir="ltr" class="FM_XVideo"><a href="https://youtu.be/asKYG3Y-dFo">Watch the Video</a></p>
+ <p dir="ltr" class="FM_BodyTitle">Reference Plane in Interactive Schedule/Find &amp; Select</p>
+ <p dir="ltr" class="FM_Body">In the Interactive Schedule, you can list Slab elements using separate fields for the element’s top and bottom elevation; but the “Elevation to Project 0” and “Elevation to Story” refer to the elevation of the Slab reference plane<span style="font-style : italic; ">&#160;</span>(not the elevation of the Slab top)<span style="font-style : italic; ">.</span></p>
+ <p dir="ltr" class="FM_Body">It is also possible to Find &amp; Select slabs in your project, or list them in the Interactive Schedule, based on the position of their reference planes:</p>
+ <p dir="ltr" class="FM_Illustration"><img alt="FSRefPlane.png" style=" width:100%; margin-bottom:0.000pt; max-width:207.750pt;" id="image601" src="FSRefPlane.png" />&nbsp;&nbsp;&nbsp;<img alt="SlabISElevation.png" style=" width:100%; margin-bottom:0.000pt; max-width:247.500pt;" id="image602" src="SlabISElevation.png" /></p>
+ <p dir="ltr" class="FM_BodyTitle">Editing Slabs by Reference Plane</p>
+ <p dir="ltr" class="FM_BodyNext">In 3D view, the Slab Reference Plane is shown as a thick blue line. Its shape is a projection of the top of the Slab; to edit the Slab, you can click either on the Reference Plane line or the Slab’s top outline, or any of the nodes.</p>
+ <p dir="ltr" class="FM_Illustration"><img alt="SlabRefLine.png" style=" width:100%; margin-bottom:0.000pt; max-width:205.500pt;" id="image603" src="SlabRefLine.png" />&nbsp;</p>
+ <p dir="ltr" class="FM_BodyTitle"><a name="XREF_43294_Adjust_Elements_to"></a>Adjust Elements to Slabs</p>
+ <p dir="ltr" class="FM_Body">Use this function (<span style="font-weight : bold; ">Edit &gt;&#160;Reshape &gt; Adjust Elements to Slabs) </span>to easily adjust elements (Walls, Columns or horizontal Beams) to specific levels of one or more Slabs that are located above and/or below them.</p>
+ <p dir="ltr" class="FM_Seealso">See <span style="text-decoration : underline; "></span><a href="../030_Interaction/030_Interaction-87.htm#XREF_27930_Adjust_Elements_to"><span style="text-decoration : underline; ">Adjust Elements to Slabs</span></a><span style="text-decoration : underline; "></span>.</p>
+ <p dir="ltr" class="FM_BodyTitle"><a name="CSH_384"></a><a name="XREF_83804_Modify_Slab"></a><a name="CSH_385"></a>Modify Slab Reference Plane</p>
+ <p dir="ltr" class="FM_Body">This command (at <span style="font-weight : bold; ">Edit &gt;&#160;Reference Line and Plane &gt; Modify Slab Reference Plane</span>) enables you to modify the Slab reference plane of one or more selected Slabs, while keeping the Slab position <span style="font-style : italic; ">unchanged</span>.</p>
+ <p dir="ltr" class="FM_Illustration"><img alt="ModifySlabRefPlane.png" style=" width:100%; margin-bottom:0.000pt; max-width:173.250pt;" id="image604" src="ModifySlabRefPlane.png" />&nbsp;</p>
+ <p dir="ltr" class="FM_Note"><span style="font-weight : bold; ">Note:</span>&#160;If the selection includes one or more basic Slabs, then choosing the “Core Top” option here will result in a “Top” reference plane for these basic Slabs.</p>
+ <p dir="ltr" class="FM_Body">This function can be helpful if you use basic structures to model during the sketching phase, then later convert basic Slabs to composites. In such a case, you can adjust the reference plane to the core top rather than the top, as needed.</p>
+ <p dir="ltr" class="FM_Body">When migrating older-version files, you may find it useful to use this function to change the Slab reference plane from the top to other locations.</p>
+ <p dir="ltr" class="FM_XVideo"><a href="https://youtu.be/h1VV3MPO6i0">Watch the Video</a></p>
+ <div style="width: 100%; position: relative;" id="footer">
+	<div class="footer">
+		Copyright © 2026 by <a href="https://www.graphisoft.com">Graphisoft</a>.
+		All rights reserved. <span>Graphisoft is part of the <a 
+		 href="https://www.nemetschek.com">Nemetschek Group</a></span>
+	</div>
+<script type="text/javascript">
+if (location.href.substr(0,4) == "http") {
+	var vs = document.getElementsByClassName('FM_XVideo');
+	var vsl = vs.length;
+	for (var i = vsl - 1; i >= 0; i--) {
+	var v = vs[i];
+	try {
+	var href = v.getElementsByTagName('a')[0].href;
+	} catch(err) {
+		continue;
+	}
+	var ytid = href.replace("https://youtu.be/", "");
+	var vt = '<iframe id="ytplayer" type="text/html" width="640" height="360" src="https://www.youtube.com/embed/' + 
+	ytid + '?autoplay=0" frameborder="0"></iframe>';
+	v.innerHTML = vt;
+	};
+}
+</script>
+	
+
+</div>
+</body>
+</html>

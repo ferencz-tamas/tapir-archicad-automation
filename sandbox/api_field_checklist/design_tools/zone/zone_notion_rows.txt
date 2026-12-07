@@ -1,0 +1,43 @@
+zone.roomBaseLev (zCoordinate)|ZoneBaseLevel|g|G
+zone.useLocalOrigo|UseLocalOriginForCoverFill|f|N
+zone.refPos|ReferencePoint(Auto-Find)|g|N
+zone.pos|StampPosition|Room properties / Stamp|GS
+zone.floorContLType|ContourLineType|f|N
+zone.show_found_poly|UseReferenceLineForCalculation|g|N
+zone.useStampPens|UseZoneCategoryPensForStamp|Room properties / Stamp|N
+zone.head.guid|ElementGUID|i|G
+zone.roomName|Name|Room properties / Stamp|G
+zone.fixedAngle|FixedStampAngle|Room properties / Stamp|GS
+zone.head.drwIndex|DrawIndex|i|GS
+zone.fillAngle|CoverFillAngle|f|N
+zone.refLineFlag|BoundaryFromWallReferenceLines|g|N
+zone.useContourLine|ShowContourLine|f|N
+zone.floorFillBGPen|CoverFillBackgroundPen|f|N
+zone.roomTopOffset|TopOffset(Top Linked)|g|N
+zone.stampGuid|ZoneStampObjectGUID|Room properties / Stamp|N
+zone.material|SurfaceMaterial|m|N
+zone.roomNoStr|Number|Room properties / Stamp|G
+zone.relativeTopStory|TopLinkedStory(Relative)|g|N
+zone.locOrigo|CoverFillOrigin|f|N
+memo.elemInfoString|ID(Element ID string)|i|G
+zone.reducePercent|AreaReduction(%)|g|N
+zone.pen|StampPen|Room properties / Stamp|N
+zone.floorFillPen|CoverFillPen|f|N
+zone.oneMat|UseOneMaterialForAllSurfaces|m|N
+zone.manual (isManual)|ZoneCreatedManually|g|G
+zone.roomLSize|StampTextSize|Room properties / Stamp|N
+zone.head.layer|Layer|i|GS
+zone.head.type.typeID|ElementType|i|G
+zone.catInd (categoryAttributeId)|ZoneCategory|Room properties / Stamp|G
+zone.poly / zone.refPoly|PolygonOutline/Holes|g|N
+zone.stampAngle|StampRotationAngle|Room properties / Stamp|GS
+zone.head.floorInd|Story|i|GS
+zone.libInd|ZoneCategoryLibraryPart|Room properties / Stamp|N
+zone.floorContLPen|ContourLinePen|f|N
+zone.useFloorFill|UseCoverFill|f|N
+zone.head.groupGuid|GroupMembership|i|N
+zone.linkToSettings|LinkToStory|g|N
+zone.use3DHatching|UseVectorial3DHatch|f|N
+zone.roomFlThick|SubFloorThickness|g|N
+zone.floorFillInd|CoverFillType|f|N
+zone.roomHeight|ZoneHeight|g|N

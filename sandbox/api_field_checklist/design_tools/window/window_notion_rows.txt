@@ -1,0 +1,52 @@
+window.jambDepth|RevealInsetLeft|o|N
+window.openingBase.verticalLink.linkType|VerticalAnchorType|g|N
+window.openingBase.useObjSectAttrs|UseObjectsCutSurfaceAttributes|m|N
+window.openingBase.ltypeInd|LineType|f|N
+window.head.type.variationID|CornerWindow(placement variant)|i|G
+window.lower|Sill/ParapetHeight|g|G
+window.openingBase.pen|Pen|f|N
+window.openingBase.oSide|Mirror(flip horizontally / opening side)|o|G
+window.head.groupGuid|GroupMembership|i|N
+memo.elemInfoString|ID(Element ID string)|i|G
+window.head.type.typeID|ElementType|i|G
+window.openingBase.lookId|2DLookGroupID|f|N
+window.openingBase.sectContPen|CutFillContourPen|m|N
+window.openingBase.width|Width|g|G
+window.openingBase.wallCutUsing|InheritWallGables|o|N
+window.startPoint|Position(Polygonal Wall)|g|N
+window.openingBase.markGuid|DimensionMarkerSymbol|f|N
+window.head.floorInd|Story|i|GS
+window.openingBase.displayOption|FloorPlanDisplay|f|N
+window.openingBase.mat|Material|m|N
+window.reveal|UseReveal|o|N
+window.dirVector|DirectionVector(Polygonal Wall)|g|N
+window.openingBase.sectBGPen|CutFillBackgroundPen|m|N
+window.head.drwIndex|DrawIndex|i|GS
+window.openingBase.useObjLtypes|UseObjectsLineTypes|f|N
+window.openingBase.sectFill|CutFillType|m|N
+window.jambDepthSill|RevealInsetBottom|o|N
+window.revealDepthOffset|RevealDepthOffset|o|N
+window.openingBase.verticalLink.linkValue|VerticalAnchorStoryIndex|g|N
+window.directionType|PlacementOnSlantedWall|g|N
+window.openingBase.sectFillPen|CutFillPen|m|N
+window.revealDepthLocation|RevealDepthReferenceLine|o|N
+window.openingBase.aboveViewLineType|OverheadLines(line type)|f|N
+window.openingBase.reflected|Mirror(flip vertically)|o|G
+window.head.layer|Layer|i|GS
+window.openingBase.useObjMaterials|UseObjectsMaterials|m|N
+window.jambDepthHead|RevealInsetTop|o|N
+window.openingBase.useObjPens|UseObjectsPens|f|N
+window.openingBase.subFloorThickness|SubFloorThickness(Parapet correction)|g|N
+window.objLoc|PositionAlongWall|g|G
+window.openingBase.refSide|ReferenceSide|o|G
+window.openingBase.cutLineType|CutLineType|f|N
+window.openingBase.belowViewLinePen|UncutLinePen|f|N
+window.openingBase.libInd|LibraryPart/ObjectType|i|G
+window.openingBase.belowViewLineType|UncutLines(line type)|f|N
+window.jambDepth2|RevealInsetRight|o|N
+window.openingBase.height|Height|g|G
+window.head.guid|ElementGUID|i|G
+window.revealDepthFromSide|RevealDepthFromSide(calculated)|o|N
+window.fixPoint|AnchorPoint(Fix Point)|g|N
+window.openingBase.aboveViewLinePen|OverheadLinePen|f|N
+window.owner|HostWall(Owner)|i|G

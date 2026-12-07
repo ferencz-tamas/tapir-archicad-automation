@@ -1,0 +1,164 @@
+<!DOCTYPE HTML>
+<html>
+<head>
+
+ <meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+ <title>Create Openings from Selection</title>
+
+ <meta name="generator" content="Adobe RoboHelp 2019" />
+ <meta name="Originator" content="ImportMif" />
+ <meta name="OriginalFile" content="D:\_Munka_\AC29\INT_AC29_UP1_20260318_Current\040_ElementsVB.fm" />
+ <link rel="stylesheet" href="../../Archicad29.css" type="text/css" />
+
+ <script type="text/javascript" language="JavaScript">
+//<![CDATA[
+function reDo() {
+  if (innerWidth != origWidth || innerHeight != origHeight)
+     location.reload();
+}
+if ((parseInt(navigator.appVersion) == 4) && (navigator.appName == "Netscape")) {
+	origWidth = innerWidth;
+	origHeight = innerHeight;
+	onresize = reDo;
+}
+onerror = null; 
+//]]>
+</script>
+<style type="text/css">
+<!--
+div.WebHelpPopupMenu { position:absolute;
+left:0px;
+top:0px;
+z-index:4;
+visibility:hidden; }
+p.WebHelpNavBar { text-align:right; }
+-->
+</style>
+
+<script type="text/javascript" src="../../template/scripts/rh.min.js"></script>
+<script type="text/javascript" src="../../template/scripts/common.min.js"></script>
+<script type="text/javascript" src="../../template/scripts/topic.min.js"></script>
+<script type="text/javascript" src="../../template/scripts/constants.js"></script>
+<script type="text/javascript" src="../../template/scripts/utils.js"></script>
+<script type="text/javascript" src="../../template/scripts/mhutils.js"></script>
+<script type="text/javascript" src="../../template/scripts/mhlang.js"></script>
+<script type="text/javascript" src="../../template/scripts/mhver.js"></script>
+<script type="text/javascript" src="../../template/scripts/settings.js"></script>
+<script type="text/javascript" src="../../template/scripts/XmlJsReader.js"></script>
+<script type="text/javascript" src="../../template/scripts/loadparentdata.js"></script>
+<script type="text/javascript" src="../../template/scripts/loadscreen.js"></script>
+<script type="text/javascript" src="../../template/scripts/loadprojdata.js"></script>
+<script type="text/javascript" src="../../template/scripts/mhtopic.js"></script>
+ <link rel="stylesheet" type="text/css" href="../../template/styles/widgets.min.css">
+ <link rel="stylesheet" type="text/css" href="../../template/styles/topic.min.css">
+<script type="text/javascript" >
+gRootRelPath = "../..";
+gCommonRootRelPath = "../..";
+gTopicId = "7.1.17.0_10";
+</script>
+ <meta name="brsprev" value="_AC29_Help/040_ElementsVB/040_ElementsVB-267.htm">
+ <meta name="brsnext" value="_AC29_Help/040_ElementsVB/040_ElementsVB-269.htm">
+ <meta name="topic-breadcrumbs" content="Elements of the Virtual Building > Construction Elements > Openings" />
+</head>
+
+<body dir="ltr">
+<script type="text/javascript" src="../../ehlpdhtm.js"></script>
+<div style="width: 100%; position: relative;" id="header">
+	<div class="breadcrumb">
+		<div><script type="text/javascript" language="javascript">//<![CDATA[
+document.write("<p  style=\"text-align:left;font-weight: normal;font-style: normal;text-decoration: none;\">");
+AddMasterBreadcrumbs("../../index.htm", "font-weight: normal;font-style: normal;text-decoration: none;", "&gt;", "Home", "../001_GettingHelp/001_GettingHelp-1.htm");
+document.write("<a style=\"font-weight: normal;font-style: normal;text-decoration: none;\" href=\"040_ElementsVB-1.htm\">Elements of the Virtual Building<\/a> &gt; <a style=\"font-weight: normal;font-style: normal;text-decoration: none;\" href=\"040_ElementsVB-2.htm\">Construction Elements<\/a> &gt; <a style=\"font-weight: normal;font-style: normal;text-decoration: none;\" href=\"040_ElementsVB-258.htm\">Openings<\/a> &gt; Create Openings from Selection<\/p>");
+//]]></script>
+  </div>
+	</div>
+</div>
+
+
+ <p dir="ltr" class="FM_Heading4"><a name="XREF_27538_Create_Openings"></a>Create Openings from Selection</p>
+ <p dir="ltr" class="FM_XVideo"><a href="https://youtu.be/JMT5Zmyu6bk">Watch the Video</a></p>
+ <p dir="ltr" class="FM_Body">Use this command to transform selected construction element(s) into Openings. </p>
+ <p dir="ltr" class="FM_Body">A selected element will turn into an Opening if it collides with an eligible element (Wall, Slab, Mesh, Roof, or Beam).</p>
+ <p dir="ltr" class="FM_Body">For example: Morphs, MEP elements, and Stair elements (with headroom On) are typically transformed into Openings.</p>
+ <p dir="ltr" class="FM_Note"><span style="font-weight : bold; ">Note:</span>&#160;If the two intersecting elements do not collide (i.e. because of automatic intersection or Solid Element Operation), no Opening is created.</p>
+ <p dir="ltr" class="FM_Body">For example, an imported file may contain a multi-story Morph representing mechanical voids.</p>
+ <p dir="ltr" class="FM_FirstNumbered"><span class="FM_Number">1.<span style="padding-left: 10pt;" class="FMAutoNumber_1"></span></span>Select the element (here, the Morph).</p>
+ <p dir="ltr" class="FM_FollowNumbers"><span class="FM_Number">2.<span style="padding-left: 10pt;" class="FMAutoNumber_1"></span></span>Use the <span style="font-weight : bold; ">Create Openings from Selection</span> command</p>
+ <p dir="ltr" class="FM_NoteBulleted">–<span style="padding-left: 12pt;" class="FMAutoNumber_1"></span>from the context menu</p>
+ <p dir="ltr" class="FM_NoteBulleted">–<span style="padding-left: 12pt;" class="FMAutoNumber_1"></span>from <span style="font-weight : bold; ">Design &gt; Connect </span>menu</p>
+ <p dir="ltr" class="FM_Illustration"><img alt="CreateOpeningsCommand.png" style=" width:100%; margin-bottom:0.000pt; max-width:387.000pt;" id="image1466" src="CreateOpeningsCommand.png" />&nbsp;</p>
+ <p dir="ltr" class="FM_FollowNumbersNext"><span class="FM_Number">3.<span style="padding-left: 10pt;" class="FMAutoNumber_1"></span></span>Set options in the appearing palette, then click <span style="font-weight : bold; ">Create Openings </span>at the bottom of the palette.</p>
+ <p dir="ltr" class="FM_Illustration"><img alt="CreateOpeningPalette.png" style=" width:100%; margin-bottom:0.000pt; max-width:89.250pt;" id="image1467" src="CreateOpeningPalette.png" />&nbsp;&nbsp;&nbsp;<img alt="CreateOpeningsDone.png" style=" width:100%; margin-bottom:0.000pt; max-width:189.000pt;" id="image1468" src="CreateOpeningsDone.png" /></p>
+ <p dir="ltr" class="FM_BodyTitle2">Shape</p>
+ <p dir="ltr" class="FM_Bulleted">•<span style="padding-left: 14pt;" class="FMAutoNumber_1"></span>Automatic: Openings will match the original element geometry as closely as possible</p>
+ <p dir="ltr" class="FM_Bulleted">•<span style="padding-left: 14pt;" class="FMAutoNumber_1"></span>Rectangular or Circular</p>
+ <p dir="ltr" class="FM_BodyTitle2">Offset</p>
+ <p dir="ltr" class="FM_Body">Optionally, add an offset to the Opening.</p>
+ <p dir="ltr" class="FM_BodyTitle2">Keep Original Elements</p>
+ <p dir="ltr" class="FM_Body">Uncheck to delete the original elements.</p>
+ <p dir="ltr" class="FM_BodyTitle2">Merge Nearby Openings</p>
+ <p dir="ltr" class="FM_Body">Check this to merge Openings that are closer than the tolerance distance defined here. </p>
+ <p dir="ltr" class="FM_Bulleted">•<span style="padding-left: 14pt;" class="FMAutoNumber_1"></span>Merge lengthwise: This can be useful in parallel Walls that are close together, or Slabs on top of one another.</p>
+ <p dir="ltr" class="FM_Bulleted">•<span style="padding-left: 14pt;" class="FMAutoNumber_1"></span>Merge sideways: For example, with MEP pipework, in which parallel pipes are very close to each other.</p>
+ <p dir="ltr" class="FM_Body">If you do not check this box, then a separate Opening is created in each host element.</p>
+
+ <table dir="ltr" class="PaddedCells" style="width: 100%; float: alignleft; " cellspacing="0px">
+  <tr style="height: 100%; " class="t1Row">
+  <td style="width : 96.378pt; vertical-align : top;">
+  <p dir="ltr" class="FM_TableHeading">Original Wall and Morph elements</p>
+</td>
+  <td style="width : 96.378pt; vertical-align : top;">
+  <p dir="ltr" class="FM_TableHeading">Both merge options disabled (no merge)</p>
+</td>
+  <td style="width : 96.378pt; vertical-align : top;">
+  <p dir="ltr" class="FM_TableHeading">Merge nearby Openings lengthwise</p>
+</td>
+  <td style="width : 96.378pt; vertical-align : top;">
+  <p dir="ltr" class="FM_TableHeading">Merge nearby Openings sideways</p>
+</td>
+  <td style="width : 96.378pt; vertical-align : top;">
+  <p dir="ltr" class="FM_TableHeading">Both merge options enabled</p>
+</td>
+</tr>
+  <tr style="height: 100%; " class="t2Row">
+  <td colspan="5" style="width : 481.890pt; ">
+  <div align="center"><img alt="OpeningMergeNearby.png" style=" width:100%; max-width:479.250pt;" id="image1469" src="OpeningMergeNearby.png" />
+  </div>
+  <p dir="ltr" class="FM_BodyCenter" style="font-weight : bold;">&nbsp;</p>
+</td>
+</tr>
+ </table>
+
+ <p dir="ltr" class="FM_BodyTitle2">Element ID</p>
+ <p dir="ltr" class="FM_Body">For the newly created Opening element(s):</p>
+ <p dir="ltr" class="FM_Bulleted">•<span style="padding-left: 14pt;" class="FMAutoNumber_1"></span>Retain the ID of the original element (e.g. MORPH-002), or</p>
+ <p dir="ltr" class="FM_Bulleted">•<span style="padding-left: 14pt;" class="FMAutoNumber_1"></span>Assign a new ID based on Opening Tool defaults</p>
+ <div style="width: 100%; position: relative;" id="footer">
+	<div class="footer">
+		Copyright © 2026 by <a href="https://www.graphisoft.com">Graphisoft</a>.
+		All rights reserved. <span>Graphisoft is part of the <a 
+		 href="https://www.nemetschek.com">Nemetschek Group</a></span>
+	</div>
+<script type="text/javascript">
+if (location.href.substr(0,4) == "http") {
+	var vs = document.getElementsByClassName('FM_XVideo');
+	var vsl = vs.length;
+	for (var i = vsl - 1; i >= 0; i--) {
+	var v = vs[i];
+	try {
+	var href = v.getElementsByTagName('a')[0].href;
+	} catch(err) {
+		continue;
+	}
+	var ytid = href.replace("https://youtu.be/", "");
+	var vt = '<iframe id="ytplayer" type="text/html" width="640" height="360" src="https://www.youtube.com/embed/' + 
+	ytid + '?autoplay=0" frameborder="0"></iframe>';
+	v.innerHTML = vt;
+	};
+}
+</script>
+	
+
+</div>
+</body>
+</html>

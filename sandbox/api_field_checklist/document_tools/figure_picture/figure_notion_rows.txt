@@ -1,0 +1,21 @@
+head.drwIndex|DrawIndex|i|GS
+colorDepth|ColorDepth|f|N
+pictName|FileName|i|N
+rotAngle|RotationAngle|g|N
+destBox|DestinationBox(placement bounding box)|g|N
+directCreate|DirectCreate|i|N
+head.layer|Layer|i|GS
+head.groupGuid|Group|i|N
+mirrored|Mirrored|g|N
+anchorPoint|AnchorPoint|g|N
+memo.elemInfoString|ElementID(info string)|i|G
+head.floorInd|HomeStory|i|GS
+origBox|OriginalBox(source image bounding box)|g|N
+pixelSizeX|WidthInPixels|g|N
+head.renovationStatus|RenovationStatus|i|N
+head.guid|ElementGUID|i|N
+pixelSizeY|HeightInPixels|g|N
+transparent|TransparentBackground|f|N
+usePixelSize|UsePixelSize|i|N
+storageFormat|ImageFormat/StorageFormat|i|N
+mime|MIMEType|i|N

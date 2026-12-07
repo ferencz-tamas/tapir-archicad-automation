@@ -1,0 +1,38 @@
+head.renovationFilterGuid|RenovationFilter|i|N
+floorFillInd|CoverFillType|f|N
+linkToSettings|LinkToStory|g|N
+head.renovationStatus|RenovationStatus|i|N
+memo.elemInfoString|ElementID|i|G
+floorFillPen|CoverFillPen|f|N
+head.layer|Layer|i|GS
+head.guid|UniqueID(GUID)|i|G
+showLines|ShowLines(secondary lines visibility)|m|G
+visibilityFill|ShowCoverFillOnStory|f|N
+head.groupGuid|GroupMembership|i|N
+useLocalOrigo|UseLocalOriginForFill|f|N
+sectContPen|SectionContourPen|f|N
+levelLines|LevelLines/Sublines|g|G
+head.modiStamp|ModificationStamp|i|N
+head.drwIndex|DrawIndex|i|GS
+level|Level(base plane height)|g|G
+cutFillBackgroundPen|CutFillBackgroundPen|m|N
+head.floorInd|Story|i|GS
+useFloorFill|UseCoverFill|f|N
+ltypeInd|ContourLineType|f|G
+floorFillBGPen|CoverFillBackgroundPen|f|N
+levelPen|LevelLinesPen|f|G
+buildingMaterial|BuildingMaterial|m|N
+visibilityCont|ShowContourOnStory|f|N
+contPen|ContourPen|f|G
+topMat|TopMaterial|m|N
+skirtLevel|SkirtBottomLevel|g|G
+sideMat|SideMaterial|m|N
+locOrigo|CoverFillOrigin|f|N
+poly (+ memo coords/pends/parcs)|MeshPolygonOutline/Holes|g|N
+smoothRidges|RidgesAndValleys(All Sharp/Smooth/User)|m|G
+botMat|BottomMaterial|m|N
+head.type|ElementType|i|G
+cutFillPen|CutFillPen|m|N
+fillAngle|CoverFillAngle|f|N
+materialsChained|MaterialsChained|m|N
+skirt|SkirtType|g|G

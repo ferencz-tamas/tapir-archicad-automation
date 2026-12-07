@@ -1,0 +1,129 @@
+<!DOCTYPE HTML>
+<html>
+<head>
+
+ <meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+ <title>Import/Save Openings with IFC</title>
+
+ <meta name="generator" content="Adobe RoboHelp 2019" />
+ <meta name="Originator" content="ImportMif" />
+ <meta name="OriginalFile" content="D:\_Munka_\AC29\INT_AC29_UP1_20260318_Current\040_ElementsVB.fm" />
+ <link rel="stylesheet" href="../../Archicad29.css" type="text/css" />
+
+ <script type="text/javascript" language="JavaScript">
+//<![CDATA[
+function reDo() {
+  if (innerWidth != origWidth || innerHeight != origHeight)
+     location.reload();
+}
+if ((parseInt(navigator.appVersion) == 4) && (navigator.appName == "Netscape")) {
+	origWidth = innerWidth;
+	origHeight = innerHeight;
+	onresize = reDo;
+}
+onerror = null; 
+//]]>
+</script>
+<style type="text/css">
+<!--
+div.WebHelpPopupMenu { position:absolute;
+left:0px;
+top:0px;
+z-index:4;
+visibility:hidden; }
+p.WebHelpNavBar { text-align:right; }
+-->
+</style>
+
+<script type="text/javascript" src="../../template/scripts/rh.min.js"></script>
+<script type="text/javascript" src="../../template/scripts/common.min.js"></script>
+<script type="text/javascript" src="../../template/scripts/topic.min.js"></script>
+<script type="text/javascript" src="../../template/scripts/constants.js"></script>
+<script type="text/javascript" src="../../template/scripts/utils.js"></script>
+<script type="text/javascript" src="../../template/scripts/mhutils.js"></script>
+<script type="text/javascript" src="../../template/scripts/mhlang.js"></script>
+<script type="text/javascript" src="../../template/scripts/mhver.js"></script>
+<script type="text/javascript" src="../../template/scripts/settings.js"></script>
+<script type="text/javascript" src="../../template/scripts/XmlJsReader.js"></script>
+<script type="text/javascript" src="../../template/scripts/loadparentdata.js"></script>
+<script type="text/javascript" src="../../template/scripts/loadscreen.js"></script>
+<script type="text/javascript" src="../../template/scripts/loadprojdata.js"></script>
+<script type="text/javascript" src="../../template/scripts/mhtopic.js"></script>
+ <link rel="stylesheet" type="text/css" href="../../template/styles/widgets.min.css">
+ <link rel="stylesheet" type="text/css" href="../../template/styles/topic.min.css">
+<script type="text/javascript" >
+gRootRelPath = "../..";
+gCommonRootRelPath = "../..";
+gTopicId = "7.1.17.0_9";
+</script>
+ <meta name="brsprev" value="_AC29_Help/040_ElementsVB/040_ElementsVB-266.htm">
+ <meta name="brsnext" value="_AC29_Help/040_ElementsVB/040_ElementsVB-268.htm">
+ <meta name="topic-breadcrumbs" content="Elements of the Virtual Building > Construction Elements > Openings" />
+</head>
+
+<body dir="ltr">
+<script type="text/javascript" src="../../ehlpdhtm.js"></script>
+<div style="width: 100%; position: relative;" id="header">
+	<div class="breadcrumb">
+		<div><script type="text/javascript" language="javascript">//<![CDATA[
+document.write("<p  style=\"text-align:left;font-weight: normal;font-style: normal;text-decoration: none;\">");
+AddMasterBreadcrumbs("../../index.htm", "font-weight: normal;font-style: normal;text-decoration: none;", "&gt;", "Home", "../001_GettingHelp/001_GettingHelp-1.htm");
+document.write("<a style=\"font-weight: normal;font-style: normal;text-decoration: none;\" href=\"040_ElementsVB-1.htm\">Elements of the Virtual Building<\/a> &gt; <a style=\"font-weight: normal;font-style: normal;text-decoration: none;\" href=\"040_ElementsVB-2.htm\">Construction Elements<\/a> &gt; <a style=\"font-weight: normal;font-style: normal;text-decoration: none;\" href=\"040_ElementsVB-258.htm\">Openings<\/a> &gt; Import/Save Openings with IFC<\/p>");
+//]]></script>
+  </div>
+	</div>
+</div>
+
+
+ <p dir="ltr" class="FM_Heading4"><a name="XREF_95816_Save_Opening_to_IFC"></a>Import/Save Openings with IFC</p>
+ <p dir="ltr" class="FM_BodyTitle">Import IFC Openings as Archicad Openings</p>
+ <p dir="ltr" class="FM_Body">Imported IFCOpeningElements are converted to Openings in Archicad provided that:</p>
+ <p dir="ltr" class="FM_Bulleted">•<span style="padding-left: 14pt;" class="FMAutoNumber_1"></span>The Archicad host element is a Wall, Slab, Mesh, Roof, or Beam</p>
+ <p dir="ltr" class="FM_Bulleted">•<span style="padding-left: 14pt;" class="FMAutoNumber_1"></span>The incoming Opening is empty (does not contain a Door/Window)</p>
+ <p dir="ltr" class="FM_Bulleted">•<span style="padding-left: 14pt;" class="FMAutoNumber_1"></span>The incoming Opening shape is rectangle, circle or ellipse</p>
+ <p dir="ltr" class="FM_Body">IFC Openings that do <span style="font-style : italic; ">not</span>&#160;meet these conditions are converted to a Morph, which is in a Solid Element Operation with the host element.</p>
+ <p dir="ltr" class="FM_BodyTitle">Convert IFC Provision for Void to Archicad Opening</p>
+ <p dir="ltr" class="FM_Body">An IFC Provision for Void is a simple Building Element Proxy with a special IFC Attribute (Provision for Void) assigned to it. An IFC Provision for Void cannot contain a Door or Window.</p>
+ <p dir="ltr" class="FM_Body">Architects receive Provisions for Voids from other design disciplines as an IFC model. This model might contain other model elements, or just the Provision for Voids.</p>
+ <p dir="ltr" class="FM_Body">The Building Element Proxies that represent IFC Provisions for Voids are imported as Morphs, and classified as Provisions for Voids.</p>
+ <p dir="ltr" class="FM_Seealso">See also <span style="text-decoration : underline; "></span><a href="040_ElementsVB-268.htm#XREF_27538_Create_Openings"><span style="text-decoration : underline; ">Create Openings from Selection</span></a><span style="text-decoration : underline; "></span>.</p>
+ <p dir="ltr" class="FM_BodyTitle">Export Archicad Openings to IFC</p>
+ <p dir="ltr" class="FM_BodyTitle2">As IFC Opening Element</p>
+ <p dir="ltr" class="FM_Body">Each <span style="font-weight : bold; font-size  : 11.0pt; ">Archicad</span>&#160;Opening is exported as a single IFC Opening Element (IfcOpeningElement), with a single host element.</p>
+ <p dir="ltr" class="FM_Body">If the <span style="font-weight : bold; font-size  : 11.0pt; ">Archicad</span> Opening cuts multiple elements, then:</p>
+ <p dir="ltr" class="FM_Bulleted">•<span style="padding-left: 14pt;" class="FMAutoNumber_1"></span>The Opening part cut from the host (associated) element is exported as an IfcOpeningElement. It inherits all metadata (classification, properties, ID).</p>
+ <p dir="ltr" class="FM_Bulleted">•<span style="padding-left: 14pt;" class="FMAutoNumber_1"></span>The Opening parts cut from additional elements are represented in IFC by holes (created by solid element subtraction).</p>
+ <p dir="ltr" class="FM_BodyTitle2">As IFC Provision for Void</p>
+ <p dir="ltr" class="FM_Body">Provisions for Voids that are modeled using Morphs in Archicad&#160;can be classified and exported to IFC as Provisions for Voids.</p>
+ <p dir="ltr" class="FM_BodyTitle2">Exporting Host Elements to IFC</p>
+ <p dir="ltr" class="FM_Body">When exporting the host (associated) elements of Openings (e.g. Wall/Slab) to IFC, you can choose to export their gross geometry - that is, without the holes. To do this, use the “Export gross geometry” checkbox in the IFC Translator for Geometry Export. The opening elements are exported separately (IfcOpeningElement), and the exact subtraction can be carried out in IFC by the receiving application (e.g. for more accurate cost calculation).</p>
+ <p dir="ltr" class="FM_Seealso">See <span style="text-decoration : underline; "></span><a href="../121_IFC/121_IFC-37.htm#XREF_92681_Export_gross"><span style="text-decoration : underline; ">Export gross geometry of elements (Export holes separately)</span></a><span style="text-decoration : underline; "></span>.</p>
+ <div style="width: 100%; position: relative;" id="footer">
+	<div class="footer">
+		Copyright © 2026 by <a href="https://www.graphisoft.com">Graphisoft</a>.
+		All rights reserved. <span>Graphisoft is part of the <a 
+		 href="https://www.nemetschek.com">Nemetschek Group</a></span>
+	</div>
+<script type="text/javascript">
+if (location.href.substr(0,4) == "http") {
+	var vs = document.getElementsByClassName('FM_XVideo');
+	var vsl = vs.length;
+	for (var i = vsl - 1; i >= 0; i--) {
+	var v = vs[i];
+	try {
+	var href = v.getElementsByTagName('a')[0].href;
+	} catch(err) {
+		continue;
+	}
+	var ytid = href.replace("https://youtu.be/", "");
+	var vt = '<iframe id="ytplayer" type="text/html" width="640" height="360" src="https://www.youtube.com/embed/' + 
+	ytid + '?autoplay=0" frameborder="0"></iframe>';
+	v.innerHTML = vt;
+	};
+}
+</script>
+	
+
+</div>
+</body>
+</html>

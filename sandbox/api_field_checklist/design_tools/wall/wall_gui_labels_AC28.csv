@@ -1,0 +1,128 @@
+﻿Page,Dialog.Control,Kind,English,Hungarian,Proposed API field,Confidence,Basis
+Geometry and Positioning,20450.AngleEdit_0.Tooltip,tooltip,Outside Slant Angle,Külső dőlésszög,slantAlpha,medium,Outside Slant Angle
+Geometry and Positioning,20450.AngleEdit_1.Tooltip,tooltip,Inside Slant Angle,Belső dőlésszög,slantBeta,medium,Inside Slant Angle
+Geometry and Positioning,20450.CheckBox_0.Text,label,PolyWall Corners can change,Sokszögű fal sarokpontja változhat,polyCanChange,high,PolyWall corners can change = 'polygon corners can change in L/T connections'
+Geometry and Positioning,20450.IconItem_10.Tooltip,tooltip,Outside Slant Angle,Külső dőlésszög,slantAlpha,medium,Outside Slant Angle icon
+Geometry and Positioning,20450.IconItem_11.Tooltip,tooltip,Trapezoid Wall 2nd Thickness,Trapéz alakú fal második vastagsága,thickness1,high,Trapezoid 2nd thickness = end
+Geometry and Positioning,20450.IconItem_12.Tooltip,tooltip,Inside Slant Angle,Belső dőlésszög,slantBeta,medium,Inside Slant Angle icon
+Geometry and Positioning,20450.IconItem_13.Tooltip,tooltip,Invalid Top Linked Story,Érvénytelen felső szintkapcsolat,relativeTopStory,low,Invalid Top Linked Story warning icon
+Geometry and Positioning,20450.IconItem_14.Tooltip,tooltip,Reference Line Offset,Referenciavonal eltolása,offset,medium,icon for Reference Line Offset
+Geometry and Positioning,20450.IconItem_15.Tooltip,tooltip,Reference Line Offset,Referenciavonal eltolása,offset,medium,icon for Reference Line Offset
+Geometry and Positioning,20450.IconItem_3.Tooltip,tooltip,Absolute Base Height,Abszolút alapmagasság,bottomOffset,low,"Absolute Base Height: derived from bottomOffset + story level, not a stored field"
+Geometry and Positioning,20450.IconItem_4.Tooltip,tooltip,Base Thickness,Alapvastagság,thickness,medium,Base Thickness (slanted wall base)
+Geometry and Positioning,20450.IconItem_6.Tooltip,tooltip,Wall Thickness,Falvastagság,thickness,high,Wall Thickness
+Geometry and Positioning,20450.IconItem_7.Tooltip,tooltip,Trapezoid Wall 1st Thickness,Trapéz alakú fal első vastagsága,thickness,high,Trapezoid 1st thickness = begin
+Geometry and Positioning,20450.IconItem_8.Tooltip,tooltip,Slanted Thickness,Dőlt vastagság,thickness,low,Slanted Thickness - which field carries it needs checking
+Geometry and Positioning,20450.IconItem_9.Tooltip,tooltip,Outside Slant Angle,Külső dőlésszög,slantAlpha,medium,Outside Slant Angle icon
+Geometry and Positioning,20450.IconPushCheck_0.Tooltip,tooltip,Flip Wall on Reference Line,Fal átfordítása a referenciavonalon,flipped,high,Flip Wall on Reference Line = 'mirrored to the reference line'
+Geometry and Positioning,20450.LeftText_0.Text,label,Top Link:,Felső kapcsolat:,linkToSettings / relativeTopStory,medium,Top Link story + relation
+Geometry and Positioning,20450.LeftText_1.Text,label,Home Story:,Honszint:,head.floorInd,high,Home Story = story the wall belongs to
+Geometry and Positioning,20450.LeftText_2.Text,label,Reference Line:,Referenciavonal:,referenceLineLocation,high,Reference Line: popup
+Geometry and Positioning,20450.LengthEdit_0.Tooltip,tooltip,Top Offset to Top Linked Story,Felső oldal távolsága a felső szintkapcsolattól,topOffset,high,Top Offset to Top Linked Story = 'offset from top floor if top linked'
+Geometry and Positioning,20450.LengthEdit_2.Tooltip,tooltip,Bottom Offset to Home Story,Alsó eltolás a honszinttől,bottomOffset,high,Bottom Offset to Home Story = 'base height relative to floor level'
+Geometry and Positioning,20450.LengthEdit_5.Tooltip,tooltip,Trapezoid Wall 2nd Thickness,Trapéz alakú fal második vastagsága,thickness1,high,Trapezoid 2nd thickness
+Geometry and Positioning,20450.LengthEdit_6.Tooltip,tooltip,Reference Line Offset,Referenciavonal eltolása,offset,high,Reference Line Offset = 'offset of base line from reference line'
+Geometry and Positioning,20450.PopUp_0.Text.2,option,Not Linked,Nem kapcsolt,linkToSettings / relativeTopStory,medium,Top link story popup
+Geometry and Positioning,20450.PopUp_0.Text.3,option,-,-,linkToSettings / relativeTopStory,medium,Top link story popup
+Geometry and Positioning,20450.PopUp_0.Text.4,option,Select Story...,Szint kiválasztása...,linkToSettings / relativeTopStory,medium,Top link story popup
+Geometry and Positioning,20450.PopUp_0.Tooltip,tooltip,Link to Story above,Felette levő szinthez kapcsolva,linkToSettings / relativeTopStory,medium,Top link story popup
+Geometry and Positioning,20450.PopupControl_0.Text.1,option,%d. Story,%d. szint,head.floorInd,medium,Home story popup
+Geometry and Positioning,20450.PopupControl_0.Text.2,option,-,-,head.floorInd,medium,Home story popup
+Geometry and Positioning,20450.PopupControl_0.Text.3,option,Select Story...,Szint kiválasztása...,head.floorInd,medium,Home story popup
+Geometry and Positioning,20450.PushCheck_0.Text,label,Composition Picker,Összetétel-választó,composite,high,Composition picker
+Geometry and Positioning,20450.PushCheck_0.Tooltip,tooltip,Composite,Réteges,composite,high,Composition picker
+Geometry and Positioning,20450.PushCheck_1.Text,label,Profile Picker,Profilválasztó,profileAttr,high,Profile picker
+Geometry and Positioning,20450.PushCheck_1.Tooltip,tooltip,Profile,Profil,profileAttr,high,Profile picker
+Geometry and Positioning,20450.RightText_0.Text,label,to Project Zero,"Terv 0,00-tól",,,"unit text, no field"
+Geometry and Positioning,20450.UC257_0.Tooltip,tooltip,Select Reference Level,Referenciaszint kiválasztása,,,reference level selector for height display; no struct field expected
+Geometry and Positioning,20450.UC259_0.Tooltip,tooltip,"Structure: Basic, Composite, Complex Profile","Szerkezet: Egyszerű, Réteges, Összetett profil",modelElemStructureType,high,Structure: Basic / Composite / Complex Profile
+Geometry and Positioning,20450.UC259_1.Tooltip,tooltip,"Geometry Method: Straight, Trapezoid, Polygonal","Geometriai mód: Egyenes, Trapéz, Sokszögű",type,high,Geometry Method: Straight / Trapezoid / Polygonal
+Geometry and Positioning,20450.UC259_2.Tooltip,tooltip,"Wall Complexity: Straight, Slanted, Double Slanted","Fal összetettsége: Egyenes, Ferde, Kétoldalt ferde",profileType,high,Wall Complexity: Straight / Slanted / Double Slanted
+Geometry and Positioning,20450.UC263_0.Tooltip,tooltip,Reference Line Location,Referenciavonal helye,referenceLineLocation,high,Reference Line Location
+Model,20452.Button_0.Text,label,Log Details...,Gerendafal...,logHeight / beamFlags,medium,Log Details dialog
+Model,20452.CheckBox_0.Text,label,End Surfaces: Override using Adjoining Walls,Végfelületek: felülírás a csatlakozó falak beállításaival,inheritEndSurface,high,End Surfaces: override using adjoining walls
+Model,20452.CheckBox_1.Text,label,Align Texture to Wall Edges,Anyagok igazítása a fal éleihez,alignTexture,high,Align Texture to Wall Edges
+Model,20452.IconPushCheck_3.Tooltip,tooltip,Link Surfaces,Felületek összekapcsolása,materialsChained,high,Link Surfaces = 'surface materials chained'
+Model,20452.LeftText_0.Text,label,Override Surfaces:,Felületek felülírása:,refMat / oppMat / sidMat,high,Override Surfaces
+Model,20452.LeftText_1.Text,label,Junction Order:,Csatlakozási sorrend:,sequence,medium,Junction Order = junction 'sequence' (0-999)
+Model,20452.LeftText_2.Text,label,Custom Texture Alignment:,Egyéni textúraigazítás:,,,"custom texture alignment: texture mapping, not an API_WallType member"
+Model,20452.LeftText_4.Text,label,Relation To Zones:,Viszony a helyiségekhez:,zoneRel,high,Relation To Zones
+Model,20452.PopUpControl_0.Text.1,option,No Effect On Zones,Helyiségekre nincs hatással,zoneRel,high,Zone relation options
+Model,20452.PopUpControl_0.Text.2,option,Zone Boundary,Függőleges helyiséghatár,zoneRel,high,Zone relation options
+Model,20452.PopUpControl_0.Text.3,option,Reduce Zone Area Only,Csak a helyiség területét csökkenti,zoneRel,high,Zone relation options
+Model,20452.PopUpControl_0.Text.4,option,Subtract from Zones,Kivonás a helyiségekből,zoneRel,high,Zone relation options
+Model,20452.PushCheck_3.Text,label,Reset Texture,Textúra visszaállítása,,,Reset Texture: action button
+Wall tool string table,STRS.20400.3,label,Thickness 1,Vastagság 1,thickness,high,Thickness 1 = trapezoid begin thickness
+Wall tool string table,STRS.20400.6,label,Wall Thickness,Falvastagság,thickness,high,Wall Thickness
+Wall tool string table,STRS.20400.7,label,Reference Line Offset,Referenciavonal eltolása,offset,high,Reference Line Offset
+Wall tool string table,STRS.20400.8,label,Cut Line Type,Metszeti vonalak típusa,contLtype,medium,Cut Line Type
+Wall tool string table,STRS.20400.9,label,Log Details,Gerendafal,logHeight / beamFlags,medium,Log Details
+Wall tool string table,STRS.20400.10,heading,Geometry and Positioning,Geometria és elhelyezés,,,page name
+Wall tool string table,STRS.20400.11,heading,Floor Plan and Section,Alaprajz és metszet,,,page name
+Wall tool string table,STRS.20400.12,heading,Model,Modell,,,page name
+Wall tool string table,STRS.20400.13,label,Separator Lines,Rétegelválasztó vonalak,,,"Separator Lines: composite skin separators, belong to the Composite attribute, not API_WallType"
+Wall tool string table,STRS.20400.14,label,Cut Fill Pen,Metszeti kitöltés tolla,cutFillPen,high,Cut Fill Pen (override)
+Wall tool string table,STRS.20400.15,label,Cut Fill Background Pen,Metszeti kitöltésháttér tolla,cutFillBackgroundPen,high,Cut Fill Background Pen
+Wall tool string table,STRS.20400.16,label,Cut Line Pen,Metszeti vonalak tolla,contPen,high,Cut Line Pen (verified quirk in DB page)
+Wall tool string table,STRS.20400.17,label,Separator Line Pen,Rétegelválasztó vonalak tolla,,,Separator Line Pen (composite attribute)
+Wall tool string table,STRS.20400.18,label,Wall End Lines,Falkontúr záró vonalai,(unidentified),low,Wall End Lines - DB says no confirmed field
+Wall tool string table,STRS.20400.19,label,Wall Priority,Fal prioritása,wallConnPriority,medium,Wall Priority
+Wall tool string table,STRS.20400.20,label,Overhead Line Type,Metszősík fölötti vonalak típusa,aboveViewLineType,high,Overhead Line Type (DB: aboveViewLineType genuinely is the Overhead linetype)
+Wall tool string table,STRS.20400.21,label,Overhead Line Pen,Metszősík fölötti vonalak tolla,(unidentified),low,Overhead Line Pen - DB: no field for it in API_WallType
+Wall tool string table,STRS.20400.22,heading,STRUCTURE,KERESZTMETSZET,,,section: STRUCTURE
+Wall tool string table,STRS.20400.23,label,Enable Skin Priorities,Rétegprioritások aktiválása,useCompositePriority,medium,Enable Skin Priorities
+Wall tool string table,STRS.20400.24,label,Slant Angle,Dőlésszög,slantAlpha,medium,Slant Angle
+Wall tool string table,STRS.20400.25,label,Slant Angle 1,Dőlésszög 1,slantAlpha,medium,Slant Angle 1
+Wall tool string table,STRS.20400.26,label,Slant Angle 2,Dőlésszög 2,slantBeta,medium,Slant Angle 2
+Wall tool string table,STRS.20400.27,label,Thickness 2,Vastagság 2,thickness1,high,Thickness 2 = trapezoid end thickness
+Wall tool string table,STRS.20400.28,heading,CUT SURFACES,METSZETI FELÜLETEK,,,section: CUT SURFACES
+Wall tool string table,STRS.20400.29,label,Cut Fill Pen,Metszeti kitöltés tolla,cutFillPen,high,Cut Fill Pen (override)
+Wall tool string table,STRS.20400.30,label,Cut Fill Background Pen,Metszeti kitöltésháttér tolla,cutFillBackgroundPen,high,Cut Fill Background Pen
+Wall tool string table,STRS.20400.31,label,Wall Priority,Fal prioritása,wallConnPriority,medium,Wall Priority
+Wall tool string table,STRS.20400.33,label,Cut Line Pen,Metszeti vonalak tolla,contPen,high,Cut Line Pen
+Wall tool string table,STRS.20400.34,label,Separator Lines,Rétegelválasztó vonalak,,,Separator Lines (composite attribute)
+Wall tool string table,STRS.20400.35,label,Separator Line Pen,Rétegelválasztó vonalak tolla,,,Separator Line Pen (composite attribute)
+Wall tool string table,STRS.20400.36,heading,OUTLINES,KONTÚR,,,section: OUTLINES
+Wall tool string table,STRS.20400.37,label,Uncut Line Pen,Nézetvonalak tolla,aboveViewLinePen,high,Uncut Line Pen (DB: verified quirk)
+Wall tool string table,STRS.20400.38,label,Overhead Lines,Metszősík fölötti vonalak,aboveViewLineType,medium,Overhead Lines
+Wall tool string table,STRS.20400.39,label,Overhead Line Pen,Metszősík fölötti vonalak tolla,(unidentified),low,Overhead Line Pen
+Wall tool string table,STRS.20400.40,label,Wall End Lines,Falkontúr záró vonalai,(unidentified),low,Wall End Lines
+Wall tool string table,STRS.20400.41,option,Both,Mindkettő,(unidentified),low,Wall End Lines option
+Wall tool string table,STRS.20400.42,option,Start,Eleje,(unidentified),low,Wall End Lines option
+Wall tool string table,STRS.20400.43,option,End,Vége,(unidentified),low,Wall End Lines option
+Wall tool string table,STRS.20400.44,option,None,Nincs,(unidentified),low,Wall End Lines option
+Wall tool string table,STRS.20400.45,label,Wall complexity,Fal összetétele,profileType,high,Wall complexity: Straight/Slanted/Double slanted
+Wall tool string table,STRS.20400.46,label,Wall Slant Angles,Fal dőlésszögei,slantAlpha / slantBeta,medium,Wall Slant Angles
+Wall tool string table,STRS.20400.48,label,Uncut Lines,Nézetvonalak,belowViewLineType,medium,Uncut Lines; header: belowViewLineType 'corresponds to Uncut Lines value'
+Wall tool string table,STRS.20400.49,label,Uncut Line Type,Nézetvonal típusa,belowViewLineType,medium,Uncut Line Type
+Wall tool string table,STRS.20400.50,heading,FLOOR PLAN DISPLAY,Alaprajzi megjelenítés,,,section: FLOOR PLAN DISPLAY
+Wall tool string table,STRS.20400.51,label,Show on Stories,Megjelenítés,visibility / isAutoOnStoryVisibility,medium,Show on Stories
+Wall tool string table,STRS.20400.52,option,Home Story Only,Csak a honszinten,visibility / isAutoOnStoryVisibility,medium,Home Story Only
+Wall tool string table,STRS.20400.53,option,All Relevant Stories,Minden kapcsolódó szinten,visibility / isAutoOnStoryVisibility,medium,All Relevant Stories
+Wall tool string table,STRS.20400.54,label,Floor Plan Display,Alaprajzi megjelenítés,displayOption,high,Floor Plan Display
+Wall tool string table,STRS.20400.55,option,Projected,Vetület,displayOption,high,
+Wall tool string table,STRS.20400.56,option,Projected with Overhead,Vetület + metszősík fölötti részek,displayOption,high,
+Wall tool string table,STRS.20400.57,option,Cut Only,Csak az elmetszett rész,displayOption,high,
+Wall tool string table,STRS.20400.58,option,Symbolic Cut,Mindent elmetszve,displayOption,high,
+Wall tool string table,STRS.20400.59,option,Outlines Only,Mindent nézetvonallal,displayOption,high,
+Wall tool string table,STRS.20400.60,option,Overhead All,Mindent metszősík fölöttiként,displayOption,high,
+Wall tool string table,STRS.20400.61,label,Show Projection,Vetület megjelenítése,viewDepthLimitation,high,Show Projection
+Wall tool string table,STRS.20400.62,option,To Floor Plan Range,A szinttartományban,viewDepthLimitation,high,
+Wall tool string table,STRS.20400.63,option,To Absolute Display Limit,Az abszolút alsó határ felett,viewDepthLimitation,high,
+Wall tool string table,STRS.20400.64,option,Entire Element,Teljes elem,viewDepthLimitation,high,
+Wall tool string table,STRS.20400.65,label,Reference Line Location,Referenciavonal helye,referenceLineLocation,high,Reference Line Location
+Wall tool string table,STRS.20400.66,option,Outside Face,Külső oldal,referenceLineLocation,high,
+Wall tool string table,STRS.20400.67,option,Center,Tengely,referenceLineLocation,high,
+Wall tool string table,STRS.20400.68,option,Inside Face,Belső oldal,referenceLineLocation,high,
+Wall tool string table,STRS.20400.69,option,Core Outside,Mag külső széle,referenceLineLocation,high,
+Wall tool string table,STRS.20400.70,option,Core Center,Mag tengelye,referenceLineLocation,high,
+Wall tool string table,STRS.20400.71,option,Core Inside,Mag belső széle,referenceLineLocation,high,
+Wall tool string table,STRS.20400.72,option,Profile Origin,Profil origó,referenceLineLocation,high,
+Wall tool string table,STRS.20400.73,option,Wall Height,Falmagasság,height,medium,Wall Height (option of reference/top link)
+Wall tool string table,STRS.20400.78,label,Cut Fill Foreground Pen,Metszeti kitöltésminta tolla,cutFillPen,high,Cut Fill Foreground Pen
+Wall tool string table,STRS.20400.79,label,Cut Fill Background Pen,Metszeti kitöltésháttér tolla,cutFillBackgroundPen,high,Cut Fill Background Pen
+Wall tool string table,STRS.20400.80,label,Outside Face Surface,Külső oldali felület,refMat / oppMat / sidMat,medium,Outside Face Surface (reference vs opposite depends on flip)
+Wall tool string table,STRS.20400.81,label,Edge Surface,Él felület,sidMat,medium,Edge Surface
+Wall tool string table,STRS.20400.82,label,Inside Face Surface,Belső oldali felület,refMat / oppMat / sidMat,medium,Inside Face Surface
+Wall tool string table,STRS.20400.83,label,Extrusion Surface,Kihúzás felülete,,,Extrusion Surface (profile) - no wall struct field known
+Wall tool string table,STRS.20400.84,label,Ends Surface,Vég felülete,,,Ends Surface - no wall struct field known

@@ -1,0 +1,15 @@
+﻿Tool,API Field (ours),Match,Label EN (help),Label HU (help),HU status,Group (help),Subgroup (help),Source,Screenshot,Screenshot EN url,Screenshot HU url
+camera,,,Camera Z,Kamera Z,paired,,,"https://help.graphisoft.com/AC/29/INT/_AC29_Help/150_UserInterfaceToolSettings/150_UserInterfaceToolSettings-42.htm (text ""Camera Z"")",,,
+camera,,,Target Z,Tárgy Z,paired,,,"https://help.graphisoft.com/AC/29/INT/_AC29_Help/150_UserInterfaceToolSettings/150_UserInterfaceToolSettings-42.htm (text ""Target Z"")",,,
+camera,,ambiguous: perspCam.persp.sunAngSets.sunAzimuth / perspCam.persp.azimuth,Azimuth,Azimut,paired,,,"https://help.graphisoft.com/AC/29/INT/_AC29_Help/150_UserInterfaceToolSettings/150_UserInterfaceToolSettings-42.htm (text ""Azimuth"")",,,
+camera,,,Sunlight,Napfény,paired,,,"https://help.graphisoft.com/AC/29/INT/_AC29_Help/150_UserInterfaceToolSettings/150_UserInterfaceToolSettings-42.htm (text ""Sunlight"")",,,
+camera,,,Path Options,Útvonal,paired,,,"https://help.graphisoft.com/AC/29/INT/_AC29_Help/150_UserInterfaceToolSettings/150_UserInterfaceToolSettings-42.htm (heading ""Path Options"")",CameraSettingsPath.png,https://help.graphisoft.com/AC/29/INT/_AC29_Help/150_UserInterfaceToolSettings/CameraSettingsPath.png,https://help.graphisoft.com/AC/29/HUN/_AC29_Help/150_UserInterfaceToolSettings/CameraSettingsPath.png
+camera,,,Polygon,Poligon,paired,,,"https://help.graphisoft.com/AC/29/INT/_AC29_Help/150_UserInterfaceToolSettings/150_UserInterfaceToolSettings-42.htm (text ""Polygon"")",,,
+camera,,,Bézier,Bézier,paired,,,"https://help.graphisoft.com/AC/29/INT/_AC29_Help/150_UserInterfaceToolSettings/150_UserInterfaceToolSettings-42.htm (text ""Bézier"")",,,
+camera,,,Open,Megnyitás,paired,,,"https://help.graphisoft.com/AC/29/INT/_AC29_Help/150_UserInterfaceToolSettings/150_UserInterfaceToolSettings-42.htm (text ""Open"")",,,
+camera,,,Hint,Tipp,paired,,,"https://help.graphisoft.com/AC/29/INT/_AC29_Help/150_UserInterfaceToolSettings/150_UserInterfaceToolSettings-42.htm (text ""Hint"")",,,
+camera,,,Closed,Zárt,paired,,,"https://help.graphisoft.com/AC/29/INT/_AC29_Help/150_UserInterfaceToolSettings/150_UserInterfaceToolSettings-42.htm (text ""Closed"")",,,
+camera,,,Smooth,Sima,paired,,,"https://help.graphisoft.com/AC/29/INT/_AC29_Help/150_UserInterfaceToolSettings/150_UserInterfaceToolSettings-42.htm (text ""Smooth"")",,,
+camera,,ambiguous: perspCam.prevCam / perspCam.nextCam,Cameras on the path,Kamerák száma,paired,,,"https://help.graphisoft.com/AC/29/INT/_AC29_Help/150_UserInterfaceToolSettings/150_UserInterfaceToolSettings-42.htm (text ""Cameras on the path"")",,,
+camera,,,In-between frames,Köztes képkockák száma,paired,,,"https://help.graphisoft.com/AC/29/INT/_AC29_Help/150_UserInterfaceToolSettings/150_UserInterfaceToolSettings-42.htm (text ""In-between frames"")",,,
+camera,,,Total frames,Összes kép,paired,,,"https://help.graphisoft.com/AC/29/INT/_AC29_Help/150_UserInterfaceToolSettings/150_UserInterfaceToolSettings-42.htm (text ""Total frames"")",,,

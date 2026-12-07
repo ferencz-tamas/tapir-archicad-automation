@@ -1,0 +1,6 @@
+﻿Tool,API Field (ours),Upstream member,Get/Set key,Label EN (help),Label HU (help),HU status,Group (help),Subgroup (help),Source,Screenshot,Screenshot EN url,Screenshot HU url
+Text,size,API_TextType::size,height,Font Size,,screenshot only,Text Style,,"https://help.graphisoft.com/AC/29/INT/_AC29_Help/150_UserInterfaceToolSettings/150_UserInterfaceToolSettings-28.htm (heading ""Font and Font Size"": ""Enter the font height, in mm"")",,,
+Text,pen,API_TextType::pen,pen,Text Pencolor,Szöveg tollszíne,paired,Text Style,,"https://help.graphisoft.com/AC/29/INT/_AC29_Help/150_UserInterfaceToolSettings/150_UserInterfaceToolSettings-28.htm (heading ""Text Pencolor"")",,,
+Text,just,API_TextType::just,justification,Alignment,Sorkizárás,paired,Text Style,,"https://help.graphisoft.com/AC/29/INT/_AC29_Help/150_UserInterfaceToolSettings/150_UserInterfaceToolSettings-28.htm (heading ""Alignment"": ""Left, center, right, or justify."")",,,
+Text,angle,API_TextType::angle,angle,Rotation Angle,,screenshot only,Text Block Formatting,,"https://help.graphisoft.com/AC/29/INT/_AC29_Help/150_UserInterfaceToolSettings/150_UserInterfaceToolSettings-27.htm (heading ""Rotation Angle"")",,,
+Text,,,style,,,no label,Text Style,,,,,

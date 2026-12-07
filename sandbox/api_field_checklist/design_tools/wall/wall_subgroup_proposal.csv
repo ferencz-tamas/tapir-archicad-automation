@@ -1,0 +1,69 @@
+﻿API Field,Name,Group,Proposed Subgroup,GUI heading,Basis
+contPen,CutLinePen(quirk),Floor Plan and Section,CutSurfaces,CUT SURFACES,Name matches /^Core|Cut(Fill|Line)|Core\(Cut\)|Separator|^SectionContour|^SectionFill|^SectionLine|CutFillType/ -> heading 'CUT SURFACES'
+oppInd / oppEndInd,OppositeMaterialEdgeIndices,Internal edge references,,,
+thickness,WallThickness(begin),Geometry and Positioning,,,
+contPen3D,ContourPenInThe3DWindow,Floor Plan and Section,Outlines,OUTLINES,Name matches /Uncut|Overhead|Hidden|Outline|^ContourPen|^ContourLine|ShowContour|ContourLine/ -> heading 'OUTLINES'
+poly (+ memo),PolygonOutline(Polygonal walls),Geometry and Positioning,,,
+viewDepthLimitation,ShowProjection,Floor Plan and Section,FloorPlanDisplay,FLOOR PLAN DISPLAY,Name matches /FloorPlanDisplay|^DisplayOption|ViewDepth|ShowOnStories|Projection|AutoOnStoryVisibility/ -> heading 'FLOOR PLAN DISPLAY'
+profileType,CrossSectionProfileType,Model,Structure,STRUCTURE,Name matches /^Structure|Composite|^Profile$|^BuildingMaterial|CrossSectionProfile/ -> heading 'STRUCTURE'
+head.hotlinkGuid,HotlinkMembership,Identity / General,,,
+refMat,ReferenceSideMaterial,Model,,,
+buildingMaterial,BuildingMaterial,Model,Structure,STRUCTURE,Name matches /^Structure|Composite|^Profile$|^BuildingMaterial|CrossSectionProfile/ -> heading 'STRUCTURE'
+wallConnPriority,PriorityValue,Model,,,
+hasWindow,HasWindow(output only),Model,,,
+visibility,ShowOnStories,Floor Plan and Section,FloorPlanDisplay,FLOOR PLAN DISPLAY,Name matches /FloorPlanDisplay|^DisplayOption|ViewDepth|ShowOnStories|Projection|AutoOnStoryVisibility/ -> heading 'FLOOR PLAN DISPLAY'
+head.rgr_layer,HeadRgrLayer(internal),Identity / General,,,
+offsetFromOutside,DistancerefLineOutsideFace(output only),Geometry and Positioning,,,
+begC,WallStartPoint(graphical),Geometry and Positioning,,,
+hasDoor,HasDoor(output only),Model,,,
+elemInfoString (memo),ID(Element Information / Info Box),Identity / General,,,
+angle,Arc/BendAngle,Geometry and Positioning,,,
+cutFillBackgroundPen,OverrideCutFillPens(background),Floor Plan and Section,CutSurfaces,CUT SURFACES,Name matches /^Core|Cut(Fill|Line)|Core\(Cut\)|Separator|^SectionContour|^SectionFill|^SectionLine|CutFillType/ -> heading 'CUT SURFACES'
+inheritEndSurface,InheritEndSurfaceFromAdjoiningWall,Model,,,
+displayOption,FloorPlanDisplay,Floor Plan and Section,FloorPlanDisplay,FLOOR PLAN DISPLAY,Name matches /FloorPlanDisplay|^DisplayOption|ViewDepth|ShowOnStories|Projection|AutoOnStoryVisibility/ -> heading 'FLOOR PLAN DISPLAY'
+referenceLineLocation,ReferenceLineLocation,Geometry and Positioning,,,
+head.guid,GUID(internal identifier),Identity / General,,,
+slantBeta,SlantAngle(Double-slanted wall),Geometry and Positioning,,,
+logHeight,LogHeight(Log wall),Geometry and Positioning,,,
+rLinInd / rLinEndInd,ReferenceLineEdgeIndices,Internal edge references,,,
+composite,Composite,Model,Structure,STRUCTURE,Name matches /^Structure|Composite|^Profile$|^BuildingMaterial|CrossSectionProfile/ -> heading 'STRUCTURE'
+head.hasMemo,HeadHasMemo(internal),Identity / General,,,
+relativeTopStory,TopLinkedStory(relative),Geometry and Positioning,,,
+thickness1,WallThickness(end),Geometry and Positioning,,,
+sequence,JunctionSequence(multi-wall junctions),Model,,,
+contLtype,CutLinesLinetype,Floor Plan and Section,CutSurfaces,CUT SURFACES,Name matches /^Core|Cut(Fill|Line)|Core\(Cut\)|Separator|^SectionContour|^SectionFill|^SectionLine|CutFillType/ -> heading 'CUT SURFACES'
+linkToSettings,TopLink(story + relation),Geometry and Positioning,,,
+profileAttr,Profile,Model,Structure,STRUCTURE,Name matches /^Structure|Composite|^Profile$|^BuildingMaterial|CrossSectionProfile/ -> heading 'STRUCTURE'
+aboveViewLineType,OverheadLinesLinetype,Floor Plan and Section,Outlines,OUTLINES,Name matches /Uncut|Overhead|Hidden|Outline|^ContourPen|^ContourLine|ShowContour|ContourLine/ -> heading 'OUTLINES'
+head.renovationStatus,RenovationStatus,Identity / General,,,
+bottomOffset,BottomOffset(from home story),Geometry and Positioning,,,
+head.groupGuid,GroupMembership,Identity / General,,,
+modelElemStructureType,StructureType(Basic / Composite / Profiled),Model,Structure,STRUCTURE,Name matches /^Structure|Composite|^Profile$|^BuildingMaterial|CrossSectionProfile/ -> heading 'STRUCTURE'
+polyCanChange,AllowCornerCorrection(L/T connections),Model,,,
+head.lockId,TeamworkReservation,Identity / General,,,
+head.drwIndex,DrawingOrder(Bring to Front / Send to Back),Identity / General,,,
+zoneRel,ZoneRelation,Model,,,
+offset,BaseLineOffsetFromReferenceLine,Geometry and Positioning,,,
+useCompositePriority,UseCompositePriority,Model,Structure,STRUCTURE,Name matches /^Structure|Composite|^Profile$|^BuildingMaterial|CrossSectionProfile/ -> heading 'STRUCTURE'
+height,Height,Geometry and Positioning,,,
+endC,WallEndPoint(graphical),Geometry and Positioning,,,
+head.modiStamp,HeadModiStamp(internal),Identity / General,,,
+aboveViewLinePen,UncutLinePen(quirk),Floor Plan and Section,Outlines,OUTLINES,Name matches /Uncut|Overhead|Hidden|Outline|^ContourPen|^ContourLine|ShowContour|ContourLine/ -> heading 'OUTLINES'
+cutFillPen,OverrideCutFillPens(foreground),Floor Plan and Section,CutSurfaces,CUT SURFACES,Name matches /^Core|Cut(Fill|Line)|Core\(Cut\)|Separator|^SectionContour|^SectionFill|^SectionLine|CutFillType/ -> heading 'CUT SURFACES'
+flipped,Flip/MirrorToReferenceLine,Geometry and Positioning,,,
+isAutoOnStoryVisibility,AutoOnStoryVisibility,Floor Plan and Section,FloorPlanDisplay,FLOOR PLAN DISPLAY,Name matches /FloorPlanDisplay|^DisplayOption|ViewDepth|ShowOnStories|Projection|AutoOnStoryVisibility/ -> heading 'FLOOR PLAN DISPLAY'
+topOffset,TopOffset(when top-linked),Geometry and Positioning,,,
+head.layer,Layer,Identity / General,,,
+sidMat,SideSurfacesMaterial,Model,,,
+(unidentified),WallEndLines,Floor Plan and Section,,,
+head.userId,TeamworkOwner,Identity / General,,,
+materialsChained,ChainSurfaceMaterials,Model,,,
+type,GeometryMethod(Straight / Trapezoid / Polygonal),Geometry and Positioning,,,
+refInd / refEndInd,ReferenceMaterialEdgeIndices,Internal edge references,,,
+head.floorInd,HomeStory,Geometry and Positioning,,,
+oppMat,OppositeSideMaterial,Model,,,
+alignTexture,AlignTextureMapping,Model,,,
+slantAlpha,SlantAngle(Slanted wall),Geometry and Positioning,,,
+beamFlags,"LogWallFlags(half-log, quadric, left/right log…)",Geometry and Positioning,,,
+head.renovationFilterGuid,RenovationFilter,Identity / General,,,
+belowViewLineType,"""OutlinesOnly""ModeLinetype",Floor Plan and Section,Outlines,OUTLINES,Name matches /Uncut|Overhead|Hidden|Outline|^ContourPen|^ContourLine|ShowContour|ContourLine/ -> heading 'OUTLINES'

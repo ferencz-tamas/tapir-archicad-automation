@@ -1,0 +1,121 @@
+<!DOCTYPE HTML>
+<html>
+<head>
+
+ <meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+ <title>Create Complex Profile from Parallel Elements</title>
+
+ <meta name="generator" content="Adobe RoboHelp 2019" />
+ <meta name="Originator" content="ImportMif" />
+ <meta name="OriginalFile" content="D:\_Munka_\AC29\INT_AC29_UP1_20260318_Current\040_ElementsVB.fm" />
+ <link rel="stylesheet" href="../../Archicad29.css" type="text/css" />
+
+ <script type="text/javascript" language="JavaScript">
+//<![CDATA[
+function reDo() {
+  if (innerWidth != origWidth || innerHeight != origHeight)
+     location.reload();
+}
+if ((parseInt(navigator.appVersion) == 4) && (navigator.appName == "Netscape")) {
+	origWidth = innerWidth;
+	origHeight = innerHeight;
+	onresize = reDo;
+}
+onerror = null; 
+//]]>
+</script>
+<style type="text/css">
+<!--
+div.WebHelpPopupMenu { position:absolute;
+left:0px;
+top:0px;
+z-index:4;
+visibility:hidden; }
+p.WebHelpNavBar { text-align:right; }
+-->
+</style>
+
+<script type="text/javascript" src="../../template/scripts/rh.min.js"></script>
+<script type="text/javascript" src="../../template/scripts/common.min.js"></script>
+<script type="text/javascript" src="../../template/scripts/topic.min.js"></script>
+<script type="text/javascript" src="../../template/scripts/constants.js"></script>
+<script type="text/javascript" src="../../template/scripts/utils.js"></script>
+<script type="text/javascript" src="../../template/scripts/mhutils.js"></script>
+<script type="text/javascript" src="../../template/scripts/mhlang.js"></script>
+<script type="text/javascript" src="../../template/scripts/mhver.js"></script>
+<script type="text/javascript" src="../../template/scripts/settings.js"></script>
+<script type="text/javascript" src="../../template/scripts/XmlJsReader.js"></script>
+<script type="text/javascript" src="../../template/scripts/loadparentdata.js"></script>
+<script type="text/javascript" src="../../template/scripts/loadscreen.js"></script>
+<script type="text/javascript" src="../../template/scripts/loadprojdata.js"></script>
+<script type="text/javascript" src="../../template/scripts/mhtopic.js"></script>
+ <link rel="stylesheet" type="text/css" href="../../template/styles/widgets.min.css">
+ <link rel="stylesheet" type="text/css" href="../../template/styles/topic.min.css">
+<script type="text/javascript" >
+gRootRelPath = "../..";
+gCommonRootRelPath = "../..";
+gTopicId = "7.1.5.0_2";
+</script>
+ <meta name="brsprev" value="_AC29_Help/040_ElementsVB/040_ElementsVB-56.htm">
+ <meta name="brsnext" value="_AC29_Help/040_ElementsVB/040_ElementsVB-58.htm">
+ <meta name="topic-breadcrumbs" content="Elements of the Virtual Building > Construction Elements > Complex Profiles" />
+</head>
+
+<body dir="ltr">
+<script type="text/javascript" src="../../ehlpdhtm.js"></script>
+<div style="width: 100%; position: relative;" id="header">
+	<div class="breadcrumb">
+		<div><script type="text/javascript" language="javascript">//<![CDATA[
+document.write("<p  style=\"text-align:left;font-weight: normal;font-style: normal;text-decoration: none;\">");
+AddMasterBreadcrumbs("../../index.htm", "font-weight: normal;font-style: normal;text-decoration: none;", "&gt;", "Home", "../001_GettingHelp/001_GettingHelp-1.htm");
+document.write("<a style=\"font-weight: normal;font-style: normal;text-decoration: none;\" href=\"040_ElementsVB-1.htm\">Elements of the Virtual Building<\/a> &gt; <a style=\"font-weight: normal;font-style: normal;text-decoration: none;\" href=\"040_ElementsVB-2.htm\">Construction Elements<\/a> &gt; <a style=\"font-weight: normal;font-style: normal;text-decoration: none;\" href=\"040_ElementsVB-55.htm\">Complex Profiles<\/a> &gt; Create Complex Profile from Parallel Elements<\/p>");
+//]]></script>
+  </div>
+	</div>
+</div>
+
+
+ <p dir="ltr" class="FM_Heading4"><a name="XREF_72962_Create_Complex"></a>Create Complex Profile from Parallel Elements</p>
+ <p dir="ltr" class="FM_Body">A quick way to create a complex profile is to use the <span style="font-weight : bold; ">Edit</span>&#160;&gt; <span style="font-weight : bold; ">Reshape</span>&#160;&gt; <span style="font-weight : bold; ">Merge Walls/Columns/Beams</span>.</p>
+ <p dir="ltr" class="FM_Body">To use this command, draw multiple walls, columns or beams in the model window. The elements must be of the same type and must be parallel to each other. (In the case of curved walls or beams, they must be concentric.)</p>
+ <p dir="ltr" class="FM_Body">Executing the command will create a new profile element, which will replace the original elements. The new profile element will be as long as the combined length of the original elements, and will inherit the attributes of the original as well as any wall openings.</p>
+ <p dir="ltr" class="FM_Body">By default, the new profile is named “custom” but can be opened in the Profile Editor, modified and saved with a new name.</p>
+ <p dir="ltr" class="FM_Body">To merge two or more parallel Straight Walls, use the <span style="font-weight : bold; ">Merge Walls</span> command (<span style="font-weight : bold; ">Edit &gt; Reshape</span>&#160;menu) on them. The Walls will become the same length, and the cross section of the resulting Wall will be a unity of the cross sections of the two Walls. The bodies of the two Walls do not need to touch, they may be at a distance from each other. This command does not work for Trapezoid or Polygonal Walls.</p>
+ <p dir="ltr" class="FM_Illustration"><img alt="MergeWalls.png" style=" width:100%; margin-bottom:0.000pt; max-width:221.250pt;" id="image190" src="MergeWalls.png" />&nbsp;</p>
+ <p dir="ltr" class="FM_Body">The <span style="font-weight : bold; ">Merge Columns</span> command (<span style="font-weight : bold; ">Edit &gt; Reshape</span>&#160;menu) allows you to merge two or more Columns whose axes are parallel to each other. If this condition is met, all types of Columns (Vertical, Slanted, Custom Profile) may be merged. More than two Columns may be merged at the same time.</p>
+ <p dir="ltr" class="FM_Illustration"><img alt="MergeColumns.png" style=" width:100%; margin-bottom:0.000pt; max-width:138.750pt;" id="image191" src="MergeColumns.png" />&nbsp;</p>
+ <p dir="ltr" class="FM_BodyNext">Use the<span style="font-weight : bold; "> Merge Beams</span> command (<span style="font-weight : bold; ">Edit &gt; Reshape</span>&#160;menu) to merge two or more Beams (whether Horizontal, Slanted, or Custom Profile) whose axes are parallel to each other. (In the case of curved Beams, they must be concentric).</p>
+ <p dir="ltr" class="FM_Illustration"><img alt="MergeBeams.png" style=" width:100%; margin-bottom:0.000pt; max-width:280.500pt;" id="image192" src="MergeBeams.png" />&nbsp;</p>
+ <p dir="ltr" class="FM_RelatedTopics">Related Topics:</p>
+ <p dir="ltr" class="FM_CrossRef"><a href="040_ElementsVB-56.htm#XREF_74507_Apply_Profile_to">Apply Profile to Element</a></p>
+ <p dir="ltr" class="FM_CrossRef"><a href="../025_Attributes/025_Attributes-54.htm#XREF_36429_Define_New_Profile">Edit Complex Profile</a></p>
+ <p dir="ltr" class="FM_CrossRef"><a href="../025_Attributes/025_Attributes-53.htm#XREF_81533_Profile_Manager">Profile Manager</a></p>
+ <div style="width: 100%; position: relative;" id="footer">
+	<div class="footer">
+		Copyright © 2026 by <a href="https://www.graphisoft.com">Graphisoft</a>.
+		All rights reserved. <span>Graphisoft is part of the <a 
+		 href="https://www.nemetschek.com">Nemetschek Group</a></span>
+	</div>
+<script type="text/javascript">
+if (location.href.substr(0,4) == "http") {
+	var vs = document.getElementsByClassName('FM_XVideo');
+	var vsl = vs.length;
+	for (var i = vsl - 1; i >= 0; i--) {
+	var v = vs[i];
+	try {
+	var href = v.getElementsByTagName('a')[0].href;
+	} catch(err) {
+		continue;
+	}
+	var ytid = href.replace("https://youtu.be/", "");
+	var vt = '<iframe id="ytplayer" type="text/html" width="640" height="360" src="https://www.youtube.com/embed/' + 
+	ytid + '?autoplay=0" frameborder="0"></iframe>';
+	v.innerHTML = vt;
+	};
+}
+</script>
+	
+
+</div>
+</body>
+</html>

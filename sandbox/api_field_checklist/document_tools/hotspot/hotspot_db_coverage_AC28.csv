@@ -1,0 +1,12 @@
+﻿API Field,Current Name,Group,Tapir on Github,Proposed GUI label EN,Proposed GUI label HU,Confidence,Source controls,Option texts EN
+head.renovationFilterGuid,RenovationFilter,Identity / General,Not exposed,Renovation,Átépítés,auto-low,STRS.20160.19,
+head.groupGuid,GroupMembership,Identity / General,Not exposed,,,,,
+head.floorInd,HomeStory,Identity / General,Get + Set,,,,,
+head.layer,Layer,Identity / General,Get + Set,Layer,Fólia,auto-med,STRS.20160.3,
+hotspot.pen,Pen,Display,Get + Set,,,,,
+head.renovationStatus,RenovationStatus,Identity / General,Not exposed,Renovation,Átépítés,auto-low,STRS.20160.19,
+memo.elemInfoString,ElementID,Identity / General,Get only,ID,ID,auto-low,STRS.20160.18,
+hotspot.height,Height(Z),Geometry and Positioning,Get + Set,,,,,
+hotspot.pos,"Position(X, Y)",Geometry and Positioning,Get + Set,,,,,
+head.drwIndex,DrawOrderIndex,Identity / General,Get + Set,,,,,
+head.guid,ElementGUID,Identity / General,Not exposed,,,,,

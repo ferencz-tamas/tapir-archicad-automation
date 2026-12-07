@@ -1,0 +1,11 @@
+head.renovationFilterGuid|RenovationFilter|i|N
+head.groupGuid|GroupMembership|i|N
+head.floorInd|HomeStory|i|GS
+head.layer|Layer|i|GS
+hotspot.pen|Pen|Display|GS
+head.renovationStatus|RenovationStatus|i|N
+memo.elemInfoString|ElementID|i|G
+hotspot.height|Height(Z)|g|GS
+hotspot.pos|Position(X, Y)|g|GS
+head.drwIndex|DrawOrderIndex|i|GS
+head.guid|ElementGUID|i|N

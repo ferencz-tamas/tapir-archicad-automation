@@ -1,0 +1,32 @@
+markId|MarkerSymbolGUID|Marker|G
+ltypeInd|LineType|f|N
+head.rgr_layer|ReferenceGroupLayer|i|N
+pen|Pen|f|N
+linkData.referToDrawing|ReferToDrawing(flag)|Link|N
+head.guid|ElementGUID|i|G
+angle|MarkerRotationAngle|Marker|G
+detailIdStr|ReferenceID(marker ID string)|i|G
+head.modiStamp|ModificationStamp|i|N
+linkData.referringLevel|ReferringLevel|Link|G
+poly|Boundary/ClipPolygon|g|N
+head.hotlinkGuid|HotlinkGUID|i|G
+horizontalMarker|AlwaysHorizontal|Marker|G
+windOpened|SideWindowOpened|f|G
+linkData.sourceMarker|SourceMarker(flag)|Link|N
+linkData.referredDrawing|LinkedDrawing|Link|G
+linkData.customMarker|Custom/UnlinkedMarker(flag)|Link|N
+head.drwIndex|DrawIndex|i|GS
+constructionElementsOnly|ConstructionElementsOnly|i|N
+head.groupGuid|GroupGUID|i|N
+pos|BasePoint/Position|g|G
+head.renovationStatus|RenovationStatus|i|N
+linkData.referredPMViewPoint|LinkedViewPoint|Link|G
+head.userId / head.lockId|TeamworkOwner/Locker|i|N
+head.layer|Layer|i|GS
+head.floorInd|Floor(story index)|i|GS
+detailName|Name|i|G
+head.hasMemo|HasMemo|i|N
+linkData.referredView|LinkedView|Link|G
+databaseID|DatabaseID|i|N
+memo.elemInfoString|ID(element identifier)|i|G
+head.renovationFilterGuid|RenovationFilterGUID|i|N

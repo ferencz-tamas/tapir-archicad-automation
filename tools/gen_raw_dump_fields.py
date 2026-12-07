@@ -80,7 +80,13 @@ UNION_CONDITIONS = {   # union member struct -> condition under which it is the 
     "API_ObjectType": "elem.label.labelClass == APILblClass_Symbol",
 }
 
-MEMBER_RE = re.compile(r"^\s*([\w:<>]+(?:\s+[\w:<>]+)*?)[\s\*&]+(\w+)\s*(?:\[[^\]]*\]\s*)*;")
+MEMBER_RE = re.compile(r"^\s*([\w:<>]+(?:\s+[\w:<>]+)*?)[\s\*&]+(\w+)\s*((?:\[[^\]]*\]\s*)*);")
+# plain C++ types whose arrays (up to MAX_ARRAY elements) are listed element by element; other structs are flattened by the generator
+PRIMITIVES = {"bool", "short", "int", "long", "double", "float", "Int32", "UInt32", "UInt16", "Int16", "GS::Int64", "Int64", "UInt64", "unsigned short"}
+MAX_ARRAY = 16
+MAX_FLATTEN_DEPTH = 4
+MAX_STRUCT_MEMBERS = 60
+LEAF_STRUCTS = {"API_Guid", "API_AttributeIndex", "GS::UniString"}   # have their own C++ overloads
 
 
 def strip_comments(text):
@@ -122,7 +128,7 @@ def struct_body(header_text, struct_name):
     return body
 
 
-def struct_members(header_text, struct_name):
+def struct_members(header_text, struct_name, keep_fillers=False):
     """-> list of ('field', name, type) and ('union', varname, [(name, type)...]); filler_* and bit-fields skipped."""
     items, in_union, union_members = [], False, []
     for line in struct_body(header_text, struct_name).splitlines():
@@ -134,12 +140,12 @@ def struct_members(header_text, struct_name):
             items.append(("union", um.group(1), union_members))
             in_union = False
             continue
-        if "{" in line or "}" in line or re.search(r"\w\s*:\s*\d+\s*;", line):   # nested types / bit-fields
+        if "{" in line or "}" in line or "(" in line or re.search(r"\w\s*:\s*\d+\s*;", line):   # nested types / bit-fields / methods
             continue
         mm = MEMBER_RE.match(line)
-        if not mm or mm.group(2).startswith("filler"):
+        if not mm or (mm.group(2).startswith("filler") and not keep_fillers) or mm.group(2) == "this" or mm.group(1) in ("return", "delete", "else"):
             continue
-        (union_members if in_union else items).append(("field", mm.group(2), mm.group(1)) if not in_union else (mm.group(2), mm.group(1)))
+        (union_members if in_union else items).append(("field", mm.group(2), mm.group(1), mm.group(3).strip()) if not in_union else (mm.group(2), mm.group(1)))
     return items
 
 
@@ -149,7 +155,7 @@ def field_lines(header, struct_name, member, name_prefix="", expr_prefix=None, d
     expr_prefix = expr_prefix or f"elem.{member}"
     for item in struct_members(header, struct_name):
         if item[0] == "field":
-            _, name, _type = item
+            _, name, _type, dims = item
             if name == "head":
                 continue
             if name in FLATTEN and depth == 0:
@@ -158,6 +164,11 @@ def field_lines(header, struct_name, member, name_prefix="", expr_prefix=None, d
                 lines += field_lines(header, FLATTEN_DEEP[name], member, f"{name_prefix}{name}.", f"{expr_prefix}.{name}", 2, hints)
             elif RECURSE_RE.match(_type) or (f"{name_prefix}{name}" in hints and find_struct(header, _type) is not None):
                 lines += field_lines(header, _type, member, f"{name_prefix}{name}.", f"{expr_prefix}.{name}", depth + 1, hints)
+            elif (not dims and _type not in LEAF_STRUCTS and depth < MAX_FLATTEN_DEPTH and find_struct(header, _type) is not None
+                  and len(struct_members(header, _type)) <= MAX_STRUCT_MEMBERS):
+                lines += field_lines(header, _type, member, f"{name_prefix}{name}.", f"{expr_prefix}.{name}", depth + 1, hints)
+            elif dims and _type in PRIMITIVES and re.fullmatch(r"\[\s*\d+\s*\]", dims) and int(dims.strip("[] ")) <= MAX_ARRAY:
+                lines += [f'RAW_FIELD ("{name_prefix}{name}[{i}]", {expr_prefix}.{name}[{i}])' for i in range(int(dims.strip("[] ")))]
             else:
                 lines.append(f'RAW_FIELD ("{name_prefix}{name}", {expr_prefix}.{name})')
         else:
@@ -170,9 +181,21 @@ def field_lines(header, struct_name, member, name_prefix="", expr_prefix=None, d
     return lines
 
 
+def layout_lines(header, struct_name, member):
+    """statements that record the position of every top-level member (fillers included) of elem.<member> for the raw byte dump"""
+    lines = [f"rawBase = reinterpret_cast<const unsigned char*> (&elem.{member}); rawSize = sizeof (elem.{member});"]
+    for item in struct_members(header, struct_name, keep_fillers=True):
+        name = item[1]
+        lines.append(f'RAW_MEMBER ("{name}", elem.{member}, elem.{member}.{name})')
+    return lines
+
+
 def main():
     support = Path(sys.argv[1])
-    header = strip_comments((support / "Inc" / "APIdefs_Elements.h").read_text(encoding="utf8", errors="replace"))
+    # all SDK headers (APIdefs_Elements.h first): structs like API_Coord / API_Vector live in other files
+    inc = support / "Inc"
+    files = [inc / "APIdefs_Elements.h"] + sorted(f for f in inc.glob("*.h") if f.name != "APIdefs_Elements.h")
+    header = "\n".join(strip_comments(f.read_text(encoding="utf8", errors="replace")) for f in files)
     out = ["// Generated by tools/gen_raw_dump_fields.py from the Archicad API DevKit - do not edit by hand.", ""]
     head = [i[1] for i in struct_members(header, HEAD_STRUCT) if i[0] == "field"]
     head_lines = []
@@ -190,6 +213,10 @@ def main():
         lines = field_lines(header, struct, member, hints=frozenset(HINTS.get(type_id, [])))
         out.append(f"#define RAW_FIELDS_{type_id} \\")
         out += [f"    {l} \\" for l in lines]
+        out[-1] = out[-1].rstrip(" \\")
+        out.append("")
+        out.append(f"#define RAW_LAYOUT_{type_id} \\")
+        out += [f"    {l} \\" for l in layout_lines(header, struct, member)]
         out[-1] = out[-1].rstrip(" \\")
         out.append("")
         print(f"{type_id:20} {struct:22} {len(lines)} field statements")

@@ -1,0 +1,135 @@
+<!DOCTYPE HTML>
+<html>
+<head>
+
+ <meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+ <title>Define Toplink for construction elements and zones</title>
+
+ <meta name="generator" content="Adobe RoboHelp 2019" />
+ <meta name="Originator" content="ImportMif" />
+ <meta name="OriginalFile" content="D:\_Munka_\AC29\INT_AC29_UP1_20260318_Current\040_ElementsVB.fm" />
+ <link rel="stylesheet" href="../../Archicad29.css" type="text/css" />
+
+ <script type="text/javascript" language="JavaScript">
+//<![CDATA[
+function reDo() {
+  if (innerWidth != origWidth || innerHeight != origHeight)
+     location.reload();
+}
+if ((parseInt(navigator.appVersion) == 4) && (navigator.appName == "Netscape")) {
+	origWidth = innerWidth;
+	origHeight = innerHeight;
+	onresize = reDo;
+}
+onerror = null; 
+//]]>
+</script>
+<style type="text/css">
+<!--
+div.WebHelpPopupMenu { position:absolute;
+left:0px;
+top:0px;
+z-index:4;
+visibility:hidden; }
+p.WebHelpNavBar { text-align:right; }
+-->
+</style>
+
+<script type="text/javascript" src="../../template/scripts/rh.min.js"></script>
+<script type="text/javascript" src="../../template/scripts/common.min.js"></script>
+<script type="text/javascript" src="../../template/scripts/topic.min.js"></script>
+<script type="text/javascript" src="../../template/scripts/constants.js"></script>
+<script type="text/javascript" src="../../template/scripts/utils.js"></script>
+<script type="text/javascript" src="../../template/scripts/mhutils.js"></script>
+<script type="text/javascript" src="../../template/scripts/mhlang.js"></script>
+<script type="text/javascript" src="../../template/scripts/mhver.js"></script>
+<script type="text/javascript" src="../../template/scripts/settings.js"></script>
+<script type="text/javascript" src="../../template/scripts/XmlJsReader.js"></script>
+<script type="text/javascript" src="../../template/scripts/loadparentdata.js"></script>
+<script type="text/javascript" src="../../template/scripts/loadscreen.js"></script>
+<script type="text/javascript" src="../../template/scripts/loadprojdata.js"></script>
+<script type="text/javascript" src="../../template/scripts/mhtopic.js"></script>
+ <link rel="stylesheet" type="text/css" href="../../template/styles/widgets.min.css">
+ <link rel="stylesheet" type="text/css" href="../../template/styles/topic.min.css">
+<script type="text/javascript" >
+gRootRelPath = "../..";
+gCommonRootRelPath = "../..";
+gTopicId = "7.1.1.0_2";
+</script>
+ <meta name="brsprev" value="_AC29_Help/040_ElementsVB/040_ElementsVB-4.htm">
+ <meta name="brsnext" value="_AC29_Help/040_ElementsVB/040_ElementsVB-6.htm">
+ <meta name="topic-breadcrumbs" content="Elements of the Virtual Building > Construction Elements > Place a Construction Element" />
+</head>
+
+<body dir="ltr">
+<script type="text/javascript" src="../../ehlpdhtm.js"></script>
+<div style="width: 100%; position: relative;" id="header">
+	<div class="breadcrumb">
+		<div><script type="text/javascript" language="javascript">//<![CDATA[
+document.write("<p  style=\"text-align:left;font-weight: normal;font-style: normal;text-decoration: none;\">");
+AddMasterBreadcrumbs("../../index.htm", "font-weight: normal;font-style: normal;text-decoration: none;", "&gt;", "Home", "../001_GettingHelp/001_GettingHelp-1.htm");
+document.write("<a style=\"font-weight: normal;font-style: normal;text-decoration: none;\" href=\"040_ElementsVB-1.htm\">Elements of the Virtual Building<\/a> &gt; <a style=\"font-weight: normal;font-style: normal;text-decoration: none;\" href=\"040_ElementsVB-2.htm\">Construction Elements<\/a> &gt; <a style=\"font-weight: normal;font-style: normal;text-decoration: none;\" href=\"040_ElementsVB-3.htm\">Place a Construction Element<\/a> &gt; Define Toplink for construction elements and zones<\/p>");
+//]]></script>
+  </div>
+	</div>
+</div>
+
+
+ <p dir="ltr" class="FM_Heading4"><span style="font-weight : normal; font-size  : 12.0pt; color   : #000000; "><a name="CSH_285"></a></span><a name="CSH_286"></a><a name="CSH_287"></a><a name="XREF_89721_Define_Toplink_for"></a>Define Toplink for construction elements and zones</p>
+ <p dir="ltr" class="FM_Body">You have the option to link the top of certain elements (Wall, Column, Zone, Stair), to a story. This top link is defined relative to element’s Home Story (Home+1, Home+2, etc.).</p>
+ <p dir="ltr" class="FM_Body">(By default, the element top is linked to one story above its Home Story).</p>
+ <p dir="ltr" class="FM_Body">If you later modify the positions and heights of stories in your projects, the heights of any top linked elements will follow automatically. Elements that you have<span style="font-style : italic; "> not</span> top linked are therefore fixed-height elements.</p>
+ <p dir="ltr" class="FM_Body">Stairs have some additional Toplinking options.</p>
+ <p dir="ltr" class="FM_Seealso">See <span style="text-decoration : underline; "></span><a href="040_ElementsVB-187.htm#XREF_83991_Stair_Geometry"><span style="text-decoration : underline; ">Stair Geometry Controls</span></a><span style="text-decoration : underline; ">&#160;</span>and <span class="FM_Hypertext"></span><a href="040_ElementsVB-189.htm#XREF_71889_Resolve_Toplink"><span class="FM_Hypertext">Toplinked Stairs and Changed Story Height</span></a><span class="FM_Hypertext"></span>.</p>
+ <p dir="ltr" class="FM_Body">Top Link controls are located in the Geometry and Positioning panels of Tool Settings for the Wall, Column, Zone and Stair (as well as the Info Box).</p>
+ <p dir="ltr" class="FM_Illustration"><img alt="WallGeometry.png" style=" width:100%; margin-bottom:0.000pt; max-width:261.750pt;" id="image7" src="WallGeometry.png" />&nbsp;</p>
+ <p dir="ltr" class="FM_Bulleted">•<span style="padding-left: 14pt;" class="FMAutoNumber_1"></span>If you don’t want to top link, choose “Not linked”.</p>
+ <p dir="ltr" class="FM_Bulleted">•<span style="padding-left: 14pt;" class="FMAutoNumber_1"></span>Optionally, define an offset for the element top from the element’s top linked story: The element height will change accordingly, but the link to a particular story remains.</p>
+ <p dir="ltr" class="FM_Body">If you top link an element to a particular story, and if you later modify this story’s position, the height of the linked element will automatically change accordingly:</p>
+ <p dir="ltr" class="FM_Illustration"><img alt="LinktoStory1.png" style=" width:100%; margin-bottom:0.000pt; max-width:231.000pt;" id="image8" src="LinktoStory1.png" />&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<img alt="LinktoStory1_1.png" style=" width:100%; margin-bottom:0.000pt; max-width:231.750pt;" id="image9" src="LinktoStory1_1.png" /></p>
+ <p dir="ltr" class="FM_Body">If you delete the story which is the top link, then the story above takes its place.</p>
+ <p dir="ltr" class="FM_XVideo"><a href="https://youtu.be/d7WSqBg7UYg">Watch the Video</a></p>
+ <p dir="ltr" class="FM_XVideo"><a href="https://youtu.be/ugF6XJF4ebU">Watch the Video</a></p>
+ <p dir="ltr" class="FM_XVideo"><a href="https://youtu.be/W0Oaf4A-Gj8">Watch the Video</a></p>
+ <p dir="ltr" class="FM_BodyTitle"><a name="CSH_288"></a><a name="XREF_17053_Inverted_Elements"></a>Inverted Elements</p>
+ <p dir="ltr" class="FM_BodyNext">Changing story heights may result in inverted elements: Their top elevation will fall below the bottom elevation.</p>
+ <p dir="ltr" class="FM_Body">This can occur, for example, if your project contains stories of varying heights, and you are placing a series of top linked walls with certain offsets which may not “fit” onto a particular story.</p>
+ <p dir="ltr" class="FM_Illustration"><img alt="InvertedWarning.png" style=" width:100%; margin-bottom:0.000pt; max-width:264.750pt;" id="image10" src="InvertedWarning.png" />&nbsp;</p>
+ <p dir="ltr" class="FM_Body">Such elements are displayed as having zero height (e.g. such a wall is displayed as a straight line in section view), and are highlighted so that you can easily find and correct them.</p>
+ <p dir="ltr" class="FM_BodyTitle">Find Inverted Elements</p>
+ <p dir="ltr" class="FM_Body">Or use the built-in Inverted elements criteria set from <span style="font-weight : bold; ">Edit &gt; Find &amp; Select</span>&#160;to find and select any inverted walls, columns and/or Zones.</p>
+ <p dir="ltr" class="FM_Illustration"><img alt="FindSelectInverted.png" style=" width:100%; margin-bottom:0.000pt; max-width:191.250pt;" id="image11" src="FindSelectInverted.png" />&nbsp;</p>
+ <p dir="ltr" class="FM_Note"><span style="font-weight : bold; ">Note:</span> Use the<span style="font-weight : bold; "> Check for Inverted Elements</span>&#160;command to find and list any inverted elements in your project. This command is not available by default. To use it, customize your menus to include it.</p>
+ <p dir="ltr" class="FM_Seealso">See <span style="text-decoration : underline; "></span><a href="../140_UserInterfaceDialogBoxes/140_UserInterfaceDialogBoxes-23.htm#XREF_87958_Menus"><span style="text-decoration : underline; ">Menu Customization Dialog Box</span></a><span style="text-decoration : underline; "></span>.</p>
+ <p dir="ltr" class="FM_BodyTitle">Inverted Elements Highlight Color</p>
+ <p dir="ltr" class="FM_Body">To set the highlight color of inverted elements, use the control at <span style="font-weight : bold; ">Options &gt;&#160;Work Environment &gt; On-Screen Options</span>. (This color is also used for invalid Stairs.)</p>
+ <p dir="ltr" class="FM_XVideo"><a href="https://youtu.be/sowUYXjXAOQ">Watch the Video</a></p>
+ <div style="width: 100%; position: relative;" id="footer">
+	<div class="footer">
+		Copyright © 2026 by <a href="https://www.graphisoft.com">Graphisoft</a>.
+		All rights reserved. <span>Graphisoft is part of the <a 
+		 href="https://www.nemetschek.com">Nemetschek Group</a></span>
+	</div>
+<script type="text/javascript">
+if (location.href.substr(0,4) == "http") {
+	var vs = document.getElementsByClassName('FM_XVideo');
+	var vsl = vs.length;
+	for (var i = vsl - 1; i >= 0; i--) {
+	var v = vs[i];
+	try {
+	var href = v.getElementsByTagName('a')[0].href;
+	} catch(err) {
+		continue;
+	}
+	var ytid = href.replace("https://youtu.be/", "");
+	var vt = '<iframe id="ytplayer" type="text/html" width="640" height="360" src="https://www.youtube.com/embed/' + 
+	ytid + '?autoplay=0" frameborder="0"></iframe>';
+	v.innerHTML = vt;
+	};
+}
+</script>
+	
+
+</div>
+</body>
+</html>

@@ -1,0 +1,25 @@
+head.layer|Layer|i|GS
+memo.coords (array size, index 0 unused)|PointCount|Spline Points|G
+closed|Closed(closed curve)|g|G
+memo.elemInfoString|ElementID(Info String)|i|G
+arrowData.arrowPen|ArrowPen|f|N
+memo.bezierDirs[i].dirAng|BezierHandleDirectionAngle|Spline Points|N
+memo.coords[i]|PointCoordinates|Spline Points|G
+head.drwIndex|DrawOrderIndex|i|GS
+arrowData.arrowType|ArrowType|f|N
+head.renovationStatus|RenovationStatus|i|N
+head.groupGuid|GroupGUID|i|N
+roomSeparator|ZoneBoundary(Room Separator Line)|i|GS
+penWeight|PenWeight|f|N
+autoSmooth|SmoothingMode(Smooth vs. Bezier handles)|Spline Points|N
+arrowData.endArrow|ArrowShowAtEnd|f|N
+determination|LineCategory|f|N
+head.renovationFilterGuid|RenovationFilter|i|N
+memo.bezierDirs[i].lenPrev|BezierHandlePreviousLength|Spline Points|N
+linePen.penIndex|Pen|f|G
+head.guid|GUID|i|G
+arrowData.arrowSize|ArrowSize|f|N
+ltypeInd|LineType|f|GS
+memo.bezierDirs[i].lenNext|BezierHandleNextLength|Spline Points|N
+head.floorInd|HomeStory|i|GS
+arrowData.begArrow|ArrowShowAtBeginning|f|N

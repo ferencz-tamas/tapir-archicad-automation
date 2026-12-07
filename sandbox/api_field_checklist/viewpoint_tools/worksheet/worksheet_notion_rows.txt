@@ -1,0 +1,32 @@
+head.groupGuid|GroupGUID|i|N
+linkData.referredDrawing|LinkedDrawing|Link|G
+head.floorInd|Floor(story index)|i|GS
+head.userId / head.lockId|TeamworkOwner/Locker|i|N
+windOpened|SideWindowOpened|f|G
+head.hotlinkGuid|HotlinkGUID|i|G
+constructionElementsOnly|ConstructionElementsOnly|i|N
+head.layer|Layer|i|GS
+horizontalMarker|AlwaysHorizontal|Marker|G
+head.guid|ElementGUID|i|G
+databaseID|DatabaseID|i|N
+detailName|Name|i|G
+head.renovationFilterGuid|RenovationFilterGUID|i|N
+linkData.referredView|LinkedView|Link|G
+linkData.referredPMViewPoint|LinkedViewPoint|Link|G
+linkData.sourceMarker|SourceMarker(flag)|Link|N
+head.modiStamp|ModificationStamp|i|N
+linkData.referringLevel|ReferringLevel|Link|G
+head.renovationStatus|RenovationStatus|i|N
+angle|MarkerRotationAngle|Marker|G
+pos|BasePoint/Position|g|G
+head.hasMemo|HasMemo|i|N
+linkData.customMarker|Custom/UnlinkedMarker(flag)|Link|N
+ltypeInd|LineType|f|N
+head.drwIndex|DrawIndex|i|GS
+detailIdStr|ReferenceID(marker ID string)|i|G
+linkData.referToDrawing|ReferToDrawing(flag)|Link|N
+memo.elemInfoString|ID(element identifier)|i|G
+head.rgr_layer|ReferenceGroupLayer|i|N
+pen|Pen|f|N
+poly|Boundary/ClipPolygon|g|N
+markId|MarkerSymbolGUID|Marker|G

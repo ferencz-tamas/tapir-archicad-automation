@@ -1,0 +1,29 @@
+head.renovationFilterGuid|RenovationFilter|i|N
+arrowData.arrowSize|ArrowSize|f|N
+head.floorInd|Floor/Story|i|GS
+arrowData.arrowPen|ArrowPen|f|N
+ltypeInd|LineType|f|G
+arrowData.begArrow / endArrow|Begin/EndArrowhead|f|N
+memo.coords[]|VertexCoordinates(outline points)|Polygon|G
+head.layer|Layer|i|GS
+arrowData.arrowType|ArrowType|f|N
+head.groupGuid|Group|i|N
+head.type|ElementType|i|G
+head.modiStamp|ModificationStamp|i|N
+linePen|Pen|f|G
+determination|LineCategory|f|N
+memo.vertexIDs[]|VertexIDs|Polygon|N
+penWeight|PenWeight|f|N
+memo.pends[]|ContourEndIndices|Polygon|G
+head.hotlinkGuid|HotlinkGuid|i|G
+drawSegmentMode|DrawSegmentMode|f|N
+roomSeparator|ZoneBoundary(roomSeparator)|f|G
+poly.nSubPolys|NumberOfSubPolygons|Polygon|N
+head.drwIndex|DrawIndex|i|GS
+poly.nCoords|NumberOfVertices|Polygon|N
+memo.parcs[]|ArcSegments(per curved edge)|Polygon|G
+poly.nArcs|NumberOfArcs|Polygon|N
+head.guid|GUID|i|G
+head.renovationStatus|RenovationStatus|i|N
+(computed: head.floorInd + story level)|Elevation(Z Coordinate, computed)|g|N
+memo.elemInfoString|ElementID(user string)|i|G

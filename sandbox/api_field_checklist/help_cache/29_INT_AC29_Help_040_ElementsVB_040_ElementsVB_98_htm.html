@@ -1,0 +1,134 @@
+<!DOCTYPE HTML>
+<html>
+<head>
+
+ <meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+ <title>Managing Element Connections</title>
+
+ <meta name="generator" content="Adobe RoboHelp 2019" />
+ <meta name="Originator" content="ImportMif" />
+ <meta name="OriginalFile" content="D:\_Munka_\AC29\INT_AC29_UP1_20260318_Current\040_ElementsVB.fm" />
+ <link rel="stylesheet" href="../../Archicad29.css" type="text/css" />
+
+ <script type="text/javascript" language="JavaScript">
+//<![CDATA[
+function reDo() {
+  if (innerWidth != origWidth || innerHeight != origHeight)
+     location.reload();
+}
+if ((parseInt(navigator.appVersion) == 4) && (navigator.appName == "Netscape")) {
+	origWidth = innerWidth;
+	origHeight = innerHeight;
+	onresize = reDo;
+}
+onerror = null; 
+//]]>
+</script>
+<style type="text/css">
+<!--
+div.WebHelpPopupMenu { position:absolute;
+left:0px;
+top:0px;
+z-index:4;
+visibility:hidden; }
+p.WebHelpNavBar { text-align:right; }
+-->
+</style>
+
+<script type="text/javascript" src="../../template/scripts/rh.min.js"></script>
+<script type="text/javascript" src="../../template/scripts/common.min.js"></script>
+<script type="text/javascript" src="../../template/scripts/topic.min.js"></script>
+<script type="text/javascript" src="../../template/scripts/constants.js"></script>
+<script type="text/javascript" src="../../template/scripts/utils.js"></script>
+<script type="text/javascript" src="../../template/scripts/mhutils.js"></script>
+<script type="text/javascript" src="../../template/scripts/mhlang.js"></script>
+<script type="text/javascript" src="../../template/scripts/mhver.js"></script>
+<script type="text/javascript" src="../../template/scripts/settings.js"></script>
+<script type="text/javascript" src="../../template/scripts/XmlJsReader.js"></script>
+<script type="text/javascript" src="../../template/scripts/loadparentdata.js"></script>
+<script type="text/javascript" src="../../template/scripts/loadscreen.js"></script>
+<script type="text/javascript" src="../../template/scripts/loadprojdata.js"></script>
+<script type="text/javascript" src="../../template/scripts/mhtopic.js"></script>
+ <link rel="stylesheet" type="text/css" href="../../template/styles/widgets.min.css">
+ <link rel="stylesheet" type="text/css" href="../../template/styles/topic.min.css">
+<script type="text/javascript" >
+gRootRelPath = "../..";
+gCommonRootRelPath = "../..";
+gTopicId = "7.1.8.0_2";
+</script>
+ <meta name="brsprev" value="_AC29_Help/040_ElementsVB/040_ElementsVB-97.htm">
+ <meta name="brsnext" value="_AC29_Help/040_ElementsVB/040_ElementsVB-99.htm">
+ <meta name="topic-breadcrumbs" content="Elements of the Virtual Building > Construction Elements > Merge Trimming Elements" />
+</head>
+
+<body dir="ltr">
+<script type="text/javascript" src="../../ehlpdhtm.js"></script>
+<div style="width: 100%; position: relative;" id="header">
+	<div class="breadcrumb">
+		<div><script type="text/javascript" language="javascript">//<![CDATA[
+document.write("<p  style=\"text-align:left;font-weight: normal;font-style: normal;text-decoration: none;\">");
+AddMasterBreadcrumbs("../../index.htm", "font-weight: normal;font-style: normal;text-decoration: none;", "&gt;", "Home", "../001_GettingHelp/001_GettingHelp-1.htm");
+document.write("<a style=\"font-weight: normal;font-style: normal;text-decoration: none;\" href=\"040_ElementsVB-1.htm\">Elements of the Virtual Building<\/a> &gt; <a style=\"font-weight: normal;font-style: normal;text-decoration: none;\" href=\"040_ElementsVB-2.htm\">Construction Elements<\/a> &gt; <a style=\"font-weight: normal;font-style: normal;text-decoration: none;\" href=\"040_ElementsVB-96.htm\">Merge Trimming Elements<\/a> &gt; Managing Element Connections<\/p>");
+//]]></script>
+  </div>
+	</div>
+</div>
+
+
+ <p dir="ltr" class="FM_Heading4"><a name="XREF_60580_Feedback_on"></a>Managing Element Connections</p>
+ <p dir="ltr" class="FM_Body">Connected elements can involve the following operations (located by default in the Design menu):</p>
+ <p dir="ltr" class="FM_Bulleted">•<span style="padding-left: 14pt;" class="FMAutoNumber_1"></span>Trim to Roof/Shell</p>
+ <p dir="ltr" class="FM_Bulleted">•<span style="padding-left: 14pt;" class="FMAutoNumber_1"></span>Merge Elements</p>
+ <p dir="ltr" class="FM_Bulleted">•<span style="padding-left: 14pt;" class="FMAutoNumber_1"></span>Join Wall to Curtain Wall</p>
+ <p dir="ltr" class="FM_Bulleted">•<span style="padding-left: 14pt;" class="FMAutoNumber_1"></span>Solid Element Operations</p>
+ <p dir="ltr" class="FM_Body">Elements connected to each other are associative: A change to any element will immediately affect all the connected elements. Thus, it can be important to keep track of which elements are connected to which.</p>
+ <p dir="ltr" class="FM_Body">The <span style="font-weight : bold; ">Connections icon</span>&#160;and the <span style="font-weight : bold; ">Connections List</span>&#160;provide in-place interface to help you manage these relationships.</p>
+ <p dir="ltr" class="FM_Body">The following examples involve Trimming relationships, but the feedback works the same way for Solid Element Operations, Merged Elements and joined Curtain Walls.</p>
+ <p dir="ltr" class="FM_BodyTitle">Managing Trims</p>
+ <p dir="ltr" class="FM_Body">If you select a single model element that is part of a Trim relationship, you will see a Connections icon appear:</p>
+ <p dir="ltr" class="FM_Illustration"><img alt="TrimRelation1.png" style=" width:100%; margin-bottom:0.000pt; max-width:255.000pt;" id="image378" src="TrimRelation1.png" />&nbsp;</p>
+ <p dir="ltr" class="FM_Note"><span style="font-weight : bold; ">Note:</span> The Connections icon will not appear if you have selected multiple elements.</p>
+ <p dir="ltr" class="FM_Body">If you move your cursor on top of this icon, any connected element will be highlighted in blue.</p>
+ <p dir="ltr" class="FM_Illustration"><img alt="TrimRelation2.png" style=" width:100%; margin-bottom:0.000pt; max-width:255.000pt;" id="image379" src="TrimRelation2.png" />&nbsp;</p>
+ <p dir="ltr" class="FM_Body">If the selected element (such as the Roof, below) is involved in multiple Trim relationships, click the icon to view each connection relationship in a list.</p>
+ <p dir="ltr" class="FM_Body">If Roof A is connected to Roof B, and Wall A is trimmed by Roof A, then Wall A will be trimmed by Roof B as well.</p>
+ <p dir="ltr" class="FM_Body">Wall A’s connection grip will list only Roof A, since only they have direct connections.</p>
+ <p dir="ltr" class="FM_Illustration"><img alt="trim_chain.png" style=" width:100%; margin-bottom:0.000pt; max-width:380.250pt;" id="image380" src="trim_chain.png" />&nbsp;</p>
+ <p dir="ltr" class="FM_Body">Move your cursor through the list: As you hover over any listed item, that connected element is shown with a highlight in the project (e.g. the gable Wall in the image below).</p>
+ <p dir="ltr" class="FM_Illustration"><img alt="TrimRelation3.png" style=" width:100%; margin-bottom:0.000pt; max-width:258.000pt;" id="image381" src="TrimRelation3.png" />&nbsp;</p>
+ <p dir="ltr" class="FM_Body">To highlight <span style="font-style : italic; ">all</span>&#160;of the elements connected to the selected element, hover over the header (e.g. <span style="font-weight : bold; ">Trim</span>) in the connection list:</p>
+ <p dir="ltr" class="FM_Illustration"><img alt="HighlightAllTrims.png" style=" width:100%; margin-bottom:0.000pt; max-width:187.500pt;" id="image382" src="HighlightAllTrims.png" />&nbsp;</p>
+ <p dir="ltr" class="FM_Body">If the list includes connections to elements not visible in the current view (e.g. it is on a hidden layer, or on a different story), that connection item is listed in italic type.</p>
+ <p dir="ltr" class="FM_Body">To clear a connection (that is, to sever the associative relationship and undo the Trim), click the X icon next to that connection in the list. The connection is cleared. To clear a whole group of Connections, click the X next to the header in the list (e.g. <span style="font-weight : bold; ">Trim</span>).</p>
+ <p dir="ltr" class="FM_Illustration"><img alt="TrimRelation4.png" style=" width:100%; margin-bottom:0.000pt; max-width:255.750pt;" id="image383" src="TrimRelation4.png" />&nbsp;</p>
+ <p dir="ltr" class="FM_Body">To clear multiple connections all at once, select one or more model elements. From the context menu, choose <span style="font-weight : bold; ">Connect &gt; Clear All Connections. </span>All connections of the selected element(s) are cleared.</p>
+ <p dir="ltr" class="FM_Illustration"><img alt="TrimRelation5.png" style=" width:100%; margin-bottom:0.000pt; max-width:252.750pt;" id="image384" src="TrimRelation5.png" />&nbsp;</p>
+ <div style="width: 100%; position: relative;" id="footer">
+	<div class="footer">
+		Copyright © 2026 by <a href="https://www.graphisoft.com">Graphisoft</a>.
+		All rights reserved. <span>Graphisoft is part of the <a 
+		 href="https://www.nemetschek.com">Nemetschek Group</a></span>
+	</div>
+<script type="text/javascript">
+if (location.href.substr(0,4) == "http") {
+	var vs = document.getElementsByClassName('FM_XVideo');
+	var vsl = vs.length;
+	for (var i = vsl - 1; i >= 0; i--) {
+	var v = vs[i];
+	try {
+	var href = v.getElementsByTagName('a')[0].href;
+	} catch(err) {
+		continue;
+	}
+	var ytid = href.replace("https://youtu.be/", "");
+	var vt = '<iframe id="ytplayer" type="text/html" width="640" height="360" src="https://www.youtube.com/embed/' + 
+	ytid + '?autoplay=0" frameborder="0"></iframe>';
+	v.innerHTML = vt;
+	};
+}
+</script>
+	
+
+</div>
+</body>
+</html>

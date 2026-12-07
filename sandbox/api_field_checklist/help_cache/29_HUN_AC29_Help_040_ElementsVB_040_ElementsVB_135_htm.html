@@ -1,0 +1,127 @@
+<!DOCTYPE HTML>
+<html>
+<head>
+
+ <meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+ <title>Felülethálók megjelenítése</title>
+
+ <meta name="generator" content="Adobe RoboHelp 2019" />
+ <meta name="Originator" content="ImportMif" />
+ <meta name="OriginalFile" content="C:\AC_29\HUN\040_ElementsVB.fm" />
+ <link rel="stylesheet" href="../../Archicad29.css" type="text/css" />
+
+ <script type="text/javascript" language="JavaScript">
+//<![CDATA[
+function reDo() {
+  if (innerWidth != origWidth || innerHeight != origHeight)
+     location.reload();
+}
+if ((parseInt(navigator.appVersion) == 4) && (navigator.appName == "Netscape")) {
+	origWidth = innerWidth;
+	origHeight = innerHeight;
+	onresize = reDo;
+}
+onerror = null; 
+//]]>
+</script>
+<style type="text/css">
+<!--
+div.WebHelpPopupMenu { position:absolute;
+left:0px;
+top:0px;
+z-index:4;
+visibility:hidden; }
+p.WebHelpNavBar { text-align:right; }
+-->
+</style>
+
+<script type="text/javascript" src="../../template/scripts/rh.min.js"></script>
+<script type="text/javascript" src="../../template/scripts/common.min.js"></script>
+<script type="text/javascript" src="../../template/scripts/topic.min.js"></script>
+<script type="text/javascript" src="../../template/scripts/constants.js"></script>
+<script type="text/javascript" src="../../template/scripts/utils.js"></script>
+<script type="text/javascript" src="../../template/scripts/mhutils.js"></script>
+<script type="text/javascript" src="../../template/scripts/mhlang.js"></script>
+<script type="text/javascript" src="../../template/scripts/mhver.js"></script>
+<script type="text/javascript" src="../../template/scripts/settings.js"></script>
+<script type="text/javascript" src="../../template/scripts/XmlJsReader.js"></script>
+<script type="text/javascript" src="../../template/scripts/loadparentdata.js"></script>
+<script type="text/javascript" src="../../template/scripts/loadscreen.js"></script>
+<script type="text/javascript" src="../../template/scripts/loadprojdata.js"></script>
+<script type="text/javascript" src="../../template/scripts/mhtopic.js"></script>
+ <link rel="stylesheet" type="text/css" href="../../template/styles/widgets.min.css">
+ <link rel="stylesheet" type="text/css" href="../../template/styles/topic.min.css">
+<script type="text/javascript" >
+gRootRelPath = "../..";
+gCommonRootRelPath = "../..";
+gTopicId = "7.1.11.0_5";
+</script>
+ <meta name="brsprev" value="_AC29_Help/040_ElementsVB/040_ElementsVB-134.htm">
+ <meta name="brsnext" value="_AC29_Help/040_ElementsVB/040_ElementsVB-136.htm">
+ <meta name="topic-breadcrumbs" content="A Virtuális Épület elemei > Szerkezeti elemek > Felülethálók" />
+</head>
+
+<body dir="ltr">
+<script type="text/javascript" src="../../ehlpdhtm.js"></script>
+<div style="width: 100%; position: relative;" id="header">
+	<div class="breadcrumb">
+		<div><script type="text/javascript" language="javascript">//<![CDATA[
+document.write("<p  style=\"text-align:left;font-weight: normal;font-style: normal;text-decoration: none;\">");
+AddMasterBreadcrumbs("../../index.htm", "font-weight: normal;font-style: normal;text-decoration: none;", "&gt;", "Home", "../001_GettingHelp/001_GettingHelp-1.htm");
+document.write("<a style=\"font-weight: normal;font-style: normal;text-decoration: none;\" href=\"040_ElementsVB-1.htm\">A Virtuális Épület elemei<\/a> &gt; <a style=\"font-weight: normal;font-style: normal;text-decoration: none;\" href=\"040_ElementsVB-2.htm\">Szerkezeti elemek<\/a> &gt; <a style=\"font-weight: normal;font-style: normal;text-decoration: none;\" href=\"040_ElementsVB-130.htm\">Felülethálók<\/a> &gt; Felülethálók megjelenítése<\/p>");
+//]]></script>
+  </div>
+	</div>
+</div>
+
+
+ <p dir="ltr" class="FM_Heading4"><a name="XREF_63318_Display_of_Meshes"></a>Felülethálók megjelenítése</p>
+ <p dir="ltr" class="FM_BodyTitle">Felületháló szerkezete</p>
+ <p dir="ltr" class="FM_Body">Az alaprajzon csak a felületháló körvonalai és élei látszanak.</p>
+ <p dir="ltr" class="FM_Note"><span style="font-weight : bold; ">Megjegyzés: </span>a födémek és felülethálók alaprajzi kontúrjai külső szinteken (amennyiben saját honszintjüktől eltérő szinteken láthatók) a <span style="font-weight : bold; ">Terv beállításai &gt; Örökölt beállítások</span>&#160;párbeszédpanelen beállított vonaltípussal jeleníthetők meg.</p>
+ <p dir="ltr" class="FM_Body">3D-ben, az <span style="font-weight : bold; ">Infótáblán</span>&#160;vagy a Felületháló beállításoknál választott építési módszertől függően a felületháló háromféleképpen jeleníthető meg:</p>
+ <p dir="ltr" class="FM_Illustration"><img alt="MeshConstruction.png" style=" width:100%; margin-bottom:0.000pt; max-width:245.250pt;" id="image628" src="MeshConstruction.png" />&nbsp;</p>
+ <p dir="ltr" class="FM_Bulleted">•<span style="padding-left: 14pt;" class="FMAutoNumber_1"></span>Csak felület</p>
+ <p dir="ltr" class="FM_Bulleted">•<span style="padding-left: 14pt;" class="FMAutoNumber_1"></span>Felület szegéllyel</p>
+ <p dir="ltr" class="FM_Bulleted">•<span style="padding-left: 14pt;" class="FMAutoNumber_1"></span>Tömör test</p>
+ <p dir="ltr" class="FM_BodyTitle">Élek megjelenítése</p>
+ <p dir="ltr" class="FM_Body">Kétféle él van egy felülethálóban: a <span style="font-weight : bold; ">felhasználó által megadott </span>és <span style="font-weight : bold; ">a létrehozott él</span>. A létrehozott élek a felületháló két, különböző magasságon lévő fogópontját kapcsolják össze, melyek még nem kapcsolódnak össze felhasználó által meghatározott élekkel.</p>
+ <p dir="ltr" class="FM_Bulleted">•<span style="padding-left: 14pt;" class="FMAutoNumber_1"></span>A felhasználó által megadott élek mindig megjelennek.</p>
+ <p dir="ltr" class="FM_Bulleted">•<span style="padding-left: 14pt;" class="FMAutoNumber_1"></span>A <span style="font-weight : bold; ">Minden él megjelenítése </span>lehetőség megmutatja a felületháló fogópontjainak összekötésével létrehozott éleket is. (Ez a vezérlő a Felületháló eszköz beállításainál található.) A létrehozott élek csak akkor jelennek meg, ha eltérő magasságú pontokat kapcsolnak össze.</p>
+ <p dir="ltr" class="FM_Illustration"><img alt="ShowMeshRidges.png" style=" width:100%; margin-bottom:0.000pt; max-width:348.000pt;" id="image629" src="ShowMeshRidges.png" />&nbsp;</p>
+ <p dir="ltr" class="FM_BodyTitle2">3D megjelenés</p>
+ <p dir="ltr" class="FM_Body">A Felületháló beállításainak Modell panelén lévő vezérlőkkel beállítható, hogy a felületháló élei simítva vagy élesen jelenjenek-e meg.</p>
+ <p dir="ltr" class="FM_Illustration"><img alt="MeshModelPanel.png" style=" width:100%; margin-bottom:0.000pt; max-width:245.250pt;" id="image630" src="MeshModelPanel.png" />&nbsp;</p>
+ <p dir="ltr" class="FM_Bulleted">•<span style="padding-left: 14pt;" class="FMAutoNumber_1"></span><span style="font-weight : bold; ">Minden él éles: </span>A felületháló a 3D ablakban élesen csatlakozó háromszögekként jelenjen meg.</p>
+ <p dir="ltr" class="FM_Bulleted">•<span style="padding-left: 14pt;" class="FMAutoNumber_1"></span><span style="font-weight : bold; ">Egyénileg meghatározott él: </span>Kapcsolja be ezt a gombot, ha azt szeretné, hogy a felületháló felhasználó által meghatározott gerincei élesen, míg a többi érintkező felület legömbölyítve jelenjen meg bárhol máshol.</p>
+ <p dir="ltr" class="FM_Bulleted">•<span style="padding-left: 14pt;" class="FMAutoNumber_1"></span><span style="font-weight : bold; ">Minden él simított: </span>a felületháló simítottan csatlakozó felületként jelenik meg.</p>
+ <p dir="ltr" class="FM_Note">Ha a <span style="font-weight : bold; ">Minden él simított</span> lehetőséget választja, csak a felhasználó által megadott élek jelennek meg a 3D-s nézetben.</p>
+ <div style="width: 100%; position: relative;" id="footer">
+	<div class="footer">
+		Copyright © 2026 by <a href="https://www.graphisoft.com">Graphisoft</a>.
+		All rights reserved. <span>Graphisoft is part of the <a 
+		 href="https://www.nemetschek.com">Nemetschek Group</a></span>
+	</div>
+<script type="text/javascript">
+if (location.href.substr(0,4) == "http") {
+	var vs = document.getElementsByClassName('FM_XVideo');
+	var vsl = vs.length;
+	for (var i = vsl - 1; i >= 0; i--) {
+	var v = vs[i];
+	try {
+	var href = v.getElementsByTagName('a')[0].href;
+	} catch(err) {
+		continue;
+	}
+	var ytid = href.replace("https://youtu.be/", "");
+	var vt = '<iframe id="ytplayer" type="text/html" width="640" height="360" src="https://www.youtube.com/embed/' + 
+	ytid + '?autoplay=0" frameborder="0"></iframe>';
+	v.innerHTML = vt;
+	};
+}
+</script>
+	
+
+</div>
+</body>
+</html>

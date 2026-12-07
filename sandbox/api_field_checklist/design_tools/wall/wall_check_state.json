@@ -1,0 +1,501 @@
+{
+ "beamFlags": {
+  "status": "approved",
+  "final_en": "Log Details",
+  "final_hu": "Gerendafal",
+  "last": "14:34:45  194 -> 392",
+  "custom": false,
+  "group": "Model"
+ },
+ "bottomOffset": {
+  "status": "approved",
+  "final_en": "Bottom Offset to Home Story",
+  "final_hu": "Alsó eltolás a honszinttől",
+  "last": "14:36:38  0.02 -> 0.4",
+  "custom": false
+ },
+ "flipped": {
+  "status": "approved",
+  "final_en": "Flip Wall on Reference Line",
+  "final_hu": "Fal átfordítása a referenciavonalon",
+  "last": "13:12:58  False -> True",
+  "custom": false
+ },
+ "head.floorInd": {
+  "status": "",
+  "final_en": "",
+  "final_hu": "",
+  "last": "",
+  "custom": false
+ },
+ "height": {
+  "status": "approved",
+  "final_en": "Wall Height",
+  "final_hu": "Falmagasság",
+  "last": "14:36:38  2.98 -> 2.6",
+  "custom": false
+ },
+ "linkToSettings": {
+  "status": "",
+  "final_en": "",
+  "final_hu": "",
+  "last": "",
+  "custom": false
+ },
+ "logHeight": {
+  "status": "reassigned",
+  "final_en": "Log Height",
+  "final_hu": "Gerenda magassága",
+  "last": "14:33:34  0 -> 0.2",
+  "custom": true,
+  "group": "Model"
+ },
+ "offset": {
+  "status": "approved",
+  "final_en": "Reference Line Offset",
+  "final_hu": "Referenciavonal eltolása",
+  "last": "11:51:17  0.02 -> 0.03",
+  "custom": false
+ },
+ "referenceLineLocation": {
+  "status": "approved",
+  "final_en": "Reference Line Location",
+  "final_hu": "Referenciavonal helye",
+  "last": "14:31:13  1 -> 0",
+  "custom": false
+ },
+ "relativeTopStory": {
+  "status": "reassigned",
+  "final_en": "Top Link",
+  "final_hu": "Felső Kapcsolat",
+  "last": "13:12:04  0 -> 2",
+  "custom": true
+ },
+ "slantAlpha": {
+  "status": "reassigned",
+  "final_en": "Outside Slant",
+  "final_hu": "Külső dőlésszög",
+  "last": "13:09:54  0.698131701 -> 1.570796327",
+  "custom": true
+ },
+ "slantBeta": {
+  "status": "reassigned",
+  "final_en": "Inside Slant",
+  "final_hu": "Belső dőlésszög",
+  "last": "13:09:54  2.617993878 -> 1.570796327",
+  "custom": true
+ },
+ "thickness": {
+  "status": "reassigned",
+  "final_en": "Thickness",
+  "final_hu": "Vastagság",
+  "last": "13:11:19  0.72625167 -> 0.023",
+  "custom": true
+ },
+ "thickness1": {
+  "status": "reassigned",
+  "final_en": "Thickness1",
+  "final_hu": "Vastagság1",
+  "last": "13:12:47  0.72625167 -> 0.023",
+  "custom": true
+ },
+ "topOffset": {
+  "status": "approved",
+  "final_en": "Top Offset to Top Linked Story",
+  "final_hu": "Felső oldal távolsága a felső szintkapcsolattól",
+  "last": "13:12:04  -1 -> -4",
+  "custom": false
+ },
+ "type": {
+  "status": "reassigned",
+  "final_en": "Geometry Method",
+  "final_hu": "Geometriai mód",
+  "last": "13:12:47  1 -> 0",
+  "custom": true
+ },
+ "angle": {
+  "status": "reassigned",
+  "final_en": "Wall Arc Angle",
+  "final_hu": "Fal ív szöge",
+  "last": "13:23:31  0.400393814 -> 0",
+  "custom": true
+ },
+ "begC": {
+  "status": "reassigned",
+  "final_en": "Start Point",
+  "final_hu": "Kezdőpont",
+  "last": "13:12:58  (-33.2314, 19.8678) -> (-12.1928, 30.0513)",
+  "custom": true
+ },
+ "endC": {
+  "status": "reassigned",
+  "final_en": "End Point",
+  "final_hu": "Végpont",
+  "last": "13:12:58  (-12.1928, 30.0513) -> (-33.2314, 19.8678)",
+  "custom": true
+ },
+ "offsetFromOutside": {
+  "status": "reassigned",
+  "final_en": "Reference Line Offset From Outside",
+  "final_hu": "Referenciavonal eltolása kívülről",
+  "last": "14:31:13  0.15 -> 0",
+  "custom": true
+ },
+ "poly (+ memo)": {
+  "status": "changed",
+  "final_en": "",
+  "final_hu": "",
+  "last": "14:32:21  coords: (-33.9471, 12.0052); (-20.4063, 31.7009); (-20.6535, 31.8709); (-34.1943, 12.1752); (-33.9471, 12.0052) -> (-34.0707, 12.0902); (-20.5299, 31.7859); (-20.7771, 31.9559); (-34.3179, 12.2602); (-34.0707, 12.0902)",
+  "custom": false
+ },
+ "contLtype": {
+  "status": "approved",
+  "final_en": "Cut Line Type",
+  "final_hu": "Metszeti vonalak típusa",
+  "last": "13:36:11  Solid (#1) -> Bubble (#24)",
+  "custom": false
+ },
+ "contPen": {
+  "status": "approved",
+  "final_en": "Cut Line Pen",
+  "final_hu": "Metszeti vonalak tolla",
+  "last": "13:36:37  27 -> 3",
+  "custom": false
+ },
+ "cutFillBackgroundPen": {
+  "status": "approved",
+  "final_en": "Cut Fill Background Pen",
+  "final_hu": "Metszeti kitöltésháttér tolla",
+  "last": "13:37:51  hex:0100ffff (int -65535) -> hex:01002e00 (int 3014657)",
+  "custom": false
+ },
+ "cutFillPen": {
+  "status": "reassigned",
+  "final_en": "Cut Fill Foreground Pen",
+  "final_hu": "Metszeti kitöltésminta tolla",
+  "last": "13:38:02  hex:01000500 (int 327681) -> hex:01003000 (int 3145729)",
+  "custom": false
+ },
+ "displayOption": {
+  "status": "approved",
+  "final_en": "Floor Plan Display",
+  "final_hu": "Alaprajzi megjelenítés",
+  "last": "14:51:56  4 -> 1",
+  "custom": false
+ },
+ "isAutoOnStoryVisibility": {
+  "status": "approved",
+  "final_en": "Show on Stories",
+  "final_hu": "Megjelenítés szinteken",
+  "last": "14:46:57  False -> True",
+  "custom": false
+ },
+ "viewDepthLimitation": {
+  "status": "approved",
+  "final_en": "Show Projection",
+  "final_hu": "Vetület megjelenítése",
+  "last": "14:44:49  0 -> 2",
+  "custom": false
+ },
+ "visibility": {
+  "status": "reassigned",
+  "final_en": "Show on Home Styory Only",
+  "final_hu": "Megjelenítés csak honszinten",
+  "last": "14:46:57  showOnHome: True -> False",
+  "custom": true
+ },
+ "aboveViewLinePen": {
+  "status": "reassigned",
+  "final_en": "Overhead Line Pen",
+  "final_hu": "Metszősík fölötti vonalak tolla",
+  "last": "14:50:20  87 -> 91",
+  "custom": true
+ },
+ "aboveViewLineType": {
+  "status": "reassigned",
+  "final_en": "Overhead Lines",
+  "final_hu": "Metszősík fölötti vonalak",
+  "last": "13:43:48  Hidden (#21) -> Dashed Small (#25)",
+  "custom": false
+ },
+ "belowViewLineType": {
+  "status": "approved",
+  "final_en": "Uncut Lines",
+  "final_hu": "Nézetvonalak",
+  "last": "13:40:42  Solid (#1) -> Dashed Double (#7)",
+  "custom": false
+ },
+ "contPen3D": {
+  "status": "reassigned",
+  "final_en": "Uncut Line Pen",
+  "final_hu": "Nézetvonalak tolla",
+  "last": "14:50:03  87 -> 48",
+  "custom": false
+ },
+ "(unidentified)": {
+  "status": "",
+  "final_en": "",
+  "final_hu": "",
+  "last": "",
+  "custom": false
+ },
+ "composite": {
+  "status": "reassigned",
+  "final_en": "Composite Picker",
+  "final_hu": "Réteges Szerkezet Választó",
+  "last": "12:52:04  Generic Wall/Shell (#23) -> 215 Block Insulated Cavity Plastered (#8)",
+  "custom": true,
+  "group": "Geometry and Positioning",
+  "subgroup": ""
+ },
+ "modelElemStructureType": {
+  "status": "reassigned",
+  "final_en": "Structure",
+  "final_hu": "Szerkezet",
+  "last": "14:32:21  2 -> 0",
+  "custom": true,
+  "group": "Geometry and Positioning",
+  "subgroup": ""
+ },
+ "profileAttr": {
+  "status": "",
+  "final_en": "",
+  "final_hu": "",
+  "last": "",
+  "custom": false,
+  "subgroup": ""
+ },
+ "profileType": {
+  "status": "approved",
+  "final_en": "Wall complexity",
+  "final_hu": "Fal összetettsége",
+  "last": "14:32:21  1 -> 0",
+  "custom": false,
+  "group": "Geometry and Positioning",
+  "subgroup": ""
+ },
+ "useCompositePriority": {
+  "status": "",
+  "final_en": "",
+  "final_hu": "",
+  "last": "",
+  "custom": false,
+  "subgroup": ""
+ },
+ "buildingMaterial": {
+  "status": "reassigned",
+  "final_en": "Building Material",
+  "final_hu": "Építőanyag",
+  "last": "12:51:32  Masonry Block - Structural (#4) -> Concrete Block - Structural (#8)",
+  "custom": true,
+  "group": "Geometry and Positioning",
+  "subgroup": ""
+ },
+ "alignTexture": {
+  "status": "reassigned",
+  "final_en": "Junction Order",
+  "final_hu": "Csatlakozási sorrend",
+  "last": "14:23:38  True -> False",
+  "custom": true
+ },
+ "inheritEndSurface": {
+  "status": "approved",
+  "final_en": "End Surfaces: Override using Adjoining Walls",
+  "final_hu": "Végfelületek: felülírás a csatlakozó falak beállításaival",
+  "last": "14:23:22  True -> False",
+  "custom": false
+ },
+ "materialsChained": {
+  "status": "approved",
+  "final_en": "Link Surfaces",
+  "final_hu": "Felületek összekapcsolása",
+  "last": "22:35:04  False -> True",
+  "custom": false
+ },
+ "oppMat": {
+  "status": "reassigned",
+  "final_en": "OverrideInsideSurface",
+  "final_hu": "Belső Oldali Felület Felülírása",
+  "last": "14:22:18  (not overridden) -> Stucco - Yellow Rough (#117)",
+  "custom": true
+ },
+ "polyCanChange": {
+  "status": "",
+  "final_en": "",
+  "final_hu": "",
+  "last": "",
+  "custom": false
+ },
+ "refMat": {
+  "status": "reassigned",
+  "final_en": "OverrideOutsideSurface",
+  "final_hu": "Külső Oldali Felület Felülírása",
+  "last": "14:21:54  Stucco - Yellow Rough (#117) -> (not overridden)",
+  "custom": true
+ },
+ "sequence": {
+  "status": "reassigned",
+  "final_en": "Junction Order",
+  "final_hu": "Csatlakozási sorrend",
+  "last": "14:43:24  5000 -> 5100",
+  "custom": true
+ },
+ "sidMat": {
+  "status": "reassigned",
+  "final_en": "OverrideSideSurface",
+  "final_hu": "Él Felület Felülírása",
+  "last": "14:22:18  Stucco - White Fine (#81) -> (not overridden)",
+  "custom": true
+ },
+ "wallConnPriority": {
+  "status": "",
+  "final_en": "",
+  "final_hu": "",
+  "last": "",
+  "custom": false
+ },
+ "zoneRel": {
+  "status": "reassigned",
+  "final_en": "Relation To Zones",
+  "final_hu": "Viszony a helyiségeknek",
+  "last": "14:24:54  0 -> 1",
+  "custom": true
+ },
+ "hasDoor": {
+  "status": "reassigned",
+  "final_en": "Has Door",
+  "final_hu": "Van benne ajtó",
+  "last": "",
+  "custom": true
+ },
+ "hasWindow": {
+  "status": "reassigned",
+  "final_en": "Has Window",
+  "final_hu": "Van benne ablak",
+  "last": "",
+  "custom": true
+ },
+ "elemInfoString (memo)": {
+  "status": "",
+  "final_en": "",
+  "final_hu": "",
+  "last": "",
+  "custom": false
+ },
+ "head.drwIndex": {
+  "status": "",
+  "final_en": "",
+  "final_hu": "",
+  "last": "",
+  "custom": false
+ },
+ "head.groupGuid": {
+  "status": "",
+  "final_en": "",
+  "final_hu": "",
+  "last": "",
+  "custom": false
+ },
+ "head.guid": {
+  "status": "",
+  "final_en": "",
+  "final_hu": "",
+  "last": "",
+  "custom": false
+ },
+ "head.hasMemo": {
+  "status": "",
+  "final_en": "",
+  "final_hu": "",
+  "last": "",
+  "custom": false
+ },
+ "head.hotlinkGuid": {
+  "status": "",
+  "final_en": "",
+  "final_hu": "",
+  "last": "",
+  "custom": false
+ },
+ "head.layer": {
+  "status": "",
+  "final_en": "",
+  "final_hu": "",
+  "last": "",
+  "custom": false
+ },
+ "head.lockId": {
+  "status": "",
+  "final_en": "",
+  "final_hu": "",
+  "last": "",
+  "custom": false
+ },
+ "head.modiStamp": {
+  "status": "",
+  "final_en": "",
+  "final_hu": "",
+  "last": "",
+  "custom": false
+ },
+ "head.renovationFilterGuid": {
+  "status": "",
+  "final_en": "",
+  "final_hu": "",
+  "last": "",
+  "custom": false
+ },
+ "head.renovationStatus": {
+  "status": "",
+  "final_en": "",
+  "final_hu": "",
+  "last": "",
+  "custom": false
+ },
+ "head.rgr_layer": {
+  "status": "",
+  "final_en": "",
+  "final_hu": "",
+  "last": "",
+  "custom": false
+ },
+ "head.userId": {
+  "status": "",
+  "final_en": "",
+  "final_hu": "",
+  "last": "",
+  "custom": false
+ },
+ "oppInd / oppEndInd": {
+  "status": "changed",
+  "final_en": "",
+  "final_hu": "",
+  "last": "13:12:58  1 -> 3",
+  "custom": false,
+  "group": "Geometry and Positioning"
+ },
+ "refInd / refEndInd": {
+  "status": "changed",
+  "final_en": "",
+  "final_hu": "",
+  "last": "13:12:58  3 -> 1",
+  "custom": false,
+  "group": "Geometry and Positioning"
+ },
+ "rLinInd / rLinEndInd": {
+  "status": "changed",
+  "final_en": "",
+  "final_hu": "",
+  "last": "14:32:21  -1 -> 1   |   -1 -> 1",
+  "custom": false,
+  "group": "Geometry and Positioning"
+ },
+ "memo.elemInfoString": {
+  "status": "changed",
+  "final_en": "",
+  "final_hu": "",
+  "last": "14:28:10  SW - 002 -> SW - 001",
+  "custom": false,
+  "group": "Identity / General"
+ }
+}

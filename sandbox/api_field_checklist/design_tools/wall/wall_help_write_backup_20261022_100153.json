@@ -1,0 +1,398 @@
+{
+ "f8cb63c4-3c0d-8332-a786-812528af795c": {
+  "GUI label (EN)_HELP": "Geometry Method",
+  "GUI label (HU)_HELP": "Geometria módszer",
+  "Group_HELP": "Geometry and Positioning",
+  "GUI screenshot (EN)": [
+   {
+    "name": "WallGeometryShape.png",
+    "url": "https://help.graphisoft.com/AC/29/INT/_AC29_Help/150_UserInterfaceToolSettings/WallGeometryShape.png"
+   }
+  ],
+  "GUI screenshot (HU)": [
+   {
+    "name": "WallGeometryShape.png",
+    "url": "https://help.graphisoft.com/AC/29/HUN/_AC29_Help/150_UserInterfaceToolSettings/WallGeometryShape.png"
+   }
+  ]
+ },
+ "d45b63c4-3c0d-827e-aa97-01a1937c275b": {
+  "GUI label (EN)_HELP": "Home Story",
+  "GUI label (HU)_HELP": "Honszint",
+  "Group_HELP": "Geometry and Positioning",
+  "GUI screenshot (EN)": [
+   {
+    "name": "WallGeometry.png",
+    "url": "https://help.graphisoft.com/AC/29/INT/_AC29_Help/150_UserInterfaceToolSettings/WallGeometry.png"
+   }
+  ],
+  "GUI screenshot (HU)": [
+   {
+    "name": "WallGeometry.png",
+    "url": "https://help.graphisoft.com/AC/29/HUN/_AC29_Help/150_UserInterfaceToolSettings/WallGeometry.png"
+   }
+  ]
+ },
+ "e59b63c4-3c0d-8349-801f-815401117f7f": {
+  "GUI label (EN)_HELP": "Bottom Elevation",
+  "GUI label (HU)_HELP": "Alsó magasság [a referenciaszinttől]",
+  "Group_HELP": "Geometry and Positioning"
+ },
+ "01bb63c4-3c0d-8306-a440-011ff42fd3be": {
+  "GUI label (EN)_HELP": "Wall Height",
+  "GUI label (HU)_HELP": "Fal magassága",
+  "Group_HELP": "Geometry and Positioning"
+ },
+ "6e1b63c4-3c0d-8345-83aa-81b10a1c444c": {
+  "Group_HELP": "Geometry and Positioning"
+ },
+ "429b63c4-3c0d-82a4-8558-01a5113cdb75": {
+  "GUI label (EN)_HELP": "Wall Top",
+  "GUI label (HU)_HELP": "Fal teteje",
+  "Group_HELP": "Geometry and Positioning",
+  "GUI screenshot (EN)": [
+   {
+    "name": "WallGeometry.png",
+    "url": "https://help.graphisoft.com/AC/29/INT/_AC29_Help/150_UserInterfaceToolSettings/WallGeometry.png"
+   }
+  ],
+  "GUI screenshot (HU)": [
+   {
+    "name": "WallGeometry.png",
+    "url": "https://help.graphisoft.com/AC/29/HUN/_AC29_Help/150_UserInterfaceToolSettings/WallGeometry.png"
+   }
+  ]
+ },
+ "7a8b63c4-3c0d-8300-bab7-81a20778ed41": {
+  "GUI label (EN)_HELP": "Wall Thickness",
+  "GUI label (HU)_HELP": "Fal vastagsága",
+  "Group_HELP": "Geometry and Positioning",
+  "GUI screenshot (EN)": [
+   {
+    "name": "WallThickness.png",
+    "url": "https://help.graphisoft.com/AC/29/INT/_AC29_Help/150_UserInterfaceToolSettings/WallThickness.png"
+   }
+  ],
+  "GUI screenshot (HU)": [
+   {
+    "name": "WallThickness.png",
+    "url": "https://help.graphisoft.com/AC/29/HUN/_AC29_Help/150_UserInterfaceToolSettings/WallThickness.png"
+   }
+  ]
+ },
+ "378b63c4-3c0d-8388-abdd-01b604ff6c68": {
+  "Group_HELP": "Geometry and Positioning"
+ },
+ "9eeb63c4-3c0d-826c-b55d-81e735d214d8": {
+  "Group_HELP": "Geometry and Positioning"
+ },
+ "9c4b63c4-3c0d-82b5-a4db-01109f06bd20": {
+  "Group_HELP": "Geometry and Positioning"
+ },
+ "3e8b63c4-3c0d-8314-8812-01b2a8a8d10d": {
+  "GUI label (EN)_HELP": "Reference Line Location",
+  "GUI label (HU)_HELP": "Referenciavonal helye",
+  "Group_HELP": "Geometry and Positioning",
+  "GUI screenshot (EN)": [
+   {
+    "name": "WallGeometry.png",
+    "url": "https://help.graphisoft.com/AC/29/INT/_AC29_Help/150_UserInterfaceToolSettings/WallGeometry.png"
+   }
+  ],
+  "GUI screenshot (HU)": [
+   {
+    "name": "WallGeometry.png",
+    "url": "https://help.graphisoft.com/AC/29/HUN/_AC29_Help/150_UserInterfaceToolSettings/WallGeometry.png"
+   }
+  ]
+ },
+ "8dcb63c4-3c0d-820f-9f50-81297336f367": {
+  "GUI label (EN)_HELP": "Wall Structure",
+  "GUI label (HU)_HELP": "Falszerkezet",
+  "Group_HELP": "Geometry and Positioning",
+  "GUI screenshot (EN)": [
+   {
+    "name": "BMPopup.png",
+    "url": "https://help.graphisoft.com/AC/29/INT/_AC29_Help/150_UserInterfaceToolSettings/BMPopup.png"
+   }
+  ],
+  "GUI screenshot (HU)": [
+   {
+    "name": "BMPopup.png",
+    "url": "https://help.graphisoft.com/AC/29/HUN/_AC29_Help/150_UserInterfaceToolSettings/BMPopup.png"
+   }
+  ]
+ },
+ "09fb63c4-3c0d-82d3-8651-81b60f812a55": {
+  "GUI label (EN)_HELP": "Building Material",
+  "Group_HELP": "Geometry and Positioning"
+ },
+ "cd0b63c4-3c0d-82be-8497-015c54f3aff7": {
+  "GUI label (EN)_HELP": "Composite",
+  "GUI label (HU)_HELP": "",
+  "Group_HELP": "Geometry and Positioning"
+ },
+ "8b3b63c4-3c0d-83b4-9d96-0144f2acf511": {
+  "GUI label (EN)_HELP": "Profile",
+  "GUI label (HU)_HELP": "",
+  "Group_HELP": "Geometry and Positioning"
+ },
+ "a21b63c4-3c0d-8216-adb0-01b191873fde": {
+  "GUI label (EN)_HELP": "Wall Complexity",
+  "GUI label (HU)_HELP": "Fal összetettsége",
+  "Group_HELP": "Geometry and Positioning",
+  "GUI screenshot (EN)": [
+   {
+    "name": "WallComplexity.png",
+    "url": "https://help.graphisoft.com/AC/29/INT/_AC29_Help/150_UserInterfaceToolSettings/WallComplexity.png"
+   }
+  ],
+  "GUI screenshot (HU)": [
+   {
+    "name": "WallComplexity.png",
+    "url": "https://help.graphisoft.com/AC/29/HUN/_AC29_Help/150_UserInterfaceToolSettings/WallComplexity.png"
+   }
+  ]
+ },
+ "cc5b63c4-3c0d-835f-817d-811b462a380a": {
+  "Group_HELP": "Geometry and Positioning"
+ },
+ "50db63c4-3c0d-837b-9be8-01e931b5cbb3": {
+  "Group_HELP": "Geometry and Positioning"
+ },
+ "2c8b63c4-3c0d-82bb-8ba4-0162805dd96f": {
+  "GUI label (EN)_HELP": "PolyWall Corners Can Change",
+  "GUI label (HU)_HELP": "Összetett fal sarkok változhatnak",
+  "Group_HELP": "Geometry and Positioning"
+ },
+ "767b63c4-3c0d-83ef-bd4b-81b0bb4eac5d": {
+  "Group_HELP": "Model",
+  "Subgroup_HELP": "Log Details"
+ },
+ "574b63c4-3c0d-83fb-9b0e-81ad644ead4d": {
+  "Group_HELP": "Floor Plan and Section",
+  "Subgroup_HELP": "Floor Plan Display"
+ },
+ "88fb63c4-3c0d-82f1-beb6-0163d90d865d": {
+  "GUI label (EN)_HELP": "Show on Stories",
+  "GUI label (HU)_HELP": "Megjelenítés ezen szinteken",
+  "Group_HELP": "Floor Plan and Section",
+  "Subgroup_HELP": "Floor Plan Display",
+  "GUI screenshot (EN)": [
+   {
+    "name": "ShowOnStories.png",
+    "url": "https://help.graphisoft.com/AC/29/INT/_AC29_Help/050_ViewsVB/ShowOnStories.png"
+   }
+  ],
+  "GUI screenshot (HU)": [
+   {
+    "name": "ShowOnStories.png",
+    "url": "https://help.graphisoft.com/AC/29/HUN/_AC29_Help/050_ViewsVB/ShowOnStories.png"
+   }
+  ]
+ },
+ "2fbb63c4-3c0d-82cc-8089-81b98fd4a0d2": {
+  "GUI label (EN)_HELP": "Floor Plan Display",
+  "GUI label (HU)_HELP": "Alaprajzi megjelenítés (Elembeállítások)",
+  "Group_HELP": "Floor Plan and Section",
+  "Subgroup_HELP": "Floor Plan Display",
+  "GUI screenshot (EN)": [
+   {
+    "name": "FPDisplay.png",
+    "url": "https://help.graphisoft.com/AC/29/INT/_AC29_Help/050_ViewsVB/FPDisplay.png"
+   }
+  ],
+  "GUI screenshot (HU)": [
+   {
+    "name": "FPDisplay.png",
+    "url": "https://help.graphisoft.com/AC/29/HUN/_AC29_Help/050_ViewsVB/FPDisplay.png"
+   }
+  ]
+ },
+ "6a3b63c4-3c0d-82cd-bfc2-01b7b404a5a2": {
+  "GUI label (EN)_HELP": "Show Projection",
+  "GUI label (HU)_HELP": "Vetület megjelenítése",
+  "Group_HELP": "Floor Plan and Section",
+  "Subgroup_HELP": "Floor Plan Display",
+  "GUI screenshot (EN)": [
+   {
+    "name": "FPDisplay.png",
+    "url": "https://help.graphisoft.com/AC/29/INT/_AC29_Help/050_ViewsVB/FPDisplay.png"
+   }
+  ],
+  "GUI screenshot (HU)": [
+   {
+    "name": "FPDisplay.png",
+    "url": "https://help.graphisoft.com/AC/29/HUN/_AC29_Help/050_ViewsVB/FPDisplay.png"
+   }
+  ]
+ },
+ "a91b63c4-3c0d-827f-b9b5-8181d0f2ac25": {
+  "GUI label (EN)_HELP": "Cut Fill Foreground Pen",
+  "GUI label (HU)_HELP": "",
+  "Group_HELP": "Floor Plan and Section",
+  "Subgroup_HELP": "Cut Surfaces",
+  "GUI screenshot (EN)": [
+   {
+    "name": "SlabCutPenOverride.png",
+    "url": "https://help.graphisoft.com/AC/29/INT/_AC29_Help/050_ViewsVB/SlabCutPenOverride.png"
+   }
+  ],
+  "GUI screenshot (HU)": [
+   {
+    "name": "SlabCutPenOverride.png",
+    "url": "https://help.graphisoft.com/AC/29/HUN/_AC29_Help/050_ViewsVB/SlabCutPenOverride.png"
+   }
+  ]
+ },
+ "da3b63c4-3c0d-824d-ac1f-81b8f9e103eb": {
+  "Group_HELP": "Floor Plan and Section",
+  "Subgroup_HELP": "Cut Surfaces"
+ },
+ "096b63c4-3c0d-8321-aa38-81b92508ebe6": {
+  "Group_HELP": "Floor Plan and Section",
+  "Subgroup_HELP": "Cut Surfaces"
+ },
+ "417b63c4-3c0d-8291-b4f1-0132cf04bfbb": {
+  "Group_HELP": "Floor Plan and Section",
+  "Subgroup_HELP": "Cut Surfaces"
+ },
+ "c9bb63c4-3c0d-8337-9cb2-01132e4ef1d1": {
+  "GUI label (EN)_HELP": "Uncut Lines",
+  "GUI label (HU)_HELP": "",
+  "Group_HELP": "Floor Plan and Section",
+  "Subgroup_HELP": "Outlines",
+  "GUI screenshot (EN)": [
+   {
+    "name": "FPOutlines.png",
+    "url": "https://help.graphisoft.com/AC/29/INT/_AC29_Help/050_ViewsVB/FPOutlines.png"
+   }
+  ],
+  "GUI screenshot (HU)": [
+   {
+    "name": "FPOutlines.png",
+    "url": "https://help.graphisoft.com/AC/29/HUN/_AC29_Help/050_ViewsVB/FPOutlines.png"
+   }
+  ]
+ },
+ "2beb63c4-3c0d-83ab-b313-819190461287": {
+  "GUI label (EN)_HELP": "Overhead Line Pen",
+  "GUI label (HU)_HELP": "",
+  "Group_HELP": "Floor Plan and Section",
+  "Subgroup_HELP": "Outlines",
+  "GUI screenshot (EN)": [
+   {
+    "name": "FPOutlines.png",
+    "url": "https://help.graphisoft.com/AC/29/INT/_AC29_Help/050_ViewsVB/FPOutlines.png"
+   }
+  ],
+  "GUI screenshot (HU)": [
+   {
+    "name": "FPOutlines.png",
+    "url": "https://help.graphisoft.com/AC/29/HUN/_AC29_Help/050_ViewsVB/FPOutlines.png"
+   }
+  ]
+ },
+ "445b63c4-3c0d-8320-8bfd-81bab2c9282f": {
+  "GUI label (EN)_HELP": "Overhead Lines",
+  "GUI label (HU)_HELP": "",
+  "Group_HELP": "Floor Plan and Section",
+  "Subgroup_HELP": "Outlines",
+  "GUI screenshot (EN)": [
+   {
+    "name": "FPOutlines.png",
+    "url": "https://help.graphisoft.com/AC/29/INT/_AC29_Help/050_ViewsVB/FPOutlines.png"
+   }
+  ],
+  "GUI screenshot (HU)": [
+   {
+    "name": "FPOutlines.png",
+    "url": "https://help.graphisoft.com/AC/29/HUN/_AC29_Help/050_ViewsVB/FPOutlines.png"
+   }
+  ]
+ },
+ "c89b63c4-3c0d-83b6-b0e0-8165c463d85e": {
+  "Group_HELP": "Model",
+  "Subgroup_HELP": "Override Surfaces"
+ },
+ "990b63c4-3c0d-83fa-a4cf-81d09a29c9d5": {
+  "Group_HELP": "Model",
+  "Subgroup_HELP": "Override Surfaces"
+ },
+ "22bb63c4-3c0d-832a-9e42-019981fe6ee6": {
+  "Group_HELP": "Model",
+  "Subgroup_HELP": "Override Surfaces"
+ },
+ "e2ab63c4-3c0d-8262-8077-814330c0216c": {
+  "Group_HELP": "Model",
+  "Subgroup_HELP": "Override Surfaces"
+ },
+ "303b63c4-3c0d-8298-a829-0127a1ca0431": {
+  "GUI label (EN)_HELP": "End Surfaces: Override using Adjoining Walls",
+  "GUI label (HU)_HELP": "Vég felületek: felülírás a csatlakozó falak beállításaival",
+  "Group_HELP": "Model",
+  "GUI screenshot (EN)": [
+   {
+    "name": "InheritEndSurface1.png",
+    "url": "https://help.graphisoft.com/AC/29/INT/_AC29_Help/150_UserInterfaceToolSettings/InheritEndSurface1.png"
+   }
+  ],
+  "GUI screenshot (HU)": [
+   {
+    "name": "InheritEndSurface1.png",
+    "url": "https://help.graphisoft.com/AC/29/HUN/_AC29_Help/150_UserInterfaceToolSettings/InheritEndSurface1.png"
+   }
+  ]
+ },
+ "591b63c4-3c0d-83d5-a106-81aec3bf94a0": {
+  "GUI label (EN)_HELP": "Align Texture to Wall Edges",
+  "GUI label (HU)_HELP": "Anyagok igazítása a fal éleihez",
+  "Group_HELP": "Model",
+  "GUI screenshot (EN)": [
+   {
+    "name": "WallInsideOutside.png",
+    "url": "https://help.graphisoft.com/AC/29/INT/_AC29_Help/150_UserInterfaceToolSettings/WallInsideOutside.png"
+   }
+  ],
+  "GUI screenshot (HU)": [
+   {
+    "name": "WallInsideOutside.png",
+    "url": "https://help.graphisoft.com/AC/29/HUN/_AC29_Help/150_UserInterfaceToolSettings/WallInsideOutside.png"
+   }
+  ]
+ },
+ "fc5b63c4-3c0d-8259-a511-01b6a76fa735": {
+  "GUI label (EN)_HELP": "Relation to Zones",
+  "GUI label (HU)_HELP": "Viszony a helyiségekhez",
+  "Group_HELP": "Model",
+  "GUI screenshot (EN)": [
+   {
+    "name": "WallInsideOutside.png",
+    "url": "https://help.graphisoft.com/AC/29/INT/_AC29_Help/040_ElementsVB/WallInsideOutside.png"
+   }
+  ],
+  "GUI screenshot (HU)": [
+   {
+    "name": "WallInsideOutside.png",
+    "url": "https://help.graphisoft.com/AC/29/HUN/_AC29_Help/040_ElementsVB/WallInsideOutside.png"
+   }
+  ]
+ },
+ "5e1b63c4-3c0d-82af-ba61-01b19c8376d0": {
+  "GUI label (EN)_HELP": "Junction Order",
+  "GUI label (HU)_HELP": "Csatlakozási sorrend",
+  "Group_HELP": "Model",
+  "GUI screenshot (EN)": [
+   {
+    "name": "WallInsideOutside.png",
+    "url": "https://help.graphisoft.com/AC/29/INT/_AC29_Help/150_UserInterfaceToolSettings/WallInsideOutside.png"
+   }
+  ],
+  "GUI screenshot (HU)": [
+   {
+    "name": "WallInsideOutside.png",
+    "url": "https://help.graphisoft.com/AC/29/HUN/_AC29_Help/150_UserInterfaceToolSettings/WallInsideOutside.png"
+   }
+  ]
+ }
+}

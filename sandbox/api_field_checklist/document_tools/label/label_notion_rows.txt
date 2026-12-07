@@ -1,0 +1,48 @@
+effectsBits|SpecialEffectsSymbolClassOnly|Text / Marker|G
+u.text.faceBits|StyleTextClassOnly|Text / Marker|GS
+framed|Frame(show frame around content)|Text / Marker|G
+u.symbol.pos|Position(origin)SymbolClassOnly|g|G
+memo.textContent|TextContent(text-class Labels only)|m|G
+u.text.spacing|LineSpacingTextClassOnly|Text / Marker|GS
+u.symbol.libInd|ReferencedLibraryPart(Symbol Labels only)|i|G
+u.text.fillPen|BackgroundFillPenTextClassOnly|Display|GS
+u.text.textFrame.shapeType|TextFrameShapeTextClassOnly|Text / Marker|GS
+begC|LeaderLineStartPoint|g|G
+memo.elemInfoString|ElementID(Info String)|i|G
+faceBits|StyleSymbolClassOnly|Text / Marker|G
+u.text.font|FontTextClassOnly|Text / Marker|GS
+midC|LeaderLineMiddlePoint|g|G
+textWay|TextDirection(Way)TextClassOnly|g|G
+u.text.contourPen|FramePenTextClassOnly|Display|GS
+anchorPoint|AnchorPointConnection|g|G
+u.text.widthFactor|WidthFactorTextClassOnly|Text / Marker|GS
+u.text.loc|Position/AnchorTextClassOnly|g|GS
+useBgFill|BackgroundFillSymbolClassOnly|Display|G
+u.text.charSpaceFactor|CharacterSpacingFactorTextClassOnly|Text / Marker|GS
+u.symbol.angle|RotationAngleSymbolClassOnly|g|G
+flipEnabled|AlwaysReadable(Flip)|g|G
+hideWithBaseElem|HideWithBaseElement|g|G
+u.head.guid|GUID|i|G
+squareRootAngle|SquareRootAngle(leader shape param)|Display|G
+font|FontSymbolClassOnly|Text / Marker|G
+pen|LeaderLinePen|Display|G
+createAtDefaultPosition|CreateAtDefaultPosition(input only)|g|N
+arrowData|ArrowHeadType/Data|Display|N
+u.text.size|CharacterHeight(Size)TextClassOnly|Text / Marker|GS
+fillBgPen|BackgroundFillPenSymbolClassOnly|Display|G
+textSize|TextSizeSymbolClassOnly|Text / Marker|G
+u.head.layer|Layer|i|GS
+leaderShape|LeaderLineShape|Display|G
+endC|LeaderLineEndPoint|g|G
+labelClass|LabelClass(Text vs. Symbol)|i|G
+parent|OwnerElement(associative parent)|i|G
+u.text.just|Justification/AlignmentTextClassOnly|Text / Marker|GS
+u.head.type|ElementType|i|G
+parentType|OwnerElementType|i|G
+u.text.angle|RotationAngleTextClassOnly|g|GS
+u.head.floorInd|HomeStory(Floor Index)|i|GS
+u.head.drwIndex|DrawOrderIndex|i|GS
+hasLeaderLine|HasLeaderLine(pointer)|Display|G
+contourOffset|FrameOffset(padding to text)|Text / Marker|G
+nonBreaking|WrapTextOff(Non-breaking)|Text / Marker|GS
+ltypeInd|LeaderLineType|Display|GS

@@ -1,0 +1,9 @@
+﻿Tool,API Field (ours),Upstream member,Get/Set key,Label EN (help),Label HU (help),HU status,Group (help),Subgroup (help),Source,Screenshot,Screenshot EN url,Screenshot HU url
+Label,labelClass,API_LabelType::labelClass,labelClass,,,no label,Type and Preview,,,,,
+Label,u.symbol.libInd,API_ObjectType::libInd,libPart,,,no label,Type and Preview,,,,,
+Label,,API_LabelType::u.text,style,,,no label,Text Style,,,,,
+Label,,,symbolStyle,,,no label,Text Style,,,,,
+Label,hasLeaderLine,API_LabelType::hasLeaderLine,hasLeaderLine,Pointer,Mutatóvonal,paired,Pointer,,"https://help.graphisoft.com/AC/29/INT/_AC29_Help/070_Documentation/070_Documentation-48.htm (text ""Click the Pointer button to assign a pointer line""; screenshot DimToolPointerPanel.png); https://help.graphisoft.com/AC/29/INT/_AC29_Help/070_Documentation/070_Documentation-74.htm (text ""the Pointer button is off"")",DimToolPointerPanel.png,https://help.graphisoft.com/AC/29/INT/_AC29_Help/070_Documentation/DimToolPointerPanel.png,https://help.graphisoft.com/AC/29/HUN/_AC29_Help/070_Documentation/DimToolPointerPanel.png
+Label,,,leaderLine,,,no label,Pointer,,,,,
+Label,memo.textContent,API_ElementMemo::textContent,text,,,no label,Text Label,,,,,
+Label,,API_ElementMemo::paragraphs,runs,,,no label,Text Label,,,,,

@@ -1,0 +1,5 @@
+﻿Tool,API Field (ours),Match,Label EN (help),Label HU (help),HU status,Group (help),Subgroup (help),Source,Screenshot,Screenshot EN url,Screenshot HU url
+skylight,,,Sill or header height,Alsó vagy felső káva magasság,paired,Skylight Preview and Positioning,,"https://help.graphisoft.com/AC/29/INT/_AC29_Help/150_UserInterfaceToolSettings/150_UserInterfaceToolSettings-21.htm (text ""Sill or header height"")",,,
+skylight,,,Skylight Settings,Tetőablak beállításai,paired,Skylight Preview and Positioning,,"https://help.graphisoft.com/AC/29/INT/_AC29_Help/150_UserInterfaceToolSettings/150_UserInterfaceToolSettings-21.htm (heading ""Skylight Settings"")",,,
+skylight,,,Uniform Marker Pen,Egységes jelölő toll,paired,Skylight Dimension Marker,,"https://help.graphisoft.com/AC/29/INT/_AC29_Help/150_UserInterfaceToolSettings/150_UserInterfaceToolSettings-21.htm (text ""Uniform Marker Pen"")",,,
+skylight,,,Sill Height,Parapet magasság,paired,Skylight Marker Settings,,"https://help.graphisoft.com/AC/29/INT/_AC29_Help/150_UserInterfaceToolSettings/150_UserInterfaceToolSettings-21.htm (text ""Sill Height"")",,,

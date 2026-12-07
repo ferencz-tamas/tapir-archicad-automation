@@ -1,0 +1,26 @@
+head.groupGuid|GroupGUID|Identity / Properties|N
+ratio|AxisRatio(ellipse a/b, 1.0 = true circle)|g|GS
+arrowData.arrowPen|ArrowPen|General Settings|N
+head.renovationFilterGuid|RenovationFilter|Identity / Properties|N
+roomSeparator|ZoneBoundary(Room Separator Line)|Identity / Properties|GS
+determination|LineCategory|General Settings|N
+r|Radius|g|GS
+linePen.penIndex|Pen|General Settings|G
+endAng|EndAngle|g|GS
+head.layer|Layer|Identity / Properties|GS
+begAng|BeginAngle|g|GS
+penWeight|PenWeight|General Settings|N
+memo.elemInfoString|ElementID(Info String)|Identity / Properties|G
+arrowData.arrowSize|ArrowSize|General Settings|N
+arrowData.begArrow|ArrowShowAtBeginning|General Settings|N
+angle|RotationAngle(of ellipse axis)|g|GS
+arrowData.arrowType|ArrowType|General Settings|N
+head.renovationStatus|RenovationStatus|Identity / Properties|N
+reflected|Reflected(ellipse mirrored on minor axis)|g|GS
+head.floorInd|HomeStory|Identity / Properties|GS
+head.drwIndex|DrawOrderIndex|Identity / Properties|GS
+origC|CenterPoint|g|GS
+arrowData.endArrow|ArrowShowAtEnd|General Settings|N
+whole|WholeCircleFlag(output only)|g|N
+ltypeInd|LineType|General Settings|GS
+head.guid|GUID|Identity / Properties|G

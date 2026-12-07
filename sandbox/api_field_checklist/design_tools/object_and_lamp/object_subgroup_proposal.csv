@@ -1,0 +1,35 @@
+﻿API Field,Name,Group,Proposed Subgroup,GUI heading,Basis
+objectType.libInd,LibraryPart(name/UnID),Model,,,
+objectType.head + memo elemInfoString,ID/InfoString,Identity / General,,,
+objectType.angle,RotationAngle,Geometry and Positioning,,,
+objectType.fixPoint,FixPoint,Geometry and Positioning,,,
+objectType.yRatio,DimensionB/DepthRatio,Geometry and Positioning,,,
+objectType.offset,OriginOffset,Geometry and Positioning,,,
+objectType.pos,"Position(X, Y)",Geometry and Positioning,,,
+objectType.useObjPens,UseSymbolsPens,Floor Plan and Section,,,
+objectType.sectContPen,SectionFillContourPen,Floor Plan and Section,CutSurfaces,CUT SURFACES,Name matches /^Core|Cut(Fill|Line)|Core\(Cut\)|Separator|^SectionContour|^SectionFill|^SectionLine|CutFillType/ -> heading 'CUT SURFACES'
+objectType.lightIsOn,LightOn/Off(lamps only),Model,,,
+objectType.fixedAngle,UseFixedAngle,Geometry and Positioning,,,
+objectType.useXYFixSize,UseFixSize(A/B override),Geometry and Positioning,,,
+objectType.xRatio,DimensionA/WidthRatio,Geometry and Positioning,,,
+objectType.sectFill,SectionFill,Floor Plan and Section,CutSurfaces,CUT SURFACES,Name matches /^Core|Cut(Fill|Line)|Core\(Cut\)|Separator|^SectionContour|^SectionFill|^SectionLine|CutFillType/ -> heading 'CUT SURFACES'
+objectType.owner / ownerType,OwnerElement,Model,,,
+memo params (API_AddParType[]),AdditionalParameters(GDL),GDL Parameters,,,
+objectType.isAutoOnStoryVisibility,AutoOnStoryVisibility,Floor Plan and Section,FloorPlanDisplay,FLOOR PLAN DISPLAY,Name matches /FloorPlanDisplay|^DisplayOption|ViewDepth|ShowOnStories|Projection|AutoOnStoryVisibility/ -> heading 'FLOOR PLAN DISPLAY'
+objectType.ltypeInd,LineType,Floor Plan and Section,,,
+objectType.linkToSettings,LinkToStory,Floor Plan and Section,,,
+objectType.sectFillPen,SectionFillPen,Floor Plan and Section,CutSurfaces,CUT SURFACES,Name matches /^Core|Cut(Fill|Line)|Core\(Cut\)|Separator|^SectionContour|^SectionFill|^SectionLine|CutFillType/ -> heading 'CUT SURFACES'
+objectType.useObjLtypes,UseSymbolsLineTypes,Floor Plan and Section,,,
+objectType.visibility,StoryVisibility,Floor Plan and Section,,,
+objectType.useObjSectAttrs,UseSymbolsSectionAttributes,Floor Plan and Section,,,
+objectType.head.layer,Layer,Identity / General,,,
+objectType.sectBGPen,SectionFillBackgroundPen,Floor Plan and Section,CutSurfaces,CUT SURFACES,Name matches /^Core|Cut(Fill|Line)|Core\(Cut\)|Separator|^SectionContour|^SectionFill|^SectionLine|CutFillType/ -> heading 'CUT SURFACES'
+objectType.useObjMaterials,UseSymbolsMaterials,Model,,,
+objectType.reflected,Mirror(Reflected),Geometry and Positioning,,,
+objectType.lightColor,LightColor(lamps only),Model,,,
+objectType.level,Elevation,Geometry and Positioning,,,
+objectType.lookId,LookID(same-look grouping),Identity / General,,,
+objectType.head.drwIndex,DrawIndex,Identity / General,,,
+objectType.pen,Pen,Floor Plan and Section,,,
+objectType.mat,Material,Model,,,
+objectType.head.floorInd,HomeStory,Identity / General,,,

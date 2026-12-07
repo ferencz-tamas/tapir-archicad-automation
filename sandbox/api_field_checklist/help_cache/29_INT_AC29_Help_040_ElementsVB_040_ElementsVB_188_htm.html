@@ -1,0 +1,157 @@
+<!DOCTYPE HTML>
+<html>
+<head>
+
+ <meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+ <title>Stair Settings: Rules and Standards</title>
+
+ <meta name="generator" content="Adobe RoboHelp 2019" />
+ <meta name="Originator" content="ImportMif" />
+ <meta name="OriginalFile" content="D:\_Munka_\AC29\INT_AC29_UP1_20260318_Current\040_ElementsVB.fm" />
+ <link rel="stylesheet" href="../../Archicad29.css" type="text/css" />
+
+ <script type="text/javascript" language="JavaScript">
+//<![CDATA[
+function reDo() {
+  if (innerWidth != origWidth || innerHeight != origHeight)
+     location.reload();
+}
+if ((parseInt(navigator.appVersion) == 4) && (navigator.appName == "Netscape")) {
+	origWidth = innerWidth;
+	origHeight = innerHeight;
+	onresize = reDo;
+}
+onerror = null; 
+//]]>
+</script>
+<style type="text/css">
+<!--
+div.WebHelpPopupMenu { position:absolute;
+left:0px;
+top:0px;
+z-index:4;
+visibility:hidden; }
+p.WebHelpNavBar { text-align:right; }
+-->
+</style>
+
+<script type="text/javascript" src="../../template/scripts/rh.min.js"></script>
+<script type="text/javascript" src="../../template/scripts/common.min.js"></script>
+<script type="text/javascript" src="../../template/scripts/topic.min.js"></script>
+<script type="text/javascript" src="../../template/scripts/constants.js"></script>
+<script type="text/javascript" src="../../template/scripts/utils.js"></script>
+<script type="text/javascript" src="../../template/scripts/mhutils.js"></script>
+<script type="text/javascript" src="../../template/scripts/mhlang.js"></script>
+<script type="text/javascript" src="../../template/scripts/mhver.js"></script>
+<script type="text/javascript" src="../../template/scripts/settings.js"></script>
+<script type="text/javascript" src="../../template/scripts/XmlJsReader.js"></script>
+<script type="text/javascript" src="../../template/scripts/loadparentdata.js"></script>
+<script type="text/javascript" src="../../template/scripts/loadscreen.js"></script>
+<script type="text/javascript" src="../../template/scripts/loadprojdata.js"></script>
+<script type="text/javascript" src="../../template/scripts/mhtopic.js"></script>
+ <link rel="stylesheet" type="text/css" href="../../template/styles/widgets.min.css">
+ <link rel="stylesheet" type="text/css" href="../../template/styles/topic.min.css">
+<script type="text/javascript" >
+gRootRelPath = "../..";
+gCommonRootRelPath = "../..";
+gTopicId = "";
+</script>
+</head>
+
+<body dir="ltr">
+<script type="text/javascript" src="../../ehlpdhtm.js"></script>
+<div style="width: 100%; position: relative;" id="header">
+	<div class="breadcrumb">
+		<div><script type="text/javascript" language="javascript">//<![CDATA[
+document.write("<p  style=\"text-align:left;font-weight: normal;font-style: normal;text-decoration: none;\">");
+AddMasterBreadcrumbs("../../index.htm", "font-weight: normal;font-style: normal;text-decoration: none;", "&gt;", "Home", "../001_GettingHelp/001_GettingHelp-1.htm");
+document.write("Stair Settings: Rules and Standards<\/p>");
+//]]></script>
+  </div>
+	</div>
+</div>
+
+
+ <p dir="ltr" class="FM_Heading5"><a name="CSH_484"></a><a name="CSH_485"></a><a name="XREF_89767_Rules_and_Standards"></a>Stair Settings: Rules and Standards</p>
+ <p dir="ltr" class="FM_Body">Use this panel of the main Stair Settings page to optionally set a preferred range of values for Stair geometry variables, e.g. to meet local Stair regulations. </p>
+ <p dir="ltr" class="FM_Body">The Stair you create will automatically adhere to the Rules and Standards defined here.</p>
+ <p dir="ltr" class="FM_Illustration"><img alt="RulesStandards.png" style=" width:100%; margin-bottom:0.000pt; max-width:343.500pt;" id="image952" src="RulesStandards.png" />&nbsp;</p>
+ <p dir="ltr" class="FM_BodyTitle">Lock Baseline</p>
+ <p dir="ltr" class="FM_Note"><span style="font-weight : bold; ">Note:</span> Not available with “Along Arc (Legacy)” length calculation method.</p>
+ <p dir="ltr" class="FM_Body">Stair flights can automatically stretch or shrink as needed during Stair placement or editing - thus, the points clicked during input might be moved. To enable this, uncheck “Lock Baseline”. </p>
+ <p dir="ltr" class="FM_Body">If you unlock the baseline, flights between turns are automatically selected and unlocked. This extra flexibility helps you avoid impossible geometrical configurations, yet still place unusual stairs without needing the Solver</p>
+ <p dir="ltr" class="FM_BodyTitle">Calculate Length</p>
+ <p dir="ltr" class="FM_Body">Choose a method to calculate the length of each Stair segment along turnings.</p>
+ <p dir="ltr" class="FM_Bulleted">•<span style="padding-left: 14pt;" class="FMAutoNumber_1"></span>Along Arc: segment measured along its arc</p>
+ <p dir="ltr" class="FM_Bulleted">•<span style="padding-left: 14pt;" class="FMAutoNumber_1"></span>Along Chord: segment measured along its chord (e.g. for German standard). </p>
+ <p dir="ltr" class="FM_Bulleted">•<span style="padding-left: 14pt;" class="FMAutoNumber_1"></span>Along Arc (Legacy): This method is used by all Stairs in pre-Archicad 25 versions.</p>
+ <p dir="ltr" class="FM_Note"><span style="font-weight : bold; ">Note: </span>With the Legacy method, the “Lock Baseline” and “Distribute Extra Landing Length” options are not available.</p>
+ <p dir="ltr" class="FM_BodyTitle2">Automatic Landing: Minimum Length and Distribution</p>
+ <p dir="ltr" class="FM_Body">For a Stair whose Turning Type is Automatic Landing: You can set a minimum Landing length here, expressed either in length units or number of goings.</p>
+ <p dir="ltr" class="FM_Illustration"><img alt="AutoLanding.png" style=" width:100%; margin-bottom:0.000pt; max-width:343.500pt;" id="image953" src="AutoLanding.png" />&nbsp;</p>
+ <p dir="ltr" class="FM_BodyTitle2">Distribute Extra Landing Length</p>
+ <p dir="ltr" class="FM_Note"><span style="font-weight : bold; ">Note:</span> Not available with “Along Arc (Legacy)” length calculation method.</p>
+ <p dir="ltr" class="FM_Body">For the extra landing length (over the minimum value that you set), choose which end of the landing to insert it, or to divide it equally on both ends of the landing.</p>
+ <p dir="ltr" class="FM_Body">To verify these automatic landing geometry results, turn on Stair Landing Calculation Guidelines (View &gt; On-Screen View Options).</p>
+ <p dir="ltr" class="FM_Note"><span style="font-weight : bold; ">Note:</span> These guidelines are visible only on automatic landings.</p>
+ <p dir="ltr" class="FM_IllustrationText">Guidelines highlighting different options: Equally, Landing Start, Landing End</p>
+ <p dir="ltr" class="FM_Illustration"><img alt="LandingBothEnds.png" style=" width:100%; margin-bottom:0.000pt; max-width:146.250pt;" id="image954" src="LandingBothEnds.png" />&nbsp;&nbsp;&nbsp;<img alt="LandingStart.png" style=" width:100%; margin-bottom:0.000pt; max-width:152.250pt;" id="image955" src="LandingStart.png" />&nbsp;&nbsp;&nbsp;<img alt="LandingEnd.png" style=" width:100%; margin-bottom:0.000pt; max-width:154.500pt;" id="image956" src="LandingEnd.png" /></p>
+ <p dir="ltr" class="FM_BodyTitle">Treads &amp; Risers</p>
+ <p dir="ltr" class="FM_Body">These values define the range of possible input values in the Geometry and Position Panel - for example, you cannot input a Riser Height value that is less than the minimum you define in Rules and Standards.</p>
+
+ <p dir="ltr" class="FM_Body">In case these defined Rules &amp; Standards conflict with the Stair geometry you input graphically or via Settings dialogs, Archicad will automatically propose alternatives and let you pick one.</p>
+
+ <p dir="ltr" class="FM_Seealso">See <span style="text-decoration : underline; "></span><a href="040_ElementsVB-185.htm#XREF_62977_Use_Solver_for"><span style="text-decoration : underline; ">Automatic “Solver” Options to Resolve Geometric Conflicts</span></a><span style="text-decoration : underline; "></span>.</p>
+
+ <p dir="ltr" class="FM_BodyTitle">Walking Line Calculation and Symbol</p>
+ <p dir="ltr" class="FM_Body">The <span style="font-weight : bold; ">Walking Line Offset Range</span>&#160;defined here limits the values you can enter when defining an offset for the Calculated Walking Line.</p>
+ <p dir="ltr" class="FM_Seealso">See <span style="text-decoration : underline; "></span><a href="040_ElementsVB-187.htm#XREF_51251_Offset_Walking"><span style="text-decoration : underline; ">Offset Walking Line on Turning (Winder with Equal Goings)</span></a><span style="text-decoration : underline; "></span>.</p>
+ <p dir="ltr" class="FM_BodyTitle"><a name="XREF_93117_Headroom"></a>Headroom</p>
+ <p dir="ltr" class="FM_Body">Set rules for displaying a Headroom symbol in 3D and Section/Elevation.</p>
+ <p dir="ltr" class="FM_Bulleted">•<span style="padding-left: 14pt;" class="FMAutoNumber_1"></span>Method: Choose to define the height either vertically, or perpendicular to the walking line.</p>
+ <p dir="ltr" class="FM_Bulleted">•<span style="padding-left: 14pt;" class="FMAutoNumber_1"></span>Headroom Height</p>
+ <p dir="ltr" class="FM_Bulleted">•<span style="padding-left: 14pt;" class="FMAutoNumber_1"></span>Offsets from Stair edges</p>
+ <p dir="ltr" class="FM_Illustration"><img alt="HeadroomSection.png" style=" width:100%; margin-bottom:0.000pt; max-width:403.500pt;" id="image957" src="HeadroomSection.png" />&nbsp;</p>
+ <p dir="ltr" class="FM_Body">Turn Headroom display on/off at Model View Options.</p>
+ <p dir="ltr" class="FM_Seealso">See <span style="text-decoration : underline; "></span><a href="040_ElementsVB-200.htm#XREF_49236_Set_Model_View"><span style="text-decoration : underline; ">Model View Options for Stairs</span></a><span style="text-decoration : underline; "></span>.</p>
+ <p dir="ltr" class="FM_Body">You can run Collision Detection to locate headroom conflicts.</p>
+ <p dir="ltr" class="FM_Seealso">See <span style="text-decoration : underline; "></span><a href="../080_Collaboration/080_Collaboration-64.htm#XREF_81393_Collision_Detection"><span style="text-decoration : underline; ">Collision Detection</span></a><span style="text-decoration : underline; "></span>.</p>
+ <p dir="ltr" class="FM_BodyTitle"><a name="CSH_486"></a><a name="XREF_49402_Stair_Rules_and"></a>Stair Rules and Standards: Project Preferences</p>
+ <p dir="ltr" class="FM_Body">Use the Visibility (show/hide) icons at <span style="font-weight : bold; ">Options &gt;&#160;Preferences &gt; Stair Rules and Standards </span>to show or hide particular rules for your project.</p>
+ <p dir="ltr" class="FM_Body">Any item that is set to be hidden (in Preferences) will not appear in the Rules &amp; Standards panel of Stair Settings, provided that the rule is not in use.</p>
+ <p dir="ltr" class="FM_Illustration"><img alt="StairRulesPrefs.png" style=" width:100%; margin-bottom:0.000pt; max-width:211.500pt;" id="image958" src="StairRulesPrefs.png" />&nbsp;</p>
+ <p dir="ltr" class="FM_Body">If you hide a Stair Rule name in Project Preferences, yet the Rule still appears in the Rules and Standards panel of Stair Settings, there is a reason for it:</p>
+ <p dir="ltr" class="FM_Bulleted">•<span style="padding-left: 14pt;" class="FMAutoNumber_1"></span>The Rule has values assigned (to remedy this, uncheck the Min/Max values for that Rule in Stair Settings), or</p>
+ <p dir="ltr" class="FM_Bulleted">•<span style="padding-left: 14pt;" class="FMAutoNumber_1"></span>The Rule is in use by an existing Stair in the project</p>
+ <p dir="ltr" class="FM_XVideo"><a href="https://youtu.be/HY5hNkgkRdE">Watch the Video</a></p>
+ <p dir="ltr" class="FM_BodyTitle">Save Rules and Standards in Project Template</p>
+ <p dir="ltr" class="FM_Body">The Rules and Standards settings are part of the template file. Thus, you can set up company-specific and/or region-specific settings here, and re-use them via a template on any number of projects.</p>
+ <div style="width: 100%; position: relative;" id="footer">
+	<div class="footer">
+		Copyright © 2026 by <a href="https://www.graphisoft.com">Graphisoft</a>.
+		All rights reserved. <span>Graphisoft is part of the <a 
+		 href="https://www.nemetschek.com">Nemetschek Group</a></span>
+	</div>
+<script type="text/javascript">
+if (location.href.substr(0,4) == "http") {
+	var vs = document.getElementsByClassName('FM_XVideo');
+	var vsl = vs.length;
+	for (var i = vsl - 1; i >= 0; i--) {
+	var v = vs[i];
+	try {
+	var href = v.getElementsByTagName('a')[0].href;
+	} catch(err) {
+		continue;
+	}
+	var ytid = href.replace("https://youtu.be/", "");
+	var vt = '<iframe id="ytplayer" type="text/html" width="640" height="360" src="https://www.youtube.com/embed/' + 
+	ytid + '?autoplay=0" frameborder="0"></iframe>';
+	v.innerHTML = vt;
+	};
+}
+</script>
+	
+
+</div>
+</body>
+</html>

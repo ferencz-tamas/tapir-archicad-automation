@@ -1,0 +1,326 @@
+<!DOCTYPE HTML>
+<html>
+<head>
+
+ <meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+ <title>Set up Grid Pattern in Scheme Settings</title>
+
+ <meta name="generator" content="Adobe RoboHelp 2019" />
+ <meta name="Originator" content="ImportMif" />
+ <meta name="OriginalFile" content="D:\_Munka_\AC29\INT_AC29_UP1_20260318_Current\040_ElementsVB.fm" />
+ <link rel="stylesheet" href="../../Archicad29.css" type="text/css" />
+
+ <script type="text/javascript" language="JavaScript">
+//<![CDATA[
+function reDo() {
+  if (innerWidth != origWidth || innerHeight != origHeight)
+     location.reload();
+}
+if ((parseInt(navigator.appVersion) == 4) && (navigator.appName == "Netscape")) {
+	origWidth = innerWidth;
+	origHeight = innerHeight;
+	onresize = reDo;
+}
+onerror = null; 
+//]]>
+</script>
+<style type="text/css">
+<!--
+div.WebHelpPopupMenu { position:absolute;
+left:0px;
+top:0px;
+z-index:4;
+visibility:hidden; }
+p.WebHelpNavBar { text-align:right; }
+-->
+</style>
+
+<script type="text/javascript" src="../../template/scripts/rh.min.js"></script>
+<script type="text/javascript" src="../../template/scripts/common.min.js"></script>
+<script type="text/javascript" src="../../template/scripts/topic.min.js"></script>
+<script type="text/javascript" src="../../template/scripts/constants.js"></script>
+<script type="text/javascript" src="../../template/scripts/utils.js"></script>
+<script type="text/javascript" src="../../template/scripts/mhutils.js"></script>
+<script type="text/javascript" src="../../template/scripts/mhlang.js"></script>
+<script type="text/javascript" src="../../template/scripts/mhver.js"></script>
+<script type="text/javascript" src="../../template/scripts/settings.js"></script>
+<script type="text/javascript" src="../../template/scripts/XmlJsReader.js"></script>
+<script type="text/javascript" src="../../template/scripts/loadparentdata.js"></script>
+<script type="text/javascript" src="../../template/scripts/loadscreen.js"></script>
+<script type="text/javascript" src="../../template/scripts/loadprojdata.js"></script>
+<script type="text/javascript" src="../../template/scripts/mhtopic.js"></script>
+ <link rel="stylesheet" type="text/css" href="../../template/styles/widgets.min.css">
+ <link rel="stylesheet" type="text/css" href="../../template/styles/topic.min.css">
+<script type="text/javascript" >
+gRootRelPath = "../..";
+gCommonRootRelPath = "../..";
+gTopicId = "";
+</script>
+ <meta name="brsprev" value="_AC29_Help/040_ElementsVB/040_ElementsVB-156.htm">
+ <meta name="brsnext" value="_AC29_Help/040_ElementsVB/040_ElementsVB-158.htm">
+ <meta name="topic-breadcrumbs" content="Elements of the Virtual Building > Construction Elements > Curtain Wall" />
+</head>
+
+<body dir="ltr">
+<script type="text/javascript" src="../../ehlpdhtm.js"></script>
+<div style="width: 100%; position: relative;" id="header">
+	<div class="breadcrumb">
+		<div><script type="text/javascript" language="javascript">//<![CDATA[
+document.write("<p  style=\"text-align:left;font-weight: normal;font-style: normal;text-decoration: none;\">");
+AddMasterBreadcrumbs("../../index.htm", "font-weight: normal;font-style: normal;text-decoration: none;", "&gt;", "Home", "../001_GettingHelp/001_GettingHelp-1.htm");
+document.write("<a style=\"font-weight: normal;font-style: normal;text-decoration: none;\" href=\"040_ElementsVB-1.htm\">Elements of the Virtual Building<\/a> &gt; <a style=\"font-weight: normal;font-style: normal;text-decoration: none;\" href=\"040_ElementsVB-2.htm\">Construction Elements<\/a> &gt; <a style=\"font-weight: normal;font-style: normal;text-decoration: none;\" href=\"040_ElementsVB-148.htm\">Curtain Wall<\/a> &gt; Set up Grid Pattern in Scheme Settings<\/p>");
+//]]></script>
+  </div>
+	</div>
+</div>
+
+
+ <p dir="ltr" class="FM_Heading4"><a name="TOC_Set_up_Grid_Pattern_in"></a><a name="CSH_429"></a><a name="CSH_430"></a><a name="CSH_431"></a><a name="XREF_91993_Set_up_Grid"></a>Set up Grid Pattern in Scheme Settings</p>
+
+ <p dir="ltr" class="FM_Body">Use the Scheme page of Curtain Wall Settings to set up a Grid pattern in advance, before you place the Curtain Wall.</p>
+
+ <p dir="ltr" class="FM_Note"><span style="font-weight : bold; ">Note:</span>&#160;Another approach is to place an empty Curtain Wall boundary and define the pattern graphically. <span style="font-style : italic; ">See</span><span class="FM_Hypertext">&#160;</span><a href="040_ElementsVB-158.htm#XREF_76513_Create_Grid"><span class="FM_Hypertext">Create Grid Pattern Graphically</span></a><span class="FM_Hypertext"></span><span style="font-style : italic; ">.</span></p>
+
+ <p dir="ltr" class="FM_Body">There are three main Pattern Distribution options for both rows and columns: </p>
+
+ <p dir="ltr" class="FM_Bulleted">•<span style="padding-left: 14pt;" class="FMAutoNumber_1"></span>Fixed Size</p>
+
+ <p dir="ltr" class="FM_Bulleted">•<span style="padding-left: 14pt;" class="FMAutoNumber_1"></span>Best Division</p>
+
+ <p dir="ltr" class="FM_Bulleted">•<span style="padding-left: 14pt;" class="FMAutoNumber_1"></span>Number of Divisions</p>
+
+ <p dir="ltr" class="FM_Body">Each logic is described below.</p>
+
+ <p dir="ltr" class="FM_BodyTitle">Topics in this Section:</p>
+
+ <p dir="ltr" class="FM_CrossRef"><a href="#XREF_77543_Fixed_Size_Rows">Fixed-Size Rows and Columns</a></p>
+
+ <p dir="ltr" class="FM_CrossRef"><a href="#XREF_17362_Define_Infill_for">Define Infill for the “Leftover” (Fixed Size Row and/or Column)</a></p>
+
+ <p dir="ltr" class="FM_CrossRef"><a href="#XREF_37971_Choose_Best">“Best Division” Pattern Distribution</a></p>
+
+ <p dir="ltr" class="FM_CrossRef"><a href="#XREF_81832_Set_Number_of">Set Number of Divisions</a></p>
+
+ <p dir="ltr" class="FM_CrossRef"><a href="#XREF_37255_Pattern_Position">Pattern Origin (for Fixed Size patterns)</a></p>
+
+ <p dir="ltr" class="FM_CrossRef"><a href="#XREF_98154_End_with_Column_Row">End with (Column/Row)</a></p>
+
+ <p dir="ltr" class="FM_BodyTitle"><a name="XREF_77543_Fixed_Size_Rows"></a>Fixed-Size Rows and Columns</p>
+
+ <p dir="ltr" class="FM_BodyNext">For the Scheme’s Rows and/or Columns: Choose the Fixed Size option. (This Pattern Distribution logic is the same as in pre-22 versions of Archicad. Set each Column width and/or each Row height to an exact size.)</p>
+
+ <div align="center"><img alt="FixedSizes.png" style=" width:100%; margin-bottom:0.000pt; max-width:343.500pt;" id="image742" src="FixedSizes.png" />
+ </div>
+ <p dir="ltr" class="FM_Illustration">&nbsp;</p>
+
+ <p dir="ltr" class="FM_Body">The resulting Curtain Wall in 3D, with fixed-size rows and columns:</p>
+
+ <div align="center"><img alt="FixedSizeCW.png" style=" width:100%; margin-bottom:0.000pt; max-width:223.500pt;" id="image743" src="FixedSizeCW.png" />
+ </div>
+ <p dir="ltr" class="FM_Illustration">&nbsp;</p>
+
+ <p dir="ltr" class="FM_Body">The fixed pattern is repeated to the extent of the Boundary and then cut off.</p>
+
+ <p dir="ltr" class="FM_BodyTitle"><a name="XREF_17362_Define_Infill_for"></a>Define Infill for the “Leftover” (Fixed Size Row and/or Column)</p>
+
+ <p dir="ltr" class="FM_BodyNext">If either Columns or Rows is set to Fixed Sizes, use the “Infill with” control to define what to do with the “leftover” inside the Boundary, if the end of the pattern does not coincide with Boundary.</p>
+
+ <div align="center"><img alt="InfillWith.png" style=" width:100%; margin-bottom:0.000pt; max-width:220.500pt;" id="image744" src="InfillWith.png" />
+ </div>
+ <p dir="ltr" class="FM_Illustration">&nbsp;</p>
+
+ <p dir="ltr" class="FM_Bulleted">•<span style="padding-left: 14pt;" class="FMAutoNumber_1"></span><span style="font-weight : bold; ">Partial Pattern </span>cuts off the pattern where it falls, at the end of the Curtain Wall Boundary.</p>
+
+ <p dir="ltr" class="FM_Bulleted">•<span style="padding-left: 14pt;" class="FMAutoNumber_1"></span>Or choose a <span style="font-weight : bold; ">Panel class</span>: The leftover segments (in the horizontal and/or vertical directions) will be filled in with this panel type.</p>
+
+ <p dir="ltr" class="FM_Bulleted">•<span style="padding-left: 14pt;" class="FMAutoNumber_1"></span>The Pattern Origin setting affects the arrangement of the Infill (see examples below).</p>
+
+ <p dir="ltr" class="FM_BodyTitle2"><a name="XREF_91878_Examples_of_Infill"></a>Examples of Infill Settings </p>
+
+ <p dir="ltr" class="FM_Body">This Curtain Wall uses a Grid pattern with fixed-size columns and rows:</p>
+
+ <div align="center"><img alt="JBScheme.png" style=" width:100%; margin-bottom:0.000pt; max-width:75.000pt;" id="image745" src="JBScheme.png" />
+ </div>
+ <p dir="ltr" class="FM_Illustration">&nbsp;</p>
+
+ <p dir="ltr" class="FM_IllustrationText">Curtain Wall Grid Pattern</p>
+
+ <p dir="ltr" class="FM_Body">See what happens with various Infill and Pattern Origin settings. </p>
+
+ <p dir="ltr" class="FM_Body">The blue line represents the Curtain Wall Boundary. </p>
+
+ <p dir="ltr" class="FM_Body">The red dashed line represents the repeated pattern.</p>
+
+ <div align="center"><img alt="JBInfillPartialdefault.png" style=" width:100%; margin-bottom:0.000pt; max-width:293.250pt;" id="image746" src="JBInfillPartialdefault.png" />
+ </div>
+ <p dir="ltr" class="FM_Illustration">&nbsp;</p>
+
+ <p dir="ltr" class="FM_IllustrationText">Infill with: Partial Pattern<br />Pattern Origin: Left Bottom</p>
+
+ <div align="center"><img alt="JBInfillMainDefault.png" style=" width:100%; margin-bottom:0.000pt; max-width:279.000pt;" id="image747" src="JBInfillMainDefault.png" />
+ </div>
+ <p dir="ltr" class="FM_Illustration">&nbsp;</p>
+
+ <p dir="ltr" class="FM_IllustrationText">Infill with: Distinct Panel<br />Pattern Origin: Bottom Left</p>
+
+ <div align="center"><img alt="JBInfillMainCenterH.png" style=" width:100%; margin-bottom:0.000pt; max-width:282.000pt;" id="image748" src="JBInfillMainCenterH.png" />
+ </div>
+ <p dir="ltr" class="FM_Illustration">&nbsp;</p>
+
+ <p dir="ltr" class="FM_IllustrationText">Infill with: Distinct Panel<br />Horizontal Pattern Origin: Align to Center<br />Vertical Pattern Origin: Bottom</p>
+
+ <div align="center"><img alt="JBInfillMainCenterHV.png" style=" width:100%; margin-bottom:0.000pt; max-width:251.250pt;" id="image749" src="JBInfillMainCenterHV.png" />
+ </div>
+ <p dir="ltr" class="FM_Illustration">&nbsp;</p>
+
+ <p dir="ltr" class="FM_IllustrationText">Infill with: Distinct Panel<br />Pattern Origin: Align to Center (both directions)</p>
+
+ <p dir="ltr" class="FM_BodyTitle">“<a name="XREF_37971_Choose_Best"></a>Best Division” Pattern Distribution</p>
+
+ <p dir="ltr" class="FM_Body">With this logic, the Curtain Wall pattern will exactly coincide with the end of the Curtain Wall segment, without any “leftover”. </p>
+
+ <p dir="ltr" class="FM_Body">For the Scheme’s Rows and/or Columns: Choose the <span style="font-weight : bold; ">Best Division</span> option.</p>
+
+ <p dir="ltr" class="FM_Bulleted">•<span style="padding-left: 14pt;" class="FMAutoNumber_1"></span>Set each Column width and/or each Row height to the desired size, then use the lock icons for each Row/Column to set whether its size should be fixed, or flexible.</p>
+
+ <p dir="ltr" class="FM_Bulleted">•<span style="padding-left: 14pt;" class="FMAutoNumber_1"></span>At least one Row or Column <span style="font-style : italic; ">must</span>&#160;be set to flexible. This means it might be stretched or shrunk relative to the size you entered. </p>
+
+ <p dir="ltr" class="FM_Bulleted">•<span style="padding-left: 14pt;" class="FMAutoNumber_1"></span>If you set a value to “flexible”, the resulting Row or Column will be sized as close as possible to this value. Several flexible values (e.g. two flexible column widths of 300 and 600) will maintain their relative sizes - that is, one flexible column will always be twice the width of the other. </p>
+
+ <div align="center"><img alt="BestDivisionCW.png" style=" width:100%; margin-bottom:0.000pt; max-width:343.500pt;" id="image750" src="BestDivisionCW.png" />
+ </div>
+ <p dir="ltr" class="FM_Illustration">&nbsp;</p>
+
+ <p dir="ltr" class="FM_Body">As you input a Best-Division Curtain Wall, the feedback shows you that the column and row patterns are automatically distributed evenly.</p>
+
+ <div align="center"><img alt="BestDivisionInput.png" style=" width:100%; margin-bottom:0.000pt; max-width:294.000pt;" id="image751" src="BestDivisionInput.png" />
+ </div>
+ <p dir="ltr" class="FM_Illustration">&nbsp;</p>
+
+ <p dir="ltr" class="FM_BodyNext">Use the “End With” control here, to use a different panel in the last column:</p>
+
+ <div align="center"><img alt="BestDivisionInputDone.png" style=" width:100%; margin-bottom:0.000pt; max-width:240.750pt;" id="image752" src="BestDivisionInputDone.png" />
+ </div>
+ <p dir="ltr" class="FM_Illustration">&nbsp;</p>
+
+ <p dir="ltr" class="FM_IllustrationText">Best Division (End with Column B)</p>
+
+ <div align="center"><img alt="BestDivisionInputDoneB.png" style=" width:100%; margin-bottom:0.000pt; max-width:243.750pt;" id="image753" src="BestDivisionInputDoneB.png" />
+ </div>
+ <p dir="ltr" class="FM_Illustration">&nbsp;</p>
+
+ <p dir="ltr" class="FM_IllustrationText">Best Division (End with Column A)</p>
+
+ <p dir="ltr" class="FM_Body">To get feedback on how the flexible row or column (e.g. Column A set to 900 mm, flexible) was actually sized in the resulting Curtain Wall:</p>
+
+ <p dir="ltr" class="FM_Body">go to Curtain Wall Selection Settings, and switch the pattern to “Fixed Sizes” to see the value (here, Column A is actually 945 mm).</p>
+
+ <div align="center"><img alt="BestDivisionFInal.png" style=" width:100%; margin-bottom:0.000pt; max-width:343.500pt;" id="image754" src="BestDivisionFInal.png" />
+ </div>
+ <p dir="ltr" class="FM_Illustration">&nbsp;</p>
+
+ <p dir="ltr" class="FM_BodyTitle"><a name="XREF_81832_Set_Number_of"></a>Set Number of Divisions</p>
+
+ <p dir="ltr" class="FM_BodyNext">Use this option to specify that the pattern be repeated a fixed number of times within the Curtain Wall segment.</p>
+
+ <p dir="ltr" class="FM_BodyNext">You must set at least one row/column to have a flexible size, to allow it to stretch.</p>
+
+ <div align="center"><img alt="NumberDivisionAllFlex.png" style=" width:100%; margin-bottom:0.000pt; max-width:343.500pt;" id="image755" src="NumberDivisionAllFlex.png" />
+ </div>
+ <p dir="ltr" class="FM_Illustration">&nbsp;</p>
+
+ <p dir="ltr" class="FM_Body">Here, all the rows and columns are flexible. No matter how high and how wide the Curtain Wall is drawn, the pattern (three rows by three columns) will be repeated exactly once.</p>
+
+ <div align="center"><img alt="NumberDivisionResult.png" style=" width:100%; margin-bottom:0.000pt; max-width:327.750pt;" id="image756" src="NumberDivisionResult.png" />
+ </div>
+ <p dir="ltr" class="FM_Illustration">&nbsp;</p>
+
+ <p dir="ltr" class="FM_BodyTitle"><a name="XREF_98154_End_with_Column_Row"></a>End with (Column/Row)</p>
+
+ <p dir="ltr" class="FM_Body">For both Columns and Rows, choose one to end the pattern with.</p>
+
+ <p dir="ltr" class="FM_Body">For example: Your pattern contains two column types - A and B.</p>
+
+ <p dir="ltr" class="FM_Body">Set End Column to B. </p>
+
+ <p dir="ltr" class="FM_Body">When you place the Curtain Wall, the AB pattern will be repeated using their fixed sizes, but the segment’s last column will be the B column. (followed by the Infill, if applicable).</p>
+
+ <div align="center"><img alt="EndWithColumnB.png" style=" width:100%; margin-bottom:0.000pt; max-width:219.750pt;" id="image757" src="EndWithColumnB.png" />
+ </div>
+ <p dir="ltr" class="FM_Illustration">&nbsp;&nbsp;</p>
+
+ <div align="center"><img alt="EndWithColumnBResult.png" style=" width:100%; margin-bottom:0.000pt; max-width:408.750pt;" id="image758" src="EndWithColumnBResult.png" />
+ </div>
+ <p dir="ltr" class="FM_IllustrationText">End Pattern with Column B</p>
+
+ <div align="center"><img alt="EndWithA.png" style=" width:100%; margin-bottom:0.000pt; max-width:222.000pt;" id="image759" src="EndWithA.png" />
+ </div>
+ <p dir="ltr" class="FM_Illustration">&nbsp;&nbsp;</p>
+
+ <div align="center"><img alt="EndWithAResult.png" style=" width:100%; margin-bottom:0.000pt; max-width:375.750pt;" id="image760" src="EndWithAResult.png" />
+ </div>
+ <p dir="ltr" class="FM_IllustrationText">End Pattern with Column A - Then the Infill</p>
+
+ <p dir="ltr" class="FM_BodyTitle"><span style="font-weight : normal; font-size  : 12.0pt; "><a name="CSH_432"></a></span><a name="XREF_37255_Pattern_Position"></a><a name="CSH_433"></a><a name="CSH_434"></a>Pattern Origin (for Fixed Size patterns)</p>
+
+ <div align="right"><img alt="CWPatternPosition.png" style=" width:100%; margin-bottom:0.000pt; max-width:285.750pt;" id="image761" src="CWPatternPosition.png" />
+ </div>
+ <p dir="ltr" class="FM_Illustration">&nbsp;</p>
+
+ <p dir="ltr" class="FM_Body">The Pattern Origin definition locks the origin of the grid pattern (in both the horizontal and vertical directions) to a specific point on the Curtain Wall segment, plus or minus an optional offset.</p>
+
+ <p dir="ltr" class="FM_Body">Consult the tool tips and icons to pick the one you need. </p>
+
+ <p dir="ltr" class="FM_Note"><span style="font-weight : bold; ">Note: </span>Pattern Origin controls not available if the row/column logic is set to “Best Division” or “Number of Divisions”.</p>
+
+ <p dir="ltr" class="FM_BodyTitle2">Horizontal Pattern Origin</p>
+
+ <p dir="ltr" class="FM_Bulleted">•<span style="padding-left: 14pt;" class="FMAutoNumber_1"></span>Origin at the start of the segment</p>
+
+ <p dir="ltr" class="FM_Bulleted">•<span style="padding-left: 14pt;" class="FMAutoNumber_1"></span>Origin at the middle of the segment. The horizontal pattern will begin at the center of the segment, and will be distributed outward in both directions. (The center of the Curtain Wall will always have a vertical gridline running through it.)</p>
+
+ <p dir="ltr" class="FM_Bulleted">•<span style="padding-left: 14pt;" class="FMAutoNumber_1"></span>Pattern midpoint is at the segment midpoint</p>
+
+ <p dir="ltr" class="FM_Bulleted">•<span style="padding-left: 14pt;" class="FMAutoNumber_1"></span>Origin at the end of the segment</p>
+
+ <p dir="ltr" class="FM_BodyTitle2">Vertical Pattern Origin</p>
+
+ <p dir="ltr" class="FM_Bulleted">•<span style="padding-left: 14pt;" class="FMAutoNumber_1"></span>Origin at the bottom of the segment</p>
+
+ <p dir="ltr" class="FM_Bulleted">•<span style="padding-left: 14pt;" class="FMAutoNumber_1"></span>Origin at the middle of the segment</p>
+
+ <p dir="ltr" class="FM_Bulleted">•<span style="padding-left: 14pt;" class="FMAutoNumber_1"></span>Pattern midpoint at the segment midpoint</p>
+
+ <p dir="ltr" class="FM_Bulleted">•<span style="padding-left: 14pt;" class="FMAutoNumber_1"></span>Origin at the top of the segment</p>
+
+ <p dir="ltr" class="FM_Seealso">See <span style="text-decoration : underline; "></span><a href="#XREF_91878_Examples_of_Infill"><span style="text-decoration : underline; ">Examples of Infill Settings</span></a><span style="text-decoration : underline; "></span> for illustrations.</p>
+
+ <div style="width: 100%; position: relative;" id="footer">
+	<div class="footer">
+		Copyright © 2026 by <a href="https://www.graphisoft.com">Graphisoft</a>.
+		All rights reserved. <span>Graphisoft is part of the <a 
+		 href="https://www.nemetschek.com">Nemetschek Group</a></span>
+	</div>
+<script type="text/javascript">
+if (location.href.substr(0,4) == "http") {
+	var vs = document.getElementsByClassName('FM_XVideo');
+	var vsl = vs.length;
+	for (var i = vsl - 1; i >= 0; i--) {
+	var v = vs[i];
+	try {
+	var href = v.getElementsByTagName('a')[0].href;
+	} catch(err) {
+		continue;
+	}
+	var ytid = href.replace("https://youtu.be/", "");
+	var vt = '<iframe id="ytplayer" type="text/html" width="640" height="360" src="https://www.youtube.com/embed/' + 
+	ytid + '?autoplay=0" frameborder="0"></iframe>';
+	v.innerHTML = vt;
+	};
+}
+</script>
+	
+
+</div>
+</body>
+</html>

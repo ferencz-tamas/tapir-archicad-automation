@@ -1,0 +1,39 @@
+skylightType.head + memo elemInfoString|ID/InfoString|i|G
+skylightType.openingBase.width|Width|g|N
+skylightType.openingBase.displayOption|FloorPlanDisplayOption|f|N
+skylightType.openingBase.lookId|LookID|i|N
+skylightType.openingBase.aboveViewLineType|OverheadLineType|f|N
+skylightType.openingBase.useObjMaterials|UseSymbolsMaterials|m|N
+skylightType.openingBase.useObjSectAttrs|UseSymbolsSectionAttributes|f|N
+skylightType.head.floorInd|HomeStory|i|GS
+skylightType.vertexID|VertexID(polyroof pivot vertex)|g|N
+skylightType.openingBase.sectContPen|SectionFillContourPen|f|N
+skylightType.openingBase.belowViewLineType|UncutLineType|f|N
+skylightType.openingBase.verticalLink|VerticalLink|g|N
+skylightType.openingBase.pen|Pen|f|N
+skylightType.anchorLevel|AnchorLevel(Z)|g|N
+skylightType.owner|Owner(container Roof/Shell)|i|N
+skylightType.openingBase.useObjPens|UseSymbolsPens|f|N
+skylightType.openingBase.sectBGPen|SectionFillBackgroundPen|f|N
+skylightType.head.layer|Layer|i|GS
+skylightType.openingBase.height|Height|g|N
+skylightType.elevationAngle|ElevationAngle|g|N
+skylightType.openingBase.aboveViewLinePen|OverheadLinePen|f|N
+skylightType.openingBase.ltypeInd|LineType|f|N
+skylightType.openingBase.cutLineType|CutLineType|f|N
+skylightType.anchorPoint|AnchorPoint|g|N
+skylightType.head.drwIndex|DrawIndex|i|GS
+skylightType.anchorPosition|AnchorPosition(X, Y)|g|N
+skylightType.fixMode|FixMode|g|N
+skylightType.openingBase.wallCutUsing|InheritWall/RoofCut|g|N
+skylightType.openingBase.libInd|LibraryPart|m|N
+skylightType.openingBase.sectFillPen|SectionFillPen|f|N
+skylightType.openingBase.markGuid|DimensionMarkerGUID|i|N
+skylightType.openingBase.reflected|Mirrored(Y axis)|g|N
+skylightType.openingBase.subFloorThickness|SubFloorThickness|g|N
+skylightType.openingBase.sectFill|SectionFill|f|N
+skylightType.openingBase.mat|Material|m|N
+skylightType.openingBase.useObjLtypes|UseSymbolsLineTypes|f|N
+skylightType.openingBase.belowViewLinePen|UncutLinePen|f|N
+skylightType.openingBase.oSide / refSide|Mirrored(X axis)|g|N
+skylightType.azimuthAngle|AzimuthAngle|g|N

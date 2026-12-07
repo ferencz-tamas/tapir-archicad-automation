@@ -1,0 +1,56 @@
+head.layer|Layer|i|GS
+note.contentType|TextContentType|Text / Marker|N
+note.useLeaderLine|UseLeaderLine|Text / Marker|N
+note.leaderPen|LeaderLinePen|Text / Marker|N
+dimVal|AngleValue|g|N
+markerData.markerPen|MarkerPen|Text / Marker|N
+witnessVal|WitnessLineGap/Length|Display|N
+note.noteLayer|TextLayer|i|N
+note.spacingFactor|TextLineSpacingScale|Text / Marker|N
+note.leaderShape|LeaderLineShape|Text / Marker|N
+note.widthFactor|TextWidthScale|Text / Marker|N
+note.anchorAtTextEnd|LeaderLineAnchoredAtTextEnd|Text / Marker|N
+note.arrowData.begArrow|ArrowheadAtStart|Text / Marker|N
+note.noteSize|TextSize|Text / Marker|N
+note.noteFont|Font|Text / Marker|N
+note.arrowData.arrowType|LeaderArrowheadType|Text / Marker|N
+linPen|Pen(dimension & witness lines)|Display|N
+note.effectBits|TextEffects|Text / Marker|N
+textWay|TextDirection|Text / Marker|N
+origo|AngleVertex(Origin)|g|N
+head.renovationFilterGuid|RenovationFilter|i|N
+witnessForm|WitnessLineFormat|Display|N
+head.renovationStatus|RenovationStatus|i|N
+head.floorInd|HomeStory(Floor)|i|GS
+note.arrowData.arrowSize|ArrowheadSize|Text / Marker|N
+markerData.markerSize|MarkerSize|Text / Marker|N
+onlyDimensionText|TextOnly(No Leader/Dimension Line)|Display|N
+note.frame|TextHasFrame|Text / Marker|N
+head.drwIndex|DrawOrderIndex|i|GS
+note.just|TextJustification|Text / Marker|N
+note.fixPos|FixedTextPosition|g|N
+note.framePen|FramePen|Text / Marker|N
+note.arrowData.endArrow|ArrowheadAtEnd|Text / Marker|N
+note.opaque|TextHasBackgroundFill|Text / Marker|N
+smallArc|UseSmallerArc(Inner Angle)|Display|N
+note.rowAnchor|TextRowAnchor|Text / Marker|N
+note.leaderLineType|LeaderLineType|Text / Marker|N
+head.guid|GUID|i|N
+note.begC|LeaderLineStartPoint|g|N
+note.anchorPoint|TextAnchorPoint|Text / Marker|N
+markerData.markerType|MarkerSymbol|Text / Marker|N
+note.pos|TextAnchorPosition|g|N
+note.backgroundPen|BackgroundFillPen|Text / Marker|N
+pos|DimensionArcFitPoint|g|N
+note.notePen|TextPen|Text / Marker|N
+note.midC|LeaderLineMidpoint|g|N
+base[4]|ReferencePoints(4 endpoints)|g|N
+note.endC|LeaderLineEndPoint|g|N
+note.content / contentUStr|CustomText/ValueText|Text / Marker|N
+textPos|TextPosition|Text / Marker|N
+memo.elemInfoString|ElementID(Info String)|i|G
+note.noteAngle|TextRotationAngle|Text / Marker|N
+head.groupGuid|Group|i|N
+note.arrowData.arrowPen|ArrowheadPen|Text / Marker|N
+note.faceBits|TextStyle|Text / Marker|N
+radius|DimensionArcRadius|g|N

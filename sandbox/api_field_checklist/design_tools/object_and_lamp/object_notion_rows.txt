@@ -1,0 +1,34 @@
+objectType.libInd|LibraryPart(name/UnID)|m|G
+objectType.head + memo elemInfoString|ID/InfoString|i|G
+objectType.angle|RotationAngle|g|G
+objectType.fixPoint|FixPoint|g|G
+objectType.yRatio|DimensionB/DepthRatio|g|G
+objectType.offset|OriginOffset|g|G
+objectType.pos|Position(X, Y)|g|G
+objectType.useObjPens|UseSymbolsPens|f|G
+objectType.sectContPen|SectionFillContourPen|f|G
+objectType.lightIsOn|LightOn/Off(lamps only)|m|G
+objectType.fixedAngle|UseFixedAngle|g|G
+objectType.useXYFixSize|UseFixSize(A/B override)|g|G
+objectType.xRatio|DimensionA/WidthRatio|g|G
+objectType.sectFill|SectionFill|f|G
+objectType.owner / ownerType|OwnerElement|m|G
+memo params (API_AddParType[])|AdditionalParameters(GDL)|d|G
+objectType.isAutoOnStoryVisibility|AutoOnStoryVisibility|f|G
+objectType.ltypeInd|LineType|f|G
+objectType.linkToSettings|LinkToStory|f|G
+objectType.sectFillPen|SectionFillPen|f|G
+objectType.useObjLtypes|UseSymbolsLineTypes|f|G
+objectType.visibility|StoryVisibility|f|G
+objectType.useObjSectAttrs|UseSymbolsSectionAttributes|f|G
+objectType.head.layer|Layer|i|GS
+objectType.sectBGPen|SectionFillBackgroundPen|f|G
+objectType.useObjMaterials|UseSymbolsMaterials|m|G
+objectType.reflected|Mirror(Reflected)|g|G
+objectType.lightColor|LightColor(lamps only)|m|G
+objectType.level|Elevation|g|G
+objectType.lookId|LookID(same-look grouping)|i|N
+objectType.head.drwIndex|DrawIndex|i|GS
+objectType.pen|Pen|f|G
+objectType.mat|Material|m|G
+objectType.head.floorInd|HomeStory|i|GS

@@ -1,0 +1,43 @@
+﻿API Field,Name,Group,Proposed Subgroup,GUI heading,Basis
+cutFillPen,CutFillPen,Model,CutSurfaces,CUT SURFACES,Name matches /^Core|Cut(Fill|Line)|Core\(Cut\)|Separator|^SectionContour|^SectionFill|^SectionLine|CutFillType/ -> heading 'CUT SURFACES'
+head.type,ElementType,Identity / General,,,
+coverFillBGPen,FloorPlanFillBackgroundPen,Floor Plan and Section,CoverFills,COVER FILLS,Name matches /CoverFill|FloorPlanFill|UseFillFromSurface|UseFloorPlanFill|UseVectorial3DHatch|FillFromSurface/ -> heading 'COVER FILLS'
+cutFillBackgroundPen,CutFillBackgroundPen,Model,CutSurfaces,CUT SURFACES,Name matches /^Core|Cut(Fill|Line)|Core\(Cut\)|Separator|^SectionContour|^SectionFill|^SectionLine|CutFillType/ -> heading 'CUT SURFACES'
+textureProjectionCoords[4],TextureProjectionCoordinateSystem,Model,FloorPlanDisplay,FLOOR PLAN DISPLAY,Name matches /FloorPlanDisplay|^DisplayOption|ViewDepth|ShowOnStories|Projection|AutoOnStoryVisibility/ -> heading 'FLOOR PLAN DISPLAY'
+edgeType,EdgeType,Model,,,
+head.layer,Layer,Identity / General,,,
+showContour,ShowContourOnStory,Floor Plan and Section,Outlines,OUTLINES,Name matches /Uncut|Overhead|Hidden|Outline|^ContourPen|^ContourLine|ShowContour|ContourLine/ -> heading 'OUTLINES'
+level,ZPosition(Level),Geometry and Positioning,,,
+uncutLineType,UncutContourLineType,Floor Plan and Section,Outlines,OUTLINES,Name matches /Uncut|Overhead|Hidden|Outline|^ContourPen|^ContourLine|ShowContour|ContourLine/ -> heading 'OUTLINES'
+tranmat,Position/OrientationMatrix,Geometry and Positioning,,,
+head.modiStamp,ModificationStamp,Identity / General,,,
+material,SurfaceMaterial,Model,,,
+buildingMaterial,BuildingMaterial,Model,Structure,STRUCTURE,Name matches /^Structure|Composite|^Profile$|^BuildingMaterial|CrossSectionProfile/ -> heading 'STRUCTURE'
+displayOption,FloorPlanDisplayOption,Floor Plan and Section,FloorPlanDisplay,FLOOR PLAN DISPLAY,Name matches /FloorPlanDisplay|^DisplayOption|ViewDepth|ShowOnStories|Projection|AutoOnStoryVisibility/ -> heading 'FLOOR PLAN DISPLAY'
+head.floorInd,Story,Identity / General,,,
+uncutLinePen,UncutContourLinePen,Floor Plan and Section,Outlines,OUTLINES,Name matches /Uncut|Overhead|Hidden|Outline|^ContourPen|^ContourLine|ShowContour|ContourLine/ -> heading 'OUTLINES'
+textureProjectionType,TextureProjectionType,Model,FloorPlanDisplay,FLOOR PLAN DISPLAY,Name matches /FloorPlanDisplay|^DisplayOption|ViewDepth|ShowOnStories|Projection|AutoOnStoryVisibility/ -> heading 'FLOOR PLAN DISPLAY'
+cutLinePen,CutLinePen,Floor Plan and Section,CutSurfaces,CUT SURFACES,Name matches /^Core|Cut(Fill|Line)|Core\(Cut\)|Separator|^SectionContour|^SectionFill|^SectionLine|CutFillType/ -> heading 'CUT SURFACES'
+outlineContourDisplay,OutlineContourDisplay,Floor Plan and Section,Outlines,OUTLINES,Name matches /Uncut|Overhead|Hidden|Outline|^ContourPen|^ContourLine|ShowContour|ContourLine/ -> heading 'OUTLINES'
+useDistortedCoverFill,ShowHatchingProjectedOntoPlane,Floor Plan and Section,,,
+coverFillType,FloorPlanFillType,Floor Plan and Section,CoverFills,COVER FILLS,Name matches /CoverFill|FloorPlanFill|UseFillFromSurface|UseFloorPlanFill|UseVectorial3DHatch|FillFromSurface/ -> heading 'COVER FILLS'
+head.guid,UniqueID(GUID),Identity / General,,,
+viewDepthLimitation,ViewDepthLimitation,Floor Plan and Section,FloorPlanDisplay,FLOOR PLAN DISPLAY,Name matches /FloorPlanDisplay|^DisplayOption|ViewDepth|ShowOnStories|Projection|AutoOnStoryVisibility/ -> heading 'FLOOR PLAN DISPLAY'
+head.renovationStatus,RenovationStatus,Identity / General,,,
+useCoverFillType,UseFloorPlanFill,Floor Plan and Section,CoverFills,COVER FILLS,Name matches /CoverFill|FloorPlanFill|UseFillFromSurface|UseFloorPlanFill|UseVectorial3DHatch|FillFromSurface/ -> heading 'COVER FILLS'
+head.groupGuid,GroupMembership,Identity / General,,,
+showFill,ShowFillOnStory,Floor Plan and Section,,,
+overheadLinePen,OverheadLinePen(Floor Plan only),Floor Plan and Section,Outlines,OUTLINES,Name matches /Uncut|Overhead|Hidden|Outline|^ContourPen|^ContourLine|ShowContour|ContourLine/ -> heading 'OUTLINES'
+coverFillPen,FloorPlanFillPen,Floor Plan and Section,CoverFills,COVER FILLS,Name matches /CoverFill|FloorPlanFill|UseFillFromSurface|UseFloorPlanFill|UseVectorial3DHatch|FillFromSurface/ -> heading 'COVER FILLS'
+coverFillOrientation,FloorPlanFillOrientation/Distortion,Floor Plan and Section,CoverFills,COVER FILLS,Name matches /CoverFill|FloorPlanFill|UseFillFromSurface|UseFloorPlanFill|UseVectorial3DHatch|FillFromSurface/ -> heading 'COVER FILLS'
+memo.elemInfoString,ElementID,Identity / General,,,
+head.drwIndex,DrawIndex,Identity / General,,,
+cutLineType,CutLineType,Floor Plan and Section,CutSurfaces,CUT SURFACES,Name matches /^Core|Cut(Fill|Line)|Core\(Cut\)|Separator|^SectionContour|^SectionFill|^SectionLine|CutFillType/ -> heading 'CUT SURFACES'
+head.renovationFilterGuid,RenovationFilter,Identity / General,,,
+isAutoOnStoryVisibility,AutoOnStoryVisibility,Floor Plan and Section,FloorPlanDisplay,FLOOR PLAN DISPLAY,Name matches /FloorPlanDisplay|^DisplayOption|ViewDepth|ShowOnStories|Projection|AutoOnStoryVisibility/ -> heading 'FLOOR PLAN DISPLAY'
+castShadow,CastsShadow,Model,,,
+overheadLineType,OverheadLineType(Floor Plan only),Floor Plan and Section,Outlines,OUTLINES,Name matches /Uncut|Overhead|Hidden|Outline|^ContourPen|^ContourLine|ShowContour|ContourLine/ -> heading 'OUTLINES'
+linkToSettings,LinkToStory,Geometry and Positioning,,,
+receiveShadow,ReceivesShadow,Model,,,
+bodyType,BodyType(Solid/Surface),Model,,,
+use3DHatching,FloorPlanFillFromSurfaceMaterial,Floor Plan and Section,CoverFills,COVER FILLS,Name matches /CoverFill|FloorPlanFill|UseFillFromSurface|UseFloorPlanFill|UseVectorial3DHatch|FillFromSurface/ -> heading 'COVER FILLS'

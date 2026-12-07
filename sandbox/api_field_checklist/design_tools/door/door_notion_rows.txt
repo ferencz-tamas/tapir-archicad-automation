@@ -1,0 +1,51 @@
+door.owner|HostWall(Owner)|i|G
+door.openingBase.cutLineType|CutLineType|f|N
+door.openingBase.height|Height|g|G
+door.openingBase.sectBGPen|CutFillBackgroundPen|m|N
+door.openingBase.belowViewLinePen|UncutLinePen|f|N
+door.openingBase.subFloorThickness|SubFloorThickness(Threshold correction)|g|N
+door.revealDepthFromSide|RevealDepthFromSide(calculated)|o|N
+door.reveal|UseReveal|o|N
+door.startPoint|Position(Polygonal Wall)|g|N
+door.head.type.typeID|ElementType|i|G
+door.openingBase.displayOption|FloorPlanDisplay|f|N
+door.objLoc|PositionAlongWall|g|G
+door.openingBase.lookId|2DLookGroupID|f|N
+door.openingBase.libInd|LibraryPart/ObjectType|i|G
+door.openingBase.aboveViewLinePen|OverheadLinePen|f|N
+door.openingBase.belowViewLineType|UncutLines(line type)|f|N
+door.head.drwIndex|DrawIndex|i|GS
+door.openingBase.sectFill|CutFillType|m|N
+door.head.groupGuid|GroupMembership|i|N
+door.openingBase.wallCutUsing|InheritWallGables|o|N
+door.head.guid|ElementGUID|i|G
+door.openingBase.useObjPens|UseObjectsPens|f|N
+door.openingBase.mat|Material|m|N
+door.openingBase.pen|Pen|f|N
+door.head.layer|Layer|i|GS
+door.jambDepthHead|RevealInsetTop|o|N
+door.dirVector|DirectionVector(Polygonal Wall)|g|N
+door.openingBase.sectFillPen|CutFillPen|m|N
+door.revealDepthLocation|RevealDepthReferenceLine|o|N
+door.openingBase.verticalLink.linkType|VerticalAnchorType|g|N
+door.openingBase.useObjLtypes|UseObjectsLineTypes|f|N
+door.revealDepthOffset|RevealDepthOffset|o|N
+door.jambDepth2|RevealInsetRight|o|N
+door.openingBase.useObjSectAttrs|UseObjectsCutSurfaceAttributes|m|N
+door.directionType|PlacementOnSlantedWall|g|N
+door.openingBase.aboveViewLineType|OverheadLines(line type)|f|N
+door.jambDepth|RevealInsetLeft|o|N
+door.openingBase.ltypeInd|LineType|f|N
+door.openingBase.useObjMaterials|UseObjectsMaterials|m|N
+door.openingBase.verticalLink.linkValue|VerticalAnchorStoryIndex|g|N
+door.openingBase.sectContPen|CutFillContourPen|m|N
+door.openingBase.reflected|Mirror(flip vertically)|o|G
+door.lower|Threshold/SillHeight|g|G
+door.head.floorInd|Story|i|GS
+door.jambDepthSill|RevealInsetBottom|o|N
+door.openingBase.markGuid|DimensionMarkerSymbol|f|N
+door.openingBase.oSide|Mirror(flip horizontally / opening side)|o|G
+memo.elemInfoString|ID(Element ID string)|i|G
+door.openingBase.refSide|ReferenceSide|o|G
+door.fixPoint|AnchorPoint(Fix Point)|g|N
+door.openingBase.width|Width|g|G

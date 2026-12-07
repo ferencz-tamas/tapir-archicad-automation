@@ -1,0 +1,79 @@
+usedIn3D|UsedIn3D|g|N
+defNote.begC / midC / endC|DefaultNoteLeaderLinePoints|Text / Marker|N
+defWitnessForm|DefaultWitnessLineFormat|g|N
+textFillOrder|TextFill/ContourDrawOrder|Text / Marker|N
+defNote.leaderLineType|DefaultNoteLeaderLineType|Text / Marker|N
+nDimElem|NumberOfChainSegments|Dimension Chain|N
+defNote.opaque|DefaultNoteHasBackground|Text / Marker|N
+head.groupGuid|Group|i|N
+defNote.anchorPoint|DefaultNoteLeaderAnchorPoint|Text / Marker|N
+defNote.just|DefaultNoteTextJustification|Text / Marker|N
+normVect3D|DimensionPlaneNormal(3D)|g|N
+defNote.noteSize|DefaultNoteTextSize|Text / Marker|N
+defNote.noteLayer|DefaultNoteLayer|Text / Marker|N
+dims[] (API_DimElem, remainder)|AdditionalPerChainPointDetail(remainder)|Dimension Chain|N
+refC3D|DimensionLineLocation(3D)|g|N
+defNote.pos|DefaultNotePosition|Text / Marker|N
+defNote.spacingFactor|DefaultNoteSpacingFactor|Text / Marker|N
+markerData.markerPen|MarkerPen|Text / Marker|N
+defNote.noteAngle|DefaultNoteRotationAngle|Text / Marker|N
+defNote.effectBits|DefaultNoteTextEffects|Text / Marker|N
+placeUnderEnabled|PlaceUnderDimensionLine|g|N
+nominalHoleDim|UseNominalOpeningSize|Text / Marker|N
+markerData.markerSize|MarkerSize|Text / Marker|N
+markerData.markerType|MarkerType|Text / Marker|N
+defNote.leaderShape|DefaultNoteLeaderShape|Text / Marker|N
+head.renovationFilterGuid|RenovationFilter|i|N
+defNote.useLeaderLine|DefaultNoteHasLeaderLine|Text / Marker|N
+head.drwIndex|DrawOrderIndex|i|GS
+refC|DimensionLineLocation(2D)|g|N
+ed_arrowAng|ElevationModeHalfArrowAngle|Text / Marker|N
+textPos|TextPositionRelativeToLine|Text / Marker|N
+arcBase.base.guid|ArcChainBaseElement|g|N
+head.guid|GUID|i|N
+ed_needPlus|ElevationModeShowPlusSign|Text / Marker|N
+defNote.leaderPen|DefaultNoteLeaderPen|Text / Marker|N
+head.renovationStatus|RenovationStatus|i|N
+memo.elemInfoString|ElementID(Info String)|i|G
+defNote.content / contentUStr|DefaultNoteTextContent|Text / Marker|N
+ed_circleLevelDimensionFill|ElevationModeCircleMarkerFillStyle|Text / Marker|N
+compAutoThick|CompositeWallThicknessDimensionMode|Text / Marker|N
+defNote.widthFactor|DefaultNoteWidthFactor|Text / Marker|N
+detailedHoleDim|DetailedDoor/WindowOpeningDimensioning|Text / Marker|N
+ed_arrowUp|ElevationModeArrowUp/Down|Text / Marker|N
+defWitnessVal|DefaultWitnessLineGap/Length|g|N
+defNote.anchorAtTextEnd|DefaultNoteLeaderAnchoredAtTextEnd|Text / Marker|N
+defNote.contentType|DefaultNoteContentType|Text / Marker|N
+dims[i].witnessForm|ChainPointWitnessLineFormatOverride|Dimension Chain|N
+ed_arrowFill|ElevationModeArrowFilled|Text / Marker|N
+ed_dimForm|ElevationModeMarkerForm|Text / Marker|N
+dims[i].base.base.guid|ChainPointReferencedElement|Dimension Chain|N
+dims[i].witnessVal|ChainPointWitnessLineValueOverride|Dimension Chain|N
+defNote.faceBits|DefaultNoteStyle|Text / Marker|N
+direction3D|DimensionLineDirection(3D)|g|N
+dimAppear|DimensionAppearance|Text / Marker|N
+pushNeighborEnabled|EnablePushNeighbor|g|N
+dimLayout|LayoutMethod|g|N
+defNote.frame|DefaultNoteHasFrame|Text / Marker|N
+defNote.noteFont|DefaultNoteFont|Text / Marker|N
+defNote.backgroundPen|DefaultNoteBackgroundPen|Text / Marker|N
+head.floorInd|HomeStory(Floor Index)|i|GS
+clipOtherSide|ClipWitnessLineOnOtherSide|g|N
+textWay|TextDirection/Orientation|Text / Marker|N
+defNote.fixPos|DefaultNoteFixedPosition|Text / Marker|N
+defNote.framePen|DefaultNoteFramePen|Text / Marker|N
+defNote.arrowData.*|DefaultNoteLeaderArrow|Text / Marker|N
+dims[i].fixedPos|ChainPointFixedPositionFlag|Dimension Chain|N
+defNote.notePen|DefaultNotePen|Text / Marker|N
+dims[i].pos|ChainPointPosition|Dimension Chain|N
+linPen|LinePen|Text / Marker|N
+onlyDimensionText|ShowOnlyDimensionText|Text / Marker|N
+head.layer|Layer|i|GS
+advanced|UseAdvancedLogic|g|N
+defStaticDim|StaticDimensionByDefault|Text / Marker|N
+horizontalText|DimensionTextsAreHorizontal|Text / Marker|N
+direction|DimensionLineDirection|g|N
+dims[i].dimVal|ChainPointMeasuredDistance|Dimension Chain|N
+defNote.rowAnchor|DefaultNoteRowAnchor|Text / Marker|N
+ed_origin|ElevationModeOrigin|Text / Marker|N
+dims[i].note.content / contentType|ChainPointCustomTextOverride|Dimension Chain|N

@@ -51,12 +51,21 @@
     RAW_FIELD ("isAutoOnStoryVisibility", elem.wall.isAutoOnStoryVisibility) \
     RAW_FIELD ("inheritEndSurface", elem.wall.inheritEndSurface) \
     RAW_FIELD ("alignTexture", elem.wall.alignTexture) \
-    RAW_FIELD ("visibility", elem.wall.visibility) \
-    RAW_FIELD ("linkToSettings", elem.wall.linkToSettings) \
+    RAW_FIELD ("visibility.showOnHome", elem.wall.visibility.showOnHome) \
+    RAW_FIELD ("visibility.showAllAbove", elem.wall.visibility.showAllAbove) \
+    RAW_FIELD ("visibility.showAllBelow", elem.wall.visibility.showAllBelow) \
+    RAW_FIELD ("visibility.showRelAbove", elem.wall.visibility.showRelAbove) \
+    RAW_FIELD ("visibility.showRelBelow", elem.wall.visibility.showRelBelow) \
+    RAW_FIELD ("linkToSettings.homeStoryDifference", elem.wall.linkToSettings.homeStoryDifference) \
+    RAW_FIELD ("linkToSettings.newCreationMode", elem.wall.linkToSettings.newCreationMode) \
     RAW_FIELD ("relativeTopStory", elem.wall.relativeTopStory) \
-    RAW_FIELD ("begC", elem.wall.begC) \
-    RAW_FIELD ("endC", elem.wall.endC) \
-    RAW_FIELD ("poly", elem.wall.poly) \
+    RAW_FIELD ("begC.x", elem.wall.begC.x) \
+    RAW_FIELD ("begC.y", elem.wall.begC.y) \
+    RAW_FIELD ("endC.x", elem.wall.endC.x) \
+    RAW_FIELD ("endC.y", elem.wall.endC.y) \
+    RAW_FIELD ("poly.nCoords", elem.wall.poly.nCoords) \
+    RAW_FIELD ("poly.nSubPolys", elem.wall.poly.nSubPolys) \
+    RAW_FIELD ("poly.nArcs", elem.wall.poly.nArcs) \
     RAW_FIELD ("rLinInd", elem.wall.rLinInd) \
     RAW_FIELD ("rLinEndInd", elem.wall.rLinEndInd) \
     RAW_FIELD ("refInd", elem.wall.refInd) \
@@ -74,6 +83,74 @@
     RAW_FIELD ("viewDepthLimitation", elem.wall.viewDepthLimitation) \
     RAW_FIELD ("slantAlpha", elem.wall.slantAlpha) \
     RAW_FIELD ("slantBeta", elem.wall.slantBeta)
+
+#define RAW_LAYOUT_API_WallID \
+    rawBase = reinterpret_cast<const unsigned char*> (&elem.wall); rawSize = sizeof (elem.wall); \
+    RAW_MEMBER ("head", elem.wall, elem.wall.head) \
+    RAW_MEMBER ("contPen", elem.wall, elem.wall.contPen) \
+    RAW_MEMBER ("contPen3D", elem.wall, elem.wall.contPen3D) \
+    RAW_MEMBER ("contLtype", elem.wall, elem.wall.contLtype) \
+    RAW_MEMBER ("belowViewLineType", elem.wall, elem.wall.belowViewLineType) \
+    RAW_MEMBER ("modelElemStructureType", elem.wall, elem.wall.modelElemStructureType) \
+    RAW_MEMBER ("buildingMaterial", elem.wall, elem.wall.buildingMaterial) \
+    RAW_MEMBER ("composite", elem.wall, elem.wall.composite) \
+    RAW_MEMBER ("sequence", elem.wall, elem.wall.sequence) \
+    RAW_MEMBER ("filler_0", elem.wall, elem.wall.filler_0) \
+    RAW_MEMBER ("cutFillPen", elem.wall, elem.wall.cutFillPen) \
+    RAW_MEMBER ("cutFillBackgroundPen", elem.wall, elem.wall.cutFillBackgroundPen) \
+    RAW_MEMBER ("refMat", elem.wall, elem.wall.refMat) \
+    RAW_MEMBER ("oppMat", elem.wall, elem.wall.oppMat) \
+    RAW_MEMBER ("sidMat", elem.wall, elem.wall.sidMat) \
+    RAW_MEMBER ("profileAttr", elem.wall, elem.wall.profileAttr) \
+    RAW_MEMBER ("profileType", elem.wall, elem.wall.profileType) \
+    RAW_MEMBER ("polyCanChange", elem.wall, elem.wall.polyCanChange) \
+    RAW_MEMBER ("materialsChained", elem.wall, elem.wall.materialsChained) \
+    RAW_MEMBER ("flipped", elem.wall, elem.wall.flipped) \
+    RAW_MEMBER ("filler_1", elem.wall, elem.wall.filler_1) \
+    RAW_MEMBER ("type", elem.wall, elem.wall.type) \
+    RAW_MEMBER ("referenceLineLocation", elem.wall, elem.wall.referenceLineLocation) \
+    RAW_MEMBER ("height", elem.wall, elem.wall.height) \
+    RAW_MEMBER ("bottomOffset", elem.wall, elem.wall.bottomOffset) \
+    RAW_MEMBER ("topOffset", elem.wall, elem.wall.topOffset) \
+    RAW_MEMBER ("thickness", elem.wall, elem.wall.thickness) \
+    RAW_MEMBER ("thickness1", elem.wall, elem.wall.thickness1) \
+    RAW_MEMBER ("offset", elem.wall, elem.wall.offset) \
+    RAW_MEMBER ("offsetFromOutside", elem.wall, elem.wall.offsetFromOutside) \
+    RAW_MEMBER ("logHeight", elem.wall, elem.wall.logHeight) \
+    RAW_MEMBER ("beamFlags", elem.wall, elem.wall.beamFlags) \
+    RAW_MEMBER ("zoneRel", elem.wall, elem.wall.zoneRel) \
+    RAW_MEMBER ("filler_2", elem.wall, elem.wall.filler_2) \
+    RAW_MEMBER ("isAutoOnStoryVisibility", elem.wall, elem.wall.isAutoOnStoryVisibility) \
+    RAW_MEMBER ("inheritEndSurface", elem.wall, elem.wall.inheritEndSurface) \
+    RAW_MEMBER ("alignTexture", elem.wall, elem.wall.alignTexture) \
+    RAW_MEMBER ("filler_3", elem.wall, elem.wall.filler_3) \
+    RAW_MEMBER ("visibility", elem.wall, elem.wall.visibility) \
+    RAW_MEMBER ("linkToSettings", elem.wall, elem.wall.linkToSettings) \
+    RAW_MEMBER ("relativeTopStory", elem.wall, elem.wall.relativeTopStory) \
+    RAW_MEMBER ("filler_4", elem.wall, elem.wall.filler_4) \
+    RAW_MEMBER ("begC", elem.wall, elem.wall.begC) \
+    RAW_MEMBER ("endC", elem.wall, elem.wall.endC) \
+    RAW_MEMBER ("poly", elem.wall, elem.wall.poly) \
+    RAW_MEMBER ("rLinInd", elem.wall, elem.wall.rLinInd) \
+    RAW_MEMBER ("rLinEndInd", elem.wall, elem.wall.rLinEndInd) \
+    RAW_MEMBER ("refInd", elem.wall, elem.wall.refInd) \
+    RAW_MEMBER ("refEndInd", elem.wall, elem.wall.refEndInd) \
+    RAW_MEMBER ("oppInd", elem.wall, elem.wall.oppInd) \
+    RAW_MEMBER ("oppEndInd", elem.wall, elem.wall.oppEndInd) \
+    RAW_MEMBER ("angle", elem.wall, elem.wall.angle) \
+    RAW_MEMBER ("hasWindow", elem.wall, elem.wall.hasWindow) \
+    RAW_MEMBER ("hasDoor", elem.wall, elem.wall.hasDoor) \
+    RAW_MEMBER ("filler_5", elem.wall, elem.wall.filler_5) \
+    RAW_MEMBER ("wallConnPriority", elem.wall, elem.wall.wallConnPriority) \
+    RAW_MEMBER ("useCompositePriority", elem.wall, elem.wall.useCompositePriority) \
+    RAW_MEMBER ("filler_6", elem.wall, elem.wall.filler_6) \
+    RAW_MEMBER ("aboveViewLinePen", elem.wall, elem.wall.aboveViewLinePen) \
+    RAW_MEMBER ("aboveViewLineType", elem.wall, elem.wall.aboveViewLineType) \
+    RAW_MEMBER ("displayOption", elem.wall, elem.wall.displayOption) \
+    RAW_MEMBER ("viewDepthLimitation", elem.wall, elem.wall.viewDepthLimitation) \
+    RAW_MEMBER ("slantAlpha", elem.wall, elem.wall.slantAlpha) \
+    RAW_MEMBER ("slantBeta", elem.wall, elem.wall.slantBeta) \
+    RAW_MEMBER ("filler_8", elem.wall, elem.wall.filler_8)
 
 #define RAW_FIELDS_API_ColumnID \
     RAW_FIELD ("corePen", elem.column.corePen) \
@@ -94,12 +171,18 @@
     RAW_FIELD ("coreSymbolPen", elem.column.coreSymbolPen) \
     RAW_FIELD ("coreSymbolPar1", elem.column.coreSymbolPar1) \
     RAW_FIELD ("coreSymbolPar2", elem.column.coreSymbolPar2) \
-    RAW_FIELD ("visibility", elem.column.visibility) \
-    RAW_FIELD ("linkToSettings", elem.column.linkToSettings) \
+    RAW_FIELD ("visibility.showOnHome", elem.column.visibility.showOnHome) \
+    RAW_FIELD ("visibility.showAllAbove", elem.column.visibility.showAllAbove) \
+    RAW_FIELD ("visibility.showAllBelow", elem.column.visibility.showAllBelow) \
+    RAW_FIELD ("visibility.showRelAbove", elem.column.visibility.showRelAbove) \
+    RAW_FIELD ("visibility.showRelBelow", elem.column.visibility.showRelBelow) \
+    RAW_FIELD ("linkToSettings.homeStoryDifference", elem.column.linkToSettings.homeStoryDifference) \
+    RAW_FIELD ("linkToSettings.newCreationMode", elem.column.linkToSettings.newCreationMode) \
     RAW_FIELD ("relativeTopStory", elem.column.relativeTopStory) \
     RAW_FIELD ("hiddenLineType", elem.column.hiddenLineType) \
     RAW_FIELD ("hiddenLinePen", elem.column.hiddenLinePen) \
-    RAW_FIELD ("origoPos", elem.column.origoPos) \
+    RAW_FIELD ("origoPos.x", elem.column.origoPos.x) \
+    RAW_FIELD ("origoPos.y", elem.column.origoPos.y) \
     RAW_FIELD ("axisRotationAngle", elem.column.axisRotationAngle) \
     RAW_FIELD ("aboveViewLineType", elem.column.aboveViewLineType) \
     RAW_FIELD ("aboveViewLinePen", elem.column.aboveViewLinePen) \
@@ -121,7 +204,71 @@
     RAW_FIELD ("coverFillForegroundPen", elem.column.coverFillForegroundPen) \
     RAW_FIELD ("coverFillBackgroundPen", elem.column.coverFillBackgroundPen) \
     RAW_FIELD ("coverFillTransformationType", elem.column.coverFillTransformationType) \
-    RAW_FIELD ("coverFillTransformation", elem.column.coverFillTransformation)
+    RAW_FIELD ("coverFillTransformation.origo.x", elem.column.coverFillTransformation.origo.x) \
+    RAW_FIELD ("coverFillTransformation.origo.y", elem.column.coverFillTransformation.origo.y) \
+    RAW_FIELD ("coverFillTransformation.xAxis.x", elem.column.coverFillTransformation.xAxis.x) \
+    RAW_FIELD ("coverFillTransformation.xAxis.y", elem.column.coverFillTransformation.xAxis.y) \
+    RAW_FIELD ("coverFillTransformation.yAxis.x", elem.column.coverFillTransformation.yAxis.x) \
+    RAW_FIELD ("coverFillTransformation.yAxis.y", elem.column.coverFillTransformation.yAxis.y)
+
+#define RAW_LAYOUT_API_ColumnID \
+    rawBase = reinterpret_cast<const unsigned char*> (&elem.column); rawSize = sizeof (elem.column); \
+    RAW_MEMBER ("head", elem.column, elem.column.head) \
+    RAW_MEMBER ("corePen", elem.column, elem.column.corePen) \
+    RAW_MEMBER ("filler_0", elem.column, elem.column.filler_0) \
+    RAW_MEMBER ("cutFillPen", elem.column, elem.column.cutFillPen) \
+    RAW_MEMBER ("cutFillBackgroundPen", elem.column, elem.column.cutFillBackgroundPen) \
+    RAW_MEMBER ("belowViewLinePen", elem.column, elem.column.belowViewLinePen) \
+    RAW_MEMBER ("filler_1", elem.column, elem.column.filler_1) \
+    RAW_MEMBER ("belowViewLineType", elem.column, elem.column.belowViewLineType) \
+    RAW_MEMBER ("contLtype", elem.column, elem.column.contLtype) \
+    RAW_MEMBER ("wrapping", elem.column, elem.column.wrapping) \
+    RAW_MEMBER ("filler_2", elem.column, elem.column.filler_2) \
+    RAW_MEMBER ("zoneRel", elem.column, elem.column.zoneRel) \
+    RAW_MEMBER ("coreSymbolType", elem.column, elem.column.coreSymbolType) \
+    RAW_MEMBER ("coreAnchor", elem.column, elem.column.coreAnchor) \
+    RAW_MEMBER ("height", elem.column, elem.column.height) \
+    RAW_MEMBER ("bottomOffset", elem.column, elem.column.bottomOffset) \
+    RAW_MEMBER ("topOffset", elem.column, elem.column.topOffset) \
+    RAW_MEMBER ("venLineType", elem.column, elem.column.venLineType) \
+    RAW_MEMBER ("venLinePen", elem.column, elem.column.venLinePen) \
+    RAW_MEMBER ("coreSymbolPen", elem.column, elem.column.coreSymbolPen) \
+    RAW_MEMBER ("coreSymbolPar1", elem.column, elem.column.coreSymbolPar1) \
+    RAW_MEMBER ("coreSymbolPar2", elem.column, elem.column.coreSymbolPar2) \
+    RAW_MEMBER ("visibility", elem.column, elem.column.visibility) \
+    RAW_MEMBER ("linkToSettings", elem.column, elem.column.linkToSettings) \
+    RAW_MEMBER ("relativeTopStory", elem.column, elem.column.relativeTopStory) \
+    RAW_MEMBER ("filler_3", elem.column, elem.column.filler_3) \
+    RAW_MEMBER ("hiddenLineType", elem.column, elem.column.hiddenLineType) \
+    RAW_MEMBER ("hiddenLinePen", elem.column, elem.column.hiddenLinePen) \
+    RAW_MEMBER ("filler_4", elem.column, elem.column.filler_4) \
+    RAW_MEMBER ("origoPos", elem.column, elem.column.origoPos) \
+    RAW_MEMBER ("axisRotationAngle", elem.column, elem.column.axisRotationAngle) \
+    RAW_MEMBER ("aboveViewLineType", elem.column, elem.column.aboveViewLineType) \
+    RAW_MEMBER ("aboveViewLinePen", elem.column, elem.column.aboveViewLinePen) \
+    RAW_MEMBER ("isAutoOnStoryVisibility", elem.column, elem.column.isAutoOnStoryVisibility) \
+    RAW_MEMBER ("isSlanted", elem.column, elem.column.isSlanted) \
+    RAW_MEMBER ("isFlipped", elem.column, elem.column.isFlipped) \
+    RAW_MEMBER ("filler_5", elem.column, elem.column.filler_5) \
+    RAW_MEMBER ("slantAngle", elem.column, elem.column.slantAngle) \
+    RAW_MEMBER ("slantDirectionAngle", elem.column, elem.column.slantDirectionAngle) \
+    RAW_MEMBER ("displayOption", elem.column, elem.column.displayOption) \
+    RAW_MEMBER ("viewDepthLimitation", elem.column, elem.column.viewDepthLimitation) \
+    RAW_MEMBER ("nCuts", elem.column, elem.column.nCuts) \
+    RAW_MEMBER ("nSegments", elem.column, elem.column.nSegments) \
+    RAW_MEMBER ("nSchemes", elem.column, elem.column.nSchemes) \
+    RAW_MEMBER ("nProfiles", elem.column, elem.column.nProfiles) \
+    RAW_MEMBER ("useCoverFill", elem.column, elem.column.useCoverFill) \
+    RAW_MEMBER ("useCoverFillFromSurface", elem.column, elem.column.useCoverFillFromSurface) \
+    RAW_MEMBER ("coverFillOrientationComesFrom3D", elem.column, elem.column.coverFillOrientationComesFrom3D) \
+    RAW_MEMBER ("filler_6", elem.column, elem.column.filler_6) \
+    RAW_MEMBER ("coverFillType", elem.column, elem.column.coverFillType) \
+    RAW_MEMBER ("coverFillForegroundPen", elem.column, elem.column.coverFillForegroundPen) \
+    RAW_MEMBER ("coverFillBackgroundPen", elem.column, elem.column.coverFillBackgroundPen) \
+    RAW_MEMBER ("filler_7", elem.column, elem.column.filler_7) \
+    RAW_MEMBER ("coverFillTransformationType", elem.column, elem.column.coverFillTransformationType) \
+    RAW_MEMBER ("filler_8", elem.column, elem.column.filler_8) \
+    RAW_MEMBER ("coverFillTransformation", elem.column, elem.column.coverFillTransformation)
 
 #define RAW_FIELDS_API_BeamID \
     RAW_FIELD ("aboveViewLinePen", elem.beam.aboveViewLinePen) \
@@ -133,8 +280,13 @@
     RAW_FIELD ("sequence", elem.beam.sequence) \
     RAW_FIELD ("cutFillPen", elem.beam.cutFillPen) \
     RAW_FIELD ("cutFillBackgroundPen", elem.beam.cutFillBackgroundPen) \
-    RAW_FIELD ("visibility", elem.beam.visibility) \
-    RAW_FIELD ("linkToSettings", elem.beam.linkToSettings) \
+    RAW_FIELD ("visibility.showOnHome", elem.beam.visibility.showOnHome) \
+    RAW_FIELD ("visibility.showAllAbove", elem.beam.visibility.showAllAbove) \
+    RAW_FIELD ("visibility.showAllBelow", elem.beam.visibility.showAllBelow) \
+    RAW_FIELD ("visibility.showRelAbove", elem.beam.visibility.showRelAbove) \
+    RAW_FIELD ("visibility.showRelBelow", elem.beam.visibility.showRelBelow) \
+    RAW_FIELD ("linkToSettings.homeStoryDifference", elem.beam.linkToSettings.homeStoryDifference) \
+    RAW_FIELD ("linkToSettings.newCreationMode", elem.beam.linkToSettings.newCreationMode) \
     RAW_FIELD ("holeType", elem.beam.holeType) \
     RAW_FIELD ("holeContureOn", elem.beam.holeContureOn) \
     RAW_FIELD ("isAutoOnStoryVisibility", elem.beam.isAutoOnStoryVisibility) \
@@ -145,8 +297,10 @@
     RAW_FIELD ("level", elem.beam.level) \
     RAW_FIELD ("showContourLines", elem.beam.showContourLines) \
     RAW_FIELD ("showReferenceAxis", elem.beam.showReferenceAxis) \
-    RAW_FIELD ("begC", elem.beam.begC) \
-    RAW_FIELD ("endC", elem.beam.endC) \
+    RAW_FIELD ("begC.x", elem.beam.begC.x) \
+    RAW_FIELD ("begC.y", elem.beam.begC.y) \
+    RAW_FIELD ("endC.x", elem.beam.endC.x) \
+    RAW_FIELD ("endC.y", elem.beam.endC.y) \
     RAW_FIELD ("curveAngle", elem.beam.curveAngle) \
     RAW_FIELD ("verticalCurveHeight", elem.beam.verticalCurveHeight) \
     RAW_FIELD ("hiddenLineType", elem.beam.hiddenLineType) \
@@ -174,7 +328,71 @@
     RAW_FIELD ("coverFillForegroundPen", elem.beam.coverFillForegroundPen) \
     RAW_FIELD ("coverFillBackgroundPen", elem.beam.coverFillBackgroundPen) \
     RAW_FIELD ("coverFillTransformationType", elem.beam.coverFillTransformationType) \
-    RAW_FIELD ("coverFillTransformation", elem.beam.coverFillTransformation)
+    RAW_FIELD ("coverFillTransformation.origo.x", elem.beam.coverFillTransformation.origo.x) \
+    RAW_FIELD ("coverFillTransformation.origo.y", elem.beam.coverFillTransformation.origo.y) \
+    RAW_FIELD ("coverFillTransformation.xAxis.x", elem.beam.coverFillTransformation.xAxis.x) \
+    RAW_FIELD ("coverFillTransformation.xAxis.y", elem.beam.coverFillTransformation.xAxis.y) \
+    RAW_FIELD ("coverFillTransformation.yAxis.x", elem.beam.coverFillTransformation.yAxis.x) \
+    RAW_FIELD ("coverFillTransformation.yAxis.y", elem.beam.coverFillTransformation.yAxis.y)
+
+#define RAW_LAYOUT_API_BeamID \
+    rawBase = reinterpret_cast<const unsigned char*> (&elem.beam); rawSize = sizeof (elem.beam); \
+    RAW_MEMBER ("head", elem.beam, elem.beam.head) \
+    RAW_MEMBER ("aboveViewLinePen", elem.beam, elem.beam.aboveViewLinePen) \
+    RAW_MEMBER ("filler_0", elem.beam, elem.beam.filler_0) \
+    RAW_MEMBER ("aboveViewLineType", elem.beam, elem.beam.aboveViewLineType) \
+    RAW_MEMBER ("refLtype", elem.beam, elem.beam.refLtype) \
+    RAW_MEMBER ("refPen", elem.beam, elem.beam.refPen) \
+    RAW_MEMBER ("cutContourLinePen", elem.beam, elem.beam.cutContourLinePen) \
+    RAW_MEMBER ("cutContourLineType", elem.beam, elem.beam.cutContourLineType) \
+    RAW_MEMBER ("sequence", elem.beam, elem.beam.sequence) \
+    RAW_MEMBER ("cutFillPen", elem.beam, elem.beam.cutFillPen) \
+    RAW_MEMBER ("cutFillBackgroundPen", elem.beam, elem.beam.cutFillBackgroundPen) \
+    RAW_MEMBER ("visibility", elem.beam, elem.beam.visibility) \
+    RAW_MEMBER ("linkToSettings", elem.beam, elem.beam.linkToSettings) \
+    RAW_MEMBER ("holeType", elem.beam, elem.beam.holeType) \
+    RAW_MEMBER ("holeContureOn", elem.beam, elem.beam.holeContureOn) \
+    RAW_MEMBER ("isAutoOnStoryVisibility", elem.beam, elem.beam.isAutoOnStoryVisibility) \
+    RAW_MEMBER ("filler_1", elem.beam, elem.beam.filler_1) \
+    RAW_MEMBER ("holeWidth", elem.beam, elem.beam.holeWidth) \
+    RAW_MEMBER ("holeHeight", elem.beam, elem.beam.holeHeight) \
+    RAW_MEMBER ("holeLevel", elem.beam, elem.beam.holeLevel) \
+    RAW_MEMBER ("offset", elem.beam, elem.beam.offset) \
+    RAW_MEMBER ("level", elem.beam, elem.beam.level) \
+    RAW_MEMBER ("showContourLines", elem.beam, elem.beam.showContourLines) \
+    RAW_MEMBER ("showReferenceAxis", elem.beam, elem.beam.showReferenceAxis) \
+    RAW_MEMBER ("begC", elem.beam, elem.beam.begC) \
+    RAW_MEMBER ("endC", elem.beam, elem.beam.endC) \
+    RAW_MEMBER ("curveAngle", elem.beam, elem.beam.curveAngle) \
+    RAW_MEMBER ("verticalCurveHeight", elem.beam, elem.beam.verticalCurveHeight) \
+    RAW_MEMBER ("hiddenLineType", elem.beam, elem.beam.hiddenLineType) \
+    RAW_MEMBER ("hiddenLinePen", elem.beam, elem.beam.hiddenLinePen) \
+    RAW_MEMBER ("anchorPoint", elem.beam, elem.beam.anchorPoint) \
+    RAW_MEMBER ("belowViewLineType", elem.beam, elem.beam.belowViewLineType) \
+    RAW_MEMBER ("belowViewLinePen", elem.beam, elem.beam.belowViewLinePen) \
+    RAW_MEMBER ("isFlipped", elem.beam, elem.beam.isFlipped) \
+    RAW_MEMBER ("isSlanted", elem.beam, elem.beam.isSlanted) \
+    RAW_MEMBER ("slantAngle", elem.beam, elem.beam.slantAngle) \
+    RAW_MEMBER ("profileAngle", elem.beam, elem.beam.profileAngle) \
+    RAW_MEMBER ("beamShape", elem.beam, elem.beam.beamShape) \
+    RAW_MEMBER ("displayOption", elem.beam, elem.beam.displayOption) \
+    RAW_MEMBER ("viewDepthLimitation", elem.beam, elem.beam.viewDepthLimitation) \
+    RAW_MEMBER ("uncutProjectionMode", elem.beam, elem.beam.uncutProjectionMode) \
+    RAW_MEMBER ("overheadProjectionMode", elem.beam, elem.beam.overheadProjectionMode) \
+    RAW_MEMBER ("nSegments", elem.beam, elem.beam.nSegments) \
+    RAW_MEMBER ("nCuts", elem.beam, elem.beam.nCuts) \
+    RAW_MEMBER ("nSchemes", elem.beam, elem.beam.nSchemes) \
+    RAW_MEMBER ("nProfiles", elem.beam, elem.beam.nProfiles) \
+    RAW_MEMBER ("useCoverFill", elem.beam, elem.beam.useCoverFill) \
+    RAW_MEMBER ("useCoverFillFromSurface", elem.beam, elem.beam.useCoverFillFromSurface) \
+    RAW_MEMBER ("coverFillOrientationComesFrom3D", elem.beam, elem.beam.coverFillOrientationComesFrom3D) \
+    RAW_MEMBER ("filler_2", elem.beam, elem.beam.filler_2) \
+    RAW_MEMBER ("coverFillType", elem.beam, elem.beam.coverFillType) \
+    RAW_MEMBER ("coverFillForegroundPen", elem.beam, elem.beam.coverFillForegroundPen) \
+    RAW_MEMBER ("coverFillBackgroundPen", elem.beam, elem.beam.coverFillBackgroundPen) \
+    RAW_MEMBER ("coverFillTransformationType", elem.beam, elem.beam.coverFillTransformationType) \
+    RAW_MEMBER ("filler_3", elem.beam, elem.beam.filler_3) \
+    RAW_MEMBER ("coverFillTransformation", elem.beam, elem.beam.coverFillTransformation)
 
 #define RAW_FIELDS_API_WindowID \
     RAW_FIELD ("openingBase.pen", elem.window.openingBase.pen) \
@@ -217,10 +435,34 @@
     RAW_FIELD ("owner", elem.window.owner) \
     RAW_FIELD ("objLoc", elem.window.objLoc) \
     RAW_FIELD ("lower", elem.window.lower) \
-    RAW_FIELD ("startPoint", elem.window.startPoint) \
-    RAW_FIELD ("dirVector", elem.window.dirVector) \
+    RAW_FIELD ("startPoint.x", elem.window.startPoint.x) \
+    RAW_FIELD ("startPoint.y", elem.window.startPoint.y) \
+    RAW_FIELD ("dirVector.x", elem.window.dirVector.x) \
+    RAW_FIELD ("dirVector.y", elem.window.dirVector.y) \
     RAW_FIELD ("directionType", elem.window.directionType) \
     RAW_FIELD ("fixPoint", elem.window.fixPoint)
+
+#define RAW_LAYOUT_API_WindowID \
+    rawBase = reinterpret_cast<const unsigned char*> (&elem.window); rawSize = sizeof (elem.window); \
+    RAW_MEMBER ("head", elem.window, elem.window.head) \
+    RAW_MEMBER ("openingBase", elem.window, elem.window.openingBase) \
+    RAW_MEMBER ("revealDepthLocation", elem.window, elem.window.revealDepthLocation) \
+    RAW_MEMBER ("revealDepthOffset", elem.window, elem.window.revealDepthOffset) \
+    RAW_MEMBER ("revealDepthFromSide", elem.window, elem.window.revealDepthFromSide) \
+    RAW_MEMBER ("jambDepthHead", elem.window, elem.window.jambDepthHead) \
+    RAW_MEMBER ("jambDepthSill", elem.window, elem.window.jambDepthSill) \
+    RAW_MEMBER ("jambDepth", elem.window, elem.window.jambDepth) \
+    RAW_MEMBER ("jambDepth2", elem.window, elem.window.jambDepth2) \
+    RAW_MEMBER ("reveal", elem.window, elem.window.reveal) \
+    RAW_MEMBER ("filler_1", elem.window, elem.window.filler_1) \
+    RAW_MEMBER ("owner", elem.window, elem.window.owner) \
+    RAW_MEMBER ("objLoc", elem.window, elem.window.objLoc) \
+    RAW_MEMBER ("lower", elem.window, elem.window.lower) \
+    RAW_MEMBER ("startPoint", elem.window, elem.window.startPoint) \
+    RAW_MEMBER ("dirVector", elem.window, elem.window.dirVector) \
+    RAW_MEMBER ("directionType", elem.window, elem.window.directionType) \
+    RAW_MEMBER ("fixPoint", elem.window, elem.window.fixPoint) \
+    RAW_MEMBER ("filler_2", elem.window, elem.window.filler_2)
 
 #define RAW_FIELDS_API_DoorID \
     RAW_FIELD ("openingBase.pen", elem.door.openingBase.pen) \
@@ -263,10 +505,34 @@
     RAW_FIELD ("owner", elem.door.owner) \
     RAW_FIELD ("objLoc", elem.door.objLoc) \
     RAW_FIELD ("lower", elem.door.lower) \
-    RAW_FIELD ("startPoint", elem.door.startPoint) \
-    RAW_FIELD ("dirVector", elem.door.dirVector) \
+    RAW_FIELD ("startPoint.x", elem.door.startPoint.x) \
+    RAW_FIELD ("startPoint.y", elem.door.startPoint.y) \
+    RAW_FIELD ("dirVector.x", elem.door.dirVector.x) \
+    RAW_FIELD ("dirVector.y", elem.door.dirVector.y) \
     RAW_FIELD ("directionType", elem.door.directionType) \
     RAW_FIELD ("fixPoint", elem.door.fixPoint)
+
+#define RAW_LAYOUT_API_DoorID \
+    rawBase = reinterpret_cast<const unsigned char*> (&elem.door); rawSize = sizeof (elem.door); \
+    RAW_MEMBER ("head", elem.door, elem.door.head) \
+    RAW_MEMBER ("openingBase", elem.door, elem.door.openingBase) \
+    RAW_MEMBER ("revealDepthLocation", elem.door, elem.door.revealDepthLocation) \
+    RAW_MEMBER ("revealDepthOffset", elem.door, elem.door.revealDepthOffset) \
+    RAW_MEMBER ("revealDepthFromSide", elem.door, elem.door.revealDepthFromSide) \
+    RAW_MEMBER ("jambDepthHead", elem.door, elem.door.jambDepthHead) \
+    RAW_MEMBER ("jambDepthSill", elem.door, elem.door.jambDepthSill) \
+    RAW_MEMBER ("jambDepth", elem.door, elem.door.jambDepth) \
+    RAW_MEMBER ("jambDepth2", elem.door, elem.door.jambDepth2) \
+    RAW_MEMBER ("reveal", elem.door, elem.door.reveal) \
+    RAW_MEMBER ("filler_1", elem.door, elem.door.filler_1) \
+    RAW_MEMBER ("owner", elem.door, elem.door.owner) \
+    RAW_MEMBER ("objLoc", elem.door, elem.door.objLoc) \
+    RAW_MEMBER ("lower", elem.door, elem.door.lower) \
+    RAW_MEMBER ("startPoint", elem.door, elem.door.startPoint) \
+    RAW_MEMBER ("dirVector", elem.door, elem.door.dirVector) \
+    RAW_MEMBER ("directionType", elem.door, elem.door.directionType) \
+    RAW_MEMBER ("fixPoint", elem.door, elem.door.fixPoint) \
+    RAW_MEMBER ("filler_2", elem.door, elem.door.filler_2)
 
 #define RAW_FIELDS_API_ObjectID \
     RAW_FIELD ("pen", elem.object.pen) \
@@ -287,18 +553,71 @@
     RAW_FIELD ("level", elem.object.level) \
     RAW_FIELD ("xRatio", elem.object.xRatio) \
     RAW_FIELD ("yRatio", elem.object.yRatio) \
-    RAW_FIELD ("offset", elem.object.offset) \
+    RAW_FIELD ("offset.x", elem.object.offset.x) \
+    RAW_FIELD ("offset.y", elem.object.offset.y) \
     RAW_FIELD ("fixedAngle", elem.object.fixedAngle) \
-    RAW_FIELD ("lightColor", elem.object.lightColor) \
-    RAW_FIELD ("visibility", elem.object.visibility) \
-    RAW_FIELD ("linkToSettings", elem.object.linkToSettings) \
+    RAW_FIELD ("lightColor.f_red", elem.object.lightColor.f_red) \
+    RAW_FIELD ("lightColor.f_green", elem.object.lightColor.f_green) \
+    RAW_FIELD ("lightColor.f_blue", elem.object.lightColor.f_blue) \
+    RAW_FIELD ("visibility.showOnHome", elem.object.visibility.showOnHome) \
+    RAW_FIELD ("visibility.showAllAbove", elem.object.visibility.showAllAbove) \
+    RAW_FIELD ("visibility.showAllBelow", elem.object.visibility.showAllBelow) \
+    RAW_FIELD ("visibility.showRelAbove", elem.object.visibility.showRelAbove) \
+    RAW_FIELD ("visibility.showRelBelow", elem.object.visibility.showRelBelow) \
+    RAW_FIELD ("linkToSettings.homeStoryDifference", elem.object.linkToSettings.homeStoryDifference) \
+    RAW_FIELD ("linkToSettings.newCreationMode", elem.object.linkToSettings.newCreationMode) \
     RAW_FIELD ("lightIsOn", elem.object.lightIsOn) \
     RAW_FIELD ("isAutoOnStoryVisibility", elem.object.isAutoOnStoryVisibility) \
-    RAW_FIELD ("ownerType", elem.object.ownerType) \
+    RAW_FIELD ("ownerType.typeID", elem.object.ownerType.typeID) \
+    RAW_FIELD ("ownerType.variationID", elem.object.ownerType.variationID) \
+    RAW_FIELD ("ownerType.classID", elem.object.ownerType.classID) \
     RAW_FIELD ("owner", elem.object.owner) \
     RAW_FIELD ("libInd", elem.object.libInd) \
-    RAW_FIELD ("pos", elem.object.pos) \
+    RAW_FIELD ("pos.x", elem.object.pos.x) \
+    RAW_FIELD ("pos.y", elem.object.pos.y) \
     RAW_FIELD ("lookId", elem.object.lookId)
+
+#define RAW_LAYOUT_API_ObjectID \
+    rawBase = reinterpret_cast<const unsigned char*> (&elem.object); rawSize = sizeof (elem.object); \
+    RAW_MEMBER ("head", elem.object, elem.object.head) \
+    RAW_MEMBER ("pen", elem.object, elem.object.pen) \
+    RAW_MEMBER ("filler_0", elem.object, elem.object.filler_0) \
+    RAW_MEMBER ("ltypeInd", elem.object, elem.object.ltypeInd) \
+    RAW_MEMBER ("mat", elem.object, elem.object.mat) \
+    RAW_MEMBER ("sectFill", elem.object, elem.object.sectFill) \
+    RAW_MEMBER ("sectFillPen", elem.object, elem.object.sectFillPen) \
+    RAW_MEMBER ("sectBGPen", elem.object, elem.object.sectBGPen) \
+    RAW_MEMBER ("sectContPen", elem.object, elem.object.sectContPen) \
+    RAW_MEMBER ("filler_1", elem.object, elem.object.filler_1) \
+    RAW_MEMBER ("useObjPens", elem.object, elem.object.useObjPens) \
+    RAW_MEMBER ("useObjLtypes", elem.object, elem.object.useObjLtypes) \
+    RAW_MEMBER ("useObjMaterials", elem.object, elem.object.useObjMaterials) \
+    RAW_MEMBER ("reflected", elem.object, elem.object.reflected) \
+    RAW_MEMBER ("useXYFixSize", elem.object, elem.object.useXYFixSize) \
+    RAW_MEMBER ("useObjSectAttrs", elem.object, elem.object.useObjSectAttrs) \
+    RAW_MEMBER ("fixPoint", elem.object, elem.object.fixPoint) \
+    RAW_MEMBER ("angle", elem.object, elem.object.angle) \
+    RAW_MEMBER ("level", elem.object, elem.object.level) \
+    RAW_MEMBER ("xRatio", elem.object, elem.object.xRatio) \
+    RAW_MEMBER ("yRatio", elem.object, elem.object.yRatio) \
+    RAW_MEMBER ("offset", elem.object, elem.object.offset) \
+    RAW_MEMBER ("fixedAngle", elem.object, elem.object.fixedAngle) \
+    RAW_MEMBER ("filler_2", elem.object, elem.object.filler_2) \
+    RAW_MEMBER ("lightColor", elem.object, elem.object.lightColor) \
+    RAW_MEMBER ("visibility", elem.object, elem.object.visibility) \
+    RAW_MEMBER ("linkToSettings", elem.object, elem.object.linkToSettings) \
+    RAW_MEMBER ("lightIsOn", elem.object, elem.object.lightIsOn) \
+    RAW_MEMBER ("isAutoOnStoryVisibility", elem.object, elem.object.isAutoOnStoryVisibility) \
+    RAW_MEMBER ("filler_3", elem.object, elem.object.filler_3) \
+    RAW_MEMBER ("filler_4", elem.object, elem.object.filler_4) \
+    RAW_MEMBER ("ownerType", elem.object, elem.object.ownerType) \
+    RAW_MEMBER ("owner", elem.object, elem.object.owner) \
+    RAW_MEMBER ("libInd", elem.object, elem.object.libInd) \
+    RAW_MEMBER ("filler_5", elem.object, elem.object.filler_5) \
+    RAW_MEMBER ("pos", elem.object, elem.object.pos) \
+    RAW_MEMBER ("filler_6", elem.object, elem.object.filler_6) \
+    RAW_MEMBER ("lookId", elem.object, elem.object.lookId) \
+    RAW_MEMBER ("filler_7", elem.object, elem.object.filler_7)
 
 #define RAW_FIELDS_API_LampID \
     RAW_FIELD ("pen", elem.lamp.pen) \
@@ -319,18 +638,71 @@
     RAW_FIELD ("level", elem.lamp.level) \
     RAW_FIELD ("xRatio", elem.lamp.xRatio) \
     RAW_FIELD ("yRatio", elem.lamp.yRatio) \
-    RAW_FIELD ("offset", elem.lamp.offset) \
+    RAW_FIELD ("offset.x", elem.lamp.offset.x) \
+    RAW_FIELD ("offset.y", elem.lamp.offset.y) \
     RAW_FIELD ("fixedAngle", elem.lamp.fixedAngle) \
-    RAW_FIELD ("lightColor", elem.lamp.lightColor) \
-    RAW_FIELD ("visibility", elem.lamp.visibility) \
-    RAW_FIELD ("linkToSettings", elem.lamp.linkToSettings) \
+    RAW_FIELD ("lightColor.f_red", elem.lamp.lightColor.f_red) \
+    RAW_FIELD ("lightColor.f_green", elem.lamp.lightColor.f_green) \
+    RAW_FIELD ("lightColor.f_blue", elem.lamp.lightColor.f_blue) \
+    RAW_FIELD ("visibility.showOnHome", elem.lamp.visibility.showOnHome) \
+    RAW_FIELD ("visibility.showAllAbove", elem.lamp.visibility.showAllAbove) \
+    RAW_FIELD ("visibility.showAllBelow", elem.lamp.visibility.showAllBelow) \
+    RAW_FIELD ("visibility.showRelAbove", elem.lamp.visibility.showRelAbove) \
+    RAW_FIELD ("visibility.showRelBelow", elem.lamp.visibility.showRelBelow) \
+    RAW_FIELD ("linkToSettings.homeStoryDifference", elem.lamp.linkToSettings.homeStoryDifference) \
+    RAW_FIELD ("linkToSettings.newCreationMode", elem.lamp.linkToSettings.newCreationMode) \
     RAW_FIELD ("lightIsOn", elem.lamp.lightIsOn) \
     RAW_FIELD ("isAutoOnStoryVisibility", elem.lamp.isAutoOnStoryVisibility) \
-    RAW_FIELD ("ownerType", elem.lamp.ownerType) \
+    RAW_FIELD ("ownerType.typeID", elem.lamp.ownerType.typeID) \
+    RAW_FIELD ("ownerType.variationID", elem.lamp.ownerType.variationID) \
+    RAW_FIELD ("ownerType.classID", elem.lamp.ownerType.classID) \
     RAW_FIELD ("owner", elem.lamp.owner) \
     RAW_FIELD ("libInd", elem.lamp.libInd) \
-    RAW_FIELD ("pos", elem.lamp.pos) \
+    RAW_FIELD ("pos.x", elem.lamp.pos.x) \
+    RAW_FIELD ("pos.y", elem.lamp.pos.y) \
     RAW_FIELD ("lookId", elem.lamp.lookId)
+
+#define RAW_LAYOUT_API_LampID \
+    rawBase = reinterpret_cast<const unsigned char*> (&elem.lamp); rawSize = sizeof (elem.lamp); \
+    RAW_MEMBER ("head", elem.lamp, elem.lamp.head) \
+    RAW_MEMBER ("pen", elem.lamp, elem.lamp.pen) \
+    RAW_MEMBER ("filler_0", elem.lamp, elem.lamp.filler_0) \
+    RAW_MEMBER ("ltypeInd", elem.lamp, elem.lamp.ltypeInd) \
+    RAW_MEMBER ("mat", elem.lamp, elem.lamp.mat) \
+    RAW_MEMBER ("sectFill", elem.lamp, elem.lamp.sectFill) \
+    RAW_MEMBER ("sectFillPen", elem.lamp, elem.lamp.sectFillPen) \
+    RAW_MEMBER ("sectBGPen", elem.lamp, elem.lamp.sectBGPen) \
+    RAW_MEMBER ("sectContPen", elem.lamp, elem.lamp.sectContPen) \
+    RAW_MEMBER ("filler_1", elem.lamp, elem.lamp.filler_1) \
+    RAW_MEMBER ("useObjPens", elem.lamp, elem.lamp.useObjPens) \
+    RAW_MEMBER ("useObjLtypes", elem.lamp, elem.lamp.useObjLtypes) \
+    RAW_MEMBER ("useObjMaterials", elem.lamp, elem.lamp.useObjMaterials) \
+    RAW_MEMBER ("reflected", elem.lamp, elem.lamp.reflected) \
+    RAW_MEMBER ("useXYFixSize", elem.lamp, elem.lamp.useXYFixSize) \
+    RAW_MEMBER ("useObjSectAttrs", elem.lamp, elem.lamp.useObjSectAttrs) \
+    RAW_MEMBER ("fixPoint", elem.lamp, elem.lamp.fixPoint) \
+    RAW_MEMBER ("angle", elem.lamp, elem.lamp.angle) \
+    RAW_MEMBER ("level", elem.lamp, elem.lamp.level) \
+    RAW_MEMBER ("xRatio", elem.lamp, elem.lamp.xRatio) \
+    RAW_MEMBER ("yRatio", elem.lamp, elem.lamp.yRatio) \
+    RAW_MEMBER ("offset", elem.lamp, elem.lamp.offset) \
+    RAW_MEMBER ("fixedAngle", elem.lamp, elem.lamp.fixedAngle) \
+    RAW_MEMBER ("filler_2", elem.lamp, elem.lamp.filler_2) \
+    RAW_MEMBER ("lightColor", elem.lamp, elem.lamp.lightColor) \
+    RAW_MEMBER ("visibility", elem.lamp, elem.lamp.visibility) \
+    RAW_MEMBER ("linkToSettings", elem.lamp, elem.lamp.linkToSettings) \
+    RAW_MEMBER ("lightIsOn", elem.lamp, elem.lamp.lightIsOn) \
+    RAW_MEMBER ("isAutoOnStoryVisibility", elem.lamp, elem.lamp.isAutoOnStoryVisibility) \
+    RAW_MEMBER ("filler_3", elem.lamp, elem.lamp.filler_3) \
+    RAW_MEMBER ("filler_4", elem.lamp, elem.lamp.filler_4) \
+    RAW_MEMBER ("ownerType", elem.lamp, elem.lamp.ownerType) \
+    RAW_MEMBER ("owner", elem.lamp, elem.lamp.owner) \
+    RAW_MEMBER ("libInd", elem.lamp, elem.lamp.libInd) \
+    RAW_MEMBER ("filler_5", elem.lamp, elem.lamp.filler_5) \
+    RAW_MEMBER ("pos", elem.lamp, elem.lamp.pos) \
+    RAW_MEMBER ("filler_6", elem.lamp, elem.lamp.filler_6) \
+    RAW_MEMBER ("lookId", elem.lamp, elem.lamp.lookId) \
+    RAW_MEMBER ("filler_7", elem.lamp, elem.lamp.filler_7)
 
 #define RAW_FIELDS_API_SlabID \
     RAW_FIELD ("pen", elem.slab.pen) \
@@ -352,16 +724,79 @@
     RAW_FIELD ("sectContLtype", elem.slab.sectContLtype) \
     RAW_FIELD ("referencePlaneLocation", elem.slab.referencePlaneLocation) \
     RAW_FIELD ("useFloorFill", elem.slab.useFloorFill) \
-    RAW_FIELD ("visibilityCont", elem.slab.visibilityCont) \
-    RAW_FIELD ("visibilityFill", elem.slab.visibilityFill) \
-    RAW_FIELD ("linkToSettings", elem.slab.linkToSettings) \
+    RAW_FIELD ("visibilityCont.showOnHome", elem.slab.visibilityCont.showOnHome) \
+    RAW_FIELD ("visibilityCont.showAllAbove", elem.slab.visibilityCont.showAllAbove) \
+    RAW_FIELD ("visibilityCont.showAllBelow", elem.slab.visibilityCont.showAllBelow) \
+    RAW_FIELD ("visibilityCont.showRelAbove", elem.slab.visibilityCont.showRelAbove) \
+    RAW_FIELD ("visibilityCont.showRelBelow", elem.slab.visibilityCont.showRelBelow) \
+    RAW_FIELD ("visibilityFill.showOnHome", elem.slab.visibilityFill.showOnHome) \
+    RAW_FIELD ("visibilityFill.showAllAbove", elem.slab.visibilityFill.showAllAbove) \
+    RAW_FIELD ("visibilityFill.showAllBelow", elem.slab.visibilityFill.showAllBelow) \
+    RAW_FIELD ("visibilityFill.showRelAbove", elem.slab.visibilityFill.showRelAbove) \
+    RAW_FIELD ("visibilityFill.showRelBelow", elem.slab.visibilityFill.showRelBelow) \
+    RAW_FIELD ("linkToSettings.homeStoryDifference", elem.slab.linkToSettings.homeStoryDifference) \
+    RAW_FIELD ("linkToSettings.newCreationMode", elem.slab.linkToSettings.newCreationMode) \
     RAW_FIELD ("floorFillPen", elem.slab.floorFillPen) \
     RAW_FIELD ("floorFillBGPen", elem.slab.floorFillBGPen) \
     RAW_FIELD ("floorFillInd", elem.slab.floorFillInd) \
     RAW_FIELD ("use3DHatching", elem.slab.use3DHatching) \
     RAW_FIELD ("offsetFromTop", elem.slab.offsetFromTop) \
-    RAW_FIELD ("poly", elem.slab.poly) \
-    RAW_FIELD ("hatchOrientation", elem.slab.hatchOrientation)
+    RAW_FIELD ("poly.nCoords", elem.slab.poly.nCoords) \
+    RAW_FIELD ("poly.nSubPolys", elem.slab.poly.nSubPolys) \
+    RAW_FIELD ("poly.nArcs", elem.slab.poly.nArcs) \
+    RAW_FIELD ("hatchOrientation.type", elem.slab.hatchOrientation.type) \
+    RAW_FIELD ("hatchOrientation.version", elem.slab.hatchOrientation.version) \
+    RAW_FIELD ("hatchOrientation.flags", elem.slab.hatchOrientation.flags) \
+    RAW_FIELD ("hatchOrientation.origo.x", elem.slab.hatchOrientation.origo.x) \
+    RAW_FIELD ("hatchOrientation.origo.y", elem.slab.hatchOrientation.origo.y) \
+    RAW_FIELD ("hatchOrientation.matrix00", elem.slab.hatchOrientation.matrix00) \
+    RAW_FIELD ("hatchOrientation.matrix10", elem.slab.hatchOrientation.matrix10) \
+    RAW_FIELD ("hatchOrientation.matrix01", elem.slab.hatchOrientation.matrix01) \
+    RAW_FIELD ("hatchOrientation.matrix11", elem.slab.hatchOrientation.matrix11) \
+    RAW_FIELD ("hatchOrientation.innerRadius", elem.slab.hatchOrientation.innerRadius)
+
+#define RAW_LAYOUT_API_SlabID \
+    rawBase = reinterpret_cast<const unsigned char*> (&elem.slab); rawSize = sizeof (elem.slab); \
+    RAW_MEMBER ("head", elem.slab, elem.slab.head) \
+    RAW_MEMBER ("pen", elem.slab, elem.slab.pen) \
+    RAW_MEMBER ("filler_0", elem.slab, elem.slab.filler_0) \
+    RAW_MEMBER ("ltypeInd", elem.slab, elem.slab.ltypeInd) \
+    RAW_MEMBER ("modelElemStructureType", elem.slab, elem.slab.modelElemStructureType) \
+    RAW_MEMBER ("buildingMaterial", elem.slab, elem.slab.buildingMaterial) \
+    RAW_MEMBER ("composite", elem.slab, elem.slab.composite) \
+    RAW_MEMBER ("filler_1", elem.slab, elem.slab.filler_1) \
+    RAW_MEMBER ("sectContPen", elem.slab, elem.slab.sectContPen) \
+    RAW_MEMBER ("cutFillPen", elem.slab, elem.slab.cutFillPen) \
+    RAW_MEMBER ("cutFillBackgroundPen", elem.slab, elem.slab.cutFillBackgroundPen) \
+    RAW_MEMBER ("topMat", elem.slab, elem.slab.topMat) \
+    RAW_MEMBER ("sideMat", elem.slab, elem.slab.sideMat) \
+    RAW_MEMBER ("botMat", elem.slab, elem.slab.botMat) \
+    RAW_MEMBER ("materialsChained", elem.slab, elem.slab.materialsChained) \
+    RAW_MEMBER ("filler_2", elem.slab, elem.slab.filler_2) \
+    RAW_MEMBER ("thickness", elem.slab, elem.slab.thickness) \
+    RAW_MEMBER ("level", elem.slab, elem.slab.level) \
+    RAW_MEMBER ("hiddenContourLineType", elem.slab, elem.slab.hiddenContourLineType) \
+    RAW_MEMBER ("hiddenContourLinePen", elem.slab, elem.slab.hiddenContourLinePen) \
+    RAW_MEMBER ("filler_3", elem.slab, elem.slab.filler_3) \
+    RAW_MEMBER ("filler_4", elem.slab, elem.slab.filler_4) \
+    RAW_MEMBER ("sectContLtype", elem.slab, elem.slab.sectContLtype) \
+    RAW_MEMBER ("referencePlaneLocation", elem.slab, elem.slab.referencePlaneLocation) \
+    RAW_MEMBER ("useFloorFill", elem.slab, elem.slab.useFloorFill) \
+    RAW_MEMBER ("filler_5", elem.slab, elem.slab.filler_5) \
+    RAW_MEMBER ("visibilityCont", elem.slab, elem.slab.visibilityCont) \
+    RAW_MEMBER ("visibilityFill", elem.slab, elem.slab.visibilityFill) \
+    RAW_MEMBER ("linkToSettings", elem.slab, elem.slab.linkToSettings) \
+    RAW_MEMBER ("floorFillPen", elem.slab, elem.slab.floorFillPen) \
+    RAW_MEMBER ("floorFillBGPen", elem.slab, elem.slab.floorFillBGPen) \
+    RAW_MEMBER ("floorFillInd", elem.slab, elem.slab.floorFillInd) \
+    RAW_MEMBER ("use3DHatching", elem.slab, elem.slab.use3DHatching) \
+    RAW_MEMBER ("filler_6", elem.slab, elem.slab.filler_6) \
+    RAW_MEMBER ("offsetFromTop", elem.slab, elem.slab.offsetFromTop) \
+    RAW_MEMBER ("poly", elem.slab, elem.slab.poly) \
+    RAW_MEMBER ("filler_7", elem.slab, elem.slab.filler_7) \
+    RAW_MEMBER ("hatchOrientation", elem.slab, elem.slab.hatchOrientation) \
+    RAW_MEMBER ("filler_8", elem.slab, elem.slab.filler_8) \
+    RAW_MEMBER ("filler_9", elem.slab, elem.slab.filler_9)
 
 #define RAW_FIELDS_API_RoofID \
     RAW_FIELD ("roofClass", elem.roof.roofClass) \
@@ -383,24 +818,51 @@
     RAW_FIELD ("shellBase.use3DHatching", elem.roof.shellBase.use3DHatching) \
     RAW_FIELD ("shellBase.useFillLocBaseLine", elem.roof.shellBase.useFillLocBaseLine) \
     RAW_FIELD ("shellBase.useSlantedFill", elem.roof.shellBase.useSlantedFill) \
-    RAW_FIELD ("shellBase.hatchOrientation", elem.roof.shellBase.hatchOrientation) \
+    RAW_FIELD ("shellBase.hatchOrientation.type", elem.roof.shellBase.hatchOrientation.type) \
+    RAW_FIELD ("shellBase.hatchOrientation.version", elem.roof.shellBase.hatchOrientation.version) \
+    RAW_FIELD ("shellBase.hatchOrientation.flags", elem.roof.shellBase.hatchOrientation.flags) \
+    RAW_FIELD ("shellBase.hatchOrientation.origo.x", elem.roof.shellBase.hatchOrientation.origo.x) \
+    RAW_FIELD ("shellBase.hatchOrientation.origo.y", elem.roof.shellBase.hatchOrientation.origo.y) \
+    RAW_FIELD ("shellBase.hatchOrientation.matrix00", elem.roof.shellBase.hatchOrientation.matrix00) \
+    RAW_FIELD ("shellBase.hatchOrientation.matrix10", elem.roof.shellBase.hatchOrientation.matrix10) \
+    RAW_FIELD ("shellBase.hatchOrientation.matrix01", elem.roof.shellBase.hatchOrientation.matrix01) \
+    RAW_FIELD ("shellBase.hatchOrientation.matrix11", elem.roof.shellBase.hatchOrientation.matrix11) \
+    RAW_FIELD ("shellBase.hatchOrientation.innerRadius", elem.roof.shellBase.hatchOrientation.innerRadius) \
     RAW_FIELD ("shellBase.topMat", elem.roof.shellBase.topMat) \
     RAW_FIELD ("shellBase.sidMat", elem.roof.shellBase.sidMat) \
     RAW_FIELD ("shellBase.botMat", elem.roof.shellBase.botMat) \
     RAW_FIELD ("shellBase.materialsChained", elem.roof.shellBase.materialsChained) \
     RAW_FIELD ("shellBase.isAutoOnStoryVisibility", elem.roof.shellBase.isAutoOnStoryVisibility) \
-    RAW_FIELD ("shellBase.visibilityCont", elem.roof.shellBase.visibilityCont) \
-    RAW_FIELD ("shellBase.visibilityFill", elem.roof.shellBase.visibilityFill) \
-    RAW_FIELD ("shellBase.linkToSettings", elem.roof.shellBase.linkToSettings) \
+    RAW_FIELD ("shellBase.visibilityCont.showOnHome", elem.roof.shellBase.visibilityCont.showOnHome) \
+    RAW_FIELD ("shellBase.visibilityCont.showAllAbove", elem.roof.shellBase.visibilityCont.showAllAbove) \
+    RAW_FIELD ("shellBase.visibilityCont.showAllBelow", elem.roof.shellBase.visibilityCont.showAllBelow) \
+    RAW_FIELD ("shellBase.visibilityCont.showRelAbove", elem.roof.shellBase.visibilityCont.showRelAbove) \
+    RAW_FIELD ("shellBase.visibilityCont.showRelBelow", elem.roof.shellBase.visibilityCont.showRelBelow) \
+    RAW_FIELD ("shellBase.visibilityFill.showOnHome", elem.roof.shellBase.visibilityFill.showOnHome) \
+    RAW_FIELD ("shellBase.visibilityFill.showAllAbove", elem.roof.shellBase.visibilityFill.showAllAbove) \
+    RAW_FIELD ("shellBase.visibilityFill.showAllBelow", elem.roof.shellBase.visibilityFill.showAllBelow) \
+    RAW_FIELD ("shellBase.visibilityFill.showRelAbove", elem.roof.shellBase.visibilityFill.showRelAbove) \
+    RAW_FIELD ("shellBase.visibilityFill.showRelBelow", elem.roof.shellBase.visibilityFill.showRelBelow) \
+    RAW_FIELD ("shellBase.linkToSettings.homeStoryDifference", elem.roof.shellBase.linkToSettings.homeStoryDifference) \
+    RAW_FIELD ("shellBase.linkToSettings.newCreationMode", elem.roof.shellBase.linkToSettings.newCreationMode) \
     RAW_FIELD ("shellBase.level", elem.roof.shellBase.level) \
     RAW_FIELD ("shellBase.thickness", elem.roof.shellBase.thickness) \
-    RAW_FIELD ("shellBase.edgeTrim", elem.roof.shellBase.edgeTrim) \
+    RAW_FIELD ("shellBase.edgeTrim.sideType", elem.roof.shellBase.edgeTrim.sideType) \
+    RAW_FIELD ("shellBase.edgeTrim.sideAngle", elem.roof.shellBase.edgeTrim.sideAngle) \
     RAW_FIELD ("shellBase.cutBodyType", elem.roof.shellBase.cutBodyType) \
     RAW_FIELD ("shellBase.displayOption", elem.roof.shellBase.displayOption) \
     RAW_FIELD ("shellBase.viewDepthLimitation", elem.roof.shellBase.viewDepthLimitation) \
     RAW_FIELD ("shellBase.compositionPriority", elem.roof.shellBase.compositionPriority) \
-    if (elem.roof.roofClass == API_PlaneRoofID) { RAW_FIELD ("u.planeRoof.angle", elem.roof.u.planeRoof.angle) RAW_FIELD ("u.planeRoof.poly", elem.roof.u.planeRoof.poly) RAW_FIELD ("u.planeRoof.baseLine", elem.roof.u.planeRoof.baseLine) RAW_FIELD ("u.planeRoof.posSign", elem.roof.u.planeRoof.posSign) } \
-    if (elem.roof.roofClass == API_PolyRoofID) { RAW_FIELD ("u.polyRoof.levelData", elem.roof.u.polyRoof.levelData) RAW_FIELD ("u.polyRoof.levelNum", elem.roof.u.polyRoof.levelNum) RAW_FIELD ("u.polyRoof.overHangType", elem.roof.u.polyRoof.overHangType) RAW_FIELD ("u.polyRoof.eavesOverHang", elem.roof.u.polyRoof.eavesOverHang) RAW_FIELD ("u.polyRoof.segmentType", elem.roof.u.polyRoof.segmentType) RAW_FIELD ("u.polyRoof.segmentsByArc", elem.roof.u.polyRoof.segmentsByArc) RAW_FIELD ("u.polyRoof.segmentsByCircle", elem.roof.u.polyRoof.segmentsByCircle) RAW_FIELD ("u.polyRoof.fitSkylightToCurve", elem.roof.u.polyRoof.fitSkylightToCurve) RAW_FIELD ("u.polyRoof.pivotPolygon", elem.roof.u.polyRoof.pivotPolygon) RAW_FIELD ("u.polyRoof.contourPolygon", elem.roof.u.polyRoof.contourPolygon) }
+    if (elem.roof.roofClass == API_PlaneRoofID) { RAW_FIELD ("u.planeRoof.angle", elem.roof.u.planeRoof.angle) RAW_FIELD ("u.planeRoof.poly.nCoords", elem.roof.u.planeRoof.poly.nCoords) RAW_FIELD ("u.planeRoof.poly.nSubPolys", elem.roof.u.planeRoof.poly.nSubPolys) RAW_FIELD ("u.planeRoof.poly.nArcs", elem.roof.u.planeRoof.poly.nArcs) RAW_FIELD ("u.planeRoof.baseLine.c1", elem.roof.u.planeRoof.baseLine.c1) RAW_FIELD ("u.planeRoof.baseLine.c2", elem.roof.u.planeRoof.baseLine.c2) RAW_FIELD ("u.planeRoof.posSign", elem.roof.u.planeRoof.posSign) } \
+    if (elem.roof.roofClass == API_PolyRoofID) { RAW_FIELD ("u.polyRoof.levelData", elem.roof.u.polyRoof.levelData) RAW_FIELD ("u.polyRoof.levelNum", elem.roof.u.polyRoof.levelNum) RAW_FIELD ("u.polyRoof.overHangType", elem.roof.u.polyRoof.overHangType) RAW_FIELD ("u.polyRoof.eavesOverHang", elem.roof.u.polyRoof.eavesOverHang) RAW_FIELD ("u.polyRoof.segmentType", elem.roof.u.polyRoof.segmentType) RAW_FIELD ("u.polyRoof.segmentsByArc", elem.roof.u.polyRoof.segmentsByArc) RAW_FIELD ("u.polyRoof.segmentsByCircle", elem.roof.u.polyRoof.segmentsByCircle) RAW_FIELD ("u.polyRoof.fitSkylightToCurve", elem.roof.u.polyRoof.fitSkylightToCurve) RAW_FIELD ("u.polyRoof.pivotPolygon.nCoords", elem.roof.u.polyRoof.pivotPolygon.nCoords) RAW_FIELD ("u.polyRoof.pivotPolygon.nSubPolys", elem.roof.u.polyRoof.pivotPolygon.nSubPolys) RAW_FIELD ("u.polyRoof.pivotPolygon.nArcs", elem.roof.u.polyRoof.pivotPolygon.nArcs) RAW_FIELD ("u.polyRoof.contourPolygon.nCoords", elem.roof.u.polyRoof.contourPolygon.nCoords) RAW_FIELD ("u.polyRoof.contourPolygon.nSubPolys", elem.roof.u.polyRoof.contourPolygon.nSubPolys) RAW_FIELD ("u.polyRoof.contourPolygon.nArcs", elem.roof.u.polyRoof.contourPolygon.nArcs) }
+
+#define RAW_LAYOUT_API_RoofID \
+    rawBase = reinterpret_cast<const unsigned char*> (&elem.roof); rawSize = sizeof (elem.roof); \
+    RAW_MEMBER ("head", elem.roof, elem.roof.head) \
+    RAW_MEMBER ("roofClass", elem.roof, elem.roof.roofClass) \
+    RAW_MEMBER ("filler_1", elem.roof, elem.roof.filler_1) \
+    RAW_MEMBER ("shellBase", elem.roof, elem.roof.shellBase) \
+    RAW_MEMBER ("u", elem.roof, elem.roof.u)
 
 #define RAW_FIELDS_API_MeshID \
     RAW_FIELD ("contPen", elem.mesh.contPen) \
@@ -420,18 +882,72 @@
     RAW_FIELD ("skirt", elem.mesh.skirt) \
     RAW_FIELD ("level", elem.mesh.level) \
     RAW_FIELD ("skirtLevel", elem.mesh.skirtLevel) \
-    RAW_FIELD ("visibilityCont", elem.mesh.visibilityCont) \
-    RAW_FIELD ("visibilityFill", elem.mesh.visibilityFill) \
-    RAW_FIELD ("linkToSettings", elem.mesh.linkToSettings) \
+    RAW_FIELD ("visibilityCont.showOnHome", elem.mesh.visibilityCont.showOnHome) \
+    RAW_FIELD ("visibilityCont.showAllAbove", elem.mesh.visibilityCont.showAllAbove) \
+    RAW_FIELD ("visibilityCont.showAllBelow", elem.mesh.visibilityCont.showAllBelow) \
+    RAW_FIELD ("visibilityCont.showRelAbove", elem.mesh.visibilityCont.showRelAbove) \
+    RAW_FIELD ("visibilityCont.showRelBelow", elem.mesh.visibilityCont.showRelBelow) \
+    RAW_FIELD ("visibilityFill.showOnHome", elem.mesh.visibilityFill.showOnHome) \
+    RAW_FIELD ("visibilityFill.showAllAbove", elem.mesh.visibilityFill.showAllAbove) \
+    RAW_FIELD ("visibilityFill.showAllBelow", elem.mesh.visibilityFill.showAllBelow) \
+    RAW_FIELD ("visibilityFill.showRelAbove", elem.mesh.visibilityFill.showRelAbove) \
+    RAW_FIELD ("visibilityFill.showRelBelow", elem.mesh.visibilityFill.showRelBelow) \
+    RAW_FIELD ("linkToSettings.homeStoryDifference", elem.mesh.linkToSettings.homeStoryDifference) \
+    RAW_FIELD ("linkToSettings.newCreationMode", elem.mesh.linkToSettings.newCreationMode) \
     RAW_FIELD ("floorFillPen", elem.mesh.floorFillPen) \
     RAW_FIELD ("floorFillBGPen", elem.mesh.floorFillBGPen) \
     RAW_FIELD ("floorFillInd", elem.mesh.floorFillInd) \
     RAW_FIELD ("useLocalOrigo", elem.mesh.useLocalOrigo) \
     RAW_FIELD ("use3DHatching", elem.mesh.use3DHatching) \
-    RAW_FIELD ("poly", elem.mesh.poly) \
-    RAW_FIELD ("levelLines", elem.mesh.levelLines) \
-    RAW_FIELD ("locOrigo", elem.mesh.locOrigo) \
+    RAW_FIELD ("poly.nCoords", elem.mesh.poly.nCoords) \
+    RAW_FIELD ("poly.nSubPolys", elem.mesh.poly.nSubPolys) \
+    RAW_FIELD ("poly.nArcs", elem.mesh.poly.nArcs) \
+    RAW_FIELD ("levelLines.nCoords", elem.mesh.levelLines.nCoords) \
+    RAW_FIELD ("levelLines.nSubLines", elem.mesh.levelLines.nSubLines) \
+    RAW_FIELD ("locOrigo.x", elem.mesh.locOrigo.x) \
+    RAW_FIELD ("locOrigo.y", elem.mesh.locOrigo.y) \
     RAW_FIELD ("fillAngle", elem.mesh.fillAngle)
+
+#define RAW_LAYOUT_API_MeshID \
+    rawBase = reinterpret_cast<const unsigned char*> (&elem.mesh); rawSize = sizeof (elem.mesh); \
+    RAW_MEMBER ("head", elem.mesh, elem.mesh.head) \
+    RAW_MEMBER ("contPen", elem.mesh, elem.mesh.contPen) \
+    RAW_MEMBER ("levelPen", elem.mesh, elem.mesh.levelPen) \
+    RAW_MEMBER ("ltypeInd", elem.mesh, elem.mesh.ltypeInd) \
+    RAW_MEMBER ("buildingMaterial", elem.mesh, elem.mesh.buildingMaterial) \
+    RAW_MEMBER ("filler_1", elem.mesh, elem.mesh.filler_1) \
+    RAW_MEMBER ("cutFillPen", elem.mesh, elem.mesh.cutFillPen) \
+    RAW_MEMBER ("cutFillBackgroundPen", elem.mesh, elem.mesh.cutFillBackgroundPen) \
+    RAW_MEMBER ("sectContPen", elem.mesh, elem.mesh.sectContPen) \
+    RAW_MEMBER ("topMat", elem.mesh, elem.mesh.topMat) \
+    RAW_MEMBER ("sideMat", elem.mesh, elem.mesh.sideMat) \
+    RAW_MEMBER ("botMat", elem.mesh, elem.mesh.botMat) \
+    RAW_MEMBER ("materialsChained", elem.mesh, elem.mesh.materialsChained) \
+    RAW_MEMBER ("filler_2", elem.mesh, elem.mesh.filler_2) \
+    RAW_MEMBER ("useFloorFill", elem.mesh, elem.mesh.useFloorFill) \
+    RAW_MEMBER ("smoothRidges", elem.mesh, elem.mesh.smoothRidges) \
+    RAW_MEMBER ("showLines", elem.mesh, elem.mesh.showLines) \
+    RAW_MEMBER ("skirt", elem.mesh, elem.mesh.skirt) \
+    RAW_MEMBER ("filler_3", elem.mesh, elem.mesh.filler_3) \
+    RAW_MEMBER ("level", elem.mesh, elem.mesh.level) \
+    RAW_MEMBER ("skirtLevel", elem.mesh, elem.mesh.skirtLevel) \
+    RAW_MEMBER ("filler_4", elem.mesh, elem.mesh.filler_4) \
+    RAW_MEMBER ("visibilityCont", elem.mesh, elem.mesh.visibilityCont) \
+    RAW_MEMBER ("visibilityFill", elem.mesh, elem.mesh.visibilityFill) \
+    RAW_MEMBER ("linkToSettings", elem.mesh, elem.mesh.linkToSettings) \
+    RAW_MEMBER ("floorFillPen", elem.mesh, elem.mesh.floorFillPen) \
+    RAW_MEMBER ("floorFillBGPen", elem.mesh, elem.mesh.floorFillBGPen) \
+    RAW_MEMBER ("floorFillInd", elem.mesh, elem.mesh.floorFillInd) \
+    RAW_MEMBER ("useLocalOrigo", elem.mesh, elem.mesh.useLocalOrigo) \
+    RAW_MEMBER ("use3DHatching", elem.mesh, elem.mesh.use3DHatching) \
+    RAW_MEMBER ("filler_5", elem.mesh, elem.mesh.filler_5) \
+    RAW_MEMBER ("poly", elem.mesh, elem.mesh.poly) \
+    RAW_MEMBER ("filler_6", elem.mesh, elem.mesh.filler_6) \
+    RAW_MEMBER ("levelLines", elem.mesh, elem.mesh.levelLines) \
+    RAW_MEMBER ("locOrigo", elem.mesh, elem.mesh.locOrigo) \
+    RAW_MEMBER ("fillAngle", elem.mesh, elem.mesh.fillAngle) \
+    RAW_MEMBER ("filler_7", elem.mesh, elem.mesh.filler_7) \
+    RAW_MEMBER ("filler_8", elem.mesh, elem.mesh.filler_8)
 
 #define RAW_FIELDS_API_ZoneID \
     RAW_FIELD ("pen", elem.zone.pen) \
@@ -462,15 +978,67 @@
     RAW_FIELD ("use3DHatching", elem.zone.use3DHatching) \
     RAW_FIELD ("useFloorFill", elem.zone.useFloorFill) \
     RAW_FIELD ("libInd", elem.zone.libInd) \
-    RAW_FIELD ("linkToSettings", elem.zone.linkToSettings) \
+    RAW_FIELD ("linkToSettings.homeStoryDifference", elem.zone.linkToSettings.homeStoryDifference) \
+    RAW_FIELD ("linkToSettings.newCreationMode", elem.zone.linkToSettings.newCreationMode) \
     RAW_FIELD ("relativeTopStory", elem.zone.relativeTopStory) \
-    RAW_FIELD ("poly", elem.zone.poly) \
-    RAW_FIELD ("pos", elem.zone.pos) \
-    RAW_FIELD ("refPos", elem.zone.refPos) \
-    RAW_FIELD ("locOrigo", elem.zone.locOrigo) \
+    RAW_FIELD ("poly.nCoords", elem.zone.poly.nCoords) \
+    RAW_FIELD ("poly.nSubPolys", elem.zone.poly.nSubPolys) \
+    RAW_FIELD ("poly.nArcs", elem.zone.poly.nArcs) \
+    RAW_FIELD ("pos.x", elem.zone.pos.x) \
+    RAW_FIELD ("pos.y", elem.zone.pos.y) \
+    RAW_FIELD ("refPos.x", elem.zone.refPos.x) \
+    RAW_FIELD ("refPos.y", elem.zone.refPos.y) \
+    RAW_FIELD ("locOrigo.x", elem.zone.locOrigo.x) \
+    RAW_FIELD ("locOrigo.y", elem.zone.locOrigo.y) \
     RAW_FIELD ("fillAngle", elem.zone.fillAngle) \
-    RAW_FIELD ("refPoly", elem.zone.refPoly) \
+    RAW_FIELD ("refPoly.nCoords", elem.zone.refPoly.nCoords) \
+    RAW_FIELD ("refPoly.nSubPolys", elem.zone.refPoly.nSubPolys) \
+    RAW_FIELD ("refPoly.nArcs", elem.zone.refPoly.nArcs) \
     RAW_FIELD ("stampGuid", elem.zone.stampGuid)
+
+#define RAW_LAYOUT_API_ZoneID \
+    rawBase = reinterpret_cast<const unsigned char*> (&elem.zone); rawSize = sizeof (elem.zone); \
+    RAW_MEMBER ("head", elem.zone, elem.zone.head) \
+    RAW_MEMBER ("pen", elem.zone, elem.zone.pen) \
+    RAW_MEMBER ("catInd", elem.zone, elem.zone.catInd) \
+    RAW_MEMBER ("useStampPens", elem.zone, elem.zone.useStampPens) \
+    RAW_MEMBER ("manual", elem.zone, elem.zone.manual) \
+    RAW_MEMBER ("refLineFlag", elem.zone, elem.zone.refLineFlag) \
+    RAW_MEMBER ("show_found_poly", elem.zone, elem.zone.show_found_poly) \
+    RAW_MEMBER ("filler_1", elem.zone, elem.zone.filler_1) \
+    RAW_MEMBER ("roomName", elem.zone, elem.zone.roomName) \
+    RAW_MEMBER ("roomNoStr", elem.zone, elem.zone.roomNoStr) \
+    RAW_MEMBER ("roomBaseLev", elem.zone, elem.zone.roomBaseLev) \
+    RAW_MEMBER ("roomHeight", elem.zone, elem.zone.roomHeight) \
+    RAW_MEMBER ("roomTopOffset", elem.zone, elem.zone.roomTopOffset) \
+    RAW_MEMBER ("roomFlThick", elem.zone, elem.zone.roomFlThick) \
+    RAW_MEMBER ("roomLSize", elem.zone, elem.zone.roomLSize) \
+    RAW_MEMBER ("reducePercent", elem.zone, elem.zone.reducePercent) \
+    RAW_MEMBER ("material", elem.zone, elem.zone.material) \
+    RAW_MEMBER ("filler_2", elem.zone, elem.zone.filler_2) \
+    RAW_MEMBER ("stampAngle", elem.zone, elem.zone.stampAngle) \
+    RAW_MEMBER ("fixedAngle", elem.zone, elem.zone.fixedAngle) \
+    RAW_MEMBER ("oneMat", elem.zone, elem.zone.oneMat) \
+    RAW_MEMBER ("floorFillPen", elem.zone, elem.zone.floorFillPen) \
+    RAW_MEMBER ("floorFillInd", elem.zone, elem.zone.floorFillInd) \
+    RAW_MEMBER ("floorFillBGPen", elem.zone, elem.zone.floorFillBGPen) \
+    RAW_MEMBER ("floorContLPen", elem.zone, elem.zone.floorContLPen) \
+    RAW_MEMBER ("floorContLType", elem.zone, elem.zone.floorContLType) \
+    RAW_MEMBER ("useContourLine", elem.zone, elem.zone.useContourLine) \
+    RAW_MEMBER ("useLocalOrigo", elem.zone, elem.zone.useLocalOrigo) \
+    RAW_MEMBER ("use3DHatching", elem.zone, elem.zone.use3DHatching) \
+    RAW_MEMBER ("useFloorFill", elem.zone, elem.zone.useFloorFill) \
+    RAW_MEMBER ("libInd", elem.zone, elem.zone.libInd) \
+    RAW_MEMBER ("linkToSettings", elem.zone, elem.zone.linkToSettings) \
+    RAW_MEMBER ("relativeTopStory", elem.zone, elem.zone.relativeTopStory) \
+    RAW_MEMBER ("filler_3", elem.zone, elem.zone.filler_3) \
+    RAW_MEMBER ("poly", elem.zone, elem.zone.poly) \
+    RAW_MEMBER ("pos", elem.zone, elem.zone.pos) \
+    RAW_MEMBER ("refPos", elem.zone, elem.zone.refPos) \
+    RAW_MEMBER ("locOrigo", elem.zone, elem.zone.locOrigo) \
+    RAW_MEMBER ("fillAngle", elem.zone, elem.zone.fillAngle) \
+    RAW_MEMBER ("refPoly", elem.zone, elem.zone.refPoly) \
+    RAW_MEMBER ("stampGuid", elem.zone, elem.zone.stampGuid)
 
 #define RAW_FIELDS_API_CurtainWallID \
     RAW_FIELD ("zoneRel", elem.curtainWall.zoneRel) \
@@ -481,8 +1049,13 @@
     RAW_FIELD ("distanceInside", elem.curtainWall.distanceInside) \
     RAW_FIELD ("distanceOutside", elem.curtainWall.distanceOutside) \
     RAW_FIELD ("boundaryFramePosition", elem.curtainWall.boundaryFramePosition) \
-    RAW_FIELD ("linkToSettings", elem.curtainWall.linkToSettings) \
-    RAW_FIELD ("visibility", elem.curtainWall.visibility) \
+    RAW_FIELD ("linkToSettings.homeStoryDifference", elem.curtainWall.linkToSettings.homeStoryDifference) \
+    RAW_FIELD ("linkToSettings.newCreationMode", elem.curtainWall.linkToSettings.newCreationMode) \
+    RAW_FIELD ("visibility.showOnHome", elem.curtainWall.visibility.showOnHome) \
+    RAW_FIELD ("visibility.showAllAbove", elem.curtainWall.visibility.showAllAbove) \
+    RAW_FIELD ("visibility.showAllBelow", elem.curtainWall.visibility.showAllBelow) \
+    RAW_FIELD ("visibility.showRelAbove", elem.curtainWall.visibility.showRelAbove) \
+    RAW_FIELD ("visibility.showRelBelow", elem.curtainWall.visibility.showRelBelow) \
     RAW_FIELD ("isAutoOnStoryVisibility", elem.curtainWall.isAutoOnStoryVisibility) \
     RAW_FIELD ("storyRelLevel", elem.curtainWall.storyRelLevel) \
     RAW_FIELD ("displayOption", elem.curtainWall.displayOption) \
@@ -503,15 +1076,150 @@
     RAW_FIELD ("cutFillPen", elem.curtainWall.cutFillPen) \
     RAW_FIELD ("cutFillBackgroundPen", elem.curtainWall.cutFillBackgroundPen) \
     RAW_FIELD ("placementMethod", elem.curtainWall.placementMethod) \
-    RAW_FIELD ("segmentData", elem.curtainWall.segmentData) \
-    RAW_FIELD ("cornerFrameData", elem.curtainWall.cornerFrameData) \
-    RAW_FIELD ("boundaryFrameData", elem.curtainWall.boundaryFrameData) \
-    RAW_FIELD ("junctionData", elem.curtainWall.junctionData) \
-    RAW_FIELD ("accessoryData", elem.curtainWall.accessoryData) \
+    RAW_FIELD ("segmentData.pen", elem.curtainWall.segmentData.pen) \
+    RAW_FIELD ("segmentData.category", elem.curtainWall.segmentData.category) \
+    RAW_FIELD ("segmentData.gridAngle", elem.curtainWall.segmentData.gridAngle) \
+    RAW_FIELD ("segmentData.begC.x", elem.curtainWall.segmentData.begC.x) \
+    RAW_FIELD ("segmentData.begC.y", elem.curtainWall.segmentData.begC.y) \
+    RAW_FIELD ("segmentData.begC.z", elem.curtainWall.segmentData.begC.z) \
+    RAW_FIELD ("segmentData.endC.x", elem.curtainWall.segmentData.endC.x) \
+    RAW_FIELD ("segmentData.endC.y", elem.curtainWall.segmentData.endC.y) \
+    RAW_FIELD ("segmentData.endC.z", elem.curtainWall.segmentData.endC.z) \
+    RAW_FIELD ("segmentData.gridOrigin.x", elem.curtainWall.segmentData.gridOrigin.x) \
+    RAW_FIELD ("segmentData.gridOrigin.y", elem.curtainWall.segmentData.gridOrigin.y) \
+    RAW_FIELD ("segmentData.gridOrigin.z", elem.curtainWall.segmentData.gridOrigin.z) \
+    RAW_FIELD ("segmentData.arcOrigin.x", elem.curtainWall.segmentData.arcOrigin.x) \
+    RAW_FIELD ("segmentData.arcOrigin.y", elem.curtainWall.segmentData.arcOrigin.y) \
+    RAW_FIELD ("segmentData.arcOrigin.z", elem.curtainWall.segmentData.arcOrigin.z) \
+    RAW_FIELD ("segmentData.negArc", elem.curtainWall.segmentData.negArc) \
+    RAW_FIELD ("segmentData.segmentType", elem.curtainWall.segmentData.segmentType) \
+    RAW_FIELD ("segmentData.owner", elem.curtainWall.segmentData.owner) \
+    RAW_FIELD ("segmentData.extrusion.x", elem.curtainWall.segmentData.extrusion.x) \
+    RAW_FIELD ("segmentData.extrusion.y", elem.curtainWall.segmentData.extrusion.y) \
+    RAW_FIELD ("segmentData.extrusion.z", elem.curtainWall.segmentData.extrusion.z) \
+    RAW_FIELD ("segmentData.contourNum", elem.curtainWall.segmentData.contourNum) \
+    RAW_FIELD ("segmentData.patternCellNum", elem.curtainWall.segmentData.patternCellNum) \
+    RAW_FIELD ("cornerFrameData.pen", elem.curtainWall.cornerFrameData.pen) \
+    RAW_FIELD ("cornerFrameData.material", elem.curtainWall.cornerFrameData.material) \
+    RAW_FIELD ("cornerFrameData.useOwnMaterial", elem.curtainWall.cornerFrameData.useOwnMaterial) \
+    RAW_FIELD ("cornerFrameData.buildingMaterial", elem.curtainWall.cornerFrameData.buildingMaterial) \
+    RAW_FIELD ("cornerFrameData.cutLineType", elem.curtainWall.cornerFrameData.cutLineType) \
+    RAW_FIELD ("cornerFrameData.cutLinePen", elem.curtainWall.cornerFrameData.cutLinePen) \
+    RAW_FIELD ("cornerFrameData.d", elem.curtainWall.cornerFrameData.d) \
+    RAW_FIELD ("cornerFrameData.w", elem.curtainWall.cornerFrameData.w) \
+    RAW_FIELD ("cornerFrameData.a1", elem.curtainWall.cornerFrameData.a1) \
+    RAW_FIELD ("cornerFrameData.a2", elem.curtainWall.cornerFrameData.a2) \
+    RAW_FIELD ("cornerFrameData.b1", elem.curtainWall.cornerFrameData.b1) \
+    RAW_FIELD ("cornerFrameData.b2", elem.curtainWall.cornerFrameData.b2) \
+    RAW_FIELD ("cornerFrameData.angle", elem.curtainWall.cornerFrameData.angle) \
+    RAW_FIELD ("cornerFrameData.objectType", elem.curtainWall.cornerFrameData.objectType) \
+    RAW_FIELD ("cornerFrameData.connPriority", elem.curtainWall.cornerFrameData.connPriority) \
+    RAW_FIELD ("cornerFrameData.classID", elem.curtainWall.cornerFrameData.classID) \
+    RAW_FIELD ("cornerFrameData.owner", elem.curtainWall.cornerFrameData.owner) \
+    RAW_FIELD ("cornerFrameData.symbolID", elem.curtainWall.cornerFrameData.symbolID) \
+    RAW_FIELD ("cornerFrameData.hasSymbol", elem.curtainWall.cornerFrameData.hasSymbol) \
+    RAW_FIELD ("cornerFrameData.deleteFlag", elem.curtainWall.cornerFrameData.deleteFlag) \
+    RAW_FIELD ("cornerFrameData.defaultSubElem", elem.curtainWall.cornerFrameData.defaultSubElem) \
+    RAW_FIELD ("cornerFrameData.segmentID", elem.curtainWall.cornerFrameData.segmentID) \
+    RAW_FIELD ("cornerFrameData.cellID", elem.curtainWall.cornerFrameData.cellID) \
+    RAW_FIELD ("cornerFrameData.begRel.x", elem.curtainWall.cornerFrameData.begRel.x) \
+    RAW_FIELD ("cornerFrameData.begRel.y", elem.curtainWall.cornerFrameData.begRel.y) \
+    RAW_FIELD ("cornerFrameData.endRel.x", elem.curtainWall.cornerFrameData.endRel.x) \
+    RAW_FIELD ("cornerFrameData.endRel.y", elem.curtainWall.cornerFrameData.endRel.y) \
+    RAW_FIELD ("cornerFrameData.begC.x", elem.curtainWall.cornerFrameData.begC.x) \
+    RAW_FIELD ("cornerFrameData.begC.y", elem.curtainWall.cornerFrameData.begC.y) \
+    RAW_FIELD ("cornerFrameData.begC.z", elem.curtainWall.cornerFrameData.begC.z) \
+    RAW_FIELD ("cornerFrameData.endC.x", elem.curtainWall.cornerFrameData.endC.x) \
+    RAW_FIELD ("cornerFrameData.endC.y", elem.curtainWall.cornerFrameData.endC.y) \
+    RAW_FIELD ("cornerFrameData.endC.z", elem.curtainWall.cornerFrameData.endC.z) \
+    RAW_FIELD ("cornerFrameData.orientation.x", elem.curtainWall.cornerFrameData.orientation.x) \
+    RAW_FIELD ("cornerFrameData.orientation.y", elem.curtainWall.cornerFrameData.orientation.y) \
+    RAW_FIELD ("cornerFrameData.orientation.z", elem.curtainWall.cornerFrameData.orientation.z) \
+    RAW_FIELD ("cornerFrameData.joinedCWFramesBegCNum", elem.curtainWall.cornerFrameData.joinedCWFramesBegCNum) \
+    RAW_FIELD ("cornerFrameData.joinedCWFramesEndCNum", elem.curtainWall.cornerFrameData.joinedCWFramesEndCNum) \
+    RAW_FIELD ("cornerFrameData.assocCWPanelsNum", elem.curtainWall.cornerFrameData.assocCWPanelsNum) \
+    RAW_FIELD ("cornerFrameData.libInd", elem.curtainWall.cornerFrameData.libInd) \
+    RAW_FIELD ("cornerFrameData.auxPanelDirsNum", elem.curtainWall.cornerFrameData.auxPanelDirsNum) \
+    RAW_FIELD ("cornerFrameData.contourID", elem.curtainWall.cornerFrameData.contourID) \
+    RAW_FIELD ("cornerFrameData.className", elem.curtainWall.cornerFrameData.className) \
+    RAW_FIELD ("boundaryFrameData.pen", elem.curtainWall.boundaryFrameData.pen) \
+    RAW_FIELD ("boundaryFrameData.material", elem.curtainWall.boundaryFrameData.material) \
+    RAW_FIELD ("boundaryFrameData.useOwnMaterial", elem.curtainWall.boundaryFrameData.useOwnMaterial) \
+    RAW_FIELD ("boundaryFrameData.buildingMaterial", elem.curtainWall.boundaryFrameData.buildingMaterial) \
+    RAW_FIELD ("boundaryFrameData.cutLineType", elem.curtainWall.boundaryFrameData.cutLineType) \
+    RAW_FIELD ("boundaryFrameData.cutLinePen", elem.curtainWall.boundaryFrameData.cutLinePen) \
+    RAW_FIELD ("boundaryFrameData.d", elem.curtainWall.boundaryFrameData.d) \
+    RAW_FIELD ("boundaryFrameData.w", elem.curtainWall.boundaryFrameData.w) \
+    RAW_FIELD ("boundaryFrameData.a1", elem.curtainWall.boundaryFrameData.a1) \
+    RAW_FIELD ("boundaryFrameData.a2", elem.curtainWall.boundaryFrameData.a2) \
+    RAW_FIELD ("boundaryFrameData.b1", elem.curtainWall.boundaryFrameData.b1) \
+    RAW_FIELD ("boundaryFrameData.b2", elem.curtainWall.boundaryFrameData.b2) \
+    RAW_FIELD ("boundaryFrameData.angle", elem.curtainWall.boundaryFrameData.angle) \
+    RAW_FIELD ("boundaryFrameData.objectType", elem.curtainWall.boundaryFrameData.objectType) \
+    RAW_FIELD ("boundaryFrameData.connPriority", elem.curtainWall.boundaryFrameData.connPriority) \
+    RAW_FIELD ("boundaryFrameData.classID", elem.curtainWall.boundaryFrameData.classID) \
+    RAW_FIELD ("boundaryFrameData.owner", elem.curtainWall.boundaryFrameData.owner) \
+    RAW_FIELD ("boundaryFrameData.symbolID", elem.curtainWall.boundaryFrameData.symbolID) \
+    RAW_FIELD ("boundaryFrameData.hasSymbol", elem.curtainWall.boundaryFrameData.hasSymbol) \
+    RAW_FIELD ("boundaryFrameData.deleteFlag", elem.curtainWall.boundaryFrameData.deleteFlag) \
+    RAW_FIELD ("boundaryFrameData.defaultSubElem", elem.curtainWall.boundaryFrameData.defaultSubElem) \
+    RAW_FIELD ("boundaryFrameData.segmentID", elem.curtainWall.boundaryFrameData.segmentID) \
+    RAW_FIELD ("boundaryFrameData.cellID", elem.curtainWall.boundaryFrameData.cellID) \
+    RAW_FIELD ("boundaryFrameData.begRel.x", elem.curtainWall.boundaryFrameData.begRel.x) \
+    RAW_FIELD ("boundaryFrameData.begRel.y", elem.curtainWall.boundaryFrameData.begRel.y) \
+    RAW_FIELD ("boundaryFrameData.endRel.x", elem.curtainWall.boundaryFrameData.endRel.x) \
+    RAW_FIELD ("boundaryFrameData.endRel.y", elem.curtainWall.boundaryFrameData.endRel.y) \
+    RAW_FIELD ("boundaryFrameData.begC.x", elem.curtainWall.boundaryFrameData.begC.x) \
+    RAW_FIELD ("boundaryFrameData.begC.y", elem.curtainWall.boundaryFrameData.begC.y) \
+    RAW_FIELD ("boundaryFrameData.begC.z", elem.curtainWall.boundaryFrameData.begC.z) \
+    RAW_FIELD ("boundaryFrameData.endC.x", elem.curtainWall.boundaryFrameData.endC.x) \
+    RAW_FIELD ("boundaryFrameData.endC.y", elem.curtainWall.boundaryFrameData.endC.y) \
+    RAW_FIELD ("boundaryFrameData.endC.z", elem.curtainWall.boundaryFrameData.endC.z) \
+    RAW_FIELD ("boundaryFrameData.orientation.x", elem.curtainWall.boundaryFrameData.orientation.x) \
+    RAW_FIELD ("boundaryFrameData.orientation.y", elem.curtainWall.boundaryFrameData.orientation.y) \
+    RAW_FIELD ("boundaryFrameData.orientation.z", elem.curtainWall.boundaryFrameData.orientation.z) \
+    RAW_FIELD ("boundaryFrameData.joinedCWFramesBegCNum", elem.curtainWall.boundaryFrameData.joinedCWFramesBegCNum) \
+    RAW_FIELD ("boundaryFrameData.joinedCWFramesEndCNum", elem.curtainWall.boundaryFrameData.joinedCWFramesEndCNum) \
+    RAW_FIELD ("boundaryFrameData.assocCWPanelsNum", elem.curtainWall.boundaryFrameData.assocCWPanelsNum) \
+    RAW_FIELD ("boundaryFrameData.libInd", elem.curtainWall.boundaryFrameData.libInd) \
+    RAW_FIELD ("boundaryFrameData.auxPanelDirsNum", elem.curtainWall.boundaryFrameData.auxPanelDirsNum) \
+    RAW_FIELD ("boundaryFrameData.contourID", elem.curtainWall.boundaryFrameData.contourID) \
+    RAW_FIELD ("boundaryFrameData.className", elem.curtainWall.boundaryFrameData.className) \
+    RAW_FIELD ("junctionData.pen", elem.curtainWall.junctionData.pen) \
+    RAW_FIELD ("junctionData.category", elem.curtainWall.junctionData.category) \
+    RAW_FIELD ("junctionData.owner", elem.curtainWall.junctionData.owner) \
+    RAW_FIELD ("junctionData.symbolID", elem.curtainWall.junctionData.symbolID) \
+    RAW_FIELD ("junctionData.hasSymbol", elem.curtainWall.junctionData.hasSymbol) \
+    RAW_FIELD ("junctionData.flipped", elem.curtainWall.junctionData.flipped) \
+    RAW_FIELD ("junctionData.clampFramesNum", elem.curtainWall.junctionData.clampFramesNum) \
+    RAW_FIELD ("junctionData.clampFrameOrientsNum", elem.curtainWall.junctionData.clampFrameOrientsNum) \
+    RAW_FIELD ("junctionData.clampPanelsNum", elem.curtainWall.junctionData.clampPanelsNum) \
+    RAW_FIELD ("junctionData.libInd", elem.curtainWall.junctionData.libInd) \
+    RAW_FIELD ("accessoryData.pen", elem.curtainWall.accessoryData.pen) \
+    RAW_FIELD ("accessoryData.category", elem.curtainWall.accessoryData.category) \
+    RAW_FIELD ("accessoryData.owner", elem.curtainWall.accessoryData.owner) \
+    RAW_FIELD ("accessoryData.symbolID", elem.curtainWall.accessoryData.symbolID) \
+    RAW_FIELD ("accessoryData.hasSymbol", elem.curtainWall.accessoryData.hasSymbol) \
+    RAW_FIELD ("accessoryData.flipped", elem.curtainWall.accessoryData.flipped) \
+    RAW_FIELD ("accessoryData.libInd", elem.curtainWall.accessoryData.libInd) \
+    RAW_FIELD ("accessoryData.refFrame", elem.curtainWall.accessoryData.refFrame) \
     RAW_FIELD ("angle", elem.curtainWall.angle) \
     RAW_FIELD ("height", elem.curtainWall.height) \
-    RAW_FIELD ("polygon", elem.curtainWall.polygon) \
-    RAW_FIELD ("planeMatrix", elem.curtainWall.planeMatrix) \
+    RAW_FIELD ("polygon.nCoords", elem.curtainWall.polygon.nCoords) \
+    RAW_FIELD ("polygon.nSubPolys", elem.curtainWall.polygon.nSubPolys) \
+    RAW_FIELD ("polygon.nArcs", elem.curtainWall.polygon.nArcs) \
+    RAW_FIELD ("planeMatrix.tmx[0]", elem.curtainWall.planeMatrix.tmx[0]) \
+    RAW_FIELD ("planeMatrix.tmx[1]", elem.curtainWall.planeMatrix.tmx[1]) \
+    RAW_FIELD ("planeMatrix.tmx[2]", elem.curtainWall.planeMatrix.tmx[2]) \
+    RAW_FIELD ("planeMatrix.tmx[3]", elem.curtainWall.planeMatrix.tmx[3]) \
+    RAW_FIELD ("planeMatrix.tmx[4]", elem.curtainWall.planeMatrix.tmx[4]) \
+    RAW_FIELD ("planeMatrix.tmx[5]", elem.curtainWall.planeMatrix.tmx[5]) \
+    RAW_FIELD ("planeMatrix.tmx[6]", elem.curtainWall.planeMatrix.tmx[6]) \
+    RAW_FIELD ("planeMatrix.tmx[7]", elem.curtainWall.planeMatrix.tmx[7]) \
+    RAW_FIELD ("planeMatrix.tmx[8]", elem.curtainWall.planeMatrix.tmx[8]) \
+    RAW_FIELD ("planeMatrix.tmx[9]", elem.curtainWall.planeMatrix.tmx[9]) \
+    RAW_FIELD ("planeMatrix.tmx[10]", elem.curtainWall.planeMatrix.tmx[10]) \
+    RAW_FIELD ("planeMatrix.tmx[11]", elem.curtainWall.planeMatrix.tmx[11]) \
     RAW_FIELD ("planeOffset", elem.curtainWall.planeOffset) \
     RAW_FIELD ("nSegments", elem.curtainWall.nSegments) \
     RAW_FIELD ("nFrames", elem.curtainWall.nFrames) \
@@ -520,6 +1228,63 @@
     RAW_FIELD ("nPanelDefaults", elem.curtainWall.nPanelDefaults) \
     RAW_FIELD ("nJunctions", elem.curtainWall.nJunctions) \
     RAW_FIELD ("nAccessories", elem.curtainWall.nAccessories)
+
+#define RAW_LAYOUT_API_CurtainWallID \
+    rawBase = reinterpret_cast<const unsigned char*> (&elem.curtainWall); rawSize = sizeof (elem.curtainWall); \
+    RAW_MEMBER ("head", elem.curtainWall, elem.curtainWall.head) \
+    RAW_MEMBER ("zoneRel", elem.curtainWall, elem.curtainWall.zoneRel) \
+    RAW_MEMBER ("pen", elem.curtainWall, elem.curtainWall.pen) \
+    RAW_MEMBER ("filler_1", elem.curtainWall, elem.curtainWall.filler_1) \
+    RAW_MEMBER ("nominalWidth", elem.curtainWall, elem.curtainWall.nominalWidth) \
+    RAW_MEMBER ("flipped", elem.curtainWall, elem.curtainWall.flipped) \
+    RAW_MEMBER ("filler_2", elem.curtainWall, elem.curtainWall.filler_2) \
+    RAW_MEMBER ("offset", elem.curtainWall, elem.curtainWall.offset) \
+    RAW_MEMBER ("distanceInside", elem.curtainWall, elem.curtainWall.distanceInside) \
+    RAW_MEMBER ("distanceOutside", elem.curtainWall, elem.curtainWall.distanceOutside) \
+    RAW_MEMBER ("boundaryFramePosition", elem.curtainWall, elem.curtainWall.boundaryFramePosition) \
+    RAW_MEMBER ("linkToSettings", elem.curtainWall, elem.curtainWall.linkToSettings) \
+    RAW_MEMBER ("visibility", elem.curtainWall, elem.curtainWall.visibility) \
+    RAW_MEMBER ("isAutoOnStoryVisibility", elem.curtainWall, elem.curtainWall.isAutoOnStoryVisibility) \
+    RAW_MEMBER ("filler_3", elem.curtainWall, elem.curtainWall.filler_3) \
+    RAW_MEMBER ("storyRelLevel", elem.curtainWall, elem.curtainWall.storyRelLevel) \
+    RAW_MEMBER ("displayOption", elem.curtainWall, elem.curtainWall.displayOption) \
+    RAW_MEMBER ("cutProjectionMode", elem.curtainWall, elem.curtainWall.cutProjectionMode) \
+    RAW_MEMBER ("uncutProjectionMode", elem.curtainWall, elem.curtainWall.uncutProjectionMode) \
+    RAW_MEMBER ("overheadProjectionMode", elem.curtainWall, elem.curtainWall.overheadProjectionMode) \
+    RAW_MEMBER ("viewDepthLimitation", elem.curtainWall, elem.curtainWall.viewDepthLimitation) \
+    RAW_MEMBER ("overheadLineType", elem.curtainWall, elem.curtainWall.overheadLineType) \
+    RAW_MEMBER ("overheadLinePen", elem.curtainWall, elem.curtainWall.overheadLinePen) \
+    RAW_MEMBER ("uncutLinePen", elem.curtainWall, elem.curtainWall.uncutLinePen) \
+    RAW_MEMBER ("uncutLineType", elem.curtainWall, elem.curtainWall.uncutLineType) \
+    RAW_MEMBER ("frameCutLineType", elem.curtainWall, elem.curtainWall.frameCutLineType) \
+    RAW_MEMBER ("frameCutLinePen", elem.curtainWall, elem.curtainWall.frameCutLinePen) \
+    RAW_MEMBER ("panelCutLinePen", elem.curtainWall, elem.curtainWall.panelCutLinePen) \
+    RAW_MEMBER ("panelCutLineType", elem.curtainWall, elem.curtainWall.panelCutLineType) \
+    RAW_MEMBER ("useFrameTypesAttributes", elem.curtainWall, elem.curtainWall.useFrameTypesAttributes) \
+    RAW_MEMBER ("usePanelTypesAttributes", elem.curtainWall, elem.curtainWall.usePanelTypesAttributes) \
+    RAW_MEMBER ("filler_4", elem.curtainWall, elem.curtainWall.filler_4) \
+    RAW_MEMBER ("cutFillPen", elem.curtainWall, elem.curtainWall.cutFillPen) \
+    RAW_MEMBER ("cutFillBackgroundPen", elem.curtainWall, elem.curtainWall.cutFillBackgroundPen) \
+    RAW_MEMBER ("placementMethod", elem.curtainWall, elem.curtainWall.placementMethod) \
+    RAW_MEMBER ("filler_5", elem.curtainWall, elem.curtainWall.filler_5) \
+    RAW_MEMBER ("segmentData", elem.curtainWall, elem.curtainWall.segmentData) \
+    RAW_MEMBER ("cornerFrameData", elem.curtainWall, elem.curtainWall.cornerFrameData) \
+    RAW_MEMBER ("boundaryFrameData", elem.curtainWall, elem.curtainWall.boundaryFrameData) \
+    RAW_MEMBER ("junctionData", elem.curtainWall, elem.curtainWall.junctionData) \
+    RAW_MEMBER ("accessoryData", elem.curtainWall, elem.curtainWall.accessoryData) \
+    RAW_MEMBER ("angle", elem.curtainWall, elem.curtainWall.angle) \
+    RAW_MEMBER ("height", elem.curtainWall, elem.curtainWall.height) \
+    RAW_MEMBER ("polygon", elem.curtainWall, elem.curtainWall.polygon) \
+    RAW_MEMBER ("planeMatrix", elem.curtainWall, elem.curtainWall.planeMatrix) \
+    RAW_MEMBER ("planeOffset", elem.curtainWall, elem.curtainWall.planeOffset) \
+    RAW_MEMBER ("nSegments", elem.curtainWall, elem.curtainWall.nSegments) \
+    RAW_MEMBER ("nFrames", elem.curtainWall, elem.curtainWall.nFrames) \
+    RAW_MEMBER ("nFrameDefaults", elem.curtainWall, elem.curtainWall.nFrameDefaults) \
+    RAW_MEMBER ("nPanels", elem.curtainWall, elem.curtainWall.nPanels) \
+    RAW_MEMBER ("nPanelDefaults", elem.curtainWall, elem.curtainWall.nPanelDefaults) \
+    RAW_MEMBER ("nJunctions", elem.curtainWall, elem.curtainWall.nJunctions) \
+    RAW_MEMBER ("nAccessories", elem.curtainWall, elem.curtainWall.nAccessories) \
+    RAW_MEMBER ("filler_6", elem.curtainWall, elem.curtainWall.filler_6)
 
 #define RAW_FIELDS_API_ShellID \
     RAW_FIELD ("shellClass", elem.shell.shellClass) \
@@ -541,36 +1306,90 @@
     RAW_FIELD ("shellBase.use3DHatching", elem.shell.shellBase.use3DHatching) \
     RAW_FIELD ("shellBase.useFillLocBaseLine", elem.shell.shellBase.useFillLocBaseLine) \
     RAW_FIELD ("shellBase.useSlantedFill", elem.shell.shellBase.useSlantedFill) \
-    RAW_FIELD ("shellBase.hatchOrientation", elem.shell.shellBase.hatchOrientation) \
+    RAW_FIELD ("shellBase.hatchOrientation.type", elem.shell.shellBase.hatchOrientation.type) \
+    RAW_FIELD ("shellBase.hatchOrientation.version", elem.shell.shellBase.hatchOrientation.version) \
+    RAW_FIELD ("shellBase.hatchOrientation.flags", elem.shell.shellBase.hatchOrientation.flags) \
+    RAW_FIELD ("shellBase.hatchOrientation.origo.x", elem.shell.shellBase.hatchOrientation.origo.x) \
+    RAW_FIELD ("shellBase.hatchOrientation.origo.y", elem.shell.shellBase.hatchOrientation.origo.y) \
+    RAW_FIELD ("shellBase.hatchOrientation.matrix00", elem.shell.shellBase.hatchOrientation.matrix00) \
+    RAW_FIELD ("shellBase.hatchOrientation.matrix10", elem.shell.shellBase.hatchOrientation.matrix10) \
+    RAW_FIELD ("shellBase.hatchOrientation.matrix01", elem.shell.shellBase.hatchOrientation.matrix01) \
+    RAW_FIELD ("shellBase.hatchOrientation.matrix11", elem.shell.shellBase.hatchOrientation.matrix11) \
+    RAW_FIELD ("shellBase.hatchOrientation.innerRadius", elem.shell.shellBase.hatchOrientation.innerRadius) \
     RAW_FIELD ("shellBase.topMat", elem.shell.shellBase.topMat) \
     RAW_FIELD ("shellBase.sidMat", elem.shell.shellBase.sidMat) \
     RAW_FIELD ("shellBase.botMat", elem.shell.shellBase.botMat) \
     RAW_FIELD ("shellBase.materialsChained", elem.shell.shellBase.materialsChained) \
     RAW_FIELD ("shellBase.isAutoOnStoryVisibility", elem.shell.shellBase.isAutoOnStoryVisibility) \
-    RAW_FIELD ("shellBase.visibilityCont", elem.shell.shellBase.visibilityCont) \
-    RAW_FIELD ("shellBase.visibilityFill", elem.shell.shellBase.visibilityFill) \
-    RAW_FIELD ("shellBase.linkToSettings", elem.shell.shellBase.linkToSettings) \
+    RAW_FIELD ("shellBase.visibilityCont.showOnHome", elem.shell.shellBase.visibilityCont.showOnHome) \
+    RAW_FIELD ("shellBase.visibilityCont.showAllAbove", elem.shell.shellBase.visibilityCont.showAllAbove) \
+    RAW_FIELD ("shellBase.visibilityCont.showAllBelow", elem.shell.shellBase.visibilityCont.showAllBelow) \
+    RAW_FIELD ("shellBase.visibilityCont.showRelAbove", elem.shell.shellBase.visibilityCont.showRelAbove) \
+    RAW_FIELD ("shellBase.visibilityCont.showRelBelow", elem.shell.shellBase.visibilityCont.showRelBelow) \
+    RAW_FIELD ("shellBase.visibilityFill.showOnHome", elem.shell.shellBase.visibilityFill.showOnHome) \
+    RAW_FIELD ("shellBase.visibilityFill.showAllAbove", elem.shell.shellBase.visibilityFill.showAllAbove) \
+    RAW_FIELD ("shellBase.visibilityFill.showAllBelow", elem.shell.shellBase.visibilityFill.showAllBelow) \
+    RAW_FIELD ("shellBase.visibilityFill.showRelAbove", elem.shell.shellBase.visibilityFill.showRelAbove) \
+    RAW_FIELD ("shellBase.visibilityFill.showRelBelow", elem.shell.shellBase.visibilityFill.showRelBelow) \
+    RAW_FIELD ("shellBase.linkToSettings.homeStoryDifference", elem.shell.shellBase.linkToSettings.homeStoryDifference) \
+    RAW_FIELD ("shellBase.linkToSettings.newCreationMode", elem.shell.shellBase.linkToSettings.newCreationMode) \
     RAW_FIELD ("shellBase.level", elem.shell.shellBase.level) \
     RAW_FIELD ("shellBase.thickness", elem.shell.shellBase.thickness) \
-    RAW_FIELD ("shellBase.edgeTrim", elem.shell.shellBase.edgeTrim) \
+    RAW_FIELD ("shellBase.edgeTrim.sideType", elem.shell.shellBase.edgeTrim.sideType) \
+    RAW_FIELD ("shellBase.edgeTrim.sideAngle", elem.shell.shellBase.edgeTrim.sideAngle) \
     RAW_FIELD ("shellBase.cutBodyType", elem.shell.shellBase.cutBodyType) \
     RAW_FIELD ("shellBase.displayOption", elem.shell.shellBase.displayOption) \
     RAW_FIELD ("shellBase.viewDepthLimitation", elem.shell.shellBase.viewDepthLimitation) \
     RAW_FIELD ("shellBase.compositionPriority", elem.shell.shellBase.compositionPriority) \
-    RAW_FIELD ("basePlane", elem.shell.basePlane) \
+    RAW_FIELD ("basePlane.tmx[0]", elem.shell.basePlane.tmx[0]) \
+    RAW_FIELD ("basePlane.tmx[1]", elem.shell.basePlane.tmx[1]) \
+    RAW_FIELD ("basePlane.tmx[2]", elem.shell.basePlane.tmx[2]) \
+    RAW_FIELD ("basePlane.tmx[3]", elem.shell.basePlane.tmx[3]) \
+    RAW_FIELD ("basePlane.tmx[4]", elem.shell.basePlane.tmx[4]) \
+    RAW_FIELD ("basePlane.tmx[5]", elem.shell.basePlane.tmx[5]) \
+    RAW_FIELD ("basePlane.tmx[6]", elem.shell.basePlane.tmx[6]) \
+    RAW_FIELD ("basePlane.tmx[7]", elem.shell.basePlane.tmx[7]) \
+    RAW_FIELD ("basePlane.tmx[8]", elem.shell.basePlane.tmx[8]) \
+    RAW_FIELD ("basePlane.tmx[9]", elem.shell.basePlane.tmx[9]) \
+    RAW_FIELD ("basePlane.tmx[10]", elem.shell.basePlane.tmx[10]) \
+    RAW_FIELD ("basePlane.tmx[11]", elem.shell.basePlane.tmx[11]) \
     RAW_FIELD ("isFlipped", elem.shell.isFlipped) \
     RAW_FIELD ("hasContour", elem.shell.hasContour) \
     RAW_FIELD ("numHoles", elem.shell.numHoles) \
     RAW_FIELD ("defEdgeType", elem.shell.defEdgeType) \
-    if (elem.shell.shellClass == API_ExtrudedShellID) { RAW_FIELD ("u.extrudedShell.slantAngle", elem.shell.u.extrudedShell.slantAngle) RAW_FIELD ("u.extrudedShell.shapePlaneTilt", elem.shell.u.extrudedShell.shapePlaneTilt) RAW_FIELD ("u.extrudedShell.begPlaneTilt", elem.shell.u.extrudedShell.begPlaneTilt) RAW_FIELD ("u.extrudedShell.endPlaneTilt", elem.shell.u.extrudedShell.endPlaneTilt) RAW_FIELD ("u.extrudedShell.shellShape", elem.shell.u.extrudedShell.shellShape) RAW_FIELD ("u.extrudedShell.begC", elem.shell.u.extrudedShell.begC) RAW_FIELD ("u.extrudedShell.extrusionVector", elem.shell.u.extrudedShell.extrusionVector) RAW_FIELD ("u.extrudedShell.shapeDirection", elem.shell.u.extrudedShell.shapeDirection) RAW_FIELD ("u.extrudedShell.begShapeEdgeData", elem.shell.u.extrudedShell.begShapeEdgeData) RAW_FIELD ("u.extrudedShell.endShapeEdgeData", elem.shell.u.extrudedShell.endShapeEdgeData) RAW_FIELD ("u.extrudedShell.extrudedEdgeDatas", elem.shell.u.extrudedShell.extrudedEdgeDatas) } \
-    if (elem.shell.shellClass == API_RevolvedShellID) { RAW_FIELD ("u.revolvedShell.slantAngle", elem.shell.u.revolvedShell.slantAngle) RAW_FIELD ("u.revolvedShell.revolutionAngle", elem.shell.u.revolvedShell.revolutionAngle) RAW_FIELD ("u.revolvedShell.distortionAngle", elem.shell.u.revolvedShell.distortionAngle) RAW_FIELD ("u.revolvedShell.segmentedSurfaces", elem.shell.u.revolvedShell.segmentedSurfaces) RAW_FIELD ("u.revolvedShell.segmentType", elem.shell.u.revolvedShell.segmentType) RAW_FIELD ("u.revolvedShell.segmentsByArc", elem.shell.u.revolvedShell.segmentsByArc) RAW_FIELD ("u.revolvedShell.segmentsByCircle", elem.shell.u.revolvedShell.segmentsByCircle) RAW_FIELD ("u.revolvedShell.shellShape", elem.shell.u.revolvedShell.shellShape) RAW_FIELD ("u.revolvedShell.axisBase", elem.shell.u.revolvedShell.axisBase) RAW_FIELD ("u.revolvedShell.distortionVector", elem.shell.u.revolvedShell.distortionVector) RAW_FIELD ("u.revolvedShell.begShapeEdgeData", elem.shell.u.revolvedShell.begShapeEdgeData) RAW_FIELD ("u.revolvedShell.endShapeEdgeData", elem.shell.u.revolvedShell.endShapeEdgeData) RAW_FIELD ("u.revolvedShell.revolvedEdgeDatas", elem.shell.u.revolvedShell.revolvedEdgeDatas) RAW_FIELD ("u.revolvedShell.begAngle", elem.shell.u.revolvedShell.begAngle) } \
-    if (elem.shell.shellClass == API_RuledShellID) { RAW_FIELD ("u.ruledShell.shellShape1", elem.shell.u.ruledShell.shellShape1) RAW_FIELD ("u.ruledShell.plane1", elem.shell.u.ruledShell.plane1) RAW_FIELD ("u.ruledShell.shellShape2", elem.shell.u.ruledShell.shellShape2) RAW_FIELD ("u.ruledShell.plane2", elem.shell.u.ruledShell.plane2) RAW_FIELD ("u.ruledShell.begShapeEdgeData", elem.shell.u.ruledShell.begShapeEdgeData) RAW_FIELD ("u.ruledShell.endShapeEdgeData", elem.shell.u.ruledShell.endShapeEdgeData) RAW_FIELD ("u.ruledShell.ruledEdgeDatas", elem.shell.u.ruledShell.ruledEdgeDatas) RAW_FIELD ("u.ruledShell.morphingRule", elem.shell.u.ruledShell.morphingRule) }
+    if (elem.shell.shellClass == API_ExtrudedShellID) { RAW_FIELD ("u.extrudedShell.slantAngle", elem.shell.u.extrudedShell.slantAngle) RAW_FIELD ("u.extrudedShell.shapePlaneTilt", elem.shell.u.extrudedShell.shapePlaneTilt) RAW_FIELD ("u.extrudedShell.begPlaneTilt", elem.shell.u.extrudedShell.begPlaneTilt) RAW_FIELD ("u.extrudedShell.endPlaneTilt", elem.shell.u.extrudedShell.endPlaneTilt) RAW_FIELD ("u.extrudedShell.shellShape.nCoords", elem.shell.u.extrudedShell.shellShape.nCoords) RAW_FIELD ("u.extrudedShell.shellShape.nSubPolys", elem.shell.u.extrudedShell.shellShape.nSubPolys) RAW_FIELD ("u.extrudedShell.shellShape.nArcs", elem.shell.u.extrudedShell.shellShape.nArcs) RAW_FIELD ("u.extrudedShell.begC.x", elem.shell.u.extrudedShell.begC.x) RAW_FIELD ("u.extrudedShell.begC.y", elem.shell.u.extrudedShell.begC.y) RAW_FIELD ("u.extrudedShell.begC.z", elem.shell.u.extrudedShell.begC.z) RAW_FIELD ("u.extrudedShell.extrusionVector.x", elem.shell.u.extrudedShell.extrusionVector.x) RAW_FIELD ("u.extrudedShell.extrusionVector.y", elem.shell.u.extrudedShell.extrusionVector.y) RAW_FIELD ("u.extrudedShell.extrusionVector.z", elem.shell.u.extrudedShell.extrusionVector.z) RAW_FIELD ("u.extrudedShell.shapeDirection.x", elem.shell.u.extrudedShell.shapeDirection.x) RAW_FIELD ("u.extrudedShell.shapeDirection.y", elem.shell.u.extrudedShell.shapeDirection.y) RAW_FIELD ("u.extrudedShell.begShapeEdgeData.edgeTrim", elem.shell.u.extrudedShell.begShapeEdgeData.edgeTrim) RAW_FIELD ("u.extrudedShell.begShapeEdgeData.sideMaterial", elem.shell.u.extrudedShell.begShapeEdgeData.sideMaterial) RAW_FIELD ("u.extrudedShell.begShapeEdgeData.edgeType", elem.shell.u.extrudedShell.begShapeEdgeData.edgeType) RAW_FIELD ("u.extrudedShell.endShapeEdgeData.edgeTrim", elem.shell.u.extrudedShell.endShapeEdgeData.edgeTrim) RAW_FIELD ("u.extrudedShell.endShapeEdgeData.sideMaterial", elem.shell.u.extrudedShell.endShapeEdgeData.sideMaterial) RAW_FIELD ("u.extrudedShell.endShapeEdgeData.edgeType", elem.shell.u.extrudedShell.endShapeEdgeData.edgeType) RAW_FIELD ("u.extrudedShell.extrudedEdgeDatas", elem.shell.u.extrudedShell.extrudedEdgeDatas) } \
+    if (elem.shell.shellClass == API_RevolvedShellID) { RAW_FIELD ("u.revolvedShell.slantAngle", elem.shell.u.revolvedShell.slantAngle) RAW_FIELD ("u.revolvedShell.revolutionAngle", elem.shell.u.revolvedShell.revolutionAngle) RAW_FIELD ("u.revolvedShell.distortionAngle", elem.shell.u.revolvedShell.distortionAngle) RAW_FIELD ("u.revolvedShell.segmentedSurfaces", elem.shell.u.revolvedShell.segmentedSurfaces) RAW_FIELD ("u.revolvedShell.segmentType", elem.shell.u.revolvedShell.segmentType) RAW_FIELD ("u.revolvedShell.segmentsByArc", elem.shell.u.revolvedShell.segmentsByArc) RAW_FIELD ("u.revolvedShell.segmentsByCircle", elem.shell.u.revolvedShell.segmentsByCircle) RAW_FIELD ("u.revolvedShell.shellShape.nCoords", elem.shell.u.revolvedShell.shellShape.nCoords) RAW_FIELD ("u.revolvedShell.shellShape.nSubPolys", elem.shell.u.revolvedShell.shellShape.nSubPolys) RAW_FIELD ("u.revolvedShell.shellShape.nArcs", elem.shell.u.revolvedShell.shellShape.nArcs) RAW_FIELD ("u.revolvedShell.axisBase.tmx[0]", elem.shell.u.revolvedShell.axisBase.tmx[0]) RAW_FIELD ("u.revolvedShell.axisBase.tmx[1]", elem.shell.u.revolvedShell.axisBase.tmx[1]) RAW_FIELD ("u.revolvedShell.axisBase.tmx[2]", elem.shell.u.revolvedShell.axisBase.tmx[2]) RAW_FIELD ("u.revolvedShell.axisBase.tmx[3]", elem.shell.u.revolvedShell.axisBase.tmx[3]) RAW_FIELD ("u.revolvedShell.axisBase.tmx[4]", elem.shell.u.revolvedShell.axisBase.tmx[4]) RAW_FIELD ("u.revolvedShell.axisBase.tmx[5]", elem.shell.u.revolvedShell.axisBase.tmx[5]) RAW_FIELD ("u.revolvedShell.axisBase.tmx[6]", elem.shell.u.revolvedShell.axisBase.tmx[6]) RAW_FIELD ("u.revolvedShell.axisBase.tmx[7]", elem.shell.u.revolvedShell.axisBase.tmx[7]) RAW_FIELD ("u.revolvedShell.axisBase.tmx[8]", elem.shell.u.revolvedShell.axisBase.tmx[8]) RAW_FIELD ("u.revolvedShell.axisBase.tmx[9]", elem.shell.u.revolvedShell.axisBase.tmx[9]) RAW_FIELD ("u.revolvedShell.axisBase.tmx[10]", elem.shell.u.revolvedShell.axisBase.tmx[10]) RAW_FIELD ("u.revolvedShell.axisBase.tmx[11]", elem.shell.u.revolvedShell.axisBase.tmx[11]) RAW_FIELD ("u.revolvedShell.distortionVector.x", elem.shell.u.revolvedShell.distortionVector.x) RAW_FIELD ("u.revolvedShell.distortionVector.y", elem.shell.u.revolvedShell.distortionVector.y) RAW_FIELD ("u.revolvedShell.begShapeEdgeData.edgeTrim", elem.shell.u.revolvedShell.begShapeEdgeData.edgeTrim) RAW_FIELD ("u.revolvedShell.begShapeEdgeData.sideMaterial", elem.shell.u.revolvedShell.begShapeEdgeData.sideMaterial) RAW_FIELD ("u.revolvedShell.begShapeEdgeData.edgeType", elem.shell.u.revolvedShell.begShapeEdgeData.edgeType) RAW_FIELD ("u.revolvedShell.endShapeEdgeData.edgeTrim", elem.shell.u.revolvedShell.endShapeEdgeData.edgeTrim) RAW_FIELD ("u.revolvedShell.endShapeEdgeData.sideMaterial", elem.shell.u.revolvedShell.endShapeEdgeData.sideMaterial) RAW_FIELD ("u.revolvedShell.endShapeEdgeData.edgeType", elem.shell.u.revolvedShell.endShapeEdgeData.edgeType) RAW_FIELD ("u.revolvedShell.revolvedEdgeDatas", elem.shell.u.revolvedShell.revolvedEdgeDatas) RAW_FIELD ("u.revolvedShell.begAngle", elem.shell.u.revolvedShell.begAngle) } \
+    if (elem.shell.shellClass == API_RuledShellID) { RAW_FIELD ("u.ruledShell.shellShape1.nCoords", elem.shell.u.ruledShell.shellShape1.nCoords) RAW_FIELD ("u.ruledShell.shellShape1.nSubPolys", elem.shell.u.ruledShell.shellShape1.nSubPolys) RAW_FIELD ("u.ruledShell.shellShape1.nArcs", elem.shell.u.ruledShell.shellShape1.nArcs) RAW_FIELD ("u.ruledShell.plane1.tmx[0]", elem.shell.u.ruledShell.plane1.tmx[0]) RAW_FIELD ("u.ruledShell.plane1.tmx[1]", elem.shell.u.ruledShell.plane1.tmx[1]) RAW_FIELD ("u.ruledShell.plane1.tmx[2]", elem.shell.u.ruledShell.plane1.tmx[2]) RAW_FIELD ("u.ruledShell.plane1.tmx[3]", elem.shell.u.ruledShell.plane1.tmx[3]) RAW_FIELD ("u.ruledShell.plane1.tmx[4]", elem.shell.u.ruledShell.plane1.tmx[4]) RAW_FIELD ("u.ruledShell.plane1.tmx[5]", elem.shell.u.ruledShell.plane1.tmx[5]) RAW_FIELD ("u.ruledShell.plane1.tmx[6]", elem.shell.u.ruledShell.plane1.tmx[6]) RAW_FIELD ("u.ruledShell.plane1.tmx[7]", elem.shell.u.ruledShell.plane1.tmx[7]) RAW_FIELD ("u.ruledShell.plane1.tmx[8]", elem.shell.u.ruledShell.plane1.tmx[8]) RAW_FIELD ("u.ruledShell.plane1.tmx[9]", elem.shell.u.ruledShell.plane1.tmx[9]) RAW_FIELD ("u.ruledShell.plane1.tmx[10]", elem.shell.u.ruledShell.plane1.tmx[10]) RAW_FIELD ("u.ruledShell.plane1.tmx[11]", elem.shell.u.ruledShell.plane1.tmx[11]) RAW_FIELD ("u.ruledShell.shellShape2.nCoords", elem.shell.u.ruledShell.shellShape2.nCoords) RAW_FIELD ("u.ruledShell.shellShape2.nSubPolys", elem.shell.u.ruledShell.shellShape2.nSubPolys) RAW_FIELD ("u.ruledShell.shellShape2.nArcs", elem.shell.u.ruledShell.shellShape2.nArcs) RAW_FIELD ("u.ruledShell.plane2.tmx[0]", elem.shell.u.ruledShell.plane2.tmx[0]) RAW_FIELD ("u.ruledShell.plane2.tmx[1]", elem.shell.u.ruledShell.plane2.tmx[1]) RAW_FIELD ("u.ruledShell.plane2.tmx[2]", elem.shell.u.ruledShell.plane2.tmx[2]) RAW_FIELD ("u.ruledShell.plane2.tmx[3]", elem.shell.u.ruledShell.plane2.tmx[3]) RAW_FIELD ("u.ruledShell.plane2.tmx[4]", elem.shell.u.ruledShell.plane2.tmx[4]) RAW_FIELD ("u.ruledShell.plane2.tmx[5]", elem.shell.u.ruledShell.plane2.tmx[5]) RAW_FIELD ("u.ruledShell.plane2.tmx[6]", elem.shell.u.ruledShell.plane2.tmx[6]) RAW_FIELD ("u.ruledShell.plane2.tmx[7]", elem.shell.u.ruledShell.plane2.tmx[7]) RAW_FIELD ("u.ruledShell.plane2.tmx[8]", elem.shell.u.ruledShell.plane2.tmx[8]) RAW_FIELD ("u.ruledShell.plane2.tmx[9]", elem.shell.u.ruledShell.plane2.tmx[9]) RAW_FIELD ("u.ruledShell.plane2.tmx[10]", elem.shell.u.ruledShell.plane2.tmx[10]) RAW_FIELD ("u.ruledShell.plane2.tmx[11]", elem.shell.u.ruledShell.plane2.tmx[11]) RAW_FIELD ("u.ruledShell.begShapeEdgeData.edgeTrim", elem.shell.u.ruledShell.begShapeEdgeData.edgeTrim) RAW_FIELD ("u.ruledShell.begShapeEdgeData.sideMaterial", elem.shell.u.ruledShell.begShapeEdgeData.sideMaterial) RAW_FIELD ("u.ruledShell.begShapeEdgeData.edgeType", elem.shell.u.ruledShell.begShapeEdgeData.edgeType) RAW_FIELD ("u.ruledShell.endShapeEdgeData.edgeTrim", elem.shell.u.ruledShell.endShapeEdgeData.edgeTrim) RAW_FIELD ("u.ruledShell.endShapeEdgeData.sideMaterial", elem.shell.u.ruledShell.endShapeEdgeData.sideMaterial) RAW_FIELD ("u.ruledShell.endShapeEdgeData.edgeType", elem.shell.u.ruledShell.endShapeEdgeData.edgeType) RAW_FIELD ("u.ruledShell.ruledEdgeDatas", elem.shell.u.ruledShell.ruledEdgeDatas) RAW_FIELD ("u.ruledShell.morphingRule", elem.shell.u.ruledShell.morphingRule) }
+
+#define RAW_LAYOUT_API_ShellID \
+    rawBase = reinterpret_cast<const unsigned char*> (&elem.shell); rawSize = sizeof (elem.shell); \
+    RAW_MEMBER ("head", elem.shell, elem.shell.head) \
+    RAW_MEMBER ("shellClass", elem.shell, elem.shell.shellClass) \
+    RAW_MEMBER ("filler_1", elem.shell, elem.shell.filler_1) \
+    RAW_MEMBER ("shellBase", elem.shell, elem.shell.shellBase) \
+    RAW_MEMBER ("basePlane", elem.shell, elem.shell.basePlane) \
+    RAW_MEMBER ("isFlipped", elem.shell, elem.shell.isFlipped) \
+    RAW_MEMBER ("hasContour", elem.shell, elem.shell.hasContour) \
+    RAW_MEMBER ("filler_2", elem.shell, elem.shell.filler_2) \
+    RAW_MEMBER ("numHoles", elem.shell, elem.shell.numHoles) \
+    RAW_MEMBER ("defEdgeType", elem.shell, elem.shell.defEdgeType) \
+    RAW_MEMBER ("filler_3", elem.shell, elem.shell.filler_3) \
+    RAW_MEMBER ("u", elem.shell, elem.shell.u)
 
 #define RAW_FIELDS_API_MorphID \
     RAW_FIELD ("isAutoOnStoryVisibility", elem.morph.isAutoOnStoryVisibility) \
-    RAW_FIELD ("showContour", elem.morph.showContour) \
-    RAW_FIELD ("showFill", elem.morph.showFill) \
-    RAW_FIELD ("linkToSettings", elem.morph.linkToSettings) \
+    RAW_FIELD ("showContour.showOnHome", elem.morph.showContour.showOnHome) \
+    RAW_FIELD ("showContour.showAllAbove", elem.morph.showContour.showAllAbove) \
+    RAW_FIELD ("showContour.showAllBelow", elem.morph.showContour.showAllBelow) \
+    RAW_FIELD ("showContour.showRelAbove", elem.morph.showContour.showRelAbove) \
+    RAW_FIELD ("showContour.showRelBelow", elem.morph.showContour.showRelBelow) \
+    RAW_FIELD ("showFill.showOnHome", elem.morph.showFill.showOnHome) \
+    RAW_FIELD ("showFill.showAllAbove", elem.morph.showFill.showAllAbove) \
+    RAW_FIELD ("showFill.showAllBelow", elem.morph.showFill.showAllBelow) \
+    RAW_FIELD ("showFill.showRelAbove", elem.morph.showFill.showRelAbove) \
+    RAW_FIELD ("showFill.showRelBelow", elem.morph.showFill.showRelBelow) \
+    RAW_FIELD ("linkToSettings.homeStoryDifference", elem.morph.linkToSettings.homeStoryDifference) \
+    RAW_FIELD ("linkToSettings.newCreationMode", elem.morph.linkToSettings.newCreationMode) \
     RAW_FIELD ("displayOption", elem.morph.displayOption) \
     RAW_FIELD ("viewDepthLimitation", elem.morph.viewDepthLimitation) \
     RAW_FIELD ("buildingMaterial", elem.morph.buildingMaterial) \
@@ -588,7 +1407,16 @@
     RAW_FIELD ("coverFillPen", elem.morph.coverFillPen) \
     RAW_FIELD ("coverFillBGPen", elem.morph.coverFillBGPen) \
     RAW_FIELD ("use3DHatching", elem.morph.use3DHatching) \
-    RAW_FIELD ("coverFillOrientation", elem.morph.coverFillOrientation) \
+    RAW_FIELD ("coverFillOrientation.type", elem.morph.coverFillOrientation.type) \
+    RAW_FIELD ("coverFillOrientation.version", elem.morph.coverFillOrientation.version) \
+    RAW_FIELD ("coverFillOrientation.flags", elem.morph.coverFillOrientation.flags) \
+    RAW_FIELD ("coverFillOrientation.origo.x", elem.morph.coverFillOrientation.origo.x) \
+    RAW_FIELD ("coverFillOrientation.origo.y", elem.morph.coverFillOrientation.origo.y) \
+    RAW_FIELD ("coverFillOrientation.matrix00", elem.morph.coverFillOrientation.matrix00) \
+    RAW_FIELD ("coverFillOrientation.matrix10", elem.morph.coverFillOrientation.matrix10) \
+    RAW_FIELD ("coverFillOrientation.matrix01", elem.morph.coverFillOrientation.matrix01) \
+    RAW_FIELD ("coverFillOrientation.matrix11", elem.morph.coverFillOrientation.matrix11) \
+    RAW_FIELD ("coverFillOrientation.innerRadius", elem.morph.coverFillOrientation.innerRadius) \
     RAW_FIELD ("useDistortedCoverFill", elem.morph.useDistortedCoverFill) \
     RAW_FIELD ("material", elem.morph.material) \
     RAW_FIELD ("textureProjectionType", elem.morph.textureProjectionType) \
@@ -598,7 +1426,63 @@
     RAW_FIELD ("edgeType", elem.morph.edgeType) \
     RAW_FIELD ("castShadow", elem.morph.castShadow) \
     RAW_FIELD ("receiveShadow", elem.morph.receiveShadow) \
-    RAW_FIELD ("tranmat", elem.morph.tranmat)
+    RAW_FIELD ("tranmat.tmx[0]", elem.morph.tranmat.tmx[0]) \
+    RAW_FIELD ("tranmat.tmx[1]", elem.morph.tranmat.tmx[1]) \
+    RAW_FIELD ("tranmat.tmx[2]", elem.morph.tranmat.tmx[2]) \
+    RAW_FIELD ("tranmat.tmx[3]", elem.morph.tranmat.tmx[3]) \
+    RAW_FIELD ("tranmat.tmx[4]", elem.morph.tranmat.tmx[4]) \
+    RAW_FIELD ("tranmat.tmx[5]", elem.morph.tranmat.tmx[5]) \
+    RAW_FIELD ("tranmat.tmx[6]", elem.morph.tranmat.tmx[6]) \
+    RAW_FIELD ("tranmat.tmx[7]", elem.morph.tranmat.tmx[7]) \
+    RAW_FIELD ("tranmat.tmx[8]", elem.morph.tranmat.tmx[8]) \
+    RAW_FIELD ("tranmat.tmx[9]", elem.morph.tranmat.tmx[9]) \
+    RAW_FIELD ("tranmat.tmx[10]", elem.morph.tranmat.tmx[10]) \
+    RAW_FIELD ("tranmat.tmx[11]", elem.morph.tranmat.tmx[11])
+
+#define RAW_LAYOUT_API_MorphID \
+    rawBase = reinterpret_cast<const unsigned char*> (&elem.morph); rawSize = sizeof (elem.morph); \
+    RAW_MEMBER ("head", elem.morph, elem.morph.head) \
+    RAW_MEMBER ("filler_1", elem.morph, elem.morph.filler_1) \
+    RAW_MEMBER ("isAutoOnStoryVisibility", elem.morph, elem.morph.isAutoOnStoryVisibility) \
+    RAW_MEMBER ("filler_2", elem.morph, elem.morph.filler_2) \
+    RAW_MEMBER ("showContour", elem.morph, elem.morph.showContour) \
+    RAW_MEMBER ("showFill", elem.morph, elem.morph.showFill) \
+    RAW_MEMBER ("linkToSettings", elem.morph, elem.morph.linkToSettings) \
+    RAW_MEMBER ("displayOption", elem.morph, elem.morph.displayOption) \
+    RAW_MEMBER ("viewDepthLimitation", elem.morph, elem.morph.viewDepthLimitation) \
+    RAW_MEMBER ("buildingMaterial", elem.morph, elem.morph.buildingMaterial) \
+    RAW_MEMBER ("cutFillPen", elem.morph, elem.morph.cutFillPen) \
+    RAW_MEMBER ("cutFillBackgroundPen", elem.morph, elem.morph.cutFillBackgroundPen) \
+    RAW_MEMBER ("cutLineType", elem.morph, elem.morph.cutLineType) \
+    RAW_MEMBER ("cutLinePen", elem.morph, elem.morph.cutLinePen) \
+    RAW_MEMBER ("uncutLinePen", elem.morph, elem.morph.uncutLinePen) \
+    RAW_MEMBER ("uncutLineType", elem.morph, elem.morph.uncutLineType) \
+    RAW_MEMBER ("overheadLineType", elem.morph, elem.morph.overheadLineType) \
+    RAW_MEMBER ("overheadLinePen", elem.morph, elem.morph.overheadLinePen) \
+    RAW_MEMBER ("useCoverFillType", elem.morph, elem.morph.useCoverFillType) \
+    RAW_MEMBER ("outlineContourDisplay", elem.morph, elem.morph.outlineContourDisplay) \
+    RAW_MEMBER ("coverFillType", elem.morph, elem.morph.coverFillType) \
+    RAW_MEMBER ("coverFillPen", elem.morph, elem.morph.coverFillPen) \
+    RAW_MEMBER ("coverFillBGPen", elem.morph, elem.morph.coverFillBGPen) \
+    RAW_MEMBER ("use3DHatching", elem.morph, elem.morph.use3DHatching) \
+    RAW_MEMBER ("filler_3", elem.morph, elem.morph.filler_3) \
+    RAW_MEMBER ("filler_4", elem.morph, elem.morph.filler_4) \
+    RAW_MEMBER ("coverFillOrientation", elem.morph, elem.morph.coverFillOrientation) \
+    RAW_MEMBER ("useDistortedCoverFill", elem.morph, elem.morph.useDistortedCoverFill) \
+    RAW_MEMBER ("filler_5", elem.morph, elem.morph.filler_5) \
+    RAW_MEMBER ("material", elem.morph, elem.morph.material) \
+    RAW_MEMBER ("textureProjectionType", elem.morph, elem.morph.textureProjectionType) \
+    RAW_MEMBER ("filler_6", elem.morph, elem.morph.filler_6) \
+    RAW_MEMBER ("textureProjectionCoords", elem.morph, elem.morph.textureProjectionCoords) \
+    RAW_MEMBER ("level", elem.morph, elem.morph.level) \
+    RAW_MEMBER ("bodyType", elem.morph, elem.morph.bodyType) \
+    RAW_MEMBER ("edgeType", elem.morph, elem.morph.edgeType) \
+    RAW_MEMBER ("castShadow", elem.morph, elem.morph.castShadow) \
+    RAW_MEMBER ("receiveShadow", elem.morph, elem.morph.receiveShadow) \
+    RAW_MEMBER ("filler_7", elem.morph, elem.morph.filler_7) \
+    RAW_MEMBER ("filler_8", elem.morph, elem.morph.filler_8) \
+    RAW_MEMBER ("tranmat", elem.morph, elem.morph.tranmat) \
+    RAW_MEMBER ("filler_9", elem.morph, elem.morph.filler_9)
 
 #define RAW_FIELDS_API_SkylightID \
     RAW_FIELD ("openingBase.pen", elem.skylight.openingBase.pen) \
@@ -634,15 +1518,30 @@
     RAW_FIELD ("vertexID", elem.skylight.vertexID) \
     RAW_FIELD ("fixMode", elem.skylight.fixMode) \
     RAW_FIELD ("anchorPoint", elem.skylight.anchorPoint) \
-    RAW_FIELD ("anchorPosition", elem.skylight.anchorPosition) \
+    RAW_FIELD ("anchorPosition.x", elem.skylight.anchorPosition.x) \
+    RAW_FIELD ("anchorPosition.y", elem.skylight.anchorPosition.y) \
     RAW_FIELD ("anchorLevel", elem.skylight.anchorLevel) \
     RAW_FIELD ("azimuthAngle", elem.skylight.azimuthAngle) \
     RAW_FIELD ("elevationAngle", elem.skylight.elevationAngle)
 
+#define RAW_LAYOUT_API_SkylightID \
+    rawBase = reinterpret_cast<const unsigned char*> (&elem.skylight); rawSize = sizeof (elem.skylight); \
+    RAW_MEMBER ("head", elem.skylight, elem.skylight.head) \
+    RAW_MEMBER ("openingBase", elem.skylight, elem.skylight.openingBase) \
+    RAW_MEMBER ("owner", elem.skylight, elem.skylight.owner) \
+    RAW_MEMBER ("vertexID", elem.skylight, elem.skylight.vertexID) \
+    RAW_MEMBER ("fixMode", elem.skylight, elem.skylight.fixMode) \
+    RAW_MEMBER ("anchorPoint", elem.skylight, elem.skylight.anchorPoint) \
+    RAW_MEMBER ("anchorPosition", elem.skylight, elem.skylight.anchorPosition) \
+    RAW_MEMBER ("anchorLevel", elem.skylight, elem.skylight.anchorLevel) \
+    RAW_MEMBER ("azimuthAngle", elem.skylight, elem.skylight.azimuthAngle) \
+    RAW_MEMBER ("elevationAngle", elem.skylight, elem.skylight.elevationAngle)
+
 #define RAW_FIELDS_API_StairID \
     RAW_FIELD ("totalHeight", elem.stair.totalHeight) \
     RAW_FIELD ("topOffset", elem.stair.topOffset) \
-    RAW_FIELD ("linkToSettings", elem.stair.linkToSettings) \
+    RAW_FIELD ("linkToSettings.homeStoryDifference", elem.stair.linkToSettings.homeStoryDifference) \
+    RAW_FIELD ("linkToSettings.newCreationMode", elem.stair.linkToSettings.newCreationMode) \
     RAW_FIELD ("relativeTopStory", elem.stair.relativeTopStory) \
     RAW_FIELD ("flightWidth", elem.stair.flightWidth) \
     RAW_FIELD ("stepNum", elem.stair.stepNum) \
@@ -660,16 +1559,122 @@
     RAW_FIELD ("finishVisible", elem.stair.finishVisible) \
     RAW_FIELD ("baselinePosition", elem.stair.baselinePosition) \
     RAW_FIELD ("baselineOffset", elem.stair.baselineOffset) \
-    RAW_FIELD ("rules", elem.stair.rules) \
+    RAW_FIELD ("rules.riserHeightMinValue", elem.stair.rules.riserHeightMinValue) \
+    RAW_FIELD ("rules.riserHeightMaxValue", elem.stair.rules.riserHeightMaxValue) \
+    RAW_FIELD ("rules.treadDepthMinValue", elem.stair.rules.treadDepthMinValue) \
+    RAW_FIELD ("rules.treadDepthMaxValue", elem.stair.rules.treadDepthMaxValue) \
+    RAW_FIELD ("rules.ruleMinValue", elem.stair.rules.ruleMinValue) \
+    RAW_FIELD ("rules.ruleMaxValue", elem.stair.rules.ruleMaxValue) \
+    RAW_FIELD ("rules.landingLengthMinValue", elem.stair.rules.landingLengthMinValue) \
+    RAW_FIELD ("rules.walkingLineOffsetMinValue", elem.stair.rules.walkingLineOffsetMinValue) \
+    RAW_FIELD ("rules.winderTurnOffsetMinValue", elem.stair.rules.winderTurnOffsetMinValue) \
+    RAW_FIELD ("rules.riserGoingRatioMinValue", elem.stair.rules.riserGoingRatioMinValue) \
+    RAW_FIELD ("rules.riserGoingRatioMaxValue", elem.stair.rules.riserGoingRatioMaxValue) \
+    RAW_FIELD ("rules.riserPlusGoingMinValue", elem.stair.rules.riserPlusGoingMinValue) \
+    RAW_FIELD ("rules.riserPlusGoingMaxValue", elem.stair.rules.riserPlusGoingMaxValue) \
+    RAW_FIELD ("rules.stairPitchMinValue", elem.stair.rules.stairPitchMinValue) \
+    RAW_FIELD ("rules.stairPitchMaxValue", elem.stair.rules.stairPitchMaxValue) \
+    RAW_FIELD ("rules.riserHeightMinApplied", elem.stair.rules.riserHeightMinApplied) \
+    RAW_FIELD ("rules.riserHeightMaxApplied", elem.stair.rules.riserHeightMaxApplied) \
+    RAW_FIELD ("rules.treadDepthMinApplied", elem.stair.rules.treadDepthMinApplied) \
+    RAW_FIELD ("rules.treadDepthMaxApplied", elem.stair.rules.treadDepthMaxApplied) \
+    RAW_FIELD ("rules.ruleMinApplied", elem.stair.rules.ruleMinApplied) \
+    RAW_FIELD ("rules.ruleMaxApplied", elem.stair.rules.ruleMaxApplied) \
+    RAW_FIELD ("rules.landingLengthMinApplied", elem.stair.rules.landingLengthMinApplied) \
+    RAW_FIELD ("rules.walkingLineOffsetMinApplied", elem.stair.rules.walkingLineOffsetMinApplied) \
+    RAW_FIELD ("rules.winderTurnOffsetMinApplied", elem.stair.rules.winderTurnOffsetMinApplied) \
+    RAW_FIELD ("rules.riserGoingRatioMinApplied", elem.stair.rules.riserGoingRatioMinApplied) \
+    RAW_FIELD ("rules.riserGoingRatioMaxApplied", elem.stair.rules.riserGoingRatioMaxApplied) \
+    RAW_FIELD ("rules.riserPlusGoingMinApplied", elem.stair.rules.riserPlusGoingMinApplied) \
+    RAW_FIELD ("rules.riserPlusGoingMaxApplied", elem.stair.rules.riserPlusGoingMaxApplied) \
+    RAW_FIELD ("rules.stairPitchMinApplied", elem.stair.rules.stairPitchMinApplied) \
+    RAW_FIELD ("rules.stairPitchMaxApplied", elem.stair.rules.stairPitchMaxApplied) \
     RAW_FIELD ("tread", elem.stair.tread) \
     RAW_FIELD ("riser", elem.stair.riser) \
     RAW_FIELD ("structure", elem.stair.structure) \
     RAW_FIELD ("stairDisplayType", elem.stair.stairDisplayType) \
-    RAW_FIELD ("fpdLayout", elem.stair.fpdLayout) \
-    RAW_FIELD ("rcpdLayout", elem.stair.rcpdLayout) \
+    RAW_FIELD ("fpdLayout.visibility.showOnHome", elem.stair.fpdLayout.visibility.showOnHome) \
+    RAW_FIELD ("fpdLayout.visibility.showAllAbove", elem.stair.fpdLayout.visibility.showAllAbove) \
+    RAW_FIELD ("fpdLayout.visibility.showAllBelow", elem.stair.fpdLayout.visibility.showAllBelow) \
+    RAW_FIELD ("fpdLayout.visibility.showRelAbove", elem.stair.fpdLayout.visibility.showRelAbove) \
+    RAW_FIELD ("fpdLayout.visibility.showRelBelow", elem.stair.fpdLayout.visibility.showRelBelow) \
+    RAW_FIELD ("fpdLayout.isAutoOnStoryVisibility", elem.stair.fpdLayout.isAutoOnStoryVisibility) \
+    RAW_FIELD ("fpdLayout.gridTypeAbove", elem.stair.fpdLayout.gridTypeAbove) \
+    RAW_FIELD ("fpdLayout.gridTypeTop", elem.stair.fpdLayout.gridTypeTop) \
+    RAW_FIELD ("fpdLayout.gridTypeMiddle", elem.stair.fpdLayout.gridTypeMiddle) \
+    RAW_FIELD ("fpdLayout.gridTypeBottom", elem.stair.fpdLayout.gridTypeBottom) \
+    RAW_FIELD ("fpdLayout.gridTypeBelow", elem.stair.fpdLayout.gridTypeBelow) \
+    RAW_FIELD ("fpdLayout.storyVisibility", elem.stair.fpdLayout.storyVisibility) \
+    RAW_FIELD ("fpdLayout.showWalkingLine", elem.stair.fpdLayout.showWalkingLine) \
+    RAW_FIELD ("fpdLayout.showNumbering", elem.stair.fpdLayout.showNumbering) \
+    RAW_FIELD ("fpdLayout.showUpDownText", elem.stair.fpdLayout.showUpDownText) \
+    RAW_FIELD ("fpdLayout.showDescription", elem.stair.fpdLayout.showDescription) \
+    RAW_FIELD ("fpdLayout.showStructure", elem.stair.fpdLayout.showStructure) \
+    RAW_FIELD ("fpdLayout.breakLineAngle", elem.stair.fpdLayout.breakLineAngle) \
+    RAW_FIELD ("fpdLayout.breakLineAngleNumberOfGoings", elem.stair.fpdLayout.breakLineAngleNumberOfGoings) \
+    RAW_FIELD ("fpdLayout.breakLineAngleType", elem.stair.fpdLayout.breakLineAngleType) \
+    RAW_FIELD ("fpdLayout.breakLineDistance", elem.stair.fpdLayout.breakLineDistance) \
+    RAW_FIELD ("fpdLayout.breakLinePositionType", elem.stair.fpdLayout.breakLinePositionType) \
+    RAW_FIELD ("fpdLayout.upperBreakLineCustomPosition", elem.stair.fpdLayout.upperBreakLineCustomPosition) \
+    RAW_FIELD ("fpdLayout.lowerBreakLineCustomPosition", elem.stair.fpdLayout.lowerBreakLineCustomPosition) \
+    RAW_FIELD ("fpdLayout.upperBreakLineNthRiserPosition", elem.stair.fpdLayout.upperBreakLineNthRiserPosition) \
+    RAW_FIELD ("fpdLayout.lowerBreakLineNthRiserPosition", elem.stair.fpdLayout.lowerBreakLineNthRiserPosition) \
+    RAW_FIELD ("fpdLayout.overrideLineType", elem.stair.fpdLayout.overrideLineType) \
+    RAW_FIELD ("fpdLayout.overridePen", elem.stair.fpdLayout.overridePen) \
+    RAW_FIELD ("fpdLayout.pen", elem.stair.fpdLayout.pen) \
+    RAW_FIELD ("fpdLayout.lineType", elem.stair.fpdLayout.lineType) \
+    RAW_FIELD ("fpdLayout.overrideSymbolFill", elem.stair.fpdLayout.overrideSymbolFill) \
+    RAW_FIELD ("fpdLayout.symbolFill", elem.stair.fpdLayout.symbolFill) \
+    RAW_FIELD ("fpdLayout.symbolFillPen", elem.stair.fpdLayout.symbolFillPen) \
+    RAW_FIELD ("fpdLayout.symbolFillBkgPen", elem.stair.fpdLayout.symbolFillBkgPen) \
+    RAW_FIELD ("rcpdLayout.visibility.showOnHome", elem.stair.rcpdLayout.visibility.showOnHome) \
+    RAW_FIELD ("rcpdLayout.visibility.showAllAbove", elem.stair.rcpdLayout.visibility.showAllAbove) \
+    RAW_FIELD ("rcpdLayout.visibility.showAllBelow", elem.stair.rcpdLayout.visibility.showAllBelow) \
+    RAW_FIELD ("rcpdLayout.visibility.showRelAbove", elem.stair.rcpdLayout.visibility.showRelAbove) \
+    RAW_FIELD ("rcpdLayout.visibility.showRelBelow", elem.stair.rcpdLayout.visibility.showRelBelow) \
+    RAW_FIELD ("rcpdLayout.isAutoOnStoryVisibility", elem.stair.rcpdLayout.isAutoOnStoryVisibility) \
+    RAW_FIELD ("rcpdLayout.gridTypeAbove", elem.stair.rcpdLayout.gridTypeAbove) \
+    RAW_FIELD ("rcpdLayout.gridTypeTop", elem.stair.rcpdLayout.gridTypeTop) \
+    RAW_FIELD ("rcpdLayout.gridTypeMiddle", elem.stair.rcpdLayout.gridTypeMiddle) \
+    RAW_FIELD ("rcpdLayout.gridTypeBottom", elem.stair.rcpdLayout.gridTypeBottom) \
+    RAW_FIELD ("rcpdLayout.gridTypeBelow", elem.stair.rcpdLayout.gridTypeBelow) \
+    RAW_FIELD ("rcpdLayout.storyVisibility", elem.stair.rcpdLayout.storyVisibility) \
+    RAW_FIELD ("rcpdLayout.showWalkingLine", elem.stair.rcpdLayout.showWalkingLine) \
+    RAW_FIELD ("rcpdLayout.showNumbering", elem.stair.rcpdLayout.showNumbering) \
+    RAW_FIELD ("rcpdLayout.showUpDownText", elem.stair.rcpdLayout.showUpDownText) \
+    RAW_FIELD ("rcpdLayout.showDescription", elem.stair.rcpdLayout.showDescription) \
+    RAW_FIELD ("rcpdLayout.showStructure", elem.stair.rcpdLayout.showStructure) \
+    RAW_FIELD ("rcpdLayout.breakLineAngle", elem.stair.rcpdLayout.breakLineAngle) \
+    RAW_FIELD ("rcpdLayout.breakLineAngleNumberOfGoings", elem.stair.rcpdLayout.breakLineAngleNumberOfGoings) \
+    RAW_FIELD ("rcpdLayout.breakLineAngleType", elem.stair.rcpdLayout.breakLineAngleType) \
+    RAW_FIELD ("rcpdLayout.breakLineDistance", elem.stair.rcpdLayout.breakLineDistance) \
+    RAW_FIELD ("rcpdLayout.breakLinePositionType", elem.stair.rcpdLayout.breakLinePositionType) \
+    RAW_FIELD ("rcpdLayout.upperBreakLineCustomPosition", elem.stair.rcpdLayout.upperBreakLineCustomPosition) \
+    RAW_FIELD ("rcpdLayout.lowerBreakLineCustomPosition", elem.stair.rcpdLayout.lowerBreakLineCustomPosition) \
+    RAW_FIELD ("rcpdLayout.upperBreakLineNthRiserPosition", elem.stair.rcpdLayout.upperBreakLineNthRiserPosition) \
+    RAW_FIELD ("rcpdLayout.lowerBreakLineNthRiserPosition", elem.stair.rcpdLayout.lowerBreakLineNthRiserPosition) \
+    RAW_FIELD ("rcpdLayout.overrideLineType", elem.stair.rcpdLayout.overrideLineType) \
+    RAW_FIELD ("rcpdLayout.overridePen", elem.stair.rcpdLayout.overridePen) \
+    RAW_FIELD ("rcpdLayout.pen", elem.stair.rcpdLayout.pen) \
+    RAW_FIELD ("rcpdLayout.lineType", elem.stair.rcpdLayout.lineType) \
+    RAW_FIELD ("rcpdLayout.overrideSymbolFill", elem.stair.rcpdLayout.overrideSymbolFill) \
+    RAW_FIELD ("rcpdLayout.symbolFill", elem.stair.rcpdLayout.symbolFill) \
+    RAW_FIELD ("rcpdLayout.symbolFillPen", elem.stair.rcpdLayout.symbolFillPen) \
+    RAW_FIELD ("rcpdLayout.symbolFillBkgPen", elem.stair.rcpdLayout.symbolFillBkgPen) \
     RAW_FIELD ("numberingType", elem.stair.numberingType) \
     RAW_FIELD ("inputDirection", elem.stair.inputDirection) \
-    RAW_FIELD ("basePlane", elem.stair.basePlane) \
+    RAW_FIELD ("basePlane.basePoint.x", elem.stair.basePlane.basePoint.x) \
+    RAW_FIELD ("basePlane.basePoint.y", elem.stair.basePlane.basePoint.y) \
+    RAW_FIELD ("basePlane.basePoint.z", elem.stair.basePlane.basePoint.z) \
+    RAW_FIELD ("basePlane.axisX.x", elem.stair.basePlane.axisX.x) \
+    RAW_FIELD ("basePlane.axisX.y", elem.stair.basePlane.axisX.y) \
+    RAW_FIELD ("basePlane.axisX.z", elem.stair.basePlane.axisX.z) \
+    RAW_FIELD ("basePlane.axisY.x", elem.stair.basePlane.axisY.x) \
+    RAW_FIELD ("basePlane.axisY.y", elem.stair.basePlane.axisY.y) \
+    RAW_FIELD ("basePlane.axisY.z", elem.stair.basePlane.axisY.z) \
+    RAW_FIELD ("basePlane.axisZ.x", elem.stair.basePlane.axisZ.x) \
+    RAW_FIELD ("basePlane.axisZ.y", elem.stair.basePlane.axisZ.y) \
+    RAW_FIELD ("basePlane.axisZ.z", elem.stair.basePlane.axisZ.z) \
     RAW_FIELD ("uniformFinish", elem.stair.uniformFinish) \
     RAW_FIELD ("uniformMonolithAttributes", elem.stair.uniformMonolithAttributes) \
     RAW_FIELD ("uniformLeftRightSideSupports", elem.stair.uniformLeftRightSideSupports) \
@@ -679,13 +1684,221 @@
     RAW_FIELD ("monolithStructureSymbolData", elem.stair.monolithStructureSymbolData) \
     RAW_FIELD ("structureVisibilityOnStories", elem.stair.structureVisibilityOnStories) \
     RAW_FIELD ("walkLineSymbPos", elem.stair.walkLineSymbPos) \
-    RAW_FIELD ("stairHeadroomData", elem.stair.stairHeadroomData)
+    RAW_FIELD ("stairHeadroomData.headroomMethod", elem.stair.stairHeadroomData.headroomMethod) \
+    RAW_FIELD ("stairHeadroomData.headroomHeight", elem.stair.stairHeadroomData.headroomHeight) \
+    RAW_FIELD ("stairHeadroomData.headroomLeftOffset", elem.stair.stairHeadroomData.headroomLeftOffset) \
+    RAW_FIELD ("stairHeadroomData.headroomRightOffset", elem.stair.stairHeadroomData.headroomRightOffset)
+
+#define RAW_LAYOUT_API_StairID \
+    rawBase = reinterpret_cast<const unsigned char*> (&elem.stair); rawSize = sizeof (elem.stair); \
+    RAW_MEMBER ("head", elem.stair, elem.stair.head) \
+    RAW_MEMBER ("totalHeight", elem.stair, elem.stair.totalHeight) \
+    RAW_MEMBER ("topOffset", elem.stair, elem.stair.topOffset) \
+    RAW_MEMBER ("linkToSettings", elem.stair, elem.stair.linkToSettings) \
+    RAW_MEMBER ("relativeTopStory", elem.stair, elem.stair.relativeTopStory) \
+    RAW_MEMBER ("filler_1", elem.stair, elem.stair.filler_1) \
+    RAW_MEMBER ("flightWidth", elem.stair, elem.stair.flightWidth) \
+    RAW_MEMBER ("stepNum", elem.stair, elem.stair.stepNum) \
+    RAW_MEMBER ("nFPDMarkers", elem.stair, elem.stair.nFPDMarkers) \
+    RAW_MEMBER ("nRCPDMarkers", elem.stair, elem.stair.nRCPDMarkers) \
+    RAW_MEMBER ("treadNum", elem.stair, elem.stair.treadNum) \
+    RAW_MEMBER ("riserHeight", elem.stair, elem.stair.riserHeight) \
+    RAW_MEMBER ("treadDepth", elem.stair, elem.stair.treadDepth) \
+    RAW_MEMBER ("treadDepthLocked", elem.stair, elem.stair.treadDepthLocked) \
+    RAW_MEMBER ("totalHeightLocked", elem.stair, elem.stair.totalHeightLocked) \
+    RAW_MEMBER ("filler_2", elem.stair, elem.stair.filler_2) \
+    RAW_MEMBER ("walkingLineOffset", elem.stair, elem.stair.walkingLineOffset) \
+    RAW_MEMBER ("walkingLinePosition", elem.stair, elem.stair.walkingLinePosition) \
+    RAW_MEMBER ("extraTopTread", elem.stair, elem.stair.extraTopTread) \
+    RAW_MEMBER ("extraBottomTread", elem.stair, elem.stair.extraBottomTread) \
+    RAW_MEMBER ("finishVisible", elem.stair, elem.stair.finishVisible) \
+    RAW_MEMBER ("baselinePosition", elem.stair, elem.stair.baselinePosition) \
+    RAW_MEMBER ("baselineOffset", elem.stair, elem.stair.baselineOffset) \
+    RAW_MEMBER ("rules", elem.stair, elem.stair.rules) \
+    RAW_MEMBER ("tread", elem.stair, elem.stair.tread) \
+    RAW_MEMBER ("riser", elem.stair, elem.stair.riser) \
+    RAW_MEMBER ("structure", elem.stair, elem.stair.structure) \
+    RAW_MEMBER ("stairDisplayType", elem.stair, elem.stair.stairDisplayType) \
+    RAW_MEMBER ("fpdLayout", elem.stair, elem.stair.fpdLayout) \
+    RAW_MEMBER ("rcpdLayout", elem.stair, elem.stair.rcpdLayout) \
+    RAW_MEMBER ("numberingType", elem.stair, elem.stair.numberingType) \
+    RAW_MEMBER ("inputDirection", elem.stair, elem.stair.inputDirection) \
+    RAW_MEMBER ("basePlane", elem.stair, elem.stair.basePlane) \
+    RAW_MEMBER ("uniformFinish", elem.stair, elem.stair.uniformFinish) \
+    RAW_MEMBER ("uniformMonolithAttributes", elem.stair, elem.stair.uniformMonolithAttributes) \
+    RAW_MEMBER ("uniformLeftRightSideSupports", elem.stair, elem.stair.uniformLeftRightSideSupports) \
+    RAW_MEMBER ("uniformDrainings", elem.stair, elem.stair.uniformDrainings) \
+    RAW_MEMBER ("structureVisibility", elem.stair, elem.stair.structureVisibility) \
+    RAW_MEMBER ("filler_3", elem.stair, elem.stair.filler_3) \
+    RAW_MEMBER ("structSymbData", elem.stair, elem.stair.structSymbData) \
+    RAW_MEMBER ("monolithStructureSymbolData", elem.stair, elem.stair.monolithStructureSymbolData) \
+    RAW_MEMBER ("structureVisibilityOnStories", elem.stair, elem.stair.structureVisibilityOnStories) \
+    RAW_MEMBER ("walkLineSymbPos", elem.stair, elem.stair.walkLineSymbPos) \
+    RAW_MEMBER ("stairHeadroomData", elem.stair, elem.stair.stairHeadroomData)
 
 #define RAW_FIELDS_API_RailingID \
-    RAW_FIELD ("linkToSettings", elem.railing.linkToSettings) \
-    RAW_FIELD ("defNode", elem.railing.defNode) \
-    RAW_FIELD ("defSegment", elem.railing.defSegment) \
-    RAW_FIELD ("visibility", elem.railing.visibility) \
+    RAW_FIELD ("linkToSettings.homeStoryDifference", elem.railing.linkToSettings.homeStoryDifference) \
+    RAW_FIELD ("linkToSettings.newCreationMode", elem.railing.linkToSettings.newCreationMode) \
+    RAW_FIELD ("defNode.owner", elem.railing.defNode.owner) \
+    RAW_FIELD ("defNode.visible", elem.railing.defNode.visible) \
+    RAW_FIELD ("defNode.unifyPatterns", elem.railing.defNode.unifyPatterns) \
+    RAW_FIELD ("defNode.isStatic", elem.railing.defNode.isStatic) \
+    RAW_FIELD ("defNode.defPost.owner", elem.railing.defNode.defPost.owner) \
+    RAW_FIELD ("defNode.defPost.symbID", elem.railing.defNode.defPost.symbID) \
+    RAW_FIELD ("defNode.defPost.verticalPosition.bottomRailIndex", elem.railing.defNode.defPost.verticalPosition.bottomRailIndex) \
+    RAW_FIELD ("defNode.defPost.verticalPosition.topRailIndex", elem.railing.defNode.defPost.verticalPosition.topRailIndex) \
+    RAW_FIELD ("defNode.defRailEnd.owner", elem.railing.defNode.defRailEnd.owner) \
+    RAW_FIELD ("defNode.defRailEnd.symbID", elem.railing.defNode.defRailEnd.symbID) \
+    RAW_FIELD ("defNode.defRailEnd.type", elem.railing.defNode.defRailEnd.type) \
+    RAW_FIELD ("defNode.defRailEnd.baseConnection", elem.railing.defNode.defRailEnd.baseConnection) \
+    RAW_FIELD ("defNode.defRailEnd.firstExtrusionOffset", elem.railing.defNode.defRailEnd.firstExtrusionOffset) \
+    RAW_FIELD ("defNode.defRailEnd.firstExtrusionLength", elem.railing.defNode.defRailEnd.firstExtrusionLength) \
+    RAW_FIELD ("defNode.defRailEnd.filletRadius", elem.railing.defNode.defRailEnd.filletRadius) \
+    RAW_FIELD ("defNode.defRailEnd.fixtureConnection", elem.railing.defNode.defRailEnd.fixtureConnection) \
+    RAW_FIELD ("defNode.defRailEnd.arcAngleMode", elem.railing.defNode.defRailEnd.arcAngleMode) \
+    RAW_FIELD ("defNode.defRailEnd.arcAngle", elem.railing.defNode.defRailEnd.arcAngle) \
+    RAW_FIELD ("defNode.defRailEnd.arcRadius", elem.railing.defNode.defRailEnd.arcRadius) \
+    RAW_FIELD ("defNode.defRailEnd.secondExtrusionLength", elem.railing.defNode.defRailEnd.secondExtrusionLength) \
+    RAW_FIELD ("defNode.defRailEnd.thirdExtrusionLength", elem.railing.defNode.defRailEnd.thirdExtrusionLength) \
+    RAW_FIELD ("defNode.defRailEnd.secondExtrusionMode", elem.railing.defNode.defRailEnd.secondExtrusionMode) \
+    RAW_FIELD ("defNode.defRailEnd.finishDef.owner", elem.railing.defNode.defRailEnd.finishDef.owner) \
+    RAW_FIELD ("defNode.defRailEnd.finishDef.symbID", elem.railing.defNode.defRailEnd.finishDef.symbID) \
+    RAW_FIELD ("defNode.defHandrailEnd", elem.railing.defNode.defHandrailEnd) \
+    RAW_FIELD ("defNode.defToprailEnd.owner", elem.railing.defNode.defToprailEnd.owner) \
+    RAW_FIELD ("defNode.defToprailEnd.symbID", elem.railing.defNode.defToprailEnd.symbID) \
+    RAW_FIELD ("defNode.defToprailEnd.type", elem.railing.defNode.defToprailEnd.type) \
+    RAW_FIELD ("defNode.defToprailEnd.baseConnection", elem.railing.defNode.defToprailEnd.baseConnection) \
+    RAW_FIELD ("defNode.defToprailEnd.firstExtrusionOffset", elem.railing.defNode.defToprailEnd.firstExtrusionOffset) \
+    RAW_FIELD ("defNode.defToprailEnd.firstExtrusionLength", elem.railing.defNode.defToprailEnd.firstExtrusionLength) \
+    RAW_FIELD ("defNode.defToprailEnd.filletRadius", elem.railing.defNode.defToprailEnd.filletRadius) \
+    RAW_FIELD ("defNode.defToprailEnd.fixtureConnection", elem.railing.defNode.defToprailEnd.fixtureConnection) \
+    RAW_FIELD ("defNode.defToprailEnd.arcAngleMode", elem.railing.defNode.defToprailEnd.arcAngleMode) \
+    RAW_FIELD ("defNode.defToprailEnd.arcAngle", elem.railing.defNode.defToprailEnd.arcAngle) \
+    RAW_FIELD ("defNode.defToprailEnd.arcRadius", elem.railing.defNode.defToprailEnd.arcRadius) \
+    RAW_FIELD ("defNode.defToprailEnd.secondExtrusionLength", elem.railing.defNode.defToprailEnd.secondExtrusionLength) \
+    RAW_FIELD ("defNode.defToprailEnd.thirdExtrusionLength", elem.railing.defNode.defToprailEnd.thirdExtrusionLength) \
+    RAW_FIELD ("defNode.defToprailEnd.secondExtrusionMode", elem.railing.defNode.defToprailEnd.secondExtrusionMode) \
+    RAW_FIELD ("defNode.defToprailEnd.finishDef.owner", elem.railing.defNode.defToprailEnd.finishDef.owner) \
+    RAW_FIELD ("defNode.defToprailEnd.finishDef.symbID", elem.railing.defNode.defToprailEnd.finishDef.symbID) \
+    RAW_FIELD ("defNode.defRailConnection.owner", elem.railing.defNode.defRailConnection.owner) \
+    RAW_FIELD ("defNode.defRailConnection.symbID", elem.railing.defNode.defRailConnection.symbID) \
+    RAW_FIELD ("defNode.defRailConnection.baseConnection", elem.railing.defNode.defRailConnection.baseConnection) \
+    RAW_FIELD ("defNode.defRailConnection.type", elem.railing.defNode.defRailConnection.type) \
+    RAW_FIELD ("defNode.defRailConnection.railEndOffset", elem.railing.defNode.defRailConnection.railEndOffset) \
+    RAW_FIELD ("defNode.defRailConnection.railEndFillet", elem.railing.defNode.defRailConnection.railEndFillet) \
+    RAW_FIELD ("defNode.defRailConnection.firstExtrusionLength", elem.railing.defNode.defRailConnection.firstExtrusionLength) \
+    RAW_FIELD ("defNode.defRailConnection.secondExtrusionLength", elem.railing.defNode.defRailConnection.secondExtrusionLength) \
+    RAW_FIELD ("defNode.defRailConnection.horizontalFillet", elem.railing.defNode.defRailConnection.horizontalFillet) \
+    RAW_FIELD ("defNode.defRailConnection.gooseneckFillet", elem.railing.defNode.defRailConnection.gooseneckFillet) \
+    RAW_FIELD ("defNode.defRailConnection.gooseneckOffset", elem.railing.defNode.defRailConnection.gooseneckOffset) \
+    RAW_FIELD ("defNode.defRailConnection.verticalBottomFillet", elem.railing.defNode.defRailConnection.verticalBottomFillet) \
+    RAW_FIELD ("defNode.defRailConnection.directFillet", elem.railing.defNode.defRailConnection.directFillet) \
+    RAW_FIELD ("defNode.defHandrailConnection", elem.railing.defNode.defHandrailConnection) \
+    RAW_FIELD ("defNode.defToprailConnection.owner", elem.railing.defNode.defToprailConnection.owner) \
+    RAW_FIELD ("defNode.defToprailConnection.symbID", elem.railing.defNode.defToprailConnection.symbID) \
+    RAW_FIELD ("defNode.defToprailConnection.baseConnection", elem.railing.defNode.defToprailConnection.baseConnection) \
+    RAW_FIELD ("defNode.defToprailConnection.type", elem.railing.defNode.defToprailConnection.type) \
+    RAW_FIELD ("defNode.defToprailConnection.railEndOffset", elem.railing.defNode.defToprailConnection.railEndOffset) \
+    RAW_FIELD ("defNode.defToprailConnection.railEndFillet", elem.railing.defNode.defToprailConnection.railEndFillet) \
+    RAW_FIELD ("defNode.defToprailConnection.firstExtrusionLength", elem.railing.defNode.defToprailConnection.firstExtrusionLength) \
+    RAW_FIELD ("defNode.defToprailConnection.secondExtrusionLength", elem.railing.defNode.defToprailConnection.secondExtrusionLength) \
+    RAW_FIELD ("defNode.defToprailConnection.horizontalFillet", elem.railing.defNode.defToprailConnection.horizontalFillet) \
+    RAW_FIELD ("defNode.defToprailConnection.gooseneckFillet", elem.railing.defNode.defToprailConnection.gooseneckFillet) \
+    RAW_FIELD ("defNode.defToprailConnection.gooseneckOffset", elem.railing.defNode.defToprailConnection.gooseneckOffset) \
+    RAW_FIELD ("defNode.defToprailConnection.verticalBottomFillet", elem.railing.defNode.defToprailConnection.verticalBottomFillet) \
+    RAW_FIELD ("defNode.defToprailConnection.directFillet", elem.railing.defNode.defToprailConnection.directFillet) \
+    RAW_FIELD ("defNode.visiblePostNum", elem.railing.defNode.visiblePostNum) \
+    RAW_FIELD ("defNode.elevation", elem.railing.defNode.elevation) \
+    RAW_FIELD ("defNode.postOffset", elem.railing.defNode.postOffset) \
+    RAW_FIELD ("defNode.nRailConnections", elem.railing.defNode.nRailConnections) \
+    RAW_FIELD ("defNode.nRailEnds", elem.railing.defNode.nRailEnds) \
+    RAW_FIELD ("defNode.autoConnectionOffset", elem.railing.defNode.autoConnectionOffset) \
+    RAW_FIELD ("defNode.tiltedPost", elem.railing.defNode.tiltedPost) \
+    RAW_FIELD ("defNode.connectionOffset", elem.railing.defNode.connectionOffset) \
+    RAW_FIELD ("defNode.endingOffset", elem.railing.defNode.endingOffset) \
+    RAW_FIELD ("defSegment.owner", elem.railing.defSegment.owner) \
+    RAW_FIELD ("defSegment.visible", elem.railing.defSegment.visible) \
+    RAW_FIELD ("defSegment.relativeSkewingAngle", elem.railing.defSegment.relativeSkewingAngle) \
+    RAW_FIELD ("defSegment.refLineLocation", elem.railing.defSegment.refLineLocation) \
+    RAW_FIELD ("defSegment.height", elem.railing.defSegment.height) \
+    RAW_FIELD ("defSegment.yOffset", elem.railing.defSegment.yOffset) \
+    RAW_FIELD ("defSegment.zOffset", elem.railing.defSegment.zOffset) \
+    RAW_FIELD ("defSegment.slantAngle", elem.railing.defSegment.slantAngle) \
+    RAW_FIELD ("defSegment.skewAngle", elem.railing.defSegment.skewAngle) \
+    RAW_FIELD ("defSegment.defPattern.owner", elem.railing.defSegment.defPattern.owner) \
+    RAW_FIELD ("defSegment.defPattern.distribution.type", elem.railing.defSegment.defPattern.distribution.type) \
+    RAW_FIELD ("defSegment.defPattern.distribution.alignment", elem.railing.defSegment.defPattern.distribution.alignment) \
+    RAW_FIELD ("defSegment.defPattern.distribution.length", elem.railing.defSegment.defPattern.distribution.length) \
+    RAW_FIELD ("defSegment.defPattern.distribution.patternAmount", elem.railing.defSegment.defPattern.distribution.patternAmount) \
+    RAW_FIELD ("defSegment.defPattern.defPanel.owner", elem.railing.defSegment.defPattern.defPanel.owner) \
+    RAW_FIELD ("defSegment.defPattern.defPanel.symbID", elem.railing.defSegment.defPattern.defPanel.symbID) \
+    RAW_FIELD ("defSegment.defPattern.defPanel.visible", elem.railing.defSegment.defPattern.defPanel.visible) \
+    RAW_FIELD ("defSegment.defPattern.defPanel.frame.yOffset", elem.railing.defSegment.defPattern.defPanel.frame.yOffset) \
+    RAW_FIELD ("defSegment.defPattern.defPanel.frame.zTopOffset", elem.railing.defSegment.defPattern.defPanel.frame.zTopOffset) \
+    RAW_FIELD ("defSegment.defPattern.defPanel.frame.zBottomOffset", elem.railing.defSegment.defPattern.defPanel.frame.zBottomOffset) \
+    RAW_FIELD ("defSegment.defPattern.defPanel.frame.xBeginOffset", elem.railing.defSegment.defPattern.defPanel.frame.xBeginOffset) \
+    RAW_FIELD ("defSegment.defPattern.defPanel.frame.xEndOffset", elem.railing.defSegment.defPattern.defPanel.frame.xEndOffset) \
+    RAW_FIELD ("defSegment.defPattern.defPanel.frame.placeIndex", elem.railing.defSegment.defPattern.defPanel.frame.placeIndex) \
+    RAW_FIELD ("defSegment.defPattern.defPanel.frame.verticalPosition", elem.railing.defSegment.defPattern.defPanel.frame.verticalPosition) \
+    RAW_FIELD ("defSegment.defPattern.defBalusterSet.owner", elem.railing.defSegment.defPattern.defBalusterSet.owner) \
+    RAW_FIELD ("defSegment.defPattern.defBalusterSet.frame.yOffset", elem.railing.defSegment.defPattern.defBalusterSet.frame.yOffset) \
+    RAW_FIELD ("defSegment.defPattern.defBalusterSet.frame.zTopOffset", elem.railing.defSegment.defPattern.defBalusterSet.frame.zTopOffset) \
+    RAW_FIELD ("defSegment.defPattern.defBalusterSet.frame.zBottomOffset", elem.railing.defSegment.defPattern.defBalusterSet.frame.zBottomOffset) \
+    RAW_FIELD ("defSegment.defPattern.defBalusterSet.frame.xBeginOffset", elem.railing.defSegment.defPattern.defBalusterSet.frame.xBeginOffset) \
+    RAW_FIELD ("defSegment.defPattern.defBalusterSet.frame.xEndOffset", elem.railing.defSegment.defPattern.defBalusterSet.frame.xEndOffset) \
+    RAW_FIELD ("defSegment.defPattern.defBalusterSet.frame.placeIndex", elem.railing.defSegment.defPattern.defBalusterSet.frame.placeIndex) \
+    RAW_FIELD ("defSegment.defPattern.defBalusterSet.frame.verticalPosition", elem.railing.defSegment.defPattern.defBalusterSet.frame.verticalPosition) \
+    RAW_FIELD ("defSegment.defPattern.defBalusterSet.distribution.type", elem.railing.defSegment.defPattern.defBalusterSet.distribution.type) \
+    RAW_FIELD ("defSegment.defPattern.defBalusterSet.distribution.alignment", elem.railing.defSegment.defPattern.defBalusterSet.distribution.alignment) \
+    RAW_FIELD ("defSegment.defPattern.defBalusterSet.distribution.length", elem.railing.defSegment.defPattern.defBalusterSet.distribution.length) \
+    RAW_FIELD ("defSegment.defPattern.defBalusterSet.distribution.patternAmount", elem.railing.defSegment.defPattern.defBalusterSet.distribution.patternAmount) \
+    RAW_FIELD ("defSegment.defPattern.defBalusterSet.defBaluster.owner", elem.railing.defSegment.defPattern.defBalusterSet.defBaluster.owner) \
+    RAW_FIELD ("defSegment.defPattern.defBalusterSet.defBaluster.symbID", elem.railing.defSegment.defPattern.defBalusterSet.defBaluster.symbID) \
+    RAW_FIELD ("defSegment.defPattern.defBalusterSet.defBaluster.horizontalPosition", elem.railing.defSegment.defPattern.defBalusterSet.defBaluster.horizontalPosition) \
+    RAW_FIELD ("defSegment.defPattern.defBalusterSet.nBalusters", elem.railing.defSegment.defPattern.defBalusterSet.nBalusters) \
+    RAW_FIELD ("defSegment.defPattern.defInnerPost.owner", elem.railing.defSegment.defPattern.defInnerPost.owner) \
+    RAW_FIELD ("defSegment.defPattern.defInnerPost.symbID", elem.railing.defSegment.defPattern.defInnerPost.symbID) \
+    RAW_FIELD ("defSegment.defPattern.defInnerPost.doublePostOffset", elem.railing.defSegment.defPattern.defInnerPost.doublePostOffset) \
+    RAW_FIELD ("defSegment.defPattern.defInnerPost.verticalPosition.bottomRailIndex", elem.railing.defSegment.defPattern.defInnerPost.verticalPosition.bottomRailIndex) \
+    RAW_FIELD ("defSegment.defPattern.defInnerPost.verticalPosition.topRailIndex", elem.railing.defSegment.defPattern.defInnerPost.verticalPosition.topRailIndex) \
+    RAW_FIELD ("defSegment.defPattern.defInnerPost.horizontalPosition.position", elem.railing.defSegment.defPattern.defInnerPost.horizontalPosition.position) \
+    RAW_FIELD ("defSegment.defPattern.defInnerPost.horizontalPosition.isStretchable", elem.railing.defSegment.defPattern.defInnerPost.horizontalPosition.isStretchable) \
+    RAW_FIELD ("defSegment.defPattern.defInnerPost.postNum", elem.railing.defSegment.defPattern.defInnerPost.postNum) \
+    RAW_FIELD ("defSegment.defPattern.nPanels", elem.railing.defSegment.defPattern.nPanels) \
+    RAW_FIELD ("defSegment.defPattern.nBalusterSets", elem.railing.defSegment.defPattern.nBalusterSets) \
+    RAW_FIELD ("defSegment.defPattern.nInnerPosts", elem.railing.defSegment.defPattern.nInnerPosts) \
+    RAW_FIELD ("defSegment.defDefaultHandrail.owner", elem.railing.defSegment.defDefaultHandrail.owner) \
+    RAW_FIELD ("defSegment.defDefaultHandrail.symbID", elem.railing.defSegment.defDefaultHandrail.symbID) \
+    RAW_FIELD ("defSegment.defDefaultHandrail.visible", elem.railing.defSegment.defDefaultHandrail.visible) \
+    RAW_FIELD ("defSegment.defDefaultHandrail.doubleHandrail", elem.railing.defSegment.defDefaultHandrail.doubleHandrail) \
+    RAW_FIELD ("defSegment.defDefaultHandrail.horizontalOffset", elem.railing.defSegment.defDefaultHandrail.horizontalOffset) \
+    RAW_FIELD ("defSegment.defDefaultHandrail.height", elem.railing.defSegment.defDefaultHandrail.height) \
+    RAW_FIELD ("defSegment.defHandrails.owner", elem.railing.defSegment.defHandrails.owner) \
+    RAW_FIELD ("defSegment.defHandrails.symbID", elem.railing.defSegment.defHandrails.symbID) \
+    RAW_FIELD ("defSegment.defHandrails.visible", elem.railing.defSegment.defHandrails.visible) \
+    RAW_FIELD ("defSegment.defHandrails.doubleHandrail", elem.railing.defSegment.defHandrails.doubleHandrail) \
+    RAW_FIELD ("defSegment.defHandrails.horizontalOffset", elem.railing.defSegment.defHandrails.horizontalOffset) \
+    RAW_FIELD ("defSegment.defHandrails.height", elem.railing.defSegment.defHandrails.height) \
+    RAW_FIELD ("defSegment.defToprail.owner", elem.railing.defSegment.defToprail.owner) \
+    RAW_FIELD ("defSegment.defToprail.symbID", elem.railing.defSegment.defToprail.symbID) \
+    RAW_FIELD ("defSegment.defToprail.visible", elem.railing.defSegment.defToprail.visible) \
+    RAW_FIELD ("defSegment.defDefaultRail.owner", elem.railing.defSegment.defDefaultRail.owner) \
+    RAW_FIELD ("defSegment.defDefaultRail.symbID", elem.railing.defSegment.defDefaultRail.symbID) \
+    RAW_FIELD ("defSegment.defDefaultRail.visible", elem.railing.defSegment.defDefaultRail.visible) \
+    RAW_FIELD ("defSegment.defDefaultRail.relative", elem.railing.defSegment.defDefaultRail.relative) \
+    RAW_FIELD ("defSegment.defDefaultRail.horizontalOffset", elem.railing.defSegment.defDefaultRail.horizontalOffset) \
+    RAW_FIELD ("defSegment.defDefaultRail.height", elem.railing.defSegment.defDefaultRail.height) \
+    RAW_FIELD ("defSegment.defRails.owner", elem.railing.defSegment.defRails.owner) \
+    RAW_FIELD ("defSegment.defRails.symbID", elem.railing.defSegment.defRails.symbID) \
+    RAW_FIELD ("defSegment.defRails.visible", elem.railing.defSegment.defRails.visible) \
+    RAW_FIELD ("defSegment.defRails.relative", elem.railing.defSegment.defRails.relative) \
+    RAW_FIELD ("defSegment.defRails.horizontalOffset", elem.railing.defSegment.defRails.horizontalOffset) \
+    RAW_FIELD ("defSegment.defRails.height", elem.railing.defSegment.defRails.height) \
+    RAW_FIELD ("visibility.showOnHome", elem.railing.visibility.showOnHome) \
+    RAW_FIELD ("visibility.showAllAbove", elem.railing.visibility.showAllAbove) \
+    RAW_FIELD ("visibility.showAllBelow", elem.railing.visibility.showAllBelow) \
+    RAW_FIELD ("visibility.showRelAbove", elem.railing.visibility.showRelAbove) \
+    RAW_FIELD ("visibility.showRelBelow", elem.railing.visibility.showRelBelow) \
     RAW_FIELD ("isAutoOnStoryVisibility", elem.railing.isAutoOnStoryVisibility) \
     RAW_FIELD ("nVertices", elem.railing.nVertices) \
     RAW_FIELD ("referenceLinePen", elem.railing.referenceLinePen) \
@@ -693,6 +1906,23 @@
     RAW_FIELD ("nNodes", elem.railing.nNodes) \
     RAW_FIELD ("nSegments", elem.railing.nSegments) \
     RAW_FIELD ("bottomOffset", elem.railing.bottomOffset)
+
+#define RAW_LAYOUT_API_RailingID \
+    rawBase = reinterpret_cast<const unsigned char*> (&elem.railing); rawSize = sizeof (elem.railing); \
+    RAW_MEMBER ("head", elem.railing, elem.railing.head) \
+    RAW_MEMBER ("linkToSettings", elem.railing, elem.railing.linkToSettings) \
+    RAW_MEMBER ("defNode", elem.railing, elem.railing.defNode) \
+    RAW_MEMBER ("defSegment", elem.railing, elem.railing.defSegment) \
+    RAW_MEMBER ("visibility", elem.railing, elem.railing.visibility) \
+    RAW_MEMBER ("isAutoOnStoryVisibility", elem.railing, elem.railing.isAutoOnStoryVisibility) \
+    RAW_MEMBER ("filler_1", elem.railing, elem.railing.filler_1) \
+    RAW_MEMBER ("nVertices", elem.railing, elem.railing.nVertices) \
+    RAW_MEMBER ("referenceLinePen", elem.railing, elem.railing.referenceLinePen) \
+    RAW_MEMBER ("contourPen", elem.railing, elem.railing.contourPen) \
+    RAW_MEMBER ("nNodes", elem.railing, elem.railing.nNodes) \
+    RAW_MEMBER ("nSegments", elem.railing, elem.railing.nSegments) \
+    RAW_MEMBER ("filler_2", elem.railing, elem.railing.filler_2) \
+    RAW_MEMBER ("bottomOffset", elem.railing, elem.railing.bottomOffset)
 
 #define RAW_FIELDS_API_OpeningID \
     RAW_FIELD ("owner", elem.opening.owner) \
@@ -713,12 +1943,28 @@
     RAW_FIELD ("floorPlanParameters.coverFillsParameters.coverFillPenIndex", elem.opening.floorPlanParameters.coverFillsParameters.coverFillPenIndex) \
     RAW_FIELD ("floorPlanParameters.coverFillsParameters.coverFillBackgroundPenIndex", elem.opening.floorPlanParameters.coverFillsParameters.coverFillBackgroundPenIndex) \
     RAW_FIELD ("floorPlanParameters.coverFillsParameters.coverFillOrientation", elem.opening.floorPlanParameters.coverFillsParameters.coverFillOrientation) \
-    RAW_FIELD ("floorPlanParameters.coverFillTransformation", elem.opening.floorPlanParameters.coverFillTransformation) \
+    RAW_FIELD ("floorPlanParameters.coverFillTransformation.origo.x", elem.opening.floorPlanParameters.coverFillTransformation.origo.x) \
+    RAW_FIELD ("floorPlanParameters.coverFillTransformation.origo.y", elem.opening.floorPlanParameters.coverFillTransformation.origo.y) \
+    RAW_FIELD ("floorPlanParameters.coverFillTransformation.xAxis.x", elem.opening.floorPlanParameters.coverFillTransformation.xAxis.x) \
+    RAW_FIELD ("floorPlanParameters.coverFillTransformation.xAxis.y", elem.opening.floorPlanParameters.coverFillTransformation.xAxis.y) \
+    RAW_FIELD ("floorPlanParameters.coverFillTransformation.yAxis.x", elem.opening.floorPlanParameters.coverFillTransformation.yAxis.x) \
+    RAW_FIELD ("floorPlanParameters.coverFillTransformation.yAxis.y", elem.opening.floorPlanParameters.coverFillTransformation.yAxis.y) \
     RAW_FIELD ("floorPlanParameters.referenceAxisParameters.showReferenceAxis", elem.opening.floorPlanParameters.referenceAxisParameters.showReferenceAxis) \
     RAW_FIELD ("floorPlanParameters.referenceAxisParameters.referenceAxisPenIndex", elem.opening.floorPlanParameters.referenceAxisParameters.referenceAxisPenIndex) \
     RAW_FIELD ("floorPlanParameters.referenceAxisParameters.referenceAxisLineTypeIndex", elem.opening.floorPlanParameters.referenceAxisParameters.referenceAxisLineTypeIndex) \
     RAW_FIELD ("floorPlanParameters.referenceAxisParameters.referenceAxisOverhang", elem.opening.floorPlanParameters.referenceAxisParameters.referenceAxisOverhang) \
-    RAW_FIELD ("extrusionGeometryData.frame", elem.opening.extrusionGeometryData.frame) \
+    RAW_FIELD ("extrusionGeometryData.frame.basePoint.x", elem.opening.extrusionGeometryData.frame.basePoint.x) \
+    RAW_FIELD ("extrusionGeometryData.frame.basePoint.y", elem.opening.extrusionGeometryData.frame.basePoint.y) \
+    RAW_FIELD ("extrusionGeometryData.frame.basePoint.z", elem.opening.extrusionGeometryData.frame.basePoint.z) \
+    RAW_FIELD ("extrusionGeometryData.frame.axisX.x", elem.opening.extrusionGeometryData.frame.axisX.x) \
+    RAW_FIELD ("extrusionGeometryData.frame.axisX.y", elem.opening.extrusionGeometryData.frame.axisX.y) \
+    RAW_FIELD ("extrusionGeometryData.frame.axisX.z", elem.opening.extrusionGeometryData.frame.axisX.z) \
+    RAW_FIELD ("extrusionGeometryData.frame.axisY.x", elem.opening.extrusionGeometryData.frame.axisY.x) \
+    RAW_FIELD ("extrusionGeometryData.frame.axisY.y", elem.opening.extrusionGeometryData.frame.axisY.y) \
+    RAW_FIELD ("extrusionGeometryData.frame.axisY.z", elem.opening.extrusionGeometryData.frame.axisY.z) \
+    RAW_FIELD ("extrusionGeometryData.frame.axisZ.x", elem.opening.extrusionGeometryData.frame.axisZ.x) \
+    RAW_FIELD ("extrusionGeometryData.frame.axisZ.y", elem.opening.extrusionGeometryData.frame.axisZ.y) \
+    RAW_FIELD ("extrusionGeometryData.frame.axisZ.z", elem.opening.extrusionGeometryData.frame.axisZ.z) \
     RAW_FIELD ("extrusionGeometryData.parameters.basePolygonType", elem.opening.extrusionGeometryData.parameters.basePolygonType) \
     RAW_FIELD ("extrusionGeometryData.parameters.width", elem.opening.extrusionGeometryData.parameters.width) \
     RAW_FIELD ("extrusionGeometryData.parameters.height", elem.opening.extrusionGeometryData.parameters.height) \
@@ -729,7 +1975,17 @@
     RAW_FIELD ("extrusionGeometryData.parameters.extrusionStartOffset", elem.opening.extrusionGeometryData.parameters.extrusionStartOffset) \
     RAW_FIELD ("extrusionGeometryData.parameters.finiteBodyLength", elem.opening.extrusionGeometryData.parameters.finiteBodyLength) \
     RAW_FIELD ("extrusionGeometryData.parameters.linkedStatus", elem.opening.extrusionGeometryData.parameters.linkedStatus) \
-    RAW_FIELD ("extrusionGeometryData.customBasePolygon", elem.opening.extrusionGeometryData.customBasePolygon)
+    RAW_FIELD ("extrusionGeometryData.customBasePolygon.nCoords", elem.opening.extrusionGeometryData.customBasePolygon.nCoords) \
+    RAW_FIELD ("extrusionGeometryData.customBasePolygon.nSubPolys", elem.opening.extrusionGeometryData.customBasePolygon.nSubPolys) \
+    RAW_FIELD ("extrusionGeometryData.customBasePolygon.nArcs", elem.opening.extrusionGeometryData.customBasePolygon.nArcs)
+
+#define RAW_LAYOUT_API_OpeningID \
+    rawBase = reinterpret_cast<const unsigned char*> (&elem.opening); rawSize = sizeof (elem.opening); \
+    RAW_MEMBER ("head", elem.opening, elem.opening.head) \
+    RAW_MEMBER ("owner", elem.opening, elem.opening.owner) \
+    RAW_MEMBER ("floorPlanParameters", elem.opening, elem.opening.floorPlanParameters) \
+    RAW_MEMBER ("extrusionGeometryData", elem.opening, elem.opening.extrusionGeometryData) \
+    RAW_MEMBER ("filler_1", elem.opening, elem.opening.filler_1)
 
 #define RAW_FIELDS_API_DimensionID \
     RAW_FIELD ("linPen", elem.dimension.linPen) \
@@ -747,7 +2003,8 @@
     RAW_FIELD ("defNote.noteLayer", elem.dimension.defNote.noteLayer) \
     RAW_FIELD ("defNote.noteSize", elem.dimension.defNote.noteSize) \
     RAW_FIELD ("defNote.noteAngle", elem.dimension.defNote.noteAngle) \
-    RAW_FIELD ("defNote.pos", elem.dimension.defNote.pos) \
+    RAW_FIELD ("defNote.pos.x", elem.dimension.defNote.pos.x) \
+    RAW_FIELD ("defNote.pos.y", elem.dimension.defNote.pos.y) \
     RAW_FIELD ("defNote.content", elem.dimension.defNote.content) \
     RAW_FIELD ("defNote.contentUStr", elem.dimension.defNote.contentUStr) \
     RAW_FIELD ("defNote.contentType", elem.dimension.defNote.contentType) \
@@ -759,9 +2016,12 @@
     RAW_FIELD ("defNote.framePen", elem.dimension.defNote.framePen) \
     RAW_FIELD ("defNote.useLeaderLine", elem.dimension.defNote.useLeaderLine) \
     RAW_FIELD ("defNote.anchorAtTextEnd", elem.dimension.defNote.anchorAtTextEnd) \
-    RAW_FIELD ("defNote.begC", elem.dimension.defNote.begC) \
-    RAW_FIELD ("defNote.midC", elem.dimension.defNote.midC) \
-    RAW_FIELD ("defNote.endC", elem.dimension.defNote.endC) \
+    RAW_FIELD ("defNote.begC.x", elem.dimension.defNote.begC.x) \
+    RAW_FIELD ("defNote.begC.y", elem.dimension.defNote.begC.y) \
+    RAW_FIELD ("defNote.midC.x", elem.dimension.defNote.midC.x) \
+    RAW_FIELD ("defNote.midC.y", elem.dimension.defNote.midC.y) \
+    RAW_FIELD ("defNote.endC.x", elem.dimension.defNote.endC.x) \
+    RAW_FIELD ("defNote.endC.y", elem.dimension.defNote.endC.y) \
     RAW_FIELD ("defNote.leaderPen", elem.dimension.defNote.leaderPen) \
     RAW_FIELD ("defNote.leaderLineType", elem.dimension.defNote.leaderLineType) \
     RAW_FIELD ("defNote.leaderShape", elem.dimension.defNote.leaderShape) \
@@ -789,9 +2049,13 @@
     RAW_FIELD ("onlyDimensionText", elem.dimension.onlyDimensionText) \
     RAW_FIELD ("ed_origin", elem.dimension.ed_origin) \
     RAW_FIELD ("ed_circleLevelDimensionFill", elem.dimension.ed_circleLevelDimensionFill) \
-    RAW_FIELD ("refC", elem.dimension.refC) \
-    RAW_FIELD ("direction", elem.dimension.direction) \
-    RAW_FIELD ("arcBase.base.type", elem.dimension.arcBase.base.type) \
+    RAW_FIELD ("refC.x", elem.dimension.refC.x) \
+    RAW_FIELD ("refC.y", elem.dimension.refC.y) \
+    RAW_FIELD ("direction.x", elem.dimension.direction.x) \
+    RAW_FIELD ("direction.y", elem.dimension.direction.y) \
+    RAW_FIELD ("arcBase.base.type.typeID", elem.dimension.arcBase.base.type.typeID) \
+    RAW_FIELD ("arcBase.base.type.variationID", elem.dimension.arcBase.base.type.variationID) \
+    RAW_FIELD ("arcBase.base.type.classID", elem.dimension.arcBase.base.type.classID) \
     RAW_FIELD ("arcBase.base.line", elem.dimension.arcBase.base.line) \
     RAW_FIELD ("arcBase.base.special", elem.dimension.arcBase.base.special) \
     RAW_FIELD ("arcBase.base.inIndex", elem.dimension.arcBase.base.inIndex) \
@@ -799,18 +2063,69 @@
     RAW_FIELD ("arcBase.base.node_id", elem.dimension.arcBase.base.node_id) \
     RAW_FIELD ("arcBase.base.node_status", elem.dimension.arcBase.base.node_status) \
     RAW_FIELD ("arcBase.base.node_typ", elem.dimension.arcBase.base.node_typ) \
-    RAW_FIELD ("arcBase.loc", elem.dimension.arcBase.loc) \
-    RAW_FIELD ("arcBase.loc3D", elem.dimension.arcBase.loc3D) \
+    RAW_FIELD ("arcBase.loc.x", elem.dimension.arcBase.loc.x) \
+    RAW_FIELD ("arcBase.loc.y", elem.dimension.arcBase.loc.y) \
+    RAW_FIELD ("arcBase.loc3D.x", elem.dimension.arcBase.loc3D.x) \
+    RAW_FIELD ("arcBase.loc3D.y", elem.dimension.arcBase.loc3D.y) \
+    RAW_FIELD ("arcBase.loc3D.z", elem.dimension.arcBase.loc3D.z) \
     RAW_FIELD ("nDimElem", elem.dimension.nDimElem) \
-    RAW_FIELD ("refC3D", elem.dimension.refC3D) \
-    RAW_FIELD ("direction3D", elem.dimension.direction3D) \
-    RAW_FIELD ("normVect3D", elem.dimension.normVect3D) \
+    RAW_FIELD ("refC3D.x", elem.dimension.refC3D.x) \
+    RAW_FIELD ("refC3D.y", elem.dimension.refC3D.y) \
+    RAW_FIELD ("refC3D.z", elem.dimension.refC3D.z) \
+    RAW_FIELD ("direction3D.x", elem.dimension.direction3D.x) \
+    RAW_FIELD ("direction3D.y", elem.dimension.direction3D.y) \
+    RAW_FIELD ("direction3D.z", elem.dimension.direction3D.z) \
+    RAW_FIELD ("normVect3D.x", elem.dimension.normVect3D.x) \
+    RAW_FIELD ("normVect3D.y", elem.dimension.normVect3D.y) \
+    RAW_FIELD ("normVect3D.z", elem.dimension.normVect3D.z) \
     RAW_FIELD ("dimLayout", elem.dimension.dimLayout) \
     RAW_FIELD ("pushNeighborEnabled", elem.dimension.pushNeighborEnabled) \
     RAW_FIELD ("placeUnderEnabled", elem.dimension.placeUnderEnabled) \
     RAW_FIELD ("advanced", elem.dimension.advanced) \
     RAW_FIELD ("clipOtherSide", elem.dimension.clipOtherSide) \
     RAW_FIELD ("textFillOrder", elem.dimension.textFillOrder)
+
+#define RAW_LAYOUT_API_DimensionID \
+    rawBase = reinterpret_cast<const unsigned char*> (&elem.dimension); rawSize = sizeof (elem.dimension); \
+    RAW_MEMBER ("head", elem.dimension, elem.dimension.head) \
+    RAW_MEMBER ("linPen", elem.dimension, elem.dimension.linPen) \
+    RAW_MEMBER ("filler_1", elem.dimension, elem.dimension.filler_1) \
+    RAW_MEMBER ("textPos", elem.dimension, elem.dimension.textPos) \
+    RAW_MEMBER ("textWay", elem.dimension, elem.dimension.textWay) \
+    RAW_MEMBER ("dimAppear", elem.dimension, elem.dimension.dimAppear) \
+    RAW_MEMBER ("detailedHoleDim", elem.dimension, elem.dimension.detailedHoleDim) \
+    RAW_MEMBER ("nominalHoleDim", elem.dimension, elem.dimension.nominalHoleDim) \
+    RAW_MEMBER ("compAutoThick", elem.dimension, elem.dimension.compAutoThick) \
+    RAW_MEMBER ("defStaticDim", elem.dimension, elem.dimension.defStaticDim) \
+    RAW_MEMBER ("defWitnessForm", elem.dimension, elem.dimension.defWitnessForm) \
+    RAW_MEMBER ("defWitnessVal", elem.dimension, elem.dimension.defWitnessVal) \
+    RAW_MEMBER ("defNote", elem.dimension, elem.dimension.defNote) \
+    RAW_MEMBER ("markerData", elem.dimension, elem.dimension.markerData) \
+    RAW_MEMBER ("ed_dimForm", elem.dimension, elem.dimension.ed_dimForm) \
+    RAW_MEMBER ("ed_arrowAng", elem.dimension, elem.dimension.ed_arrowAng) \
+    RAW_MEMBER ("ed_arrowFill", elem.dimension, elem.dimension.ed_arrowFill) \
+    RAW_MEMBER ("ed_arrowUp", elem.dimension, elem.dimension.ed_arrowUp) \
+    RAW_MEMBER ("ed_needPlus", elem.dimension, elem.dimension.ed_needPlus) \
+    RAW_MEMBER ("usedIn3D", elem.dimension, elem.dimension.usedIn3D) \
+    RAW_MEMBER ("horizontalText", elem.dimension, elem.dimension.horizontalText) \
+    RAW_MEMBER ("onlyDimensionText", elem.dimension, elem.dimension.onlyDimensionText) \
+    RAW_MEMBER ("ed_origin", elem.dimension, elem.dimension.ed_origin) \
+    RAW_MEMBER ("ed_circleLevelDimensionFill", elem.dimension, elem.dimension.ed_circleLevelDimensionFill) \
+    RAW_MEMBER ("filler_4", elem.dimension, elem.dimension.filler_4) \
+    RAW_MEMBER ("refC", elem.dimension, elem.dimension.refC) \
+    RAW_MEMBER ("direction", elem.dimension, elem.dimension.direction) \
+    RAW_MEMBER ("arcBase", elem.dimension, elem.dimension.arcBase) \
+    RAW_MEMBER ("nDimElem", elem.dimension, elem.dimension.nDimElem) \
+    RAW_MEMBER ("filler_5", elem.dimension, elem.dimension.filler_5) \
+    RAW_MEMBER ("refC3D", elem.dimension, elem.dimension.refC3D) \
+    RAW_MEMBER ("direction3D", elem.dimension, elem.dimension.direction3D) \
+    RAW_MEMBER ("normVect3D", elem.dimension, elem.dimension.normVect3D) \
+    RAW_MEMBER ("dimLayout", elem.dimension, elem.dimension.dimLayout) \
+    RAW_MEMBER ("pushNeighborEnabled", elem.dimension, elem.dimension.pushNeighborEnabled) \
+    RAW_MEMBER ("placeUnderEnabled", elem.dimension, elem.dimension.placeUnderEnabled) \
+    RAW_MEMBER ("advanced", elem.dimension, elem.dimension.advanced) \
+    RAW_MEMBER ("clipOtherSide", elem.dimension, elem.dimension.clipOtherSide) \
+    RAW_MEMBER ("textFillOrder", elem.dimension, elem.dimension.textFillOrder)
 
 #define RAW_FIELDS_API_LevelDimensionID \
     RAW_FIELD ("pen", elem.levelDimension.pen) \
@@ -824,7 +2139,8 @@
     RAW_FIELD ("note1.noteLayer", elem.levelDimension.note1.noteLayer) \
     RAW_FIELD ("note1.noteSize", elem.levelDimension.note1.noteSize) \
     RAW_FIELD ("note1.noteAngle", elem.levelDimension.note1.noteAngle) \
-    RAW_FIELD ("note1.pos", elem.levelDimension.note1.pos) \
+    RAW_FIELD ("note1.pos.x", elem.levelDimension.note1.pos.x) \
+    RAW_FIELD ("note1.pos.y", elem.levelDimension.note1.pos.y) \
     RAW_FIELD ("note1.content", elem.levelDimension.note1.content) \
     RAW_FIELD ("note1.contentUStr", elem.levelDimension.note1.contentUStr) \
     RAW_FIELD ("note1.contentType", elem.levelDimension.note1.contentType) \
@@ -836,9 +2152,12 @@
     RAW_FIELD ("note1.framePen", elem.levelDimension.note1.framePen) \
     RAW_FIELD ("note1.useLeaderLine", elem.levelDimension.note1.useLeaderLine) \
     RAW_FIELD ("note1.anchorAtTextEnd", elem.levelDimension.note1.anchorAtTextEnd) \
-    RAW_FIELD ("note1.begC", elem.levelDimension.note1.begC) \
-    RAW_FIELD ("note1.midC", elem.levelDimension.note1.midC) \
-    RAW_FIELD ("note1.endC", elem.levelDimension.note1.endC) \
+    RAW_FIELD ("note1.begC.x", elem.levelDimension.note1.begC.x) \
+    RAW_FIELD ("note1.begC.y", elem.levelDimension.note1.begC.y) \
+    RAW_FIELD ("note1.midC.x", elem.levelDimension.note1.midC.x) \
+    RAW_FIELD ("note1.midC.y", elem.levelDimension.note1.midC.y) \
+    RAW_FIELD ("note1.endC.x", elem.levelDimension.note1.endC.x) \
+    RAW_FIELD ("note1.endC.y", elem.levelDimension.note1.endC.y) \
     RAW_FIELD ("note1.leaderPen", elem.levelDimension.note1.leaderPen) \
     RAW_FIELD ("note1.leaderLineType", elem.levelDimension.note1.leaderLineType) \
     RAW_FIELD ("note1.leaderShape", elem.levelDimension.note1.leaderShape) \
@@ -858,7 +2177,8 @@
     RAW_FIELD ("note2.noteLayer", elem.levelDimension.note2.noteLayer) \
     RAW_FIELD ("note2.noteSize", elem.levelDimension.note2.noteSize) \
     RAW_FIELD ("note2.noteAngle", elem.levelDimension.note2.noteAngle) \
-    RAW_FIELD ("note2.pos", elem.levelDimension.note2.pos) \
+    RAW_FIELD ("note2.pos.x", elem.levelDimension.note2.pos.x) \
+    RAW_FIELD ("note2.pos.y", elem.levelDimension.note2.pos.y) \
     RAW_FIELD ("note2.content", elem.levelDimension.note2.content) \
     RAW_FIELD ("note2.contentUStr", elem.levelDimension.note2.contentUStr) \
     RAW_FIELD ("note2.contentType", elem.levelDimension.note2.contentType) \
@@ -870,24 +2190,56 @@
     RAW_FIELD ("note2.framePen", elem.levelDimension.note2.framePen) \
     RAW_FIELD ("note2.useLeaderLine", elem.levelDimension.note2.useLeaderLine) \
     RAW_FIELD ("note2.anchorAtTextEnd", elem.levelDimension.note2.anchorAtTextEnd) \
-    RAW_FIELD ("note2.begC", elem.levelDimension.note2.begC) \
-    RAW_FIELD ("note2.midC", elem.levelDimension.note2.midC) \
-    RAW_FIELD ("note2.endC", elem.levelDimension.note2.endC) \
+    RAW_FIELD ("note2.begC.x", elem.levelDimension.note2.begC.x) \
+    RAW_FIELD ("note2.begC.y", elem.levelDimension.note2.begC.y) \
+    RAW_FIELD ("note2.midC.x", elem.levelDimension.note2.midC.x) \
+    RAW_FIELD ("note2.midC.y", elem.levelDimension.note2.midC.y) \
+    RAW_FIELD ("note2.endC.x", elem.levelDimension.note2.endC.x) \
+    RAW_FIELD ("note2.endC.y", elem.levelDimension.note2.endC.y) \
     RAW_FIELD ("note2.leaderPen", elem.levelDimension.note2.leaderPen) \
     RAW_FIELD ("note2.leaderLineType", elem.levelDimension.note2.leaderLineType) \
     RAW_FIELD ("note2.leaderShape", elem.levelDimension.note2.leaderShape) \
-    RAW_FIELD ("note2.arrowData", elem.levelDimension.note2.arrowData) \
+    RAW_FIELD ("note2.arrowData.arrowType", elem.levelDimension.note2.arrowData.arrowType) \
+    RAW_FIELD ("note2.arrowData.begArrow", elem.levelDimension.note2.arrowData.begArrow) \
+    RAW_FIELD ("note2.arrowData.endArrow", elem.levelDimension.note2.arrowData.endArrow) \
+    RAW_FIELD ("note2.arrowData.arrowPen", elem.levelDimension.note2.arrowData.arrowPen) \
+    RAW_FIELD ("note2.arrowData.arrowSize", elem.levelDimension.note2.arrowData.arrowSize) \
     RAW_FIELD ("note2.anchorPoint", elem.levelDimension.note2.anchorPoint) \
     RAW_FIELD ("note2.just", elem.levelDimension.note2.just) \
     RAW_FIELD ("note2.widthFactor", elem.levelDimension.note2.widthFactor) \
     RAW_FIELD ("note2.spacingFactor", elem.levelDimension.note2.spacingFactor) \
     RAW_FIELD ("note2.rowAnchor", elem.levelDimension.note2.rowAnchor) \
     RAW_FIELD ("note2.effectBits", elem.levelDimension.note2.effectBits) \
-    RAW_FIELD ("loc", elem.levelDimension.loc) \
+    RAW_FIELD ("loc.x", elem.levelDimension.loc.x) \
+    RAW_FIELD ("loc.y", elem.levelDimension.loc.y) \
     RAW_FIELD ("level", elem.levelDimension.level) \
-    RAW_FIELD ("parentType", elem.levelDimension.parentType) \
+    RAW_FIELD ("parentType.typeID", elem.levelDimension.parentType.typeID) \
+    RAW_FIELD ("parentType.variationID", elem.levelDimension.parentType.variationID) \
+    RAW_FIELD ("parentType.classID", elem.levelDimension.parentType.classID) \
     RAW_FIELD ("parentGuid", elem.levelDimension.parentGuid) \
     RAW_FIELD ("origin", elem.levelDimension.origin)
+
+#define RAW_LAYOUT_API_LevelDimensionID \
+    rawBase = reinterpret_cast<const unsigned char*> (&elem.levelDimension); rawSize = sizeof (elem.levelDimension); \
+    RAW_MEMBER ("head", elem.levelDimension, elem.levelDimension.head) \
+    RAW_MEMBER ("pen", elem.levelDimension, elem.levelDimension.pen) \
+    RAW_MEMBER ("dimForm", elem.levelDimension, elem.levelDimension.dimForm) \
+    RAW_MEMBER ("filler_0", elem.levelDimension, elem.levelDimension.filler_0) \
+    RAW_MEMBER ("needPlus", elem.levelDimension, elem.levelDimension.needPlus) \
+    RAW_MEMBER ("staticLevel", elem.levelDimension, elem.levelDimension.staticLevel) \
+    RAW_MEMBER ("filler_1", elem.levelDimension, elem.levelDimension.filler_1) \
+    RAW_MEMBER ("markerSize", elem.levelDimension, elem.levelDimension.markerSize) \
+    RAW_MEMBER ("angle", elem.levelDimension, elem.levelDimension.angle) \
+    RAW_MEMBER ("filler_2", elem.levelDimension, elem.levelDimension.filler_2) \
+    RAW_MEMBER ("note1", elem.levelDimension, elem.levelDimension.note1) \
+    RAW_MEMBER ("note2", elem.levelDimension, elem.levelDimension.note2) \
+    RAW_MEMBER ("loc", elem.levelDimension, elem.levelDimension.loc) \
+    RAW_MEMBER ("level", elem.levelDimension, elem.levelDimension.level) \
+    RAW_MEMBER ("parentType", elem.levelDimension, elem.levelDimension.parentType) \
+    RAW_MEMBER ("filler_3", elem.levelDimension, elem.levelDimension.filler_3) \
+    RAW_MEMBER ("parentGuid", elem.levelDimension, elem.levelDimension.parentGuid) \
+    RAW_MEMBER ("origin", elem.levelDimension, elem.levelDimension.origin) \
+    RAW_MEMBER ("filler_4", elem.levelDimension, elem.levelDimension.filler_4)
 
 #define RAW_FIELDS_API_RadialDimensionID \
     RAW_FIELD ("linPen", elem.radialDimension.linPen) \
@@ -905,7 +2257,8 @@
     RAW_FIELD ("note.noteLayer", elem.radialDimension.note.noteLayer) \
     RAW_FIELD ("note.noteSize", elem.radialDimension.note.noteSize) \
     RAW_FIELD ("note.noteAngle", elem.radialDimension.note.noteAngle) \
-    RAW_FIELD ("note.pos", elem.radialDimension.note.pos) \
+    RAW_FIELD ("note.pos.x", elem.radialDimension.note.pos.x) \
+    RAW_FIELD ("note.pos.y", elem.radialDimension.note.pos.y) \
     RAW_FIELD ("note.content", elem.radialDimension.note.content) \
     RAW_FIELD ("note.contentUStr", elem.radialDimension.note.contentUStr) \
     RAW_FIELD ("note.contentType", elem.radialDimension.note.contentType) \
@@ -917,9 +2270,12 @@
     RAW_FIELD ("note.framePen", elem.radialDimension.note.framePen) \
     RAW_FIELD ("note.useLeaderLine", elem.radialDimension.note.useLeaderLine) \
     RAW_FIELD ("note.anchorAtTextEnd", elem.radialDimension.note.anchorAtTextEnd) \
-    RAW_FIELD ("note.begC", elem.radialDimension.note.begC) \
-    RAW_FIELD ("note.midC", elem.radialDimension.note.midC) \
-    RAW_FIELD ("note.endC", elem.radialDimension.note.endC) \
+    RAW_FIELD ("note.begC.x", elem.radialDimension.note.begC.x) \
+    RAW_FIELD ("note.begC.y", elem.radialDimension.note.begC.y) \
+    RAW_FIELD ("note.midC.x", elem.radialDimension.note.midC.x) \
+    RAW_FIELD ("note.midC.y", elem.radialDimension.note.midC.y) \
+    RAW_FIELD ("note.endC.x", elem.radialDimension.note.endC.x) \
+    RAW_FIELD ("note.endC.y", elem.radialDimension.note.endC.y) \
     RAW_FIELD ("note.leaderPen", elem.radialDimension.note.leaderPen) \
     RAW_FIELD ("note.leaderLineType", elem.radialDimension.note.leaderLineType) \
     RAW_FIELD ("note.leaderShape", elem.radialDimension.note.leaderShape) \
@@ -934,7 +2290,9 @@
     RAW_FIELD ("note.spacingFactor", elem.radialDimension.note.spacingFactor) \
     RAW_FIELD ("note.rowAnchor", elem.radialDimension.note.rowAnchor) \
     RAW_FIELD ("note.effectBits", elem.radialDimension.note.effectBits) \
-    RAW_FIELD ("base.base.type", elem.radialDimension.base.base.type) \
+    RAW_FIELD ("base.base.type.typeID", elem.radialDimension.base.base.type.typeID) \
+    RAW_FIELD ("base.base.type.variationID", elem.radialDimension.base.base.type.variationID) \
+    RAW_FIELD ("base.base.type.classID", elem.radialDimension.base.base.type.classID) \
     RAW_FIELD ("base.base.line", elem.radialDimension.base.base.line) \
     RAW_FIELD ("base.base.special", elem.radialDimension.base.base.special) \
     RAW_FIELD ("base.base.inIndex", elem.radialDimension.base.base.inIndex) \
@@ -942,10 +2300,34 @@
     RAW_FIELD ("base.base.node_id", elem.radialDimension.base.base.node_id) \
     RAW_FIELD ("base.base.node_status", elem.radialDimension.base.base.node_status) \
     RAW_FIELD ("base.base.node_typ", elem.radialDimension.base.base.node_typ) \
-    RAW_FIELD ("base.loc", elem.radialDimension.base.loc) \
-    RAW_FIELD ("base.loc3D", elem.radialDimension.base.loc3D) \
-    RAW_FIELD ("endC", elem.radialDimension.endC) \
+    RAW_FIELD ("base.loc.x", elem.radialDimension.base.loc.x) \
+    RAW_FIELD ("base.loc.y", elem.radialDimension.base.loc.y) \
+    RAW_FIELD ("base.loc3D.x", elem.radialDimension.base.loc3D.x) \
+    RAW_FIELD ("base.loc3D.y", elem.radialDimension.base.loc3D.y) \
+    RAW_FIELD ("base.loc3D.z", elem.radialDimension.base.loc3D.z) \
+    RAW_FIELD ("endC.x", elem.radialDimension.endC.x) \
+    RAW_FIELD ("endC.y", elem.radialDimension.endC.y) \
     RAW_FIELD ("dimVal", elem.radialDimension.dimVal)
+
+#define RAW_LAYOUT_API_RadialDimensionID \
+    rawBase = reinterpret_cast<const unsigned char*> (&elem.radialDimension); rawSize = sizeof (elem.radialDimension); \
+    RAW_MEMBER ("head", elem.radialDimension, elem.radialDimension.head) \
+    RAW_MEMBER ("linPen", elem.radialDimension, elem.radialDimension.linPen) \
+    RAW_MEMBER ("filler_1", elem.radialDimension, elem.radialDimension.filler_1) \
+    RAW_MEMBER ("textPos", elem.radialDimension, elem.radialDimension.textPos) \
+    RAW_MEMBER ("textWay", elem.radialDimension, elem.radialDimension.textWay) \
+    RAW_MEMBER ("showOrigo", elem.radialDimension, elem.radialDimension.showOrigo) \
+    RAW_MEMBER ("onlyDimensionText", elem.radialDimension, elem.radialDimension.onlyDimensionText) \
+    RAW_MEMBER ("filler_2", elem.radialDimension, elem.radialDimension.filler_2) \
+    RAW_MEMBER ("prefix", elem.radialDimension, elem.radialDimension.prefix) \
+    RAW_MEMBER ("prefixUStr", elem.radialDimension, elem.radialDimension.prefixUStr) \
+    RAW_MEMBER ("markerData", elem.radialDimension, elem.radialDimension.markerData) \
+    RAW_MEMBER ("filler_3", elem.radialDimension, elem.radialDimension.filler_3) \
+    RAW_MEMBER ("note", elem.radialDimension, elem.radialDimension.note) \
+    RAW_MEMBER ("base", elem.radialDimension, elem.radialDimension.base) \
+    RAW_MEMBER ("endC", elem.radialDimension, elem.radialDimension.endC) \
+    RAW_MEMBER ("dimVal", elem.radialDimension, elem.radialDimension.dimVal) \
+    RAW_MEMBER ("filler_4", elem.radialDimension, elem.radialDimension.filler_4)
 
 #define RAW_FIELDS_API_AngleDimensionID \
     RAW_FIELD ("linPen", elem.angleDimension.linPen) \
@@ -963,7 +2345,8 @@
     RAW_FIELD ("note.noteLayer", elem.angleDimension.note.noteLayer) \
     RAW_FIELD ("note.noteSize", elem.angleDimension.note.noteSize) \
     RAW_FIELD ("note.noteAngle", elem.angleDimension.note.noteAngle) \
-    RAW_FIELD ("note.pos", elem.angleDimension.note.pos) \
+    RAW_FIELD ("note.pos.x", elem.angleDimension.note.pos.x) \
+    RAW_FIELD ("note.pos.y", elem.angleDimension.note.pos.y) \
     RAW_FIELD ("note.content", elem.angleDimension.note.content) \
     RAW_FIELD ("note.contentUStr", elem.angleDimension.note.contentUStr) \
     RAW_FIELD ("note.contentType", elem.angleDimension.note.contentType) \
@@ -975,9 +2358,12 @@
     RAW_FIELD ("note.framePen", elem.angleDimension.note.framePen) \
     RAW_FIELD ("note.useLeaderLine", elem.angleDimension.note.useLeaderLine) \
     RAW_FIELD ("note.anchorAtTextEnd", elem.angleDimension.note.anchorAtTextEnd) \
-    RAW_FIELD ("note.begC", elem.angleDimension.note.begC) \
-    RAW_FIELD ("note.midC", elem.angleDimension.note.midC) \
-    RAW_FIELD ("note.endC", elem.angleDimension.note.endC) \
+    RAW_FIELD ("note.begC.x", elem.angleDimension.note.begC.x) \
+    RAW_FIELD ("note.begC.y", elem.angleDimension.note.begC.y) \
+    RAW_FIELD ("note.midC.x", elem.angleDimension.note.midC.x) \
+    RAW_FIELD ("note.midC.y", elem.angleDimension.note.midC.y) \
+    RAW_FIELD ("note.endC.x", elem.angleDimension.note.endC.x) \
+    RAW_FIELD ("note.endC.y", elem.angleDimension.note.endC.y) \
     RAW_FIELD ("note.leaderPen", elem.angleDimension.note.leaderPen) \
     RAW_FIELD ("note.leaderLineType", elem.angleDimension.note.leaderLineType) \
     RAW_FIELD ("note.leaderShape", elem.angleDimension.note.leaderShape) \
@@ -993,10 +2379,32 @@
     RAW_FIELD ("note.rowAnchor", elem.angleDimension.note.rowAnchor) \
     RAW_FIELD ("note.effectBits", elem.angleDimension.note.effectBits) \
     RAW_FIELD ("base", elem.angleDimension.base) \
-    RAW_FIELD ("pos", elem.angleDimension.pos) \
-    RAW_FIELD ("origo", elem.angleDimension.origo) \
+    RAW_FIELD ("pos.x", elem.angleDimension.pos.x) \
+    RAW_FIELD ("pos.y", elem.angleDimension.pos.y) \
+    RAW_FIELD ("origo.x", elem.angleDimension.origo.x) \
+    RAW_FIELD ("origo.y", elem.angleDimension.origo.y) \
     RAW_FIELD ("dimVal", elem.angleDimension.dimVal) \
     RAW_FIELD ("radius", elem.angleDimension.radius)
+
+#define RAW_LAYOUT_API_AngleDimensionID \
+    rawBase = reinterpret_cast<const unsigned char*> (&elem.angleDimension); rawSize = sizeof (elem.angleDimension); \
+    RAW_MEMBER ("head", elem.angleDimension, elem.angleDimension.head) \
+    RAW_MEMBER ("linPen", elem.angleDimension, elem.angleDimension.linPen) \
+    RAW_MEMBER ("smallArc", elem.angleDimension, elem.angleDimension.smallArc) \
+    RAW_MEMBER ("onlyDimensionText", elem.angleDimension, elem.angleDimension.onlyDimensionText) \
+    RAW_MEMBER ("textPos", elem.angleDimension, elem.angleDimension.textPos) \
+    RAW_MEMBER ("textWay", elem.angleDimension, elem.angleDimension.textWay) \
+    RAW_MEMBER ("witnessForm", elem.angleDimension, elem.angleDimension.witnessForm) \
+    RAW_MEMBER ("witnessVal", elem.angleDimension, elem.angleDimension.witnessVal) \
+    RAW_MEMBER ("markerData", elem.angleDimension, elem.angleDimension.markerData) \
+    RAW_MEMBER ("filler_1", elem.angleDimension, elem.angleDimension.filler_1) \
+    RAW_MEMBER ("note", elem.angleDimension, elem.angleDimension.note) \
+    RAW_MEMBER ("base", elem.angleDimension, elem.angleDimension.base) \
+    RAW_MEMBER ("pos", elem.angleDimension, elem.angleDimension.pos) \
+    RAW_MEMBER ("origo", elem.angleDimension, elem.angleDimension.origo) \
+    RAW_MEMBER ("dimVal", elem.angleDimension, elem.angleDimension.dimVal) \
+    RAW_MEMBER ("radius", elem.angleDimension, elem.angleDimension.radius) \
+    RAW_MEMBER ("filler_2", elem.angleDimension, elem.angleDimension.filler_2)
 
 #define RAW_FIELDS_API_TextID \
     RAW_FIELD ("pen", elem.text.pen) \
@@ -1016,7 +2424,8 @@
     RAW_FIELD ("usedFill", elem.text.usedFill) \
     RAW_FIELD ("contourPen", elem.text.contourPen) \
     RAW_FIELD ("fillPen", elem.text.fillPen) \
-    RAW_FIELD ("loc", elem.text.loc) \
+    RAW_FIELD ("loc.x", elem.text.loc.x) \
+    RAW_FIELD ("loc.y", elem.text.loc.y) \
     RAW_FIELD ("width", elem.text.width) \
     RAW_FIELD ("height", elem.text.height) \
     RAW_FIELD ("nonBreaking", elem.text.nonBreaking) \
@@ -1031,9 +2440,41 @@
     RAW_FIELD ("textFrame.fixedWidth", elem.text.textFrame.fixedWidth) \
     RAW_FIELD ("textFrame.fixedHeight", elem.text.textFrame.fixedHeight)
 
+#define RAW_LAYOUT_API_TextID \
+    rawBase = reinterpret_cast<const unsigned char*> (&elem.text); rawSize = sizeof (elem.text); \
+    RAW_MEMBER ("head", elem.text, elem.text.head) \
+    RAW_MEMBER ("pen", elem.text, elem.text.pen) \
+    RAW_MEMBER ("faceBits", elem.text, elem.text.faceBits) \
+    RAW_MEMBER ("font", elem.text, elem.text.font) \
+    RAW_MEMBER ("fixedAngle", elem.text, elem.text.fixedAngle) \
+    RAW_MEMBER ("anchor", elem.text, elem.text.anchor) \
+    RAW_MEMBER ("just", elem.text, elem.text.just) \
+    RAW_MEMBER ("size", elem.text, elem.text.size) \
+    RAW_MEMBER ("spacing", elem.text, elem.text.spacing) \
+    RAW_MEMBER ("angle", elem.text, elem.text.angle) \
+    RAW_MEMBER ("effectsBits", elem.text, elem.text.effectsBits) \
+    RAW_MEMBER ("widthFactor", elem.text, elem.text.widthFactor) \
+    RAW_MEMBER ("charSpaceFactor", elem.text, elem.text.charSpaceFactor) \
+    RAW_MEMBER ("fixedSize", elem.text, elem.text.fixedSize) \
+    RAW_MEMBER ("usedContour", elem.text, elem.text.usedContour) \
+    RAW_MEMBER ("usedFill", elem.text, elem.text.usedFill) \
+    RAW_MEMBER ("contourPen", elem.text, elem.text.contourPen) \
+    RAW_MEMBER ("fillPen", elem.text, elem.text.fillPen) \
+    RAW_MEMBER ("loc", elem.text, elem.text.loc) \
+    RAW_MEMBER ("width", elem.text, elem.text.width) \
+    RAW_MEMBER ("height", elem.text, elem.text.height) \
+    RAW_MEMBER ("nonBreaking", elem.text, elem.text.nonBreaking) \
+    RAW_MEMBER ("multiStyle", elem.text, elem.text.multiStyle) \
+    RAW_MEMBER ("useEolPos", elem.text, elem.text.useEolPos) \
+    RAW_MEMBER ("nLine", elem.text, elem.text.nLine) \
+    RAW_MEMBER ("owner", elem.text, elem.text.owner) \
+    RAW_MEMBER ("contourOffset", elem.text, elem.text.contourOffset) \
+    RAW_MEMBER ("flipEnabled", elem.text, elem.text.flipEnabled) \
+    RAW_MEMBER ("textFrame", elem.text, elem.text.textFrame)
+
 #define RAW_FIELDS_API_LabelID \
-    if (elem.label.labelClass == APILblClass_Text) { RAW_FIELD ("u.text.pen", elem.label.u.text.pen) RAW_FIELD ("u.text.faceBits", elem.label.u.text.faceBits) RAW_FIELD ("u.text.font", elem.label.u.text.font) RAW_FIELD ("u.text.fixedAngle", elem.label.u.text.fixedAngle) RAW_FIELD ("u.text.anchor", elem.label.u.text.anchor) RAW_FIELD ("u.text.just", elem.label.u.text.just) RAW_FIELD ("u.text.size", elem.label.u.text.size) RAW_FIELD ("u.text.spacing", elem.label.u.text.spacing) RAW_FIELD ("u.text.angle", elem.label.u.text.angle) RAW_FIELD ("u.text.effectsBits", elem.label.u.text.effectsBits) RAW_FIELD ("u.text.widthFactor", elem.label.u.text.widthFactor) RAW_FIELD ("u.text.charSpaceFactor", elem.label.u.text.charSpaceFactor) RAW_FIELD ("u.text.fixedSize", elem.label.u.text.fixedSize) RAW_FIELD ("u.text.usedContour", elem.label.u.text.usedContour) RAW_FIELD ("u.text.usedFill", elem.label.u.text.usedFill) RAW_FIELD ("u.text.contourPen", elem.label.u.text.contourPen) RAW_FIELD ("u.text.fillPen", elem.label.u.text.fillPen) RAW_FIELD ("u.text.loc", elem.label.u.text.loc) RAW_FIELD ("u.text.width", elem.label.u.text.width) RAW_FIELD ("u.text.height", elem.label.u.text.height) RAW_FIELD ("u.text.nonBreaking", elem.label.u.text.nonBreaking) RAW_FIELD ("u.text.multiStyle", elem.label.u.text.multiStyle) RAW_FIELD ("u.text.useEolPos", elem.label.u.text.useEolPos) RAW_FIELD ("u.text.nLine", elem.label.u.text.nLine) RAW_FIELD ("u.text.owner", elem.label.u.text.owner) RAW_FIELD ("u.text.contourOffset", elem.label.u.text.contourOffset) RAW_FIELD ("u.text.flipEnabled", elem.label.u.text.flipEnabled) RAW_FIELD ("u.text.textFrame", elem.label.u.text.textFrame) } \
-    if (elem.label.labelClass == APILblClass_Symbol) { RAW_FIELD ("u.symbol.pen", elem.label.u.symbol.pen) RAW_FIELD ("u.symbol.ltypeInd", elem.label.u.symbol.ltypeInd) RAW_FIELD ("u.symbol.mat", elem.label.u.symbol.mat) RAW_FIELD ("u.symbol.sectFill", elem.label.u.symbol.sectFill) RAW_FIELD ("u.symbol.sectFillPen", elem.label.u.symbol.sectFillPen) RAW_FIELD ("u.symbol.sectBGPen", elem.label.u.symbol.sectBGPen) RAW_FIELD ("u.symbol.sectContPen", elem.label.u.symbol.sectContPen) RAW_FIELD ("u.symbol.useObjPens", elem.label.u.symbol.useObjPens) RAW_FIELD ("u.symbol.useObjLtypes", elem.label.u.symbol.useObjLtypes) RAW_FIELD ("u.symbol.useObjMaterials", elem.label.u.symbol.useObjMaterials) RAW_FIELD ("u.symbol.reflected", elem.label.u.symbol.reflected) RAW_FIELD ("u.symbol.useXYFixSize", elem.label.u.symbol.useXYFixSize) RAW_FIELD ("u.symbol.useObjSectAttrs", elem.label.u.symbol.useObjSectAttrs) RAW_FIELD ("u.symbol.fixPoint", elem.label.u.symbol.fixPoint) RAW_FIELD ("u.symbol.angle", elem.label.u.symbol.angle) RAW_FIELD ("u.symbol.level", elem.label.u.symbol.level) RAW_FIELD ("u.symbol.xRatio", elem.label.u.symbol.xRatio) RAW_FIELD ("u.symbol.yRatio", elem.label.u.symbol.yRatio) RAW_FIELD ("u.symbol.offset", elem.label.u.symbol.offset) RAW_FIELD ("u.symbol.fixedAngle", elem.label.u.symbol.fixedAngle) RAW_FIELD ("u.symbol.lightColor", elem.label.u.symbol.lightColor) RAW_FIELD ("u.symbol.visibility", elem.label.u.symbol.visibility) RAW_FIELD ("u.symbol.linkToSettings", elem.label.u.symbol.linkToSettings) RAW_FIELD ("u.symbol.lightIsOn", elem.label.u.symbol.lightIsOn) RAW_FIELD ("u.symbol.isAutoOnStoryVisibility", elem.label.u.symbol.isAutoOnStoryVisibility) RAW_FIELD ("u.symbol.ownerType", elem.label.u.symbol.ownerType) RAW_FIELD ("u.symbol.owner", elem.label.u.symbol.owner) RAW_FIELD ("u.symbol.libInd", elem.label.u.symbol.libInd) RAW_FIELD ("u.symbol.pos", elem.label.u.symbol.pos) RAW_FIELD ("u.symbol.lookId", elem.label.u.symbol.lookId) } \
+    if (elem.label.labelClass == APILblClass_Text) { RAW_FIELD ("u.text.pen", elem.label.u.text.pen) RAW_FIELD ("u.text.faceBits", elem.label.u.text.faceBits) RAW_FIELD ("u.text.font", elem.label.u.text.font) RAW_FIELD ("u.text.fixedAngle", elem.label.u.text.fixedAngle) RAW_FIELD ("u.text.anchor", elem.label.u.text.anchor) RAW_FIELD ("u.text.just", elem.label.u.text.just) RAW_FIELD ("u.text.size", elem.label.u.text.size) RAW_FIELD ("u.text.spacing", elem.label.u.text.spacing) RAW_FIELD ("u.text.angle", elem.label.u.text.angle) RAW_FIELD ("u.text.effectsBits", elem.label.u.text.effectsBits) RAW_FIELD ("u.text.widthFactor", elem.label.u.text.widthFactor) RAW_FIELD ("u.text.charSpaceFactor", elem.label.u.text.charSpaceFactor) RAW_FIELD ("u.text.fixedSize", elem.label.u.text.fixedSize) RAW_FIELD ("u.text.usedContour", elem.label.u.text.usedContour) RAW_FIELD ("u.text.usedFill", elem.label.u.text.usedFill) RAW_FIELD ("u.text.contourPen", elem.label.u.text.contourPen) RAW_FIELD ("u.text.fillPen", elem.label.u.text.fillPen) RAW_FIELD ("u.text.loc.x", elem.label.u.text.loc.x) RAW_FIELD ("u.text.loc.y", elem.label.u.text.loc.y) RAW_FIELD ("u.text.width", elem.label.u.text.width) RAW_FIELD ("u.text.height", elem.label.u.text.height) RAW_FIELD ("u.text.nonBreaking", elem.label.u.text.nonBreaking) RAW_FIELD ("u.text.multiStyle", elem.label.u.text.multiStyle) RAW_FIELD ("u.text.useEolPos", elem.label.u.text.useEolPos) RAW_FIELD ("u.text.nLine", elem.label.u.text.nLine) RAW_FIELD ("u.text.owner", elem.label.u.text.owner) RAW_FIELD ("u.text.contourOffset", elem.label.u.text.contourOffset) RAW_FIELD ("u.text.flipEnabled", elem.label.u.text.flipEnabled) RAW_FIELD ("u.text.textFrame.shapeType", elem.label.u.text.textFrame.shapeType) RAW_FIELD ("u.text.textFrame.isSizeFixed", elem.label.u.text.textFrame.isSizeFixed) RAW_FIELD ("u.text.textFrame.fixedWidth", elem.label.u.text.textFrame.fixedWidth) RAW_FIELD ("u.text.textFrame.fixedHeight", elem.label.u.text.textFrame.fixedHeight) } \
+    if (elem.label.labelClass == APILblClass_Symbol) { RAW_FIELD ("u.symbol.pen", elem.label.u.symbol.pen) RAW_FIELD ("u.symbol.ltypeInd", elem.label.u.symbol.ltypeInd) RAW_FIELD ("u.symbol.mat", elem.label.u.symbol.mat) RAW_FIELD ("u.symbol.sectFill", elem.label.u.symbol.sectFill) RAW_FIELD ("u.symbol.sectFillPen", elem.label.u.symbol.sectFillPen) RAW_FIELD ("u.symbol.sectBGPen", elem.label.u.symbol.sectBGPen) RAW_FIELD ("u.symbol.sectContPen", elem.label.u.symbol.sectContPen) RAW_FIELD ("u.symbol.useObjPens", elem.label.u.symbol.useObjPens) RAW_FIELD ("u.symbol.useObjLtypes", elem.label.u.symbol.useObjLtypes) RAW_FIELD ("u.symbol.useObjMaterials", elem.label.u.symbol.useObjMaterials) RAW_FIELD ("u.symbol.reflected", elem.label.u.symbol.reflected) RAW_FIELD ("u.symbol.useXYFixSize", elem.label.u.symbol.useXYFixSize) RAW_FIELD ("u.symbol.useObjSectAttrs", elem.label.u.symbol.useObjSectAttrs) RAW_FIELD ("u.symbol.fixPoint", elem.label.u.symbol.fixPoint) RAW_FIELD ("u.symbol.angle", elem.label.u.symbol.angle) RAW_FIELD ("u.symbol.level", elem.label.u.symbol.level) RAW_FIELD ("u.symbol.xRatio", elem.label.u.symbol.xRatio) RAW_FIELD ("u.symbol.yRatio", elem.label.u.symbol.yRatio) RAW_FIELD ("u.symbol.offset.x", elem.label.u.symbol.offset.x) RAW_FIELD ("u.symbol.offset.y", elem.label.u.symbol.offset.y) RAW_FIELD ("u.symbol.fixedAngle", elem.label.u.symbol.fixedAngle) RAW_FIELD ("u.symbol.lightColor.f_red", elem.label.u.symbol.lightColor.f_red) RAW_FIELD ("u.symbol.lightColor.f_green", elem.label.u.symbol.lightColor.f_green) RAW_FIELD ("u.symbol.lightColor.f_blue", elem.label.u.symbol.lightColor.f_blue) RAW_FIELD ("u.symbol.visibility.showOnHome", elem.label.u.symbol.visibility.showOnHome) RAW_FIELD ("u.symbol.visibility.showAllAbove", elem.label.u.symbol.visibility.showAllAbove) RAW_FIELD ("u.symbol.visibility.showAllBelow", elem.label.u.symbol.visibility.showAllBelow) RAW_FIELD ("u.symbol.visibility.showRelAbove", elem.label.u.symbol.visibility.showRelAbove) RAW_FIELD ("u.symbol.visibility.showRelBelow", elem.label.u.symbol.visibility.showRelBelow) RAW_FIELD ("u.symbol.linkToSettings.homeStoryDifference", elem.label.u.symbol.linkToSettings.homeStoryDifference) RAW_FIELD ("u.symbol.linkToSettings.newCreationMode", elem.label.u.symbol.linkToSettings.newCreationMode) RAW_FIELD ("u.symbol.lightIsOn", elem.label.u.symbol.lightIsOn) RAW_FIELD ("u.symbol.isAutoOnStoryVisibility", elem.label.u.symbol.isAutoOnStoryVisibility) RAW_FIELD ("u.symbol.ownerType.typeID", elem.label.u.symbol.ownerType.typeID) RAW_FIELD ("u.symbol.ownerType.variationID", elem.label.u.symbol.ownerType.variationID) RAW_FIELD ("u.symbol.ownerType.classID", elem.label.u.symbol.ownerType.classID) RAW_FIELD ("u.symbol.owner", elem.label.u.symbol.owner) RAW_FIELD ("u.symbol.libInd", elem.label.u.symbol.libInd) RAW_FIELD ("u.symbol.pos.x", elem.label.u.symbol.pos.x) RAW_FIELD ("u.symbol.pos.y", elem.label.u.symbol.pos.y) RAW_FIELD ("u.symbol.lookId", elem.label.u.symbol.lookId) } \
     RAW_FIELD ("labelClass", elem.label.labelClass) \
     RAW_FIELD ("textWay", elem.label.textWay) \
     RAW_FIELD ("font", elem.label.font) \
@@ -1049,20 +2490,60 @@
     RAW_FIELD ("contourOffset", elem.label.contourOffset) \
     RAW_FIELD ("framed", elem.label.framed) \
     RAW_FIELD ("hasLeaderLine", elem.label.hasLeaderLine) \
-    RAW_FIELD ("arrowData", elem.label.arrowData) \
+    RAW_FIELD ("arrowData.arrowType", elem.label.arrowData.arrowType) \
+    RAW_FIELD ("arrowData.begArrow", elem.label.arrowData.begArrow) \
+    RAW_FIELD ("arrowData.endArrow", elem.label.arrowData.endArrow) \
+    RAW_FIELD ("arrowData.arrowPen", elem.label.arrowData.arrowPen) \
+    RAW_FIELD ("arrowData.arrowSize", elem.label.arrowData.arrowSize) \
     RAW_FIELD ("anchorPoint", elem.label.anchorPoint) \
     RAW_FIELD ("leaderShape", elem.label.leaderShape) \
     RAW_FIELD ("squareRootAngle", elem.label.squareRootAngle) \
-    RAW_FIELD ("parentType", elem.label.parentType) \
+    RAW_FIELD ("parentType.typeID", elem.label.parentType.typeID) \
+    RAW_FIELD ("parentType.variationID", elem.label.parentType.variationID) \
+    RAW_FIELD ("parentType.classID", elem.label.parentType.classID) \
     RAW_FIELD ("parent", elem.label.parent) \
-    RAW_FIELD ("begC", elem.label.begC) \
-    RAW_FIELD ("midC", elem.label.midC) \
-    RAW_FIELD ("endC", elem.label.endC) \
+    RAW_FIELD ("begC.x", elem.label.begC.x) \
+    RAW_FIELD ("begC.y", elem.label.begC.y) \
+    RAW_FIELD ("midC.x", elem.label.midC.x) \
+    RAW_FIELD ("midC.y", elem.label.midC.y) \
+    RAW_FIELD ("endC.x", elem.label.endC.x) \
+    RAW_FIELD ("endC.y", elem.label.endC.y) \
     RAW_FIELD ("createAtDefaultPosition", elem.label.createAtDefaultPosition) \
     RAW_FIELD ("hideWithBaseElem", elem.label.hideWithBaseElem)
 
+#define RAW_LAYOUT_API_LabelID \
+    rawBase = reinterpret_cast<const unsigned char*> (&elem.label); rawSize = sizeof (elem.label); \
+    RAW_MEMBER ("u", elem.label, elem.label.u) \
+    RAW_MEMBER ("labelClass", elem.label, elem.label.labelClass) \
+    RAW_MEMBER ("textWay", elem.label, elem.label.textWay) \
+    RAW_MEMBER ("font", elem.label, elem.label.font) \
+    RAW_MEMBER ("faceBits", elem.label, elem.label.faceBits) \
+    RAW_MEMBER ("flipEnabled", elem.label, elem.label.flipEnabled) \
+    RAW_MEMBER ("nonBreaking", elem.label, elem.label.nonBreaking) \
+    RAW_MEMBER ("textSize", elem.label, elem.label.textSize) \
+    RAW_MEMBER ("useBgFill", elem.label, elem.label.useBgFill) \
+    RAW_MEMBER ("fillBgPen", elem.label, elem.label.fillBgPen) \
+    RAW_MEMBER ("effectsBits", elem.label, elem.label.effectsBits) \
+    RAW_MEMBER ("pen", elem.label, elem.label.pen) \
+    RAW_MEMBER ("ltypeInd", elem.label, elem.label.ltypeInd) \
+    RAW_MEMBER ("contourOffset", elem.label, elem.label.contourOffset) \
+    RAW_MEMBER ("framed", elem.label, elem.label.framed) \
+    RAW_MEMBER ("hasLeaderLine", elem.label, elem.label.hasLeaderLine) \
+    RAW_MEMBER ("arrowData", elem.label, elem.label.arrowData) \
+    RAW_MEMBER ("anchorPoint", elem.label, elem.label.anchorPoint) \
+    RAW_MEMBER ("leaderShape", elem.label, elem.label.leaderShape) \
+    RAW_MEMBER ("squareRootAngle", elem.label, elem.label.squareRootAngle) \
+    RAW_MEMBER ("parentType", elem.label, elem.label.parentType) \
+    RAW_MEMBER ("parent", elem.label, elem.label.parent) \
+    RAW_MEMBER ("begC", elem.label, elem.label.begC) \
+    RAW_MEMBER ("midC", elem.label, elem.label.midC) \
+    RAW_MEMBER ("endC", elem.label, elem.label.endC) \
+    RAW_MEMBER ("createAtDefaultPosition", elem.label, elem.label.createAtDefaultPosition) \
+    RAW_MEMBER ("hideWithBaseElem", elem.label, elem.label.hideWithBaseElem)
+
 #define RAW_FIELDS_API_LineID \
-    RAW_FIELD ("linePen", elem.line.linePen) \
+    RAW_FIELD ("linePen.penIndex", elem.line.linePen.penIndex) \
+    RAW_FIELD ("linePen.colorOverridePenIndex", elem.line.linePen.colorOverridePenIndex) \
     RAW_FIELD ("ltypeInd", elem.line.ltypeInd) \
     RAW_FIELD ("roomSeparator", elem.line.roomSeparator) \
     RAW_FIELD ("determination", elem.line.determination) \
@@ -1072,8 +2553,25 @@
     RAW_FIELD ("arrowData.arrowPen", elem.line.arrowData.arrowPen) \
     RAW_FIELD ("arrowData.arrowSize", elem.line.arrowData.arrowSize) \
     RAW_FIELD ("penWeight", elem.line.penWeight) \
-    RAW_FIELD ("begC", elem.line.begC) \
-    RAW_FIELD ("endC", elem.line.endC)
+    RAW_FIELD ("begC.x", elem.line.begC.x) \
+    RAW_FIELD ("begC.y", elem.line.begC.y) \
+    RAW_FIELD ("endC.x", elem.line.endC.x) \
+    RAW_FIELD ("endC.y", elem.line.endC.y)
+
+#define RAW_LAYOUT_API_LineID \
+    rawBase = reinterpret_cast<const unsigned char*> (&elem.line); rawSize = sizeof (elem.line); \
+    RAW_MEMBER ("head", elem.line, elem.line.head) \
+    RAW_MEMBER ("linePen", elem.line, elem.line.linePen) \
+    RAW_MEMBER ("ltypeInd", elem.line, elem.line.ltypeInd) \
+    RAW_MEMBER ("roomSeparator", elem.line, elem.line.roomSeparator) \
+    RAW_MEMBER ("filler_1", elem.line, elem.line.filler_1) \
+    RAW_MEMBER ("determination", elem.line, elem.line.determination) \
+    RAW_MEMBER ("arrowData", elem.line, elem.line.arrowData) \
+    RAW_MEMBER ("penWeight", elem.line, elem.line.penWeight) \
+    RAW_MEMBER ("filler_2", elem.line, elem.line.filler_2) \
+    RAW_MEMBER ("begC", elem.line, elem.line.begC) \
+    RAW_MEMBER ("endC", elem.line, elem.line.endC) \
+    RAW_MEMBER ("filler_3", elem.line, elem.line.filler_3)
 
 #define RAW_FIELDS_API_ArcID \
     RAW_FIELD ("linePen.penIndex", elem.arc.linePen.penIndex) \
@@ -1087,7 +2585,8 @@
     RAW_FIELD ("arrowData.arrowPen", elem.arc.arrowData.arrowPen) \
     RAW_FIELD ("arrowData.arrowSize", elem.arc.arrowData.arrowSize) \
     RAW_FIELD ("penWeight", elem.arc.penWeight) \
-    RAW_FIELD ("origC", elem.arc.origC) \
+    RAW_FIELD ("origC.x", elem.arc.origC.x) \
+    RAW_FIELD ("origC.y", elem.arc.origC.y) \
     RAW_FIELD ("r", elem.arc.r) \
     RAW_FIELD ("angle", elem.arc.angle) \
     RAW_FIELD ("ratio", elem.arc.ratio) \
@@ -1095,6 +2594,29 @@
     RAW_FIELD ("endAng", elem.arc.endAng) \
     RAW_FIELD ("reflected", elem.arc.reflected) \
     RAW_FIELD ("whole", elem.arc.whole)
+
+#define RAW_LAYOUT_API_ArcID \
+    rawBase = reinterpret_cast<const unsigned char*> (&elem.arc); rawSize = sizeof (elem.arc); \
+    RAW_MEMBER ("head", elem.arc, elem.arc.head) \
+    RAW_MEMBER ("linePen", elem.arc, elem.arc.linePen) \
+    RAW_MEMBER ("ltypeInd", elem.arc, elem.arc.ltypeInd) \
+    RAW_MEMBER ("roomSeparator", elem.arc, elem.arc.roomSeparator) \
+    RAW_MEMBER ("filler_1", elem.arc, elem.arc.filler_1) \
+    RAW_MEMBER ("determination", elem.arc, elem.arc.determination) \
+    RAW_MEMBER ("arrowData", elem.arc, elem.arc.arrowData) \
+    RAW_MEMBER ("penWeight", elem.arc, elem.arc.penWeight) \
+    RAW_MEMBER ("filler_2", elem.arc, elem.arc.filler_2) \
+    RAW_MEMBER ("filler_3", elem.arc, elem.arc.filler_3) \
+    RAW_MEMBER ("origC", elem.arc, elem.arc.origC) \
+    RAW_MEMBER ("r", elem.arc, elem.arc.r) \
+    RAW_MEMBER ("angle", elem.arc, elem.arc.angle) \
+    RAW_MEMBER ("ratio", elem.arc, elem.arc.ratio) \
+    RAW_MEMBER ("begAng", elem.arc, elem.arc.begAng) \
+    RAW_MEMBER ("endAng", elem.arc, elem.arc.endAng) \
+    RAW_MEMBER ("reflected", elem.arc, elem.arc.reflected) \
+    RAW_MEMBER ("whole", elem.arc, elem.arc.whole) \
+    RAW_MEMBER ("filler_4", elem.arc, elem.arc.filler_4) \
+    RAW_MEMBER ("filler_5", elem.arc, elem.arc.filler_5)
 
 #define RAW_FIELDS_API_CircleID \
     RAW_FIELD ("linePen.penIndex", elem.circle.linePen.penIndex) \
@@ -1108,7 +2630,8 @@
     RAW_FIELD ("arrowData.arrowPen", elem.circle.arrowData.arrowPen) \
     RAW_FIELD ("arrowData.arrowSize", elem.circle.arrowData.arrowSize) \
     RAW_FIELD ("penWeight", elem.circle.penWeight) \
-    RAW_FIELD ("origC", elem.circle.origC) \
+    RAW_FIELD ("origC.x", elem.circle.origC.x) \
+    RAW_FIELD ("origC.y", elem.circle.origC.y) \
     RAW_FIELD ("r", elem.circle.r) \
     RAW_FIELD ("angle", elem.circle.angle) \
     RAW_FIELD ("ratio", elem.circle.ratio) \
@@ -1117,8 +2640,32 @@
     RAW_FIELD ("reflected", elem.circle.reflected) \
     RAW_FIELD ("whole", elem.circle.whole)
 
+#define RAW_LAYOUT_API_CircleID \
+    rawBase = reinterpret_cast<const unsigned char*> (&elem.circle); rawSize = sizeof (elem.circle); \
+    RAW_MEMBER ("head", elem.circle, elem.circle.head) \
+    RAW_MEMBER ("linePen", elem.circle, elem.circle.linePen) \
+    RAW_MEMBER ("ltypeInd", elem.circle, elem.circle.ltypeInd) \
+    RAW_MEMBER ("roomSeparator", elem.circle, elem.circle.roomSeparator) \
+    RAW_MEMBER ("filler_1", elem.circle, elem.circle.filler_1) \
+    RAW_MEMBER ("determination", elem.circle, elem.circle.determination) \
+    RAW_MEMBER ("arrowData", elem.circle, elem.circle.arrowData) \
+    RAW_MEMBER ("penWeight", elem.circle, elem.circle.penWeight) \
+    RAW_MEMBER ("filler_2", elem.circle, elem.circle.filler_2) \
+    RAW_MEMBER ("filler_3", elem.circle, elem.circle.filler_3) \
+    RAW_MEMBER ("origC", elem.circle, elem.circle.origC) \
+    RAW_MEMBER ("r", elem.circle, elem.circle.r) \
+    RAW_MEMBER ("angle", elem.circle, elem.circle.angle) \
+    RAW_MEMBER ("ratio", elem.circle, elem.circle.ratio) \
+    RAW_MEMBER ("begAng", elem.circle, elem.circle.begAng) \
+    RAW_MEMBER ("endAng", elem.circle, elem.circle.endAng) \
+    RAW_MEMBER ("reflected", elem.circle, elem.circle.reflected) \
+    RAW_MEMBER ("whole", elem.circle, elem.circle.whole) \
+    RAW_MEMBER ("filler_4", elem.circle, elem.circle.filler_4) \
+    RAW_MEMBER ("filler_5", elem.circle, elem.circle.filler_5)
+
 #define RAW_FIELDS_API_PolyLineID \
-    RAW_FIELD ("linePen", elem.polyLine.linePen) \
+    RAW_FIELD ("linePen.penIndex", elem.polyLine.linePen.penIndex) \
+    RAW_FIELD ("linePen.colorOverridePenIndex", elem.polyLine.linePen.colorOverridePenIndex) \
     RAW_FIELD ("ltypeInd", elem.polyLine.ltypeInd) \
     RAW_FIELD ("roomSeparator", elem.polyLine.roomSeparator) \
     RAW_FIELD ("determination", elem.polyLine.determination) \
@@ -1128,8 +2675,27 @@
     RAW_FIELD ("arrowData.arrowPen", elem.polyLine.arrowData.arrowPen) \
     RAW_FIELD ("arrowData.arrowSize", elem.polyLine.arrowData.arrowSize) \
     RAW_FIELD ("penWeight", elem.polyLine.penWeight) \
-    RAW_FIELD ("poly", elem.polyLine.poly) \
+    RAW_FIELD ("poly.nCoords", elem.polyLine.poly.nCoords) \
+    RAW_FIELD ("poly.nSubPolys", elem.polyLine.poly.nSubPolys) \
+    RAW_FIELD ("poly.nArcs", elem.polyLine.poly.nArcs) \
     RAW_FIELD ("drawSegmentMode", elem.polyLine.drawSegmentMode)
+
+#define RAW_LAYOUT_API_PolyLineID \
+    rawBase = reinterpret_cast<const unsigned char*> (&elem.polyLine); rawSize = sizeof (elem.polyLine); \
+    RAW_MEMBER ("head", elem.polyLine, elem.polyLine.head) \
+    RAW_MEMBER ("linePen", elem.polyLine, elem.polyLine.linePen) \
+    RAW_MEMBER ("ltypeInd", elem.polyLine, elem.polyLine.ltypeInd) \
+    RAW_MEMBER ("roomSeparator", elem.polyLine, elem.polyLine.roomSeparator) \
+    RAW_MEMBER ("filler_1", elem.polyLine, elem.polyLine.filler_1) \
+    RAW_MEMBER ("determination", elem.polyLine, elem.polyLine.determination) \
+    RAW_MEMBER ("arrowData", elem.polyLine, elem.polyLine.arrowData) \
+    RAW_MEMBER ("penWeight", elem.polyLine, elem.polyLine.penWeight) \
+    RAW_MEMBER ("filler_2", elem.polyLine, elem.polyLine.filler_2) \
+    RAW_MEMBER ("filler_3", elem.polyLine, elem.polyLine.filler_3) \
+    RAW_MEMBER ("poly", elem.polyLine, elem.polyLine.poly) \
+    RAW_MEMBER ("drawSegmentMode", elem.polyLine, elem.polyLine.drawSegmentMode) \
+    RAW_MEMBER ("filler_4", elem.polyLine, elem.polyLine.filler_4) \
+    RAW_MEMBER ("filler_5", elem.polyLine, elem.polyLine.filler_5)
 
 #define RAW_FIELDS_API_SplineID \
     RAW_FIELD ("linePen.penIndex", elem.spline.linePen.penIndex) \
@@ -1146,6 +2712,22 @@
     RAW_FIELD ("autoSmooth", elem.spline.autoSmooth) \
     RAW_FIELD ("closed", elem.spline.closed)
 
+#define RAW_LAYOUT_API_SplineID \
+    rawBase = reinterpret_cast<const unsigned char*> (&elem.spline); rawSize = sizeof (elem.spline); \
+    RAW_MEMBER ("head", elem.spline, elem.spline.head) \
+    RAW_MEMBER ("linePen", elem.spline, elem.spline.linePen) \
+    RAW_MEMBER ("ltypeInd", elem.spline, elem.spline.ltypeInd) \
+    RAW_MEMBER ("roomSeparator", elem.spline, elem.spline.roomSeparator) \
+    RAW_MEMBER ("filler_1", elem.spline, elem.spline.filler_1) \
+    RAW_MEMBER ("determination", elem.spline, elem.spline.determination) \
+    RAW_MEMBER ("arrowData", elem.spline, elem.spline.arrowData) \
+    RAW_MEMBER ("penWeight", elem.spline, elem.spline.penWeight) \
+    RAW_MEMBER ("filler_2", elem.spline, elem.spline.filler_2) \
+    RAW_MEMBER ("autoSmooth", elem.spline, elem.spline.autoSmooth) \
+    RAW_MEMBER ("closed", elem.spline, elem.spline.closed) \
+    RAW_MEMBER ("filler_3", elem.spline, elem.spline.filler_3) \
+    RAW_MEMBER ("filler_4", elem.spline, elem.spline.filler_4)
+
 #define RAW_FIELDS_API_PictureID \
     RAW_FIELD ("mirrored", elem.picture.mirrored) \
     RAW_FIELD ("usePixelSize", elem.picture.usePixelSize) \
@@ -1154,13 +2736,39 @@
     RAW_FIELD ("transparent", elem.picture.transparent) \
     RAW_FIELD ("directCreate", elem.picture.directCreate) \
     RAW_FIELD ("rotAngle", elem.picture.rotAngle) \
-    RAW_FIELD ("destBox", elem.picture.destBox) \
-    RAW_FIELD ("origBox", elem.picture.origBox) \
+    RAW_FIELD ("destBox.xMin", elem.picture.destBox.xMin) \
+    RAW_FIELD ("destBox.yMin", elem.picture.destBox.yMin) \
+    RAW_FIELD ("destBox.xMax", elem.picture.destBox.xMax) \
+    RAW_FIELD ("destBox.yMax", elem.picture.destBox.yMax) \
+    RAW_FIELD ("origBox.xMin", elem.picture.origBox.xMin) \
+    RAW_FIELD ("origBox.yMin", elem.picture.origBox.yMin) \
+    RAW_FIELD ("origBox.xMax", elem.picture.origBox.xMax) \
+    RAW_FIELD ("origBox.yMax", elem.picture.origBox.yMax) \
     RAW_FIELD ("colorDepth", elem.picture.colorDepth) \
     RAW_FIELD ("anchorPoint", elem.picture.anchorPoint) \
     RAW_FIELD ("storageFormat", elem.picture.storageFormat) \
     RAW_FIELD ("pictName", elem.picture.pictName) \
     RAW_FIELD ("mime", elem.picture.mime)
+
+#define RAW_LAYOUT_API_PictureID \
+    rawBase = reinterpret_cast<const unsigned char*> (&elem.picture); rawSize = sizeof (elem.picture); \
+    RAW_MEMBER ("head", elem.picture, elem.picture.head) \
+    RAW_MEMBER ("mirrored", elem.picture, elem.picture.mirrored) \
+    RAW_MEMBER ("usePixelSize", elem.picture, elem.picture.usePixelSize) \
+    RAW_MEMBER ("pixelSizeX", elem.picture, elem.picture.pixelSizeX) \
+    RAW_MEMBER ("pixelSizeY", elem.picture, elem.picture.pixelSizeY) \
+    RAW_MEMBER ("transparent", elem.picture, elem.picture.transparent) \
+    RAW_MEMBER ("directCreate", elem.picture, elem.picture.directCreate) \
+    RAW_MEMBER ("rotAngle", elem.picture, elem.picture.rotAngle) \
+    RAW_MEMBER ("destBox", elem.picture, elem.picture.destBox) \
+    RAW_MEMBER ("origBox", elem.picture, elem.picture.origBox) \
+    RAW_MEMBER ("colorDepth", elem.picture, elem.picture.colorDepth) \
+    RAW_MEMBER ("anchorPoint", elem.picture, elem.picture.anchorPoint) \
+    RAW_MEMBER ("storageFormat", elem.picture, elem.picture.storageFormat) \
+    RAW_MEMBER ("filler_1", elem.picture, elem.picture.filler_1) \
+    RAW_MEMBER ("pictName", elem.picture, elem.picture.pictName) \
+    RAW_MEMBER ("mime", elem.picture, elem.picture.mime) \
+    RAW_MEMBER ("filler_2", elem.picture, elem.picture.filler_2)
 
 #define RAW_FIELDS_API_DrawingID \
     RAW_FIELD ("name", elem.drawing.name) \
@@ -1200,17 +2808,70 @@
     RAW_FIELD ("title.useUniformSymbolPens", elem.drawing.title.useUniformSymbolPens) \
     RAW_FIELD ("title.pen", elem.drawing.title.pen) \
     RAW_FIELD ("title.guid", elem.drawing.title.guid) \
-    RAW_FIELD ("bounds", elem.drawing.bounds) \
-    RAW_FIELD ("pos", elem.drawing.pos) \
-    RAW_FIELD ("poly", elem.drawing.poly) \
+    RAW_FIELD ("bounds.xMin", elem.drawing.bounds.xMin) \
+    RAW_FIELD ("bounds.yMin", elem.drawing.bounds.yMin) \
+    RAW_FIELD ("bounds.xMax", elem.drawing.bounds.xMax) \
+    RAW_FIELD ("bounds.yMax", elem.drawing.bounds.yMax) \
+    RAW_FIELD ("pos.x", elem.drawing.pos.x) \
+    RAW_FIELD ("pos.y", elem.drawing.pos.y) \
+    RAW_FIELD ("poly.nCoords", elem.drawing.poly.nCoords) \
+    RAW_FIELD ("poly.nSubPolys", elem.drawing.poly.nSubPolys) \
+    RAW_FIELD ("poly.nArcs", elem.drawing.poly.nArcs) \
     RAW_FIELD ("sortIndex", elem.drawing.sortIndex) \
     RAW_FIELD ("linkUId", elem.drawing.linkUId) \
     RAW_FIELD ("drawingGuid", elem.drawing.drawingGuid) \
-    RAW_FIELD ("modelOffset", elem.drawing.modelOffset) \
-    RAW_FIELD ("offset", elem.drawing.offset) \
-    RAW_FIELD ("pageOffset", elem.drawing.pageOffset) \
+    RAW_FIELD ("modelOffset.x", elem.drawing.modelOffset.x) \
+    RAW_FIELD ("modelOffset.y", elem.drawing.modelOffset.y) \
+    RAW_FIELD ("offset.x", elem.drawing.offset.x) \
+    RAW_FIELD ("offset.y", elem.drawing.offset.y) \
+    RAW_FIELD ("pageOffset.x", elem.drawing.pageOffset.x) \
+    RAW_FIELD ("pageOffset.y", elem.drawing.pageOffset.y) \
     RAW_FIELD ("pageNumberX", elem.drawing.pageNumberX) \
     RAW_FIELD ("pageNumberY", elem.drawing.pageNumberY)
+
+#define RAW_LAYOUT_API_DrawingID \
+    rawBase = reinterpret_cast<const unsigned char*> (&elem.drawing); rawSize = sizeof (elem.drawing); \
+    RAW_MEMBER ("head", elem.drawing, elem.drawing.head) \
+    RAW_MEMBER ("name", elem.drawing, elem.drawing.name) \
+    RAW_MEMBER ("nameType", elem.drawing, elem.drawing.nameType) \
+    RAW_MEMBER ("numberingType", elem.drawing, elem.drawing.numberingType) \
+    RAW_MEMBER ("customNumber", elem.drawing, elem.drawing.customNumber) \
+    RAW_MEMBER ("isInNumbering", elem.drawing, elem.drawing.isInNumbering) \
+    RAW_MEMBER ("manualUpdate", elem.drawing, elem.drawing.manualUpdate) \
+    RAW_MEMBER ("storedInProject", elem.drawing, elem.drawing.storedInProject) \
+    RAW_MEMBER ("isScheduleAdjusted", elem.drawing, elem.drawing.isScheduleAdjusted) \
+    RAW_MEMBER ("isMultiPageDrawing", elem.drawing, elem.drawing.isMultiPageDrawing) \
+    RAW_MEMBER ("includeInAutoTextsAndIES", elem.drawing, elem.drawing.includeInAutoTextsAndIES) \
+    RAW_MEMBER ("filler_1", elem.drawing, elem.drawing.filler_1) \
+    RAW_MEMBER ("angle", elem.drawing, elem.drawing.angle) \
+    RAW_MEMBER ("ratio", elem.drawing, elem.drawing.ratio) \
+    RAW_MEMBER ("rasterizeDPI", elem.drawing, elem.drawing.rasterizeDPI) \
+    RAW_MEMBER ("drawingScale", elem.drawing, elem.drawing.drawingScale) \
+    RAW_MEMBER ("parentOriginalScale", elem.drawing, elem.drawing.parentOriginalScale) \
+    RAW_MEMBER ("anchorPoint", elem.drawing, elem.drawing.anchorPoint) \
+    RAW_MEMBER ("colorMode", elem.drawing, elem.drawing.colorMode) \
+    RAW_MEMBER ("penTableUsageMode", elem.drawing, elem.drawing.penTableUsageMode) \
+    RAW_MEMBER ("penTableIndex", elem.drawing, elem.drawing.penTableIndex) \
+    RAW_MEMBER ("useOwnOrigoAsAnchor", elem.drawing, elem.drawing.useOwnOrigoAsAnchor) \
+    RAW_MEMBER ("isTransparentBk", elem.drawing, elem.drawing.isTransparentBk) \
+    RAW_MEMBER ("isCutWithFrame", elem.drawing, elem.drawing.isCutWithFrame) \
+    RAW_MEMBER ("hasBorderLine", elem.drawing, elem.drawing.hasBorderLine) \
+    RAW_MEMBER ("borderLineType", elem.drawing, elem.drawing.borderLineType) \
+    RAW_MEMBER ("borderPen", elem.drawing, elem.drawing.borderPen) \
+    RAW_MEMBER ("filler_2", elem.drawing, elem.drawing.filler_2) \
+    RAW_MEMBER ("borderSize", elem.drawing, elem.drawing.borderSize) \
+    RAW_MEMBER ("title", elem.drawing, elem.drawing.title) \
+    RAW_MEMBER ("bounds", elem.drawing, elem.drawing.bounds) \
+    RAW_MEMBER ("pos", elem.drawing, elem.drawing.pos) \
+    RAW_MEMBER ("poly", elem.drawing, elem.drawing.poly) \
+    RAW_MEMBER ("sortIndex", elem.drawing, elem.drawing.sortIndex) \
+    RAW_MEMBER ("linkUId", elem.drawing, elem.drawing.linkUId) \
+    RAW_MEMBER ("drawingGuid", elem.drawing, elem.drawing.drawingGuid) \
+    RAW_MEMBER ("modelOffset", elem.drawing, elem.drawing.modelOffset) \
+    RAW_MEMBER ("offset", elem.drawing, elem.drawing.offset) \
+    RAW_MEMBER ("pageOffset", elem.drawing, elem.drawing.pageOffset) \
+    RAW_MEMBER ("pageNumberX", elem.drawing, elem.drawing.pageNumberX) \
+    RAW_MEMBER ("pageNumberY", elem.drawing, elem.drawing.pageNumberY)
 
 #define RAW_FIELDS_API_HatchID \
     RAW_FIELD ("contPen.penIndex", elem.hatch.contPen.penIndex) \
@@ -1232,7 +2893,8 @@
     RAW_FIELD ("note.noteLayer", elem.hatch.note.noteLayer) \
     RAW_FIELD ("note.noteSize", elem.hatch.note.noteSize) \
     RAW_FIELD ("note.noteAngle", elem.hatch.note.noteAngle) \
-    RAW_FIELD ("note.pos", elem.hatch.note.pos) \
+    RAW_FIELD ("note.pos.x", elem.hatch.note.pos.x) \
+    RAW_FIELD ("note.pos.y", elem.hatch.note.pos.y) \
     RAW_FIELD ("note.content", elem.hatch.note.content) \
     RAW_FIELD ("note.contentUStr", elem.hatch.note.contentUStr) \
     RAW_FIELD ("note.contentType", elem.hatch.note.contentType) \
@@ -1244,36 +2906,94 @@
     RAW_FIELD ("note.framePen", elem.hatch.note.framePen) \
     RAW_FIELD ("note.useLeaderLine", elem.hatch.note.useLeaderLine) \
     RAW_FIELD ("note.anchorAtTextEnd", elem.hatch.note.anchorAtTextEnd) \
-    RAW_FIELD ("note.begC", elem.hatch.note.begC) \
-    RAW_FIELD ("note.midC", elem.hatch.note.midC) \
-    RAW_FIELD ("note.endC", elem.hatch.note.endC) \
+    RAW_FIELD ("note.begC.x", elem.hatch.note.begC.x) \
+    RAW_FIELD ("note.begC.y", elem.hatch.note.begC.y) \
+    RAW_FIELD ("note.midC.x", elem.hatch.note.midC.x) \
+    RAW_FIELD ("note.midC.y", elem.hatch.note.midC.y) \
+    RAW_FIELD ("note.endC.x", elem.hatch.note.endC.x) \
+    RAW_FIELD ("note.endC.y", elem.hatch.note.endC.y) \
     RAW_FIELD ("note.leaderPen", elem.hatch.note.leaderPen) \
     RAW_FIELD ("note.leaderLineType", elem.hatch.note.leaderLineType) \
     RAW_FIELD ("note.leaderShape", elem.hatch.note.leaderShape) \
-    RAW_FIELD ("note.arrowData", elem.hatch.note.arrowData) \
+    RAW_FIELD ("note.arrowData.arrowType", elem.hatch.note.arrowData.arrowType) \
+    RAW_FIELD ("note.arrowData.begArrow", elem.hatch.note.arrowData.begArrow) \
+    RAW_FIELD ("note.arrowData.endArrow", elem.hatch.note.arrowData.endArrow) \
+    RAW_FIELD ("note.arrowData.arrowPen", elem.hatch.note.arrowData.arrowPen) \
+    RAW_FIELD ("note.arrowData.arrowSize", elem.hatch.note.arrowData.arrowSize) \
     RAW_FIELD ("note.anchorPoint", elem.hatch.note.anchorPoint) \
     RAW_FIELD ("note.just", elem.hatch.note.just) \
     RAW_FIELD ("note.widthFactor", elem.hatch.note.widthFactor) \
     RAW_FIELD ("note.spacingFactor", elem.hatch.note.spacingFactor) \
     RAW_FIELD ("note.rowAnchor", elem.hatch.note.rowAnchor) \
     RAW_FIELD ("note.effectBits", elem.hatch.note.effectBits) \
-    RAW_FIELD ("poly", elem.hatch.poly) \
+    RAW_FIELD ("poly.nCoords", elem.hatch.poly.nCoords) \
+    RAW_FIELD ("poly.nSubPolys", elem.hatch.poly.nSubPolys) \
+    RAW_FIELD ("poly.nArcs", elem.hatch.poly.nArcs) \
     RAW_FIELD ("hatchOrientation.type", elem.hatch.hatchOrientation.type) \
     RAW_FIELD ("hatchOrientation.version", elem.hatch.hatchOrientation.version) \
     RAW_FIELD ("hatchOrientation.flags", elem.hatch.hatchOrientation.flags) \
-    RAW_FIELD ("hatchOrientation.origo", elem.hatch.hatchOrientation.origo) \
+    RAW_FIELD ("hatchOrientation.origo.x", elem.hatch.hatchOrientation.origo.x) \
+    RAW_FIELD ("hatchOrientation.origo.y", elem.hatch.hatchOrientation.origo.y) \
     RAW_FIELD ("hatchOrientation.matrix00", elem.hatch.hatchOrientation.matrix00) \
     RAW_FIELD ("hatchOrientation.matrix10", elem.hatch.hatchOrientation.matrix10) \
     RAW_FIELD ("hatchOrientation.matrix01", elem.hatch.hatchOrientation.matrix01) \
     RAW_FIELD ("hatchOrientation.matrix11", elem.hatch.hatchOrientation.matrix11) \
     RAW_FIELD ("hatchOrientation.innerRadius", elem.hatch.hatchOrientation.innerRadius) \
-    RAW_FIELD ("backgroundRGB", elem.hatch.backgroundRGB) \
-    RAW_FIELD ("foregroundRGB", elem.hatch.foregroundRGB)
+    RAW_FIELD ("backgroundRGB.f_red", elem.hatch.backgroundRGB.f_red) \
+    RAW_FIELD ("backgroundRGB.f_green", elem.hatch.backgroundRGB.f_green) \
+    RAW_FIELD ("backgroundRGB.f_blue", elem.hatch.backgroundRGB.f_blue) \
+    RAW_FIELD ("foregroundRGB.f_red", elem.hatch.foregroundRGB.f_red) \
+    RAW_FIELD ("foregroundRGB.f_green", elem.hatch.foregroundRGB.f_green) \
+    RAW_FIELD ("foregroundRGB.f_blue", elem.hatch.foregroundRGB.f_blue)
+
+#define RAW_LAYOUT_API_HatchID \
+    rawBase = reinterpret_cast<const unsigned char*> (&elem.hatch); rawSize = sizeof (elem.hatch); \
+    RAW_MEMBER ("head", elem.hatch, elem.hatch.head) \
+    RAW_MEMBER ("contPen", elem.hatch, elem.hatch.contPen) \
+    RAW_MEMBER ("hatchType", elem.hatch, elem.hatch.hatchType) \
+    RAW_MEMBER ("hatchFlags", elem.hatch, elem.hatch.hatchFlags) \
+    RAW_MEMBER ("fillPen", elem.hatch, elem.hatch.fillPen) \
+    RAW_MEMBER ("filler_0", elem.hatch, elem.hatch.filler_0) \
+    RAW_MEMBER ("fillBGPen", elem.hatch, elem.hatch.fillBGPen) \
+    RAW_MEMBER ("fillInd", elem.hatch, elem.hatch.fillInd) \
+    RAW_MEMBER ("buildingMaterial", elem.hatch, elem.hatch.buildingMaterial) \
+    RAW_MEMBER ("ltypeInd", elem.hatch, elem.hatch.ltypeInd) \
+    RAW_MEMBER ("roomSpecial", elem.hatch, elem.hatch.roomSpecial) \
+    RAW_MEMBER ("filler_1", elem.hatch, elem.hatch.filler_1) \
+    RAW_MEMBER ("showArea", elem.hatch, elem.hatch.showArea) \
+    RAW_MEMBER ("determination", elem.hatch, elem.hatch.determination) \
+    RAW_MEMBER ("filler_2", elem.hatch, elem.hatch.filler_2) \
+    RAW_MEMBER ("filler_3", elem.hatch, elem.hatch.filler_3) \
+    RAW_MEMBER ("penWeight", elem.hatch, elem.hatch.penWeight) \
+    RAW_MEMBER ("filler_4", elem.hatch, elem.hatch.filler_4) \
+    RAW_MEMBER ("note", elem.hatch, elem.hatch.note) \
+    RAW_MEMBER ("poly", elem.hatch, elem.hatch.poly) \
+    RAW_MEMBER ("filler_5", elem.hatch, elem.hatch.filler_5) \
+    RAW_MEMBER ("filler_6", elem.hatch, elem.hatch.filler_6) \
+    RAW_MEMBER ("hatchOrientation", elem.hatch, elem.hatch.hatchOrientation) \
+    RAW_MEMBER ("filler_7", elem.hatch, elem.hatch.filler_7) \
+    RAW_MEMBER ("filler_8", elem.hatch, elem.hatch.filler_8) \
+    RAW_MEMBER ("filler_9", elem.hatch, elem.hatch.filler_9) \
+    RAW_MEMBER ("backgroundRGB", elem.hatch, elem.hatch.backgroundRGB) \
+    RAW_MEMBER ("filler_10", elem.hatch, elem.hatch.filler_10) \
+    RAW_MEMBER ("filler_11", elem.hatch, elem.hatch.filler_11) \
+    RAW_MEMBER ("filler_12", elem.hatch, elem.hatch.filler_12) \
+    RAW_MEMBER ("foregroundRGB", elem.hatch, elem.hatch.foregroundRGB)
 
 #define RAW_FIELDS_API_HotspotID \
     RAW_FIELD ("pen", elem.hotspot.pen) \
-    RAW_FIELD ("pos", elem.hotspot.pos) \
+    RAW_FIELD ("pos.x", elem.hotspot.pos.x) \
+    RAW_FIELD ("pos.y", elem.hotspot.pos.y) \
     RAW_FIELD ("height", elem.hotspot.height)
+
+#define RAW_LAYOUT_API_HotspotID \
+    rawBase = reinterpret_cast<const unsigned char*> (&elem.hotspot); rawSize = sizeof (elem.hotspot); \
+    RAW_MEMBER ("head", elem.hotspot, elem.hotspot.head) \
+    RAW_MEMBER ("pen", elem.hotspot, elem.hotspot.pen) \
+    RAW_MEMBER ("filler_1", elem.hotspot, elem.hotspot.filler_1) \
+    RAW_MEMBER ("pos", elem.hotspot, elem.hotspot.pos) \
+    RAW_MEMBER ("height", elem.hotspot, elem.hotspot.height) \
+    RAW_MEMBER ("filler_2", elem.hotspot, elem.hotspot.filler_2)
 
 #define RAW_FIELDS_API_CutPlaneID \
     RAW_FIELD ("cutPlShow", elem.cutPlane.cutPlShow) \
@@ -1336,7 +3056,7 @@
     RAW_FIELD ("segment.windOpened", elem.cutPlane.segment.windOpened) \
     RAW_FIELD ("segment.active", elem.cutPlane.segment.active) \
     RAW_FIELD ("segment.sourceMarker", elem.cutPlane.segment.sourceMarker) \
-    RAW_FIELD ("segment.databaseID", elem.cutPlane.segment.databaseID) \
+    RAW_FIELD ("segment.databaseID.elemSetId", elem.cutPlane.segment.databaseID.elemSetId) \
     RAW_FIELD ("segment.currPlanConn", elem.cutPlane.segment.currPlanConn) \
     RAW_FIELD ("segment.intPlanConn", elem.cutPlane.segment.intPlanConn) \
     RAW_FIELD ("segment.solidOperationsOnZones", elem.cutPlane.segment.solidOperationsOnZones) \
@@ -1361,7 +3081,10 @@
     RAW_FIELD ("segment.boundaryDisplay", elem.cutPlane.segment.boundaryDisplay) \
     RAW_FIELD ("segment.boundaryPen", elem.cutPlane.segment.boundaryPen) \
     RAW_FIELD ("segment.boundaryLineType", elem.cutPlane.segment.boundaryLineType) \
-    RAW_FIELD ("segment.iePolygonEdge", elem.cutPlane.segment.iePolygonEdge) \
+    RAW_FIELD ("segment.iePolygonEdge.c1.x", elem.cutPlane.segment.iePolygonEdge.c1.x) \
+    RAW_FIELD ("segment.iePolygonEdge.c1.y", elem.cutPlane.segment.iePolygonEdge.c1.y) \
+    RAW_FIELD ("segment.iePolygonEdge.c2.x", elem.cutPlane.segment.iePolygonEdge.c2.x) \
+    RAW_FIELD ("segment.iePolygonEdge.c2.y", elem.cutPlane.segment.iePolygonEdge.c2.y) \
     RAW_FIELD ("segment.ieCreationSegmentHorizontalOffset", elem.cutPlane.segment.ieCreationSegmentHorizontalOffset) \
     RAW_FIELD ("segment.ieCreationSegmentDepth", elem.cutPlane.segment.ieCreationSegmentDepth) \
     RAW_FIELD ("markerShow", elem.cutPlane.markerShow) \
@@ -1372,6 +3095,17 @@
     RAW_FIELD ("linkData.customMarker", elem.cutPlane.linkData.customMarker) \
     RAW_FIELD ("linkData.referToDrawing", elem.cutPlane.linkData.referToDrawing) \
     RAW_FIELD ("linkData.referringLevel", elem.cutPlane.linkData.referringLevel)
+
+#define RAW_LAYOUT_API_CutPlaneID \
+    rawBase = reinterpret_cast<const unsigned char*> (&elem.cutPlane); rawSize = sizeof (elem.cutPlane); \
+    RAW_MEMBER ("head", elem.cutPlane, elem.cutPlane.head) \
+    RAW_MEMBER ("cutPlShow", elem.cutPlane, elem.cutPlane.cutPlShow) \
+    RAW_MEMBER ("storyToShowOn", elem.cutPlane, elem.cutPlane.storyToShowOn) \
+    RAW_MEMBER ("filler_1", elem.cutPlane, elem.cutPlane.filler_1) \
+    RAW_MEMBER ("segment", elem.cutPlane, elem.cutPlane.segment) \
+    RAW_MEMBER ("markerShow", elem.cutPlane, elem.cutPlane.markerShow) \
+    RAW_MEMBER ("linkData", elem.cutPlane, elem.cutPlane.linkData) \
+    RAW_MEMBER ("filler_2", elem.cutPlane, elem.cutPlane.filler_2)
 
 #define RAW_FIELDS_API_ElevationID \
     RAW_FIELD ("cutPlShow", elem.elevation.cutPlShow) \
@@ -1434,7 +3168,7 @@
     RAW_FIELD ("segment.windOpened", elem.elevation.segment.windOpened) \
     RAW_FIELD ("segment.active", elem.elevation.segment.active) \
     RAW_FIELD ("segment.sourceMarker", elem.elevation.segment.sourceMarker) \
-    RAW_FIELD ("segment.databaseID", elem.elevation.segment.databaseID) \
+    RAW_FIELD ("segment.databaseID.elemSetId", elem.elevation.segment.databaseID.elemSetId) \
     RAW_FIELD ("segment.currPlanConn", elem.elevation.segment.currPlanConn) \
     RAW_FIELD ("segment.intPlanConn", elem.elevation.segment.intPlanConn) \
     RAW_FIELD ("segment.solidOperationsOnZones", elem.elevation.segment.solidOperationsOnZones) \
@@ -1459,7 +3193,10 @@
     RAW_FIELD ("segment.boundaryDisplay", elem.elevation.segment.boundaryDisplay) \
     RAW_FIELD ("segment.boundaryPen", elem.elevation.segment.boundaryPen) \
     RAW_FIELD ("segment.boundaryLineType", elem.elevation.segment.boundaryLineType) \
-    RAW_FIELD ("segment.iePolygonEdge", elem.elevation.segment.iePolygonEdge) \
+    RAW_FIELD ("segment.iePolygonEdge.c1.x", elem.elevation.segment.iePolygonEdge.c1.x) \
+    RAW_FIELD ("segment.iePolygonEdge.c1.y", elem.elevation.segment.iePolygonEdge.c1.y) \
+    RAW_FIELD ("segment.iePolygonEdge.c2.x", elem.elevation.segment.iePolygonEdge.c2.x) \
+    RAW_FIELD ("segment.iePolygonEdge.c2.y", elem.elevation.segment.iePolygonEdge.c2.y) \
     RAW_FIELD ("segment.ieCreationSegmentHorizontalOffset", elem.elevation.segment.ieCreationSegmentHorizontalOffset) \
     RAW_FIELD ("segment.ieCreationSegmentDepth", elem.elevation.segment.ieCreationSegmentDepth) \
     RAW_FIELD ("markerShow", elem.elevation.markerShow) \
@@ -1470,6 +3207,17 @@
     RAW_FIELD ("linkData.customMarker", elem.elevation.linkData.customMarker) \
     RAW_FIELD ("linkData.referToDrawing", elem.elevation.linkData.referToDrawing) \
     RAW_FIELD ("linkData.referringLevel", elem.elevation.linkData.referringLevel)
+
+#define RAW_LAYOUT_API_ElevationID \
+    rawBase = reinterpret_cast<const unsigned char*> (&elem.elevation); rawSize = sizeof (elem.elevation); \
+    RAW_MEMBER ("head", elem.elevation, elem.elevation.head) \
+    RAW_MEMBER ("cutPlShow", elem.elevation, elem.elevation.cutPlShow) \
+    RAW_MEMBER ("storyToShowOn", elem.elevation, elem.elevation.storyToShowOn) \
+    RAW_MEMBER ("filler_1", elem.elevation, elem.elevation.filler_1) \
+    RAW_MEMBER ("segment", elem.elevation, elem.elevation.segment) \
+    RAW_MEMBER ("markerShow", elem.elevation, elem.elevation.markerShow) \
+    RAW_MEMBER ("linkData", elem.elevation, elem.elevation.linkData) \
+    RAW_MEMBER ("filler_2", elem.elevation, elem.elevation.filler_2)
 
 #define RAW_FIELDS_API_InteriorElevationID \
     RAW_FIELD ("cutPlShow", elem.interiorElevation.cutPlShow) \
@@ -1483,12 +3231,35 @@
     RAW_FIELD ("markerTextSize", elem.interiorElevation.markerTextSize) \
     RAW_FIELD ("nSegments", elem.interiorElevation.nSegments) \
     RAW_FIELD ("nLineCoords", elem.interiorElevation.nLineCoords) \
-    RAW_FIELD ("poly", elem.interiorElevation.poly)
+    RAW_FIELD ("poly.nCoords", elem.interiorElevation.poly.nCoords) \
+    RAW_FIELD ("poly.nSubPolys", elem.interiorElevation.poly.nSubPolys) \
+    RAW_FIELD ("poly.nArcs", elem.interiorElevation.poly.nArcs)
+
+#define RAW_LAYOUT_API_InteriorElevationID \
+    rawBase = reinterpret_cast<const unsigned char*> (&elem.interiorElevation); rawSize = sizeof (elem.interiorElevation); \
+    RAW_MEMBER ("head", elem.interiorElevation, elem.interiorElevation.head) \
+    RAW_MEMBER ("cutPlShow", elem.interiorElevation, elem.interiorElevation.cutPlShow) \
+    RAW_MEMBER ("storyToShowOn", elem.interiorElevation, elem.interiorElevation.storyToShowOn) \
+    RAW_MEMBER ("filler_1", elem.interiorElevation, elem.interiorElevation.filler_1) \
+    RAW_MEMBER ("segment", elem.interiorElevation, elem.interiorElevation.segment) \
+    RAW_MEMBER ("useCommonMarker", elem.interiorElevation, elem.interiorElevation.useCommonMarker) \
+    RAW_MEMBER ("filler_2", elem.interiorElevation, elem.interiorElevation.filler_2) \
+    RAW_MEMBER ("markerGuid", elem.interiorElevation, elem.interiorElevation.markerGuid) \
+    RAW_MEMBER ("markerPen", elem.interiorElevation, elem.interiorElevation.markerPen) \
+    RAW_MEMBER ("markerFont", elem.interiorElevation, elem.interiorElevation.markerFont) \
+    RAW_MEMBER ("filler_3", elem.interiorElevation, elem.interiorElevation.filler_3) \
+    RAW_MEMBER ("markerSize", elem.interiorElevation, elem.interiorElevation.markerSize) \
+    RAW_MEMBER ("markerTextSize", elem.interiorElevation, elem.interiorElevation.markerTextSize) \
+    RAW_MEMBER ("nSegments", elem.interiorElevation, elem.interiorElevation.nSegments) \
+    RAW_MEMBER ("nLineCoords", elem.interiorElevation, elem.interiorElevation.nLineCoords) \
+    RAW_MEMBER ("poly", elem.interiorElevation, elem.interiorElevation.poly) \
+    RAW_MEMBER ("filler_4", elem.interiorElevation, elem.interiorElevation.filler_4)
 
 #define RAW_FIELDS_API_DetailID \
     RAW_FIELD ("pen", elem.detail.pen) \
     RAW_FIELD ("ltypeInd", elem.detail.ltypeInd) \
-    RAW_FIELD ("pos", elem.detail.pos) \
+    RAW_FIELD ("pos.x", elem.detail.pos.x) \
+    RAW_FIELD ("pos.y", elem.detail.pos.y) \
     RAW_FIELD ("angle", elem.detail.angle) \
     RAW_FIELD ("markId", elem.detail.markId) \
     RAW_FIELD ("detailName", elem.detail.detailName) \
@@ -1496,8 +3267,10 @@
     RAW_FIELD ("horizontalMarker", elem.detail.horizontalMarker) \
     RAW_FIELD ("windOpened", elem.detail.windOpened) \
     RAW_FIELD ("constructionElementsOnly", elem.detail.constructionElementsOnly) \
-    RAW_FIELD ("databaseID", elem.detail.databaseID) \
-    RAW_FIELD ("poly", elem.detail.poly) \
+    RAW_FIELD ("databaseID.elemSetId", elem.detail.databaseID.elemSetId) \
+    RAW_FIELD ("poly.nCoords", elem.detail.poly.nCoords) \
+    RAW_FIELD ("poly.nSubPolys", elem.detail.poly.nSubPolys) \
+    RAW_FIELD ("poly.nArcs", elem.detail.poly.nArcs) \
     RAW_FIELD ("linkData.referredView", elem.detail.linkData.referredView) \
     RAW_FIELD ("linkData.referredDrawing", elem.detail.linkData.referredDrawing) \
     RAW_FIELD ("linkData.referredPMViewPoint", elem.detail.linkData.referredPMViewPoint) \
@@ -1506,10 +3279,33 @@
     RAW_FIELD ("linkData.referToDrawing", elem.detail.linkData.referToDrawing) \
     RAW_FIELD ("linkData.referringLevel", elem.detail.linkData.referringLevel)
 
+#define RAW_LAYOUT_API_DetailID \
+    rawBase = reinterpret_cast<const unsigned char*> (&elem.detail); rawSize = sizeof (elem.detail); \
+    RAW_MEMBER ("head", elem.detail, elem.detail.head) \
+    RAW_MEMBER ("pen", elem.detail, elem.detail.pen) \
+    RAW_MEMBER ("filler_1", elem.detail, elem.detail.filler_1) \
+    RAW_MEMBER ("ltypeInd", elem.detail, elem.detail.ltypeInd) \
+    RAW_MEMBER ("pos", elem.detail, elem.detail.pos) \
+    RAW_MEMBER ("angle", elem.detail, elem.detail.angle) \
+    RAW_MEMBER ("markId", elem.detail, elem.detail.markId) \
+    RAW_MEMBER ("filler_2", elem.detail, elem.detail.filler_2) \
+    RAW_MEMBER ("detailName", elem.detail, elem.detail.detailName) \
+    RAW_MEMBER ("detailIdStr", elem.detail, elem.detail.detailIdStr) \
+    RAW_MEMBER ("horizontalMarker", elem.detail, elem.detail.horizontalMarker) \
+    RAW_MEMBER ("windOpened", elem.detail, elem.detail.windOpened) \
+    RAW_MEMBER ("constructionElementsOnly", elem.detail, elem.detail.constructionElementsOnly) \
+    RAW_MEMBER ("filler_3", elem.detail, elem.detail.filler_3) \
+    RAW_MEMBER ("databaseID", elem.detail, elem.detail.databaseID) \
+    RAW_MEMBER ("filler_4", elem.detail, elem.detail.filler_4) \
+    RAW_MEMBER ("poly", elem.detail, elem.detail.poly) \
+    RAW_MEMBER ("linkData", elem.detail, elem.detail.linkData) \
+    RAW_MEMBER ("filler_5", elem.detail, elem.detail.filler_5)
+
 #define RAW_FIELDS_API_WorksheetID \
     RAW_FIELD ("pen", elem.worksheet.pen) \
     RAW_FIELD ("ltypeInd", elem.worksheet.ltypeInd) \
-    RAW_FIELD ("pos", elem.worksheet.pos) \
+    RAW_FIELD ("pos.x", elem.worksheet.pos.x) \
+    RAW_FIELD ("pos.y", elem.worksheet.pos.y) \
     RAW_FIELD ("angle", elem.worksheet.angle) \
     RAW_FIELD ("markId", elem.worksheet.markId) \
     RAW_FIELD ("detailName", elem.worksheet.detailName) \
@@ -1517,8 +3313,10 @@
     RAW_FIELD ("horizontalMarker", elem.worksheet.horizontalMarker) \
     RAW_FIELD ("windOpened", elem.worksheet.windOpened) \
     RAW_FIELD ("constructionElementsOnly", elem.worksheet.constructionElementsOnly) \
-    RAW_FIELD ("databaseID", elem.worksheet.databaseID) \
-    RAW_FIELD ("poly", elem.worksheet.poly) \
+    RAW_FIELD ("databaseID.elemSetId", elem.worksheet.databaseID.elemSetId) \
+    RAW_FIELD ("poly.nCoords", elem.worksheet.poly.nCoords) \
+    RAW_FIELD ("poly.nSubPolys", elem.worksheet.poly.nSubPolys) \
+    RAW_FIELD ("poly.nArcs", elem.worksheet.poly.nArcs) \
     RAW_FIELD ("linkData.referredView", elem.worksheet.linkData.referredView) \
     RAW_FIELD ("linkData.referredDrawing", elem.worksheet.linkData.referredDrawing) \
     RAW_FIELD ("linkData.referredPMViewPoint", elem.worksheet.linkData.referredPMViewPoint) \
@@ -1526,6 +3324,28 @@
     RAW_FIELD ("linkData.customMarker", elem.worksheet.linkData.customMarker) \
     RAW_FIELD ("linkData.referToDrawing", elem.worksheet.linkData.referToDrawing) \
     RAW_FIELD ("linkData.referringLevel", elem.worksheet.linkData.referringLevel)
+
+#define RAW_LAYOUT_API_WorksheetID \
+    rawBase = reinterpret_cast<const unsigned char*> (&elem.worksheet); rawSize = sizeof (elem.worksheet); \
+    RAW_MEMBER ("head", elem.worksheet, elem.worksheet.head) \
+    RAW_MEMBER ("pen", elem.worksheet, elem.worksheet.pen) \
+    RAW_MEMBER ("filler_1", elem.worksheet, elem.worksheet.filler_1) \
+    RAW_MEMBER ("ltypeInd", elem.worksheet, elem.worksheet.ltypeInd) \
+    RAW_MEMBER ("pos", elem.worksheet, elem.worksheet.pos) \
+    RAW_MEMBER ("angle", elem.worksheet, elem.worksheet.angle) \
+    RAW_MEMBER ("markId", elem.worksheet, elem.worksheet.markId) \
+    RAW_MEMBER ("filler_2", elem.worksheet, elem.worksheet.filler_2) \
+    RAW_MEMBER ("detailName", elem.worksheet, elem.worksheet.detailName) \
+    RAW_MEMBER ("detailIdStr", elem.worksheet, elem.worksheet.detailIdStr) \
+    RAW_MEMBER ("horizontalMarker", elem.worksheet, elem.worksheet.horizontalMarker) \
+    RAW_MEMBER ("windOpened", elem.worksheet, elem.worksheet.windOpened) \
+    RAW_MEMBER ("constructionElementsOnly", elem.worksheet, elem.worksheet.constructionElementsOnly) \
+    RAW_MEMBER ("filler_3", elem.worksheet, elem.worksheet.filler_3) \
+    RAW_MEMBER ("databaseID", elem.worksheet, elem.worksheet.databaseID) \
+    RAW_MEMBER ("filler_4", elem.worksheet, elem.worksheet.filler_4) \
+    RAW_MEMBER ("poly", elem.worksheet, elem.worksheet.poly) \
+    RAW_MEMBER ("linkData", elem.worksheet, elem.worksheet.linkData) \
+    RAW_MEMBER ("filler_5", elem.worksheet, elem.worksheet.filler_5)
 
 #define RAW_FIELDS_API_CameraID \
     RAW_FIELD ("camSetGuid", elem.camera.camSetGuid) \
@@ -1546,8 +3366,10 @@
     RAW_FIELD ("perspCam.persp.cameraZ", elem.camera.perspCam.persp.cameraZ) \
     RAW_FIELD ("perspCam.persp.targetZ", elem.camera.perspCam.persp.targetZ) \
     RAW_FIELD ("perspCam.persp.isTwoPointPersp", elem.camera.perspCam.persp.isTwoPointPersp) \
-    RAW_FIELD ("perspCam.persp.pos", elem.camera.perspCam.persp.pos) \
-    RAW_FIELD ("perspCam.persp.target", elem.camera.perspCam.persp.target) \
+    RAW_FIELD ("perspCam.persp.pos.x", elem.camera.perspCam.persp.pos.x) \
+    RAW_FIELD ("perspCam.persp.pos.y", elem.camera.perspCam.persp.pos.y) \
+    RAW_FIELD ("perspCam.persp.target.x", elem.camera.perspCam.persp.target.x) \
+    RAW_FIELD ("perspCam.persp.target.y", elem.camera.perspCam.persp.target.y) \
     RAW_FIELD ("perspCam.waitFrames", elem.camera.perspCam.waitFrames) \
     RAW_FIELD ("perspCam.pen", elem.camera.perspCam.pen) \
     RAW_FIELD ("perspCam.prevCam", elem.camera.perspCam.prevCam) \
@@ -1556,4 +3378,10 @@
     RAW_FIELD ("perspCam.lenNext", elem.camera.perspCam.lenNext) \
     RAW_FIELD ("perspCam.dirAng", elem.camera.perspCam.dirAng) \
     RAW_FIELD ("perspCam.active", elem.camera.perspCam.active)
+
+#define RAW_LAYOUT_API_CameraID \
+    rawBase = reinterpret_cast<const unsigned char*> (&elem.camera); rawSize = sizeof (elem.camera); \
+    RAW_MEMBER ("head", elem.camera, elem.camera.head) \
+    RAW_MEMBER ("camSetGuid", elem.camera, elem.camera.camSetGuid) \
+    RAW_MEMBER ("perspCam", elem.camera, elem.camera.perspCam)
 

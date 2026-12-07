@@ -1,0 +1,121 @@
+<!DOCTYPE HTML>
+<html>
+<head>
+
+ <meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+ <title>Transforming Morphs: Smooth &amp; Merge Faces</title>
+
+ <meta name="generator" content="Adobe RoboHelp 2019" />
+ <meta name="Originator" content="ImportMif" />
+ <meta name="OriginalFile" content="D:\_Munka_\AC29\INT_AC29_UP1_20260318_Current\040_ElementsVB.fm" />
+ <link rel="stylesheet" href="../../Archicad29.css" type="text/css" />
+
+ <script type="text/javascript" language="JavaScript">
+//<![CDATA[
+function reDo() {
+  if (innerWidth != origWidth || innerHeight != origHeight)
+     location.reload();
+}
+if ((parseInt(navigator.appVersion) == 4) && (navigator.appName == "Netscape")) {
+	origWidth = innerWidth;
+	origHeight = innerHeight;
+	onresize = reDo;
+}
+onerror = null; 
+//]]>
+</script>
+<style type="text/css">
+<!--
+div.WebHelpPopupMenu { position:absolute;
+left:0px;
+top:0px;
+z-index:4;
+visibility:hidden; }
+p.WebHelpNavBar { text-align:right; }
+-->
+</style>
+
+<script type="text/javascript" src="../../template/scripts/rh.min.js"></script>
+<script type="text/javascript" src="../../template/scripts/common.min.js"></script>
+<script type="text/javascript" src="../../template/scripts/topic.min.js"></script>
+<script type="text/javascript" src="../../template/scripts/constants.js"></script>
+<script type="text/javascript" src="../../template/scripts/utils.js"></script>
+<script type="text/javascript" src="../../template/scripts/mhutils.js"></script>
+<script type="text/javascript" src="../../template/scripts/mhlang.js"></script>
+<script type="text/javascript" src="../../template/scripts/mhver.js"></script>
+<script type="text/javascript" src="../../template/scripts/settings.js"></script>
+<script type="text/javascript" src="../../template/scripts/XmlJsReader.js"></script>
+<script type="text/javascript" src="../../template/scripts/loadparentdata.js"></script>
+<script type="text/javascript" src="../../template/scripts/loadscreen.js"></script>
+<script type="text/javascript" src="../../template/scripts/loadprojdata.js"></script>
+<script type="text/javascript" src="../../template/scripts/mhtopic.js"></script>
+ <link rel="stylesheet" type="text/css" href="../../template/styles/widgets.min.css">
+ <link rel="stylesheet" type="text/css" href="../../template/styles/topic.min.css">
+<script type="text/javascript" >
+gRootRelPath = "../..";
+gCommonRootRelPath = "../..";
+gTopicId = "";
+</script>
+</head>
+
+<body dir="ltr">
+<script type="text/javascript" src="../../ehlpdhtm.js"></script>
+<div style="width: 100%; position: relative;" id="header">
+	<div class="breadcrumb">
+		<div><script type="text/javascript" language="javascript">//<![CDATA[
+document.write("<p  style=\"text-align:left;font-weight: normal;font-style: normal;text-decoration: none;\">");
+AddMasterBreadcrumbs("../../index.htm", "font-weight: normal;font-style: normal;text-decoration: none;", "&gt;", "Home", "../001_GettingHelp/001_GettingHelp-1.htm");
+document.write("Transforming Morphs: Smooth & Merge Faces<\/p>");
+//]]></script>
+  </div>
+	</div>
+</div>
+
+
+ <p dir="ltr" class="FM_Heading5">Transforming Morphs: <a name="XREF_44117_Smooth_Merge_Faces"></a>Smooth &amp; Merge Faces</p>
+ <p dir="ltr" class="FM_Body">Use this command if you have done a basic angular-shaped model, and wish to achieve a more rounded effect with just one click.</p>
+ <p dir="ltr" class="FM_BodyTitle">Smooth A Non-Solid Morph</p>
+ <p dir="ltr" class="FM_Body">For example, we start with the following hollow Morph.</p>
+ <p dir="ltr" class="FM_Illustration"><img alt="Subdivide1.png" style=" width:100%; margin-bottom:0.000pt; max-width:394.500pt;" id="image1348" src="Subdivide1.png" />&nbsp;</p>
+ <p dir="ltr" class="FM_Body">To achieve a smoother effect:</p>
+ <p dir="ltr" class="FM_FirstNumbered"><span class="FM_Number">1.<span style="padding-left: 10pt;" class="FMAutoNumber_1"></span></span>Select the Morph or a sub-element.</p>
+ <p dir="ltr" class="FM_FollowNumbers"><span class="FM_Number">2.<span style="padding-left: 10pt;" class="FMAutoNumber_1"></span></span>Use <span style="font-weight : bold; ">Design &gt;&#160;Modify Morph &gt; Smooth &amp; Merge Faces</span>.</p>
+ <p dir="ltr" class="FM_FollowNumbers"><span class="FM_Number">3.<span style="padding-left: 10pt;" class="FMAutoNumber_1"></span></span>The <span style="font-weight : bold; "><a name="CSH_618"></a><a name="CSH_619"></a>Smooth &amp; Merge Faces</span> dialog box appears.</p>
+ <p dir="ltr" class="FM_Note">Since the current (non-solid) Morph has outer boundaries (edges that are not adjoined by any faces), you can choose how to treat these boundaries:</p>
+ <p dir="ltr" class="FM_Bulleted">•<span style="padding-left: 14pt;" class="FMAutoNumber_1"></span><span style="font-weight : bold; ">Smooth boundaries</span>&#160;means that the bounding edges of the selected element(s) or sub-elements will also take part in the smoothing:</p>
+ <p dir="ltr" class="FM_Illustration"><img alt="Subdivide2.png" style=" width:100%; margin-bottom:0.000pt; max-width:480.000pt;" id="image1349" src="Subdivide2.png" />&nbsp;</p>
+ <p dir="ltr" class="FM_Bulleted">•<span style="padding-left: 14pt;" class="FMAutoNumber_1"></span><span style="font-weight : bold; ">Preserve boundaries</span>&#160;means that the bounding edges of the selected element(s) or sub-elements will stay intact, and only the inner parts are smoothed.</p>
+ <p dir="ltr" class="FM_Illustration">&nbsp;</p>
+ <p dir="ltr" class="FM_Bulleted">•<span style="padding-left: 14pt;" class="FMAutoNumber_1"></span><span style="font-weight : bold; ">Subdivision level:</span>&#160;Use the slider to adjust how much triangulation (subdivision) you wish to achieve. Be aware that a higher subdivision level, used on complex or multiple Morphs, can lead to a high polygon count that can affect model size and performance.</p>
+ <p dir="ltr" class="FM_BodyTitle">Smooth a Solid Morph</p>
+ <p dir="ltr" class="FM_Body">With a solid Morph, you have no free-hanging edge boundaries, so all selected parts take part in the subdivision:</p>
+ <p dir="ltr" class="FM_Illustration"><img alt="SubdivisionLevel.png" style=" width:100%; margin-bottom:0.000pt; max-width:425.250pt;" id="image1350" src="SubdivisionLevel.png" />&nbsp;</p>
+ <div style="width: 100%; position: relative;" id="footer">
+	<div class="footer">
+		Copyright © 2026 by <a href="https://www.graphisoft.com">Graphisoft</a>.
+		All rights reserved. <span>Graphisoft is part of the <a 
+		 href="https://www.nemetschek.com">Nemetschek Group</a></span>
+	</div>
+<script type="text/javascript">
+if (location.href.substr(0,4) == "http") {
+	var vs = document.getElementsByClassName('FM_XVideo');
+	var vsl = vs.length;
+	for (var i = vsl - 1; i >= 0; i--) {
+	var v = vs[i];
+	try {
+	var href = v.getElementsByTagName('a')[0].href;
+	} catch(err) {
+		continue;
+	}
+	var ytid = href.replace("https://youtu.be/", "");
+	var vt = '<iframe id="ytplayer" type="text/html" width="640" height="360" src="https://www.youtube.com/embed/' + 
+	ytid + '?autoplay=0" frameborder="0"></iframe>';
+	v.innerHTML = vt;
+	};
+}
+</script>
+	
+
+</div>
+</body>
+</html>

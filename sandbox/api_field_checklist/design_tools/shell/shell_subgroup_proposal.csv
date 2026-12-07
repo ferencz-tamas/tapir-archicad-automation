@@ -1,0 +1,80 @@
+﻿API Field,Name,Group,Proposed Subgroup,GUI heading,Basis
+shellBase.thickness,Thickness,Model,,,
+shellBase.useSlantedFill,DistortFillForSlopedView,Floor Plan and Section,,,
+u.extrudedShell.slantAngle,ExtrudedSlantAngle,Shell Shape,,,
+shellBase.level,ReferenceLineHeight/BaseLevel,Geometry and Positioning,,,
+u.revolvedShell.distortionAngle,RevolvedDistortion(Shear)Angle,Shell Shape,,,
+u.revolvedShell.slantAngle,RevolvedSlantAngle,Shell Shape,,,
+shellBase.sectContLtype,SectionLineType,Floor Plan and Section,CutSurfaces,CUT SURFACES,Name matches /^Core|Cut(Fill|Line)|Core\(Cut\)|Separator|^SectionContour|^SectionFill|^SectionLine|CutFillType/ -> heading 'CUT SURFACES'
+shellBase.composite,CompositeStructure,Model,Structure,STRUCTURE,Name matches /^Structure|Composite|^Profile$|^BuildingMaterial|CrossSectionProfile/ -> heading 'STRUCTURE'
+u.extrudedShell.begShapeEdgeData / endShapeEdgeData / extrudedEdgeDatas[2],ExtrudedBegin/End/SideEdgeData,Shell Shape,,,
+u.extrudedShell.shapeDirection,ExtrudedShapeDirection,Shell Shape,,,
+shellBase.materialsChained,MaterialsChained,Model,,,
+shellBase.hatchOrientation,CoverFillOrientation/Distortion,Floor Plan and Section,CoverFills,COVER FILLS,Name matches /CoverFill|FloorPlanFill|UseFillFromSurface|UseFloorPlanFill|UseVectorial3DHatch|FillFromSurface/ -> heading 'COVER FILLS'
+shellBase.aboveViewLinePen,OverheadLinePen,Floor Plan and Section,Outlines,OUTLINES,Name matches /Uncut|Overhead|Hidden|Outline|^ContourPen|^ContourLine|ShowContour|ContourLine/ -> heading 'OUTLINES'
+shellBase.modelElemStructureType,StructureType,Model,Structure,STRUCTURE,Name matches /^Structure|Composite|^Profile$|^BuildingMaterial|CrossSectionProfile/ -> heading 'STRUCTURE'
+defEdgeType,DefaultEdgeType,Model,,,
+shellBase.edgeTrim,EdgeTrimType,Model,,,
+begShapeEdgeData / endShapeEdgeData / revolvedEdgeDatas[2],RevolvedBegin/End/SideEdgeData,Shell Shape,,,
+u.ruledShell.morphingRule,RuledMorphingRule,Shell Shape,,,
+shellBase.sectContPen,SectionContourPen,Floor Plan and Section,CutSurfaces,CUT SURFACES,Name matches /^Core|Cut(Fill|Line)|Core\(Cut\)|Separator|^SectionContour|^SectionFill|^SectionLine|CutFillType/ -> heading 'CUT SURFACES'
+head.type,ElementType,Identity / General,,,
+u.revolvedShell.axisBase,RevolvedAxisBasePlane,Shell Shape,,,
+u.ruledShell.plane2,RuledSecondProfilePlane,Shell Shape,,,
+head.floorInd,Story,Identity / General,,,
+u.extrudedShell.begC,ExtrudedStartPoint,Shell Shape,,,
+shellBase.cutFillPen,CutFillPen,Model,CutSurfaces,CUT SURFACES,Name matches /^Core|Cut(Fill|Line)|Core\(Cut\)|Separator|^SectionContour|^SectionFill|^SectionLine|CutFillType/ -> heading 'CUT SURFACES'
+u.ruledShell.plane1,RuledFirstProfilePlane,Shell Shape,,,
+u.revolvedShell.shellShape,RevolvedProfileShapeSpec,Shell Shape,,,
+u.revolvedShell.revolutionAngle,RevolvedRevolutionAngle,Shell Shape,,,
+shellBase.visibilityCont,ShowContourOnStory,Floor Plan and Section,Outlines,OUTLINES,Name matches /Uncut|Overhead|Hidden|Outline|^ContourPen|^ContourLine|ShowContour|ContourLine/ -> heading 'OUTLINES'
+u.extrudedShell.shapePlaneTilt,ExtrudedShapePlaneTilt,Shell Shape,,,
+head.rgr_layer,ReferenceGroupLayer,Identity / General,,,
+begShapeEdgeData / endShapeEdgeData / ruledEdgeDatas[2],RuledBegin/End/SideEdgeData,Shell Shape,,,
+u.extrudedShell.begPlaneTilt,ExtrudedBeginPlaneTilt,Shell Shape,,,
+shellBase.use3DHatching,UseSurfaceMaterialVectorialHatch,Floor Plan and Section,,,
+head.guid,UniqueID(GUID),Identity / General,,,
+head.hotlinkGuid,HotlinkInstance,Identity / General,,,
+head.groupGuid,GroupMembership,Identity / General,,,
+shellBase.floorFillBGPen,CoverFillBackgroundPen,Floor Plan and Section,CoverFills,COVER FILLS,Name matches /CoverFill|FloorPlanFill|UseFillFromSurface|UseFloorPlanFill|UseVectorial3DHatch|FillFromSurface/ -> heading 'COVER FILLS'
+u.revolvedShell.segmentedSurfaces,RevolvedSegmentedSurfaces,Shell Shape,,,
+head.layer,Layer,Identity / General,,,
+shellBase.sidMat,SideMaterial,Model,,,
+head.renovationFilterGuid,RenovationFilter,Identity / General,,,
+u.revolvedShell.distortionVector,RevolvedDistortionVector,Shell Shape,,,
+shellBase.topMat,TopMaterial,Model,,,
+shellBase.floorFillPen,CoverFillPen,Floor Plan and Section,CoverFills,COVER FILLS,Name matches /CoverFill|FloorPlanFill|UseFillFromSurface|UseFloorPlanFill|UseVectorial3DHatch|FillFromSurface/ -> heading 'COVER FILLS'
+shellBase.pen,ContourPen,Floor Plan and Section,Outlines,OUTLINES,Name matches /Uncut|Overhead|Hidden|Outline|^ContourPen|^ContourLine|ShowContour|ContourLine/ -> heading 'OUTLINES'
+shellBase.botMat,BottomMaterial,Model,,,
+u.extrudedShell.extrusionVector,ExtrudedExtrusionVector,Shell Shape,,,
+shellBase.compositionPriority,JunctionOrder(legacy),Model,,,
+isFlipped,FlipThicknessDirection,Model,,,
+shellBase.visibilityFill,ShowCoverFillOnStory,Floor Plan and Section,CoverFills,COVER FILLS,Name matches /CoverFill|FloorPlanFill|UseFillFromSurface|UseFloorPlanFill|UseVectorial3DHatch|FillFromSurface/ -> heading 'COVER FILLS'
+numHoles,NumberOfHoles,Geometry and Positioning,,,
+u.revolvedShell.segmentType,RevolvedCurveSegmentationMethod,Shell Shape,,,
+shellBase.useFillLocBaseLine,AlignFillWithPivotLine,Floor Plan and Section,,,
+memo.elemInfoString,ElementID,Identity / General,,,
+shellClass,ShellClass(Extruded/Revolved/Ruled),Shell Shape,,,
+head.modiStamp,ModificationStamp,Identity / General,,,
+shellBase.ltypeInd,ContourLineType,Floor Plan and Section,Outlines,OUTLINES,Name matches /Uncut|Overhead|Hidden|Outline|^ContourPen|^ContourLine|ShowContour|ContourLine/ -> heading 'OUTLINES'
+hasContour,HasBodyContour,Geometry and Positioning,,,
+head.renovationStatus,RenovationStatus,Identity / General,,,
+shellBase.floorFillInd,CoverFillType,Floor Plan and Section,CoverFills,COVER FILLS,Name matches /CoverFill|FloorPlanFill|UseFillFromSurface|UseFloorPlanFill|UseVectorial3DHatch|FillFromSurface/ -> heading 'COVER FILLS'
+u.ruledShell.shellShape2,RuledSecondProfileShapeSpec,Shell Shape,,,
+shellBase.viewDepthLimitation,ViewDepthLimitation,Floor Plan and Section,FloorPlanDisplay,FLOOR PLAN DISPLAY,Name matches /FloorPlanDisplay|^DisplayOption|ViewDepth|ShowOnStories|Projection|AutoOnStoryVisibility/ -> heading 'FLOOR PLAN DISPLAY'
+shellBase.displayOption,FloorPlanDisplayOption,Floor Plan and Section,FloorPlanDisplay,FLOOR PLAN DISPLAY,Name matches /FloorPlanDisplay|^DisplayOption|ViewDepth|ShowOnStories|Projection|AutoOnStoryVisibility/ -> heading 'FLOOR PLAN DISPLAY'
+shellBase.useFloorFill,UseCoverFill,Floor Plan and Section,CoverFills,COVER FILLS,Name matches /CoverFill|FloorPlanFill|UseFillFromSurface|UseFloorPlanFill|UseVectorial3DHatch|FillFromSurface/ -> heading 'COVER FILLS'
+u.revolvedShell.segmentsByArc,RevolvedSegmentsByArc,Shell Shape,,,
+shellBase.cutBodyType,Connections(Cut Body Type),Model,,,
+u.extrudedShell.endPlaneTilt,ExtrudedEndPlaneTilt,Shell Shape,,,
+u.ruledShell.shellShape1,RuledFirstProfileShapeSpec,Shell Shape,,,
+head.drwIndex,DrawIndex,Identity / General,,,
+shellBase.isAutoOnStoryVisibility,AutoOnStoryVisibility,Floor Plan and Section,FloorPlanDisplay,FLOOR PLAN DISPLAY,Name matches /FloorPlanDisplay|^DisplayOption|ViewDepth|ShowOnStories|Projection|AutoOnStoryVisibility/ -> heading 'FLOOR PLAN DISPLAY'
+shellBase.linkToSettings,LinkToStory,Geometry and Positioning,,,
+shellBase.buildingMaterial,BuildingMaterial,Model,Structure,STRUCTURE,Name matches /^Structure|Composite|^Profile$|^BuildingMaterial|CrossSectionProfile/ -> heading 'STRUCTURE'
+u.extrudedShell.shellShape,ExtrudedProfileShapeSpec,Shell Shape,,,
+shellBase.cutFillBackgroundPen,CutFillBackgroundPen,Model,CutSurfaces,CUT SURFACES,Name matches /^Core|Cut(Fill|Line)|Core\(Cut\)|Separator|^SectionContour|^SectionFill|^SectionLine|CutFillType/ -> heading 'CUT SURFACES'
+shellBase.aboveViewLineType,OverheadLineType,Floor Plan and Section,Outlines,OUTLINES,Name matches /Uncut|Overhead|Hidden|Outline|^ContourPen|^ContourLine|ShowContour|ContourLine/ -> heading 'OUTLINES'
+u.revolvedShell.begAngle,RevolvedBeginAngle,Shell Shape,,,
+basePlane,BasePlane,Geometry and Positioning,,,
+u.revolvedShell.segmentsByCircle,RevolvedSegmentsByCircle,Shell Shape,,,

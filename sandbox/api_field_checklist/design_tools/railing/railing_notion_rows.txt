@@ -1,0 +1,14 @@
+railingType.head + memo elemInfoString|ID/InfoString|i|G
+railingType.nSegments|NumberOfSegments|g|N
+railingType.head.floorInd|HomeStory|i|GS
+railingType.referenceLinePen|ReferenceLinePen|f|N
+railingType.contourPen|ContourPen|f|N
+railingType.visibility|StoryVisibility|f|N
+railingType.linkToSettings|LinkToStory|f|N
+railingType.nNodes|NumberOfNodes|g|N
+railingType.head.drwIndex|DrawIndex|i|GS
+railingType.bottomOffset|Base(Bottom)Offset|g|N
+railingType.head.layer|Layer|i|GS
+railingType.nVertices|NumberOfReferenceLineVertices|g|N
+railingType.isAutoOnStoryVisibility|AutoOnStoryVisibility|f|N
+railingType.defNode / defSegment + real Node/Segment/Post/Baluster/Panel/Handrail/Toprail/InnerPost sub-elements|SubElements(out of scope)|Sub-elements (out of scope)|N

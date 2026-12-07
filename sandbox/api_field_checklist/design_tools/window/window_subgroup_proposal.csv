@@ -1,0 +1,53 @@
+﻿API Field,Name,Group,Proposed Subgroup,GUI heading,Basis
+window.jambDepth,RevealInsetLeft,Opening Direction,,,
+window.openingBase.verticalLink.linkType,VerticalAnchorType,Geometry and Positioning,,,
+window.openingBase.useObjSectAttrs,UseObjectsCutSurfaceAttributes,Model,,,
+window.openingBase.ltypeInd,LineType,Floor Plan and Section,,,
+window.head.type.variationID,CornerWindow(placement variant),Identity / General,,,
+window.lower,Sill/ParapetHeight,Geometry and Positioning,,,
+window.openingBase.pen,Pen,Floor Plan and Section,,,
+window.openingBase.oSide,Mirror(flip horizontally / opening side),Opening Direction,,,
+window.head.groupGuid,GroupMembership,Identity / General,,,
+memo.elemInfoString,ID(Element ID string),Identity / General,,,
+window.head.type.typeID,ElementType,Identity / General,,,
+window.openingBase.lookId,2DLookGroupID,Floor Plan and Section,,,
+window.openingBase.sectContPen,CutFillContourPen,Model,CutSurfaces,CUT SURFACES,Name matches /^Core|Cut(Fill|Line)|Core\(Cut\)|Separator|^SectionContour|^SectionFill|^SectionLine|CutFillType/ -> heading 'CUT SURFACES'
+window.openingBase.width,Width,Geometry and Positioning,,,
+window.openingBase.wallCutUsing,InheritWallGables,Opening Direction,,,
+window.startPoint,Position(Polygonal Wall),Geometry and Positioning,,,
+window.openingBase.markGuid,DimensionMarkerSymbol,Floor Plan and Section,,,
+window.head.floorInd,Story,Identity / General,,,
+window.openingBase.displayOption,FloorPlanDisplay,Floor Plan and Section,FloorPlanDisplay,FLOOR PLAN DISPLAY,Name matches /FloorPlanDisplay|^DisplayOption|ViewDepth|ShowOnStories|Projection|AutoOnStoryVisibility/ -> heading 'FLOOR PLAN DISPLAY'
+window.openingBase.mat,Material,Model,,,
+window.reveal,UseReveal,Opening Direction,,,
+window.dirVector,DirectionVector(Polygonal Wall),Geometry and Positioning,,,
+window.openingBase.sectBGPen,CutFillBackgroundPen,Model,CutSurfaces,CUT SURFACES,Name matches /^Core|Cut(Fill|Line)|Core\(Cut\)|Separator|^SectionContour|^SectionFill|^SectionLine|CutFillType/ -> heading 'CUT SURFACES'
+window.head.drwIndex,DrawIndex,Identity / General,,,
+window.openingBase.useObjLtypes,UseObjectsLineTypes,Floor Plan and Section,,,
+window.openingBase.sectFill,CutFillType,Model,CutSurfaces,CUT SURFACES,Name matches /^Core|Cut(Fill|Line)|Core\(Cut\)|Separator|^SectionContour|^SectionFill|^SectionLine|CutFillType/ -> heading 'CUT SURFACES'
+window.jambDepthSill,RevealInsetBottom,Opening Direction,,,
+window.revealDepthOffset,RevealDepthOffset,Opening Direction,,,
+window.openingBase.verticalLink.linkValue,VerticalAnchorStoryIndex,Geometry and Positioning,,,
+window.directionType,PlacementOnSlantedWall,Geometry and Positioning,,,
+window.openingBase.sectFillPen,CutFillPen,Model,CutSurfaces,CUT SURFACES,Name matches /^Core|Cut(Fill|Line)|Core\(Cut\)|Separator|^SectionContour|^SectionFill|^SectionLine|CutFillType/ -> heading 'CUT SURFACES'
+window.revealDepthLocation,RevealDepthReferenceLine,Opening Direction,,,
+window.openingBase.aboveViewLineType,OverheadLines(line type),Floor Plan and Section,SymbolOutline,SYMBOL & OUTLINE,Name matches /Uncut|Overhead|Hidden|Outline|^ContourPen|^ContourLine|ShowContour|ContourLine/ -> heading 'SYMBOL & OUTLINE'
+window.openingBase.reflected,Mirror(flip vertically),Opening Direction,,,
+window.head.layer,Layer,Identity / General,,,
+window.openingBase.useObjMaterials,UseObjectsMaterials,Model,,,
+window.jambDepthHead,RevealInsetTop,Opening Direction,,,
+window.openingBase.useObjPens,UseObjectsPens,Floor Plan and Section,,,
+window.openingBase.subFloorThickness,SubFloorThickness(Parapet correction),Geometry and Positioning,,,
+window.objLoc,PositionAlongWall,Geometry and Positioning,,,
+window.openingBase.refSide,ReferenceSide,Opening Direction,,,
+window.openingBase.cutLineType,CutLineType,Floor Plan and Section,CutSurfaces,CUT SURFACES,Name matches /^Core|Cut(Fill|Line)|Core\(Cut\)|Separator|^SectionContour|^SectionFill|^SectionLine|CutFillType/ -> heading 'CUT SURFACES'
+window.openingBase.belowViewLinePen,UncutLinePen,Floor Plan and Section,SymbolOutline,SYMBOL & OUTLINE,Name matches /Uncut|Overhead|Hidden|Outline|^ContourPen|^ContourLine|ShowContour|ContourLine/ -> heading 'SYMBOL & OUTLINE'
+window.openingBase.libInd,LibraryPart/ObjectType,Identity / General,,,
+window.openingBase.belowViewLineType,UncutLines(line type),Floor Plan and Section,SymbolOutline,SYMBOL & OUTLINE,Name matches /Uncut|Overhead|Hidden|Outline|^ContourPen|^ContourLine|ShowContour|ContourLine/ -> heading 'SYMBOL & OUTLINE'
+window.jambDepth2,RevealInsetRight,Opening Direction,,,
+window.openingBase.height,Height,Geometry and Positioning,,,
+window.head.guid,ElementGUID,Identity / General,,,
+window.revealDepthFromSide,RevealDepthFromSide(calculated),Opening Direction,,,
+window.fixPoint,AnchorPoint(Fix Point),Geometry and Positioning,,,
+window.openingBase.aboveViewLinePen,OverheadLinePen,Floor Plan and Section,SymbolOutline,SYMBOL & OUTLINE,Name matches /Uncut|Overhead|Hidden|Outline|^ContourPen|^ContourLine|ShowContour|ContourLine/ -> heading 'SYMBOL & OUTLINE'
+window.owner,HostWall(Owner),Identity / General,,,

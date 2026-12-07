@@ -1,0 +1,248 @@
+﻿Page,Dialog.Control,Kind,English,Hungarian,Proposed API field,Confidence,Basis
+Section Tool Strings,STRS.22900.1,label,Section,Metszet,,,
+Section Tool Strings,STRS.22900.2,label,Section Tool,Metszet eszköz,,,
+Section Tool Strings,STRS.22900.3,label,Marker Type,Jel típusa,,,
+Section Tool Strings,STRS.22900.4,label,Section Default Settings,Metszet alapbeállításai,,,
+Section Tool Strings,STRS.22900.5,label,Section Selection Settings,Kijelölt metszetek beállításai,,,
+Section Tool Strings,STRS.22900.6,label,Section Name and ID,Metszet neve és azonosítója,,,
+Section Tool Strings,STRS.22900.7,label,Horizontal Range,Vízszintes tartomány,segment.horizRange,auto-med,auto: words match DB name 'HorizontalRange' (1.00)
+Section Tool Strings,STRS.22900.8,label,Vertical Range,Függőleges tartomány,segment.vertRange,auto-med,auto: words match DB name 'VerticalRange' (1.00)
+Section Tool Strings,STRS.22900.9,label,Fade Distant Elements,Távoli elemek halványítása,,,
+Section Tool Strings,STRS.22900.10,label,Section Line Type,Metszetvonal típusa,segment.ltypeInd,auto-med,auto: words match DB name 'SectionLineType' (1.00)
+Section Tool Strings,STRS.22900.11,label,Section Line Pen,Metszetvonal tolla,segment.linePen,auto-med,auto: words match DB name 'SectionLinePen' (1.00)
+Section Tool Strings,STRS.22900.12,label,Limit Line Type,Metszethatár vonaltípusa,segment.limitLtypeInd,auto-med,auto: words match DB name 'HorizontalLimitLineType' (0.86)
+Section Tool Strings,STRS.22900.13,label,Limit Line Pen,Metszet határvonal tolla,segment.limitLinePen,auto-med,auto: words match DB name 'HorizontalLimitLinePen' (0.86)
+Section Tool Strings,STRS.22900.14,label,Marker,Jel,segment.markerSize / segment.sourceMarker / segment.font,auto-low,auto: words match DB name 'MarkerSize' (0.67)
+Section Tool Strings,STRS.22900.15,label,Segment Length,Szakasz hossza,,,
+Section Tool Strings,STRS.22900.16,label,Segments,Metszeti elemek,,,
+Section Tool Strings,STRS.22900.17,label,Cut Elements,Elmetszett elemek,segment.showCutElements,auto-med,auto: words match DB name 'ShowCutElements(unused)' (0.80)
+Section Tool Strings,STRS.22900.18,label,Model Effects Pen,Modellhatás tolla,segment.modelElemPen,auto-low,auto: words match DB name 'ModelElementsPen' (0.67)
+Section Tool Strings,STRS.22900.19,label,Uncut Elements - Cover Fill Foreground,Nem metszett elemek – Fedő kitöltésminta,,,
+Section Tool Strings,STRS.22900.20,label,Uncut Elements - Shadow,Nem metszett elemek – Árnyék,,,
+Section Tool Strings,STRS.22900.21,label,SUN,NAP,,,
+Section Tool Strings,STRS.22900.22,label,Model Effects Fill,Árnyékhatások kitöltése,,,
+Section Tool Strings,STRS.22900.23,label,Model Effects Fill Pen,Árnyékhatások tolla,,,
+Section Tool Strings,STRS.22900.24,label,Distant Area Pen,Távoli terület tolla,segment.distAreaElemPen,auto-med,auto: words match DB name 'DistantAreaElementsPen' (0.86)
+Section Tool Strings,STRS.22900.25,label,Distant Area 3D Hatching,Távoli terület 3D kitöltése,,,
+Section Tool Strings,STRS.22900.26,label,Distant Area Sun Shadow,Távoli terület árnyéka,segment.distAreaShadFill,auto-low,auto: words match DB name 'DistantAreaShadowFill' (0.75)
+Section Tool Strings,STRS.22900.27,label,Distant Area Fill,Távoli terület kitöltése,segment.distAreaShadFill,auto-med,auto: words match DB name 'DistantAreaShadowFill' (0.86)
+Section Tool Strings,STRS.22900.28,label,Distant Area Fill Pen,Távoli terület kitöltés tolla,segment.distAreaShadFillPen,auto-med,auto: words match DB name 'DistantAreaShadowFillPen' (0.89)
+Section Tool Strings,STRS.22900.29,label,As in 3D Window,Mint a 3D ablakban,,,
+Section Tool Strings,STRS.22900.30,label,Custom,Egyéni,,,
+Section Tool Strings,STRS.22900.31,label,Cuts' Background Color,Metszeti felület háttérszíne,,,
+Section Tool Strings,STRS.22900.32,label,Uncut Surfaces' Colors,Nem metszett felületek színei,segment.modelUncutSurfBGPen / segment.distAreaUncutSurfBGPen,auto-low,auto: words match DB name 'UncutSurfacesPen(Model)' (0.67)
+Section Tool Strings,STRS.22900.33,label,Distant Area Surfaces' Colors,Távoli terület felületének a színei,,,
+Section Tool Strings,STRS.22900.34,label,General,Általános,,,
+Section Tool Strings,STRS.22900.35,label,Floor Plan,Alaprajz,,,
+Section Tool Strings,STRS.22900.37,label,Custom Settings,Egyéni beállítások,,,
+Section Tool Strings,STRS.22900.38,label,Model Appearance,Modell megjelenése,,,
+Section Tool Strings,STRS.22900.39,label,Model Effects,Modell tulajdonságok,,,
+Section Tool Strings,STRS.22900.40,label,Distant Area Options,Távoli terület beállításai,segment.markedDistArea,auto-low,auto: words match DB name 'MarkDistantArea' (0.67)
+Section Tool Strings,STRS.22900.41,label,Status of Section View,Metszeti nézet állapota,,,
+Section Tool Strings,STRS.22900.42,label,Story Levels,Emeleti szintek,,,
+Section Tool Strings,STRS.22900.43,label,Story Handle Marker Custom Settings,Szintmozgató jel egyéni beállításai,segment.shMarkerFont / segment.shMarkerPen / segment.shSymbolId,auto-low,auto: words match DB name 'StoryHandleMarkerFont' (0.67)
+Section Tool Strings,STRS.22900.45,label,Story Handle Line Type,Szintmozgató jel vonaltípusa,segment.shLineType,auto-med,auto: words match DB name 'StoryHandleLineType' (1.00)
+Section Tool Strings,STRS.22900.46,label,Story Handle Line Pen,Szintmozgató jel tolla,segment.shLinePen,auto-med,auto: words match DB name 'StoryHandleLinePen' (1.00)
+Section Tool Strings,STRS.22900.47,label,Story Handle Marker Visibility and Offset,Szintmozgató jel láthatósága és eltolása,segment.shMarkerFont / segment.shMarkerPen / segment.shSymbolId,auto-low,auto: words match DB name 'StoryHandleMarkerFont' (0.67)
+Section Tool Strings,STRS.22900.48,label,Story Handle Marker,Szintmozgató jel,segment.shMarkerFont / segment.shMarkerPen / segment.shSymbolId,auto-med,auto: words match DB name 'StoryHandleMarkerFont' (0.86)
+Section Tool Strings,STRS.22900.49,label,Story Handle Marker Size and Pen,Szintmozgató jel mérete és tolla,segment.shMarkerPen / segment.shMarkerSize,auto-med,auto: words match DB name 'StoryHandleMarkerPen' (0.89)
+Section Tool Strings,STRS.22900.50,label,Story Handle Marker Font Type,Szintmozgató jel betűtípusa,segment.shMarkerFont,auto-med,auto: words match DB name 'StoryHandleMarkerFont' (0.89)
+Section Tool Strings,STRS.22900.51,label,Story Handle Marker Codepage,Szintmozgató jel kódolása,segment.shMarkerFont / segment.shMarkerPen / segment.shSymbolId,auto-low,auto: words match DB name 'StoryHandleMarkerFont' (0.75)
+Section Tool Strings,STRS.22900.52,label,Story Handle Marker Font Size,Szintmozgató jel betűmérete,segment.shMarkerFont / segment.shMarkerSize,auto-med,auto: words match DB name 'StoryHandleMarkerFont' (0.89)
+Section Tool Strings,STRS.22900.53,label,Story Handle Marker Text Style,Szintmozgató jel betűstílusa,segment.shMarkerFaceBits / segment.shMarkerTextSize,auto-med,auto: words match DB name 'StoryHandleMarkerStyleBits' (0.80)
+Section Tool Strings,STRS.22900.54,label,Refer to Drawing,Hivatkozás rajzra,linkData.referToDrawing,auto-low,auto: words match DB name 'MarkerLinkReferToDrawing' (0.67)
+Section Tool Strings,STRS.22900.55,label,Browse...,Hely megadása...,,,
+Section Tool Strings,STRS.22900.56,heading,CUT ELEMENTS,ELMETSZETT ELEMEK,,,
+Section Tool Strings,STRS.22900.57,label,Cut Fill,Metszeti kitöltés,,,
+Section Tool Strings,STRS.22900.58,label,"Cut Fill, Non-Shaded","Metszeti kitöltés, nem árnyékolt",,,
+Section Tool Strings,STRS.22900.59,label,"Uniform Surface - Color Fill, Non-Shaded","Egységes felület – Szín kitöltés, nem árnyékolt",,,
+Section Tool Strings,STRS.22900.60,label,"Surface - Color Fill, Non-Shaded","Felület – Szín kitöltés, nem árnyékolt",,,
+Section Tool Strings,STRS.22900.61,label,"Surface - Color Fill, Shaded","Felület – Szín kitöltés, árnyékolt",,,
+Section Tool Strings,STRS.22900.62,label,Uniform Cut Pens,Egységes metszeti tollak,,,
+Section Tool Strings,STRS.22900.63,label,Cut Line Pen,Metszeti vonalak tolla,segment.linePen,auto-low,auto: words match DB name 'SectionLinePen' (0.67)
+Section Tool Strings,STRS.22900.64,label,Cut Fill Foreground Pen,Metszeti kitöltésminta tolla,,,
+Section Tool Strings,STRS.22900.65,label,Cut Fill Background Pen,Metszeti kitöltésháttér tolla,segment.sectFillBGPen / segment.shadFillBGPen,auto-low,auto: words match DB name 'SectionFillBackgroundPen' (0.75)
+Section Tool Strings,STRS.22900.66,label,Surface - Color Fill,Felület – Szín kitöltés,,,
+Section Tool Strings,STRS.22900.67,heading,UNCUT ELEMENTS,NEM METSZETT ELEMEK,,,
+Section Tool Strings,STRS.22900.68,label,Uncut Fill,Nézeti kitöltés,segment.modelUseUncutSurfFill / segment.distAreaUseUncutSurfFill / segment.distAreaUncutSurfFillType,auto-low,auto: words match DB name 'ApplyUncutSurfaceFills(Model)' (0.67)
+Section Tool Strings,STRS.22900.69,label,Nothing,Nincs,,,
+Section Tool Strings,STRS.22900.70,label,"Uniform Pen - Color Fill, Non-Shaded","Egységes toll – Szín kitöltés, nem árnyékolt",,,
+Section Tool Strings,STRS.22900.73,label,Uniform Uncut Pens,Egységes nézeti tollak,segment.modelUncutSurfBGPen / segment.distAreaUncutSurfBGPen,auto-low,auto: words match DB name 'UncutSurfacesPen(Model)' (0.67)
+Section Tool Strings,STRS.22900.74,label,Surface - Cover Fill Foreground,Felület – Fedő kitöltésminta,,,
+Section Tool Strings,STRS.22900.75,label,Transparency,Átlátszóság,segment.transparency,auto-low,auto: words match DB name 'SetTransparency' (0.67)
+Section Tool Strings,STRS.22900.77,heading,SHADOW,ÁRNYÉK,,,
+Section Tool Strings,STRS.22900.78,label,Sun Viewpoint,Nap nézőpontja,,,
+Section Tool Strings,STRS.22900.79,label,as in 3D Window,mint a 3D ablakban,,,
+Section Tool Strings,STRS.22900.81,label,Sun Azimuth,Nap azimut,segment.sunAngXY,auto-med,auto: words match DB name 'CustomSunAzimuth' (0.80)
+Section Tool Strings,STRS.22900.82,label,Sun Altitude,Nap magasság,segment.sunAngZ,auto-med,auto: words match DB name 'CustomSunAltitude' (0.80)
+Section Tool Strings,STRS.22900.83,label,Shadow Fill,Árnyék kitöltése,segment.shadFill,auto-med,auto: words match DB name 'ShadowFill' (1.00)
+Section Tool Strings,STRS.22900.84,label,Fill Foreground Pen,Kitöltésminta tolla,segment.shadFillPen / segment.sectFillPen,auto-low,auto: words match DB name 'ShadowFillPen' (0.67)
+Section Tool Strings,STRS.22900.85,label,Fill Background Pen,Kitöltésháttér tolla,segment.sectFillBGPen / segment.shadFillBGPen,auto-med,auto: words match DB name 'SectionFillBackgroundPen' (0.86)
+Section Tool Strings,STRS.22900.86,heading,FADE DISTANT ELEMENTS,TÁVOLI ELEMEK HALVÁNYÍTÁSA,,,
+Section Tool Strings,STRS.22900.94,label,Transparency and Shading,Átlátszóság és árnyékoltság,,,
+Section Tool Strings,STRS.22900.95,label,same as Uncut Elements,"ugyanaz, mint a nem metszett elemeknél",,,
+Section Tool Strings,STRS.22900.96,label,Shadow,Árnyék,segment.shadFill,auto-low,auto: words match DB name 'ShadowFill' (0.67)
+Section Tool Strings,STRS.22900.100,label,Create new section viewpoint,Új metszet-nézőpont létrehozása,,,
+Section Tool Strings,STRS.22900.101,label,With Marker reference to,Jel hivatkozással,,,
+Section Tool Strings,STRS.22900.102,label,Path,Útvonal,,,
+Section Tool Strings,STRS.22900.103,label,Section Marker Default Settings,Metszetjel alapbeállításai,,,
+Section Tool Strings,STRS.22900.104,label,Section Marker Selection Settings,Kijelölt metszetjelek beállításai,,,
+Section Tool Strings,STRS.22900.105,label,to Project Zero,"Terv 0,00-tól",,,
+Section Tool Strings,STRS.22900.106,label,to Home Story,Honszinthez képest,head.floorInd,auto-med,auto: words match DB name 'HomeStory' (1.00)
+Section Tool Strings,STRS.22900.107,label,Pen - Color Fill,Toll – Szín kitöltés,segment.shadFillPen / segment.sectFillPen,auto-low,auto: words match DB name 'ShadowFillPen' (0.67)
+Section Tool Strings,STRS.22900.108,label,Uncut Line Pen,Nézetvonalak tolla,segment.linePen / segment.modelUncutSurfBGPen / segment.distAreaUncutSurfBGPen,auto-low,auto: words match DB name 'SectionLinePen' (0.67)
+Section Tool Strings,STRS.22900.110,label,Override Element Contours,Elemkontúrok felülírása,,,
+Section Tool Strings,STRS.22900.111,label,Contour Line Pen,Kontúrvonal tolla,segment.linePen / segment.boundaryPen / segment.sectPen,auto-low,auto: words match DB name 'SectionLinePen' (0.67)
+Section Tool Strings,STRS.22900.112,label,Contour Line,Kontúrvonal,segment.boundaryLineType,auto-low,auto: words match DB name 'BoundaryContourLineType' (0.67)
+Section Tool Strings,STRS.22900.113,label,Sections,Metszetek,,,
+Section Tool Strings,STRS.22900.114,label,Browse Story...,Szint tallózása...,,,
+Section Tool Strings,STRS.22900.115,label,Section Favorite Settings,Metszet kedvenc beállításai,,,
+Section Tool Strings,STRS.22900.116,label,Section Marker Favorite Settings,Metszetjel kedvenc beállításai,,,
+Section Tool Strings,STRS.22900.117,heading,ELEMENT CONTOURS AT SECTION BOUNDARY,ELEMKONTÚROK A METSZET HATÁRVONALÁN,,,
+Section Tool Strings,STRS.22900.118,heading,ELEMENT CONTOURS AT ELEVATION BOUNDARY,ELEMKONTÚROK A HOMLOKZAT HATÁRVONALÁN,,,
+Section Tool Strings,STRS.22900.119,heading,ELEMENT CONTOURS AT INTERIOR ELEVATION BOUNDARY,ELEMKONTÚROK A BELSŐ FALNÉZET HATÁRVONALÁN,,,
+Section Tool Strings,STRS.22900.120,label,Add a contour line where element overlaps Section boundary,"Kontúrvonal hozzáadása, ha az elem és a metszet határvonala átfedő",,,
+Section Tool Strings,STRS.22900.121,label,Add a contour line where element overlaps Elevation boundary,"Kontúrvonal hozzáadása, ha az elem és a homlokzat határvonala átfedő",,,
+Section Tool Strings,STRS.22900.122,label,Add a contour line where element overlaps Interior Elevation boundary,"Kontúrvonal hozzáadása, ha az elem és a belső falnézet határvonala átfedő",,,
+Section Tool Strings,STRS.22900.123,label,Single (%T),Egyszerű (%T),,,
+Section Tool Strings,STRS.22900.124,label,Staggered (%T),Lépcsőzetes (%T),,,
+Section Tool Strings,STRS.22900.125,label,Polygonal (%T),Sokszög alakú (%T),,,
+Section Tool Strings,STRS.22900.126,label,Rectangular (%T),Téglalap alakú (%T),,,
+Section Tool Strings,STRS.22900.127,label,Rotated Rectangular (%T),Elforgatott téglalap (%T),,,
+Section Tool Strings,STRS.22900.128,label,Story Handle Marker Leading,Szintmozgató jel vezérlő,segment.shMarkerFont / segment.shMarkerPen / segment.shSymbolId,auto-low,auto: words match DB name 'StoryHandleMarkerFont' (0.75)
+Section Tool Strings,STRS.22900.129,label,Story Handle Marker Width and Spacing Scale,Szintmozgató jel szélessége és térköze,segment.shMarkerFont / segment.shMarkerPen / segment.shSymbolId,auto-low,auto: words match DB name 'StoryHandleMarkerFont' (0.60)
+Section Tool Strings,STRS.22900.130,label,Story Handle Marker Text Alignment,Szintmozgató jel szövegillesztés,segment.shMarkerTextSize,auto-med,auto: words match DB name 'StoryHandleMarkerTextSize' (0.80)
+Section Tool Strings,STRS.22900.131,label,Define Distant Elements on Floor Plan by dragging the extra Marker line,Távoli elemek meghatározása az alaprajzon a speciális jelölővonal húzásával,,,
+Section Tool Strings,STRS.22900.132,label,"Surface - Texture Fill, Non-Shaded","Felület – Textúra kitöltés, nem árnyékolt",,,
+Section Tool Strings,STRS.22900.133,label,"Surface - Texture Fill, Shaded","Felület – Textúra kitöltés, árnyékolt",,,
+Section Tool Strings,STRS.22900.134,label,Set Cover Fill Foreground at Surface attribute,Fedő kitöltésminta beállítása felületi attribútumként,,,
+Section Tool Strings,STRS.22900.135,label,Invalid zero height vertical range. Elements in viewpoint may be incorrectly displayed.,"Érvénytelen, magasság nélküli függőleges tartomány. Előfordulhat, hogy a nézőpont elemei hibásan jelennek meg.",,,
+Section InfoBox HelpStrings,STRS.22901.1,label,Upper Limit,Felső határ,,,
+Section InfoBox HelpStrings,STRS.22901.2,label,Lower Limit,Alsó határ,,,
+Common (all tools),STRS.20160.1,label,Selection Info and Favorites,Kijelölés infó és kedvencek,,,
+Common (all tools),STRS.20160.2,label,Listing,Listázás,,,
+Common (all tools),STRS.20160.3,label,Layer,Fólia,head.layer,auto-med,auto: words match DB name 'Layer' (1.00)
+Common (all tools),STRS.20160.4,label,Marker and Witness Line Options,Méret nyílhegy- és méretsegédvonal-beállításai,,,
+Common (all tools),STRS.20160.7,label,Marker Custom Settings,Jel egyéni beállításai,,,
+Common (all tools),STRS.20160.8,label,Library Browser and Favorites,Könyvtárböngésző és kedvencek,,,
+Common (all tools),STRS.20160.9,label,Found %d%T library part(s):,%d%T talált könyvtári elem:,,,
+Common (all tools),STRS.20160.10,label,No library parts found,Könyvtárelem nem található,,,
+Common (all tools),STRS.20160.11,label,Found library parts:,Talált könyvtárelemek:,,,
+Common (all tools),STRS.20160.12,label,All libraries,Valamennyi könyvtár,,,
+Common (all tools),STRS.20160.13,label,Apply Structure's Settings,Km. saját beállításainak alkalmazása,,,
+Common (all tools),STRS.20160.14,label,Complex structure,Összetett szerkezet,,,
+Common (all tools),STRS.20160.16,label,Composite Structure,Réteges szerkezet,,,
+Common (all tools),STRS.20160.17,label,Classification and Properties,Osztályozás és tulajdonságok,,,
+Common (all tools),STRS.20160.18,label,ID,ID,segment.cutPlIdStr / memo.elemInfoString,auto-low,auto: words match DB name 'ReferenceID' (0.67)
+Common (all tools),STRS.20160.19,label,Renovation,Átépítés,head.renovationStatus / head.renovationFilterGuid,auto-low,auto: words match DB name 'RenovationStatus' (0.67)
+Common (all tools),STRS.20160.20,label,Line Category,Vonalkategória,,,
+Common (all tools),STRS.20160.21,label,Drafting Line,Vázlatvonal,,,
+Common (all tools),STRS.20160.22,label,Cut Line,Metszeti vonal,,,
+Common (all tools),STRS.20160.23,label,Skin Separator Line,Réteges szerkezet elválasztó vonala,,,
+Common (all tools),STRS.20160.24,label,Fill Category,Kitöltéskategória,,,
+Common (all tools),STRS.20160.25,label,Drafting Fill,Vázlatkitöltés,,,
+Common (all tools),STRS.20160.26,label,Cover Fill,Fedő kitöltés,,,
+Common (all tools),STRS.20160.27,label,IFC Properties,IFC tulajdonságok,,,
+Common (all tools),STRS.20160.28,label,IFC Element Type Properties,IFC elemtípus tulajdonságok,head.type,auto-low,auto: words match DB name 'ElementType' (0.67)
+Common (all tools),STRS.20160.30,label,IFC Type,IFC típus,,,
+Common (all tools),STRS.20160.31,label,use Palette to set default,Az alapértéket a palettán adhatja meg.,,,
+Common (all tools),STRS.20160.33,label,Location: %T,Hely: %T,,,
+Common (all tools),STRS.20160.34,label,%T,%T,,,
+Common (all tools),STRS.20160.37,label,Author: %T,Szerző: %T,,,
+Common (all tools),STRS.20160.38,label,License: %T,Licenc: %T,,,
+Common (all tools),STRS.20160.39,label,Download and Embed,Letöltés és beágyazás,,,
+Common (all tools),STRS.20160.40,label,Share GDL Object,GDL tárgy megosztása,,,
+Common (all tools),STRS.20160.41,label,Searching...,Keresés...,,,
+Common (all tools),STRS.20160.42,label,OR,VAGY,,,
+Common (all tools),STRS.20160.43,label,Bottom Elevation to %T,Alsó magasság: %Tig,,,
+Common (all tools),STRS.20160.44,label,Elevation to %T,Magasság e szinttől: %T,,,
+Common (all tools),STRS.20160.45,label,Pivot Line Elevation to %T,Vezérvonal magassága ettől: %T,,,
+Common (all tools),STRS.20160.46,label,Reference Line Elevation to %T,Referenciavonal magassága %T,,,
+Common (all tools),STRS.20160.47,label,Reference Plane Elevation to %T,Referenciasík magassága %T,,,
+Common (all tools),STRS.20160.48,label,Building Material,Építőanyag,,,
+Common (all tools),STRS.20160.49,label,Surface:,Felület:,,,
+Common (all tools),STRS.20160.50,label,Surfaces:,Felületek:,,,
+Common (all tools),STRS.20160.51,label,Archicad IFC ID,Archicad IFC azonosító,,,
+Common (all tools),STRS.20160.52,label,External IFC ID,Külső IFC azonosító,,,
+Common (all tools),STRS.20160.53,heading,ID AND CATEGORIES,ID ÉS KATEGÓRIÁK,,,
+Common (all tools),STRS.20160.54,label,Manage IFC Properties...,IFC tulajdonságok kezelése...,,,
+Common (all tools),STRS.20160.55,label,Attributes,Attribútumok,,,
+Common (all tools),STRS.20160.56,label,Open Library Manager...,Könyvtárkezelő megnyitása...,,,
+Common (all tools),STRS.20160.57,label,Load Other Object...,Másik tárgy betöltése...,,,
+Common (all tools),STRS.20160.58,label,Go To BIM Components Portal...,BIM Components portál megnyitása...,,,
+Common (all tools),STRS.20160.59,label,Share GDL Object...,GDL tárgy megosztása...,,,
+Common (all tools),STRS.20160.60,label,Apply Transfer Settings,Átviteli beállítások alkalmazása,,,
+Common (all tools),STRS.20160.63,label,(Favorites only) Apply Settings Only,(Csak kedvencek) beállításainak alkalmazása,,,
+Common (all tools),STRS.20160.64,label,Search Active Library,Keresés az aktív könyvtárban,,,
+Common (all tools),STRS.20160.65,label,Search Favorites,Keresés a kedvencekben,,,
+Common (all tools),STRS.20160.66,label,Search BIM Components Portal,Keresés a BIM Components portálon,,,
+Common (all tools),STRS.20160.67,label,2D Favorite Previews,2D kedvenc előnézetek,,,
+Common (all tools),STRS.20160.68,label,3D Favorite Previews,3D kedvenc előnézetek,,,
+Common (all tools),STRS.20160.69,label,Clear Search,Keresés törlése,,,
+Common (all tools),STRS.20160.70,label,400,400,,,
+Common (all tools),STRS.20160.71,label,List,Lista,,,
+Common (all tools),STRS.20160.72,label,Medium Icons,Közepes ikonok,,,
+Common (all tools),STRS.20160.73,label,Large Icons,Nagy ikonok,,,
+Common (all tools),STRS.20160.74,label,Select in Library,Kiválasztás könyvtárból,,,
+Common (all tools),STRS.20160.75,label,Selection Info,Kijelölés infó,,,
+Common (all tools),STRS.20160.77,label,Tree View Above,Fa nézet fent,,,
+Common (all tools),STRS.20160.78,label,Tree View on Left,Fa nézet balra,,,
+Common (all tools),STRS.20160.79,label,Filter Empty Folders,Üres mappák szűrése,,,
+Common (all tools),STRS.20160.80,label,Waiting for Search Entry,Keresési feltételre vár,,,
+Common (all tools),STRS.20160.81,heading,RENOVATION,ÁTÉPÍTÉS,,,
+Common (all tools),STRS.20160.82,heading,IFC PROPERTIES,IFC TULAJDONSÁGOK,,,
+Common (all tools),STRS.20160.83,label,Redefine Favorite,Kedvenc újradefiniálása,,,
+Common (all tools),STRS.20160.84,label,Rename Favorite...,Kedvenc átnevezése...,,,
+Common (all tools),STRS.20160.85,label,Delete Favorite...,Kedvenc törlése...,,,
+Common (all tools),STRS.20160.86,label,Rename Folder...,Mappa átnevezése...,,,
+Common (all tools),STRS.20160.87,label,Delete Folder...,Mappa törlése...,,,
+Common (all tools),STRS.20160.88,label,Related Favorites,Kapcsolódó Kedvencek,,,
+Common (all tools),STRS.20160.89,label,Text Style,Szövegstílus,,,
+Common (all tools),STRS.20160.90,label,Classifications,Osztályozások,,,
+Common (all tools),STRS.20160.91,label,Various,Különböző,,,
+Common (all tools),STRS.20160.92,label,Properties,Tulajdonságok,,,
+Common (all tools),STRS.20160.93,label,Loaded Add-ons can control the number of Properties displayed. All Properties are displayed.,A betöltött kiegészítők befolyásolhatják a megjelenített tulajdonságok számát. Minden tulajdonság látható.,,,
+Common (all tools),STRS.20160.94,label,Loaded Add-ons can control the number of Properties displayed. Some properties are hidden.,A betöltött kiegészítők befolyásolhatják a megjelenített tulajdonságok számát. Néhány tulajdonság rejtve van.,,,
+Common (all tools),STRS.20160.95,label,Marker Text Style,Jel szövegstílusa,segment.textSize / segment.textPen,auto-low,auto: words match DB name 'MarkerTextSize' (0.67)
+Common (all tools),STRS.20160.96,label,Story Levels Text Style,Emeleti szintek szövegstílusa,,,
+Common (all tools),STRS.20160.97,label,Title Text Style,Cím szövegstílusa,,,
+Common (all tools),STRS.20160.98,label,Stamp Text Style,Pecsét szövegstílusa,,,
+Common (all tools),STRS.20160.99,label,Name,Név,segment.cutPlName,auto-med,auto: words match DB name 'Name' (1.00)
+Common (all tools),STRS.20160.100,label,Nominal:,Névleges:,,,
+Common (all tools),STRS.20160.101,label,Total:,Összesen:,,,
+Common (all tools),STRS.20160.102,label,Reset to Default Settings,Visszaállítás az alapértékekre,,,
+Common (all tools),STRS.20160.103,label,Search Library Parts,Könyvtári elemek keresése,,,
+Common (all tools),STRS.20160.104,label,Folder View,Mappanézet,,,
+Common (all tools),STRS.20160.105,label,Folder View (with sources),Mappanézet (forrásokkal),,,
+Common (all tools),STRS.20160.106,label,SubType View,Altípus-nézet,,,
+Section/Elevation Settings - General,22950.CheckBox_0,label,Add bounded area,Befoglalt terület hozzáadása,,,
+Section/Elevation Settings - General,22950.CheckBox_1,label,Consider Solid Operations,Szilárdtest-műveletek figyelembe vétele,segment.solidOperationsOnZones,auto-low,auto: words match DB name 'SolidOperationsOnZones(unused)' (0.67)
+Section/Elevation Settings - General,22950.LeftText_0,label,Reference ID:,Metszet jele (ID):,segment.cutPlIdStr,auto-med,auto: words match DB name 'ReferenceID' (1.00)
+Section/Elevation Settings - General,22950.LeftText_1,label,Name:,Név:,segment.cutPlName,auto-med,auto: words match DB name 'Name' (1.00)
+Section/Elevation Settings - General,22950.LeftText_10,label,Zero Depth,Nulla mélység,,,
+Section/Elevation Settings - General,22950.LeftText_11,label,Vertical Range:,Függőleges tartomány:,segment.vertRange,auto-med,auto: words match DB name 'VerticalRange' (1.00)
+Section/Elevation Settings - General,22950.LeftText_2,label,with Marker Reference to:,Jel hivatkozással:,,,
+Section/Elevation Settings - General,22950.LeftText_3,label,Reference to:,Hivatkozás:,head.rgr_layer / segment.cutPlIdStr,auto-low,auto: words match DB name 'ReferenceLayer(internal)' (0.67)
+Section/Elevation Settings - General,22950.LeftText_4,label,Define Marker text in the Marker Symbol and Text Panel.,Adja meg a jel szövegét a Jel és szöveg területen.,,,
+Section/Elevation Settings - General,22950.LeftText_5,label,Status:,Állapot:,head.renovationStatus,auto-low,auto: words match DB name 'RenovationStatus' (0.67)
+Section/Elevation Settings - General,22950.LeftText_6,label,Show on Stories:,Megjelenítés ezeken a szinteken:,cutPlShow,auto-med,auto: words match DB name 'ShowOnStories' (1.00)
+Section/Elevation Settings - General,22950.LeftText_7,label,Horizontal Range:,Vízszintes tartomány:,segment.horizRange,auto-med,auto: words match DB name 'HorizontalRange' (1.00)
+Section/Elevation Settings - General,22950.LeftText_8,label,Infinite,Végtelen,,,
+Section/Elevation Settings - General,22950.LeftText_9,label,Limited,Lehatárolt,,,
+Section/Elevation Settings - General,22950.Popup_2.1,option,Auto-rebuild Model,Modell automatikus újraépítése,,,
+Section/Elevation Settings - General,22950.Popup_2.2,option,Manual-rebuild Model,Modell manuális újraépítése,,,
+Section/Elevation Settings - General,22950.Popup_2.3,option,Drawing,Rajz,segment.drawingModeON,auto-low,auto: words match DB name 'DrawingMode' (0.67)
+Section/Elevation Settings - General,22950.Popup_3.1,option,All,Minden szinten,,,
+Section/Elevation Settings - General,22950.Popup_3.3,option,Browse Story...,Szint tallózása...,,,
+Section/Elevation Settings - General,22950.Popup_3.5,option,Entirely in Range,Teljesen a tartományba eső szinteken,,,
+Section/Elevation Settings - General,22950.Popup_3.6,option,Partly in Range,Legalább részben a tartományba eső szinteken,,,
+Section/Elevation Settings - General,22950.RadioButton_2,label,Detect and Fit to Zones,Ellenőrzés és helyiséghez igazítás,,,
+Section/Elevation Settings - Stories on Section,22955.CheckBox_0_1,label,Uniform Marker Pen,Egységes jeltoll,segment.textPen,auto-low,auto: words match DB name 'MarkerTextPen' (0.67)
+Section/Elevation Settings - Stories on Section,22955.LeftText_0,label,Show Story Levels:,Szintek megjelenítése:,storyToShowOn,auto-med,auto: words match DB name 'StoryToShowOn' (0.80)
+Section/Elevation Settings - Stories on Section,22955.LeftText_1,label,Markers & Story Level Lines:,Jelek és emelet-szintvonalak:,,,
+Section/Elevation Settings - Stories on Section,22955.LeftText_2,label,Offset to Boundary:,Eltolás a határvonaltól:,,,
+Section/Elevation Settings - Stories on Section,22955.LeftText_3,label,mm,mm,,,
+Section/Elevation Settings - Stories on Section,22955.LeftText_5,label,Marker Size:,Jel mérete:,segment.markerSize,auto-med,auto: words match DB name 'MarkerSize' (1.00)
+Section/Elevation Settings - Stories on Section,22955.PopUp_2.1,option,None,Nem,,,
+Section/Elevation Settings - Stories on Section,22955.PopUp_2.2,option,Display Only,Csak megjelenítés,,,
+Section/Elevation Settings - Stories on Section,22955.PopUp_2.3,option,Display & Output,Megjelenítés és kimenet,,,

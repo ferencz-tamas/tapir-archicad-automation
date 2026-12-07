@@ -1,0 +1,723 @@
+[
+ {
+  "page_id": "e59b63c4-3c0d-8349-801f-815401117f7f",
+  "rid": "bottomOffset",
+  "column": "GUI label (EN)",
+  "old": "",
+  "new": "Bottom Offset to Home Story"
+ },
+ {
+  "page_id": "e59b63c4-3c0d-8349-801f-815401117f7f",
+  "rid": "bottomOffset",
+  "column": "GUI label (HU)",
+  "old": "",
+  "new": "Alsó eltolás a honszinttől"
+ },
+ {
+  "page_id": "cd0b63c4-3c0d-82be-8497-015c54f3aff7",
+  "rid": "composite",
+  "column": "Subgroup",
+  "old": "Structure",
+  "new": ""
+ },
+ {
+  "page_id": "cd0b63c4-3c0d-82be-8497-015c54f3aff7",
+  "rid": "composite",
+  "column": "Group",
+  "old": "Model",
+  "new": "Geometry and Positioning"
+ },
+ {
+  "page_id": "cd0b63c4-3c0d-82be-8497-015c54f3aff7",
+  "rid": "composite",
+  "column": "GUI label (EN)",
+  "old": "",
+  "new": "Composite Picker"
+ },
+ {
+  "page_id": "cd0b63c4-3c0d-82be-8497-015c54f3aff7",
+  "rid": "composite",
+  "column": "GUI label (HU)",
+  "old": "",
+  "new": "Réteges Szerkezet Választó"
+ },
+ {
+  "page_id": "9c4b63c4-3c0d-82b5-a4db-01109f06bd20",
+  "rid": "flipped",
+  "column": "GUI label (EN)",
+  "old": "",
+  "new": "Flip Wall on Reference Line"
+ },
+ {
+  "page_id": "9c4b63c4-3c0d-82b5-a4db-01109f06bd20",
+  "rid": "flipped",
+  "column": "GUI label (HU)",
+  "old": "",
+  "new": "Fal átfordítása a referenciavonalon"
+ },
+ {
+  "page_id": "01bb63c4-3c0d-8306-a440-011ff42fd3be",
+  "rid": "height",
+  "column": "GUI label (EN)",
+  "old": "",
+  "new": "Wall Height"
+ },
+ {
+  "page_id": "01bb63c4-3c0d-8306-a440-011ff42fd3be",
+  "rid": "height",
+  "column": "GUI label (HU)",
+  "old": "",
+  "new": "Falmagasság"
+ },
+ {
+  "page_id": "8dcb63c4-3c0d-820f-9f50-81297336f367",
+  "rid": "modelElemStructureType",
+  "column": "Subgroup",
+  "old": "Structure",
+  "new": ""
+ },
+ {
+  "page_id": "8dcb63c4-3c0d-820f-9f50-81297336f367",
+  "rid": "modelElemStructureType",
+  "column": "Group",
+  "old": "Model",
+  "new": "Geometry and Positioning"
+ },
+ {
+  "page_id": "8dcb63c4-3c0d-820f-9f50-81297336f367",
+  "rid": "modelElemStructureType",
+  "column": "GUI label (EN)",
+  "old": "",
+  "new": "Structure"
+ },
+ {
+  "page_id": "8dcb63c4-3c0d-820f-9f50-81297336f367",
+  "rid": "modelElemStructureType",
+  "column": "GUI label (HU)",
+  "old": "",
+  "new": "Szerkezet"
+ },
+ {
+  "page_id": "9eeb63c4-3c0d-826c-b55d-81e735d214d8",
+  "rid": "offset",
+  "column": "GUI label (EN)",
+  "old": "",
+  "new": "Reference Line Offset"
+ },
+ {
+  "page_id": "9eeb63c4-3c0d-826c-b55d-81e735d214d8",
+  "rid": "offset",
+  "column": "GUI label (HU)",
+  "old": "",
+  "new": "Referenciavonal eltolása"
+ },
+ {
+  "page_id": "a21b63c4-3c0d-8216-adb0-01b191873fde",
+  "rid": "profileType",
+  "column": "Subgroup",
+  "old": "Structure",
+  "new": ""
+ },
+ {
+  "page_id": "a21b63c4-3c0d-8216-adb0-01b191873fde",
+  "rid": "profileType",
+  "column": "Group",
+  "old": "Model",
+  "new": "Geometry and Positioning"
+ },
+ {
+  "page_id": "a21b63c4-3c0d-8216-adb0-01b191873fde",
+  "rid": "profileType",
+  "column": "GUI label (EN)",
+  "old": "",
+  "new": "Wall complexity"
+ },
+ {
+  "page_id": "a21b63c4-3c0d-8216-adb0-01b191873fde",
+  "rid": "profileType",
+  "column": "GUI label (HU)",
+  "old": "",
+  "new": "Fal összetettsége"
+ },
+ {
+  "page_id": "3e8b63c4-3c0d-8314-8812-01b2a8a8d10d",
+  "rid": "referenceLineLocation",
+  "column": "GUI label (EN)",
+  "old": "",
+  "new": "Reference Line Location"
+ },
+ {
+  "page_id": "3e8b63c4-3c0d-8314-8812-01b2a8a8d10d",
+  "rid": "referenceLineLocation",
+  "column": "GUI label (HU)",
+  "old": "",
+  "new": "Referenciavonal helye"
+ },
+ {
+  "page_id": "429b63c4-3c0d-82a4-8558-01a5113cdb75",
+  "rid": "relativeTopStory",
+  "column": "GUI label (EN)",
+  "old": "",
+  "new": "Top Link"
+ },
+ {
+  "page_id": "429b63c4-3c0d-82a4-8558-01a5113cdb75",
+  "rid": "relativeTopStory",
+  "column": "GUI label (HU)",
+  "old": "",
+  "new": "Felső Kapcsolat"
+ },
+ {
+  "page_id": "cc5b63c4-3c0d-835f-817d-811b462a380a",
+  "rid": "slantAlpha",
+  "column": "GUI label (EN)",
+  "old": "",
+  "new": "Outside Slant"
+ },
+ {
+  "page_id": "cc5b63c4-3c0d-835f-817d-811b462a380a",
+  "rid": "slantAlpha",
+  "column": "GUI label (HU)",
+  "old": "",
+  "new": "Külső dőlésszög"
+ },
+ {
+  "page_id": "50db63c4-3c0d-837b-9be8-01e931b5cbb3",
+  "rid": "slantBeta",
+  "column": "GUI label (EN)",
+  "old": "",
+  "new": "Inside Slant"
+ },
+ {
+  "page_id": "50db63c4-3c0d-837b-9be8-01e931b5cbb3",
+  "rid": "slantBeta",
+  "column": "GUI label (HU)",
+  "old": "",
+  "new": "Belső dőlésszög"
+ },
+ {
+  "page_id": "7a8b63c4-3c0d-8300-bab7-81a20778ed41",
+  "rid": "thickness",
+  "column": "GUI label (EN)",
+  "old": "",
+  "new": "Thickness"
+ },
+ {
+  "page_id": "7a8b63c4-3c0d-8300-bab7-81a20778ed41",
+  "rid": "thickness",
+  "column": "GUI label (HU)",
+  "old": "",
+  "new": "Vastagság"
+ },
+ {
+  "page_id": "378b63c4-3c0d-8388-abdd-01b604ff6c68",
+  "rid": "thickness1",
+  "column": "GUI label (EN)",
+  "old": "",
+  "new": "Thickness1"
+ },
+ {
+  "page_id": "378b63c4-3c0d-8388-abdd-01b604ff6c68",
+  "rid": "thickness1",
+  "column": "GUI label (HU)",
+  "old": "",
+  "new": "Vastagság1"
+ },
+ {
+  "page_id": "6e1b63c4-3c0d-8345-83aa-81b10a1c444c",
+  "rid": "topOffset",
+  "column": "GUI label (EN)",
+  "old": "",
+  "new": "Top Offset to Top Linked Story"
+ },
+ {
+  "page_id": "6e1b63c4-3c0d-8345-83aa-81b10a1c444c",
+  "rid": "topOffset",
+  "column": "GUI label (HU)",
+  "old": "",
+  "new": "Felső oldal távolsága a felső szintkapcsolattól"
+ },
+ {
+  "page_id": "f8cb63c4-3c0d-8332-a786-812528af795c",
+  "rid": "type",
+  "column": "GUI label (EN)",
+  "old": "",
+  "new": "Geometry Method"
+ },
+ {
+  "page_id": "f8cb63c4-3c0d-8332-a786-812528af795c",
+  "rid": "type",
+  "column": "GUI label (HU)",
+  "old": "",
+  "new": "Geometriai mód"
+ },
+ {
+  "page_id": "d5fb63c4-3c0d-82f9-8020-014945bd4f18",
+  "rid": "angle",
+  "column": "GUI label (EN)",
+  "old": "",
+  "new": "Wall Arc Angle"
+ },
+ {
+  "page_id": "d5fb63c4-3c0d-82f9-8020-014945bd4f18",
+  "rid": "angle",
+  "column": "GUI label (HU)",
+  "old": "",
+  "new": "Fal ív szöge"
+ },
+ {
+  "page_id": "b5cb63c4-3c0d-8206-bd3d-810f93d5df8c",
+  "rid": "begC",
+  "column": "GUI label (EN)",
+  "old": "",
+  "new": "Start Point"
+ },
+ {
+  "page_id": "b5cb63c4-3c0d-8206-bd3d-810f93d5df8c",
+  "rid": "begC",
+  "column": "GUI label (HU)",
+  "old": "",
+  "new": "Kezdőpont"
+ },
+ {
+  "page_id": "09fb63c4-3c0d-82d3-8651-81b60f812a55",
+  "rid": "buildingMaterial",
+  "column": "Subgroup",
+  "old": "Structure",
+  "new": ""
+ },
+ {
+  "page_id": "09fb63c4-3c0d-82d3-8651-81b60f812a55",
+  "rid": "buildingMaterial",
+  "column": "Group",
+  "old": "Model",
+  "new": "Geometry and Positioning"
+ },
+ {
+  "page_id": "09fb63c4-3c0d-82d3-8651-81b60f812a55",
+  "rid": "buildingMaterial",
+  "column": "GUI label (EN)",
+  "old": "",
+  "new": "Building Material"
+ },
+ {
+  "page_id": "09fb63c4-3c0d-82d3-8651-81b60f812a55",
+  "rid": "buildingMaterial",
+  "column": "GUI label (HU)",
+  "old": "",
+  "new": "Építőanyag"
+ },
+ {
+  "page_id": "35ab63c4-3c0d-822c-9422-012e43241392",
+  "rid": "endC",
+  "column": "GUI label (EN)",
+  "old": "",
+  "new": "End Point"
+ },
+ {
+  "page_id": "35ab63c4-3c0d-822c-9422-012e43241392",
+  "rid": "endC",
+  "column": "GUI label (HU)",
+  "old": "",
+  "new": "Végpont"
+ },
+ {
+  "page_id": "285b63c4-3c0d-82e5-8183-81ef5dde25c5",
+  "rid": "offsetFromOutside",
+  "column": "GUI label (EN)",
+  "old": "",
+  "new": "Reference Line Offset From Outside"
+ },
+ {
+  "page_id": "285b63c4-3c0d-82e5-8183-81ef5dde25c5",
+  "rid": "offsetFromOutside",
+  "column": "GUI label (HU)",
+  "old": "",
+  "new": "Referenciavonal eltolása kívülről"
+ },
+ {
+  "page_id": "257b63c4-3c0d-826e-8915-01c162a0cd40",
+  "rid": "oppInd / oppEndInd",
+  "column": "Group",
+  "old": "Internal edge references",
+  "new": "Geometry and Positioning"
+ },
+ {
+  "page_id": "686b63c4-3c0d-8224-ad17-011e7a6cc2b8",
+  "rid": "refInd / refEndInd",
+  "column": "Group",
+  "old": "Internal edge references",
+  "new": "Geometry and Positioning"
+ },
+ {
+  "page_id": "721b63c4-3c0d-8321-9065-81cf86a498a4",
+  "rid": "rLinInd / rLinEndInd",
+  "column": "Group",
+  "old": "Internal edge references",
+  "new": "Geometry and Positioning"
+ },
+ {
+  "page_id": "417b63c4-3c0d-8291-b4f1-0132cf04bfbb",
+  "rid": "contLtype",
+  "column": "GUI label (EN)",
+  "old": "",
+  "new": "Cut Line Type"
+ },
+ {
+  "page_id": "417b63c4-3c0d-8291-b4f1-0132cf04bfbb",
+  "rid": "contLtype",
+  "column": "GUI label (HU)",
+  "old": "",
+  "new": "Metszeti vonalak típusa"
+ },
+ {
+  "page_id": "096b63c4-3c0d-8321-aa38-81b92508ebe6",
+  "rid": "contPen",
+  "column": "GUI label (EN)",
+  "old": "",
+  "new": "Cut Line Pen"
+ },
+ {
+  "page_id": "096b63c4-3c0d-8321-aa38-81b92508ebe6",
+  "rid": "contPen",
+  "column": "GUI label (HU)",
+  "old": "",
+  "new": "Metszeti vonalak tolla"
+ },
+ {
+  "page_id": "da3b63c4-3c0d-824d-ac1f-81b8f9e103eb",
+  "rid": "cutFillBackgroundPen",
+  "column": "GUI label (EN)",
+  "old": "",
+  "new": "Cut Fill Background Pen"
+ },
+ {
+  "page_id": "da3b63c4-3c0d-824d-ac1f-81b8f9e103eb",
+  "rid": "cutFillBackgroundPen",
+  "column": "GUI label (HU)",
+  "old": "",
+  "new": "Metszeti kitöltésháttér tolla"
+ },
+ {
+  "page_id": "a91b63c4-3c0d-827f-b9b5-8181d0f2ac25",
+  "rid": "cutFillPen",
+  "column": "GUI label (EN)",
+  "old": "",
+  "new": "Cut Fill Foreground Pen"
+ },
+ {
+  "page_id": "a91b63c4-3c0d-827f-b9b5-8181d0f2ac25",
+  "rid": "cutFillPen",
+  "column": "GUI label (HU)",
+  "old": "",
+  "new": "Metszeti kitöltésminta tolla"
+ },
+ {
+  "page_id": "2fbb63c4-3c0d-82cc-8089-81b98fd4a0d2",
+  "rid": "displayOption",
+  "column": "GUI label (EN)",
+  "old": "",
+  "new": "Floor Plan Display"
+ },
+ {
+  "page_id": "2fbb63c4-3c0d-82cc-8089-81b98fd4a0d2",
+  "rid": "displayOption",
+  "column": "GUI label (HU)",
+  "old": "",
+  "new": "Alaprajzi megjelenítés"
+ },
+ {
+  "page_id": "88fb63c4-3c0d-82f1-beb6-0163d90d865d",
+  "rid": "isAutoOnStoryVisibility",
+  "column": "GUI label (EN)",
+  "old": "",
+  "new": "Show on Stories"
+ },
+ {
+  "page_id": "88fb63c4-3c0d-82f1-beb6-0163d90d865d",
+  "rid": "isAutoOnStoryVisibility",
+  "column": "GUI label (HU)",
+  "old": "",
+  "new": "Megjelenítés szinteken"
+ },
+ {
+  "page_id": "6a3b63c4-3c0d-82cd-bfc2-01b7b404a5a2",
+  "rid": "viewDepthLimitation",
+  "column": "GUI label (EN)",
+  "old": "",
+  "new": "Show Projection"
+ },
+ {
+  "page_id": "6a3b63c4-3c0d-82cd-bfc2-01b7b404a5a2",
+  "rid": "viewDepthLimitation",
+  "column": "GUI label (HU)",
+  "old": "",
+  "new": "Vetület megjelenítése"
+ },
+ {
+  "page_id": "574b63c4-3c0d-83fb-9b0e-81ad644ead4d",
+  "rid": "visibility",
+  "column": "GUI label (EN)",
+  "old": "",
+  "new": "Show on Home Styory Only"
+ },
+ {
+  "page_id": "574b63c4-3c0d-83fb-9b0e-81ad644ead4d",
+  "rid": "visibility",
+  "column": "GUI label (HU)",
+  "old": "",
+  "new": "Megjelenítés csak honszinten"
+ },
+ {
+  "page_id": "2beb63c4-3c0d-83ab-b313-819190461287",
+  "rid": "aboveViewLinePen",
+  "column": "GUI label (EN)",
+  "old": "",
+  "new": "Overhead Line Pen"
+ },
+ {
+  "page_id": "2beb63c4-3c0d-83ab-b313-819190461287",
+  "rid": "aboveViewLinePen",
+  "column": "GUI label (HU)",
+  "old": "",
+  "new": "Metszősík fölötti vonalak tolla"
+ },
+ {
+  "page_id": "445b63c4-3c0d-8320-8bfd-81bab2c9282f",
+  "rid": "aboveViewLineType",
+  "column": "GUI label (EN)",
+  "old": "",
+  "new": "Overhead Lines"
+ },
+ {
+  "page_id": "445b63c4-3c0d-8320-8bfd-81bab2c9282f",
+  "rid": "aboveViewLineType",
+  "column": "GUI label (HU)",
+  "old": "",
+  "new": "Metszősík fölötti vonalak"
+ },
+ {
+  "page_id": "c9bb63c4-3c0d-8337-9cb2-01132e4ef1d1",
+  "rid": "belowViewLineType",
+  "column": "GUI label (EN)",
+  "old": "",
+  "new": "Uncut Lines"
+ },
+ {
+  "page_id": "c9bb63c4-3c0d-8337-9cb2-01132e4ef1d1",
+  "rid": "belowViewLineType",
+  "column": "GUI label (HU)",
+  "old": "",
+  "new": "Nézetvonalak"
+ },
+ {
+  "page_id": "d07b63c4-3c0d-83c9-af47-01f1e88be714",
+  "rid": "contPen3D",
+  "column": "GUI label (EN)",
+  "old": "",
+  "new": "Uncut Line Pen"
+ },
+ {
+  "page_id": "d07b63c4-3c0d-83c9-af47-01f1e88be714",
+  "rid": "contPen3D",
+  "column": "GUI label (HU)",
+  "old": "",
+  "new": "Nézetvonalak tolla"
+ },
+ {
+  "page_id": "591b63c4-3c0d-83d5-a106-81aec3bf94a0",
+  "rid": "alignTexture",
+  "column": "GUI label (EN)",
+  "old": "",
+  "new": "Junction Order"
+ },
+ {
+  "page_id": "591b63c4-3c0d-83d5-a106-81aec3bf94a0",
+  "rid": "alignTexture",
+  "column": "GUI label (HU)",
+  "old": "",
+  "new": "Csatlakozási sorrend"
+ },
+ {
+  "page_id": "a38b63c4-3c0d-83c6-86cc-01cd67d1134e",
+  "rid": "beamFlags",
+  "column": "Group",
+  "old": "Geometry and Positioning",
+  "new": "Model"
+ },
+ {
+  "page_id": "a38b63c4-3c0d-83c6-86cc-01cd67d1134e",
+  "rid": "beamFlags",
+  "column": "GUI label (EN)",
+  "old": "",
+  "new": "Log Details"
+ },
+ {
+  "page_id": "a38b63c4-3c0d-83c6-86cc-01cd67d1134e",
+  "rid": "beamFlags",
+  "column": "GUI label (HU)",
+  "old": "",
+  "new": "Gerendafal"
+ },
+ {
+  "page_id": "303b63c4-3c0d-8298-a829-0127a1ca0431",
+  "rid": "inheritEndSurface",
+  "column": "GUI label (EN)",
+  "old": "",
+  "new": "End Surfaces: Override using Adjoining Walls"
+ },
+ {
+  "page_id": "303b63c4-3c0d-8298-a829-0127a1ca0431",
+  "rid": "inheritEndSurface",
+  "column": "GUI label (HU)",
+  "old": "",
+  "new": "Végfelületek: felülírás a csatlakozó falak beállításaival"
+ },
+ {
+  "page_id": "767b63c4-3c0d-83ef-bd4b-81b0bb4eac5d",
+  "rid": "logHeight",
+  "column": "Group",
+  "old": "Geometry and Positioning",
+  "new": "Model"
+ },
+ {
+  "page_id": "767b63c4-3c0d-83ef-bd4b-81b0bb4eac5d",
+  "rid": "logHeight",
+  "column": "GUI label (EN)",
+  "old": "",
+  "new": "Log Height"
+ },
+ {
+  "page_id": "767b63c4-3c0d-83ef-bd4b-81b0bb4eac5d",
+  "rid": "logHeight",
+  "column": "GUI label (HU)",
+  "old": "",
+  "new": "Gerenda magassága"
+ },
+ {
+  "page_id": "e2ab63c4-3c0d-8262-8077-814330c0216c",
+  "rid": "materialsChained",
+  "column": "GUI label (EN)",
+  "old": "",
+  "new": "Link Surfaces"
+ },
+ {
+  "page_id": "e2ab63c4-3c0d-8262-8077-814330c0216c",
+  "rid": "materialsChained",
+  "column": "GUI label (HU)",
+  "old": "",
+  "new": "Felületek összekapcsolása"
+ },
+ {
+  "page_id": "990b63c4-3c0d-83fa-a4cf-81d09a29c9d5",
+  "rid": "oppMat",
+  "column": "GUI label (EN)",
+  "old": "",
+  "new": "OverrideInsideSurface"
+ },
+ {
+  "page_id": "990b63c4-3c0d-83fa-a4cf-81d09a29c9d5",
+  "rid": "oppMat",
+  "column": "GUI label (HU)",
+  "old": "",
+  "new": "Belső Oldali Felület Felülírása"
+ },
+ {
+  "page_id": "8b3b63c4-3c0d-83b4-9d96-0144f2acf511",
+  "rid": "profileAttr",
+  "column": "Subgroup",
+  "old": "Structure",
+  "new": ""
+ },
+ {
+  "page_id": "c89b63c4-3c0d-83b6-b0e0-8165c463d85e",
+  "rid": "refMat",
+  "column": "GUI label (EN)",
+  "old": "",
+  "new": "OverrideOutsideSurface"
+ },
+ {
+  "page_id": "c89b63c4-3c0d-83b6-b0e0-8165c463d85e",
+  "rid": "refMat",
+  "column": "GUI label (HU)",
+  "old": "",
+  "new": "Külső Oldali Felület Felülírása"
+ },
+ {
+  "page_id": "5e1b63c4-3c0d-82af-ba61-01b19c8376d0",
+  "rid": "sequence",
+  "column": "GUI label (EN)",
+  "old": "",
+  "new": "Junction Order"
+ },
+ {
+  "page_id": "5e1b63c4-3c0d-82af-ba61-01b19c8376d0",
+  "rid": "sequence",
+  "column": "GUI label (HU)",
+  "old": "",
+  "new": "Csatlakozási sorrend"
+ },
+ {
+  "page_id": "22bb63c4-3c0d-832a-9e42-019981fe6ee6",
+  "rid": "sidMat",
+  "column": "GUI label (EN)",
+  "old": "",
+  "new": "OverrideSideSurface"
+ },
+ {
+  "page_id": "22bb63c4-3c0d-832a-9e42-019981fe6ee6",
+  "rid": "sidMat",
+  "column": "GUI label (HU)",
+  "old": "",
+  "new": "Él Felület Felülírása"
+ },
+ {
+  "page_id": "04ab63c4-3c0d-8330-8be6-0147a844e1a6",
+  "rid": "useCompositePriority",
+  "column": "Subgroup",
+  "old": "Structure",
+  "new": ""
+ },
+ {
+  "page_id": "fc5b63c4-3c0d-8259-a511-01b6a76fa735",
+  "rid": "zoneRel",
+  "column": "GUI label (EN)",
+  "old": "",
+  "new": "Relation To Zones"
+ },
+ {
+  "page_id": "fc5b63c4-3c0d-8259-a511-01b6a76fa735",
+  "rid": "zoneRel",
+  "column": "GUI label (HU)",
+  "old": "",
+  "new": "Viszony a helyiségeknek"
+ },
+ {
+  "page_id": "6f8b63c4-3c0d-8363-87f9-81de6144a28e",
+  "rid": "hasDoor",
+  "column": "GUI label (EN)",
+  "old": "",
+  "new": "Has Door"
+ },
+ {
+  "page_id": "6f8b63c4-3c0d-8363-87f9-81de6144a28e",
+  "rid": "hasDoor",
+  "column": "GUI label (HU)",
+  "old": "",
+  "new": "Van benne ajtó"
+ },
+ {
+  "page_id": "e38b63c4-3c0d-8270-b1ef-018fd45db5ae",
+  "rid": "hasWindow",
+  "column": "GUI label (EN)",
+  "old": "",
+  "new": "Has Window"
+ },
+ {
+  "page_id": "e38b63c4-3c0d-8270-b1ef-018fd45db5ae",
+  "rid": "hasWindow",
+  "column": "GUI label (HU)",
+  "old": "",
+  "new": "Van benne ablak"
+ }
+]

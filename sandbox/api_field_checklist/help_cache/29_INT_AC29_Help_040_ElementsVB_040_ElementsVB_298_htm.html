@@ -1,0 +1,128 @@
+<!DOCTYPE HTML>
+<html>
+<head>
+
+ <meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+ <title>Example: Create Custom Door Leaf</title>
+
+ <meta name="generator" content="Adobe RoboHelp 2019" />
+ <meta name="Originator" content="ImportMif" />
+ <meta name="OriginalFile" content="D:\_Munka_\AC29\INT_AC29_UP1_20260318_Current\040_ElementsVB.fm" />
+ <link rel="stylesheet" href="../../Archicad29.css" type="text/css" />
+
+ <script type="text/javascript" language="JavaScript">
+//<![CDATA[
+function reDo() {
+  if (innerWidth != origWidth || innerHeight != origHeight)
+     location.reload();
+}
+if ((parseInt(navigator.appVersion) == 4) && (navigator.appName == "Netscape")) {
+	origWidth = innerWidth;
+	origHeight = innerHeight;
+	onresize = reDo;
+}
+onerror = null; 
+//]]>
+</script>
+<style type="text/css">
+<!--
+div.WebHelpPopupMenu { position:absolute;
+left:0px;
+top:0px;
+z-index:4;
+visibility:hidden; }
+p.WebHelpNavBar { text-align:right; }
+-->
+</style>
+
+<script type="text/javascript" src="../../template/scripts/rh.min.js"></script>
+<script type="text/javascript" src="../../template/scripts/common.min.js"></script>
+<script type="text/javascript" src="../../template/scripts/topic.min.js"></script>
+<script type="text/javascript" src="../../template/scripts/constants.js"></script>
+<script type="text/javascript" src="../../template/scripts/utils.js"></script>
+<script type="text/javascript" src="../../template/scripts/mhutils.js"></script>
+<script type="text/javascript" src="../../template/scripts/mhlang.js"></script>
+<script type="text/javascript" src="../../template/scripts/mhver.js"></script>
+<script type="text/javascript" src="../../template/scripts/settings.js"></script>
+<script type="text/javascript" src="../../template/scripts/XmlJsReader.js"></script>
+<script type="text/javascript" src="../../template/scripts/loadparentdata.js"></script>
+<script type="text/javascript" src="../../template/scripts/loadscreen.js"></script>
+<script type="text/javascript" src="../../template/scripts/loadprojdata.js"></script>
+<script type="text/javascript" src="../../template/scripts/mhtopic.js"></script>
+ <link rel="stylesheet" type="text/css" href="../../template/styles/widgets.min.css">
+ <link rel="stylesheet" type="text/css" href="../../template/styles/topic.min.css">
+<script type="text/javascript" >
+gRootRelPath = "../..";
+gCommonRootRelPath = "../..";
+gTopicId = "";
+</script>
+</head>
+
+<body dir="ltr">
+<script type="text/javascript" src="../../ehlpdhtm.js"></script>
+<div style="width: 100%; position: relative;" id="header">
+	<div class="breadcrumb">
+		<div><script type="text/javascript" language="javascript">//<![CDATA[
+document.write("<p  style=\"text-align:left;font-weight: normal;font-style: normal;text-decoration: none;\">");
+AddMasterBreadcrumbs("../../index.htm", "font-weight: normal;font-style: normal;text-decoration: none;", "&gt;", "Home", "../001_GettingHelp/001_GettingHelp-1.htm");
+document.write("Example: Create Custom Door Leaf<\/p>");
+//]]></script>
+  </div>
+	</div>
+</div>
+
+
+ <p dir="ltr" class="FM_Heading5"><a name="XREF_22037_Create_Custom_Door"></a>Example: Create Custom Door Leaf</p>
+ <p dir="ltr" class="FM_Body">Suppose you wish to create a custom leaf for a door. Follow these steps:</p>
+ <p dir="ltr" class="FM_Illustration"><img alt="DoorWithNormalPanel.png" style=" width:100%; margin-bottom:0.000pt; max-width:288.000pt;" id="image1552" src="DoorWithNormalPanel.png" />&nbsp;</p>
+ <p dir="ltr" class="FM_FirstNumbered"><span class="FM_Number">1.<span style="padding-left: 10pt;" class="FMAutoNumber_1"></span></span>Using construction elements (such as Slabs), draw the desired door leaf on the Floor Plan or in the 3D window.</p>
+ <p dir="ltr" class="FM_FollowNumbers"><span class="FM_Number">2.<span style="padding-left: 10pt;" class="FMAutoNumber_1"></span></span>In case of Door/Window custom panels, what you draw in the X-Y plane of the Floor Plan Window will be ‘stood upright’ in the Window/Door library part (rotated 90 degrees around the X axis – as described in the GDL Reference Guide). For other custom component types, this condition does not apply.</p>
+ <p dir="ltr" class="FM_Note">The centerpoint of the resulting object is the center of the drawn elements’ bounding box.</p>
+ <p dir="ltr" class="FM_Illustration"><img alt="DoorPanelOnFloorPlan.png" style=" width:100%; margin-bottom:0.000pt; max-width:63.750pt;" id="image1553" src="DoorPanelOnFloorPlan.png" />&nbsp;</p>
+ <p dir="ltr" class="FM_Note"><span style="font-weight : bold; ">Note:</span>&#160;You should set the attributes (Pen, Surface etc.) values of the drawn elements to the desired values <span style="font-style : italic; ">prior</span>&#160;to saving it. These values will be applied to the custom component when it is actually used later in the Project.</p>
+ <p dir="ltr" class="FM_FollowNumbers"><span class="FM_Number">3.<span style="padding-left: 10pt;" class="FMAutoNumber_1"></span></span>Select the drawn element(s) and choose the <span style="font-weight : bold; ">File &gt;&#160;Libraries and Objects &gt; Save Selection as </span>&gt; <span style="font-weight : bold; ">Door Leaf</span>.</p>
+ <p dir="ltr" class="FM_Illustration"><img alt="SaveAsDoorLeaf.png" style=" width:100%; margin-bottom:0.000pt; max-width:324.750pt;" id="image1554" src="SaveAsDoorLeaf.png" />&nbsp;</p>
+ <p dir="ltr" class="FM_Body">(If you have no elements selected, the command is gray.)</p>
+ <p dir="ltr" class="FM_FollowNumbers"><span class="FM_Number">4.<span style="padding-left: 10pt;" class="FMAutoNumber_1"></span></span>The Save Door Leaf Dialog comes up.</p>
+ <p dir="ltr" class="FM_Illustration"><img alt="SaveDoorLeaf.png" style=" width:100%; margin-bottom:0.000pt; max-width:360.750pt;" id="image1555" src="SaveDoorLeaf.png" />&nbsp;</p>
+ <p dir="ltr" class="FM_FollowNumbers"><span class="FM_Number">5.<span style="padding-left: 10pt;" class="FMAutoNumber_1"></span></span>Specify a name for the new library part, and choose the desired folder location in which to save it:</p>
+ <p dir="ltr" class="FM_NoteBulleted">–<span style="padding-left: 12pt;" class="FMAutoNumber_1"></span>to the Embedded Library (default choice. It is recommended to save customized, project-specific objects to your Embedded Library.)</p>
+ <p dir="ltr" class="FM_NoteBulleted">–<span style="padding-left: 12pt;" class="FMAutoNumber_1"></span>to a BIMcloud library that has been added to the project</p>
+ <p dir="ltr" class="FM_Note"><span style="font-weight : bold; ">Note:</span> You must reserve the BIMcloud Library folder before saving to it</p>
+ <p dir="ltr" class="FM_NoteBulleted">–<span style="padding-left: 12pt;" class="FMAutoNumber_1"></span>browse for a linked library</p>
+ <p dir="ltr" class="FM_Note">Click <a name="CSH_676"></a><span style="font-weight : bold; ">New Folder </span>to create a new folder within the selected library folder.</p>
+ <p dir="ltr" class="FM_FollowNumbers"><span class="FM_Number">6.<span style="padding-left: 10pt;" class="FMAutoNumber_1"></span></span>In the Door Settings Dialog, set the Door Leaf style to Custom Leaf.</p>
+ <p dir="ltr" class="FM_FollowNumbers"><span class="FM_Number">7.<span style="padding-left: 10pt;" class="FMAutoNumber_1"></span></span>From the Custom Panel Name pop-up, choose the custom leaf you wish to use (if there is only one custom component defined, the parameter will be automatically set to that value). Then press <span style="font-weight : bold; ">OK</span>&#160;to accept changes.</p>
+ <p dir="ltr" class="FM_Illustration"><img alt="custom_door_leaf.png" style=" width:100%; margin-bottom:0.000pt; max-width:261.750pt;" id="image1556" src="custom_door_leaf.png" />&nbsp;</p>
+ <p dir="ltr" class="FM_Note">The custom Door leaf is applied to your Door.</p>
+ <p dir="ltr" class="FM_Illustration"><img alt="DoorWithCustomPanel.png" style=" width:100%; margin-bottom:0.000pt; max-width:288.000pt;" id="image1557" src="DoorWithCustomPanel.png" />&nbsp;</p>
+ <p dir="ltr" class="FM_Seealso">For information on editing the resulting GDL library part, see <span style="text-decoration : underline; "></span><a href="040_ElementsVB-300.htm#XREF_14968_Editing_Custom"><span style="text-decoration : underline; ">Editing Custom Library Parts and Components</span></a><span style="text-decoration : underline; "></span>.</p>
+ <div style="width: 100%; position: relative;" id="footer">
+	<div class="footer">
+		Copyright © 2026 by <a href="https://www.graphisoft.com">Graphisoft</a>.
+		All rights reserved. <span>Graphisoft is part of the <a 
+		 href="https://www.nemetschek.com">Nemetschek Group</a></span>
+	</div>
+<script type="text/javascript">
+if (location.href.substr(0,4) == "http") {
+	var vs = document.getElementsByClassName('FM_XVideo');
+	var vsl = vs.length;
+	for (var i = vsl - 1; i >= 0; i--) {
+	var v = vs[i];
+	try {
+	var href = v.getElementsByTagName('a')[0].href;
+	} catch(err) {
+		continue;
+	}
+	var ytid = href.replace("https://youtu.be/", "");
+	var vt = '<iframe id="ytplayer" type="text/html" width="640" height="360" src="https://www.youtube.com/embed/' + 
+	ytid + '?autoplay=0" frameborder="0"></iframe>';
+	v.innerHTML = vt;
+	};
+}
+</script>
+	
+
+</div>
+</body>
+</html>

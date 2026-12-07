@@ -1,0 +1,40 @@
+font|Font|Text / Marker|G
+textFrame.shapeType|TextFrameShape|Text / Marker|G
+size|CharacterHeight(Size)|Text / Marker|GS
+loc|AnchorPointCoordinate|g|GS
+pen|Pen(text color)|Display|G
+fillPen|BackgroundFillPen|Display|G
+usedFill|ShowBackgroundFill|Text / Marker|G
+anchor|AnchorPosition(relative to box)|g|G
+multiStyle|MultistyleText(input only)|g|N
+height|Height(text box)|g|GS
+useEolPos|UseEOLPositions(input only)|g|GS
+textFrame.fixedHeight|FrameFixedHeight|Text / Marker|G
+width|Width(text box)|g|GS
+head.drwIndex|DrawOrderIndex|i|GS
+head.guid|GUID|i|G
+angle|RotationAngle|g|GS
+contourPen|FramePen(contour)|Display|G
+textFrame.fixedWidth|FrameFixedWidth|Text / Marker|G
+head.type|ElementType|i|G
+charSpaceFactor|CharacterSpacingFactor|Text / Marker|G
+just|Justification/Alignment|Text / Marker|GS
+textFrame.isSizeFixed|UseFixedFrameSize|Text / Marker|G
+head.floorInd|HomeStory(Floor Index)|i|GS
+faceBits|Style(Bold/Italic/Underline)|Text / Marker|G
+memo.textContent|TextContent|m|G
+nLine|NumberOfLines(output only)|g|GS
+spacing|LineSpacing|Text / Marker|G
+effectsBits|SpecialEffects(Strikeout/Super/Subscript/Protected)|Text / Marker|G
+contourOffset|Frame/FillOffset(padding)|Text / Marker|G
+usedContour|ShowFrame(contour)|Text / Marker|G
+owner|Owner(parent Label, if belongs to one)|i|N
+fixedAngle|FixedAngle|g|G
+head.groupGuid|Group(containing group)|i|N
+head.renovationStatus|RenovationStatus|i|N
+head.layer|Layer|i|GS
+memo.elemInfoString|ElementID(Info String)|i|G
+fixedSize|FixedSize(independent of view scale)|g|G
+flipEnabled|AlwaysReadable(flip)|g|G
+widthFactor|WidthFactor(character width %)|Text / Marker|G
+nonBreaking|WrapTextOff(Non-breaking)|Text / Marker|GS

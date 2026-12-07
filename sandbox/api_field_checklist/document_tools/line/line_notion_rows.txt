@@ -1,0 +1,27 @@
+head.layer|Layer|Identity / Properties|GS
+arrowData.begArrow|BeginArrowhead|General Settings|N
+arrowData.arrowSize|ArrowSize|General Settings|N
+determination|LineCategory|General Settings|N
+linePen|Pen|General Settings|GS
+head.hotlinkGuid|HotlinkGuid|Identity / Properties|G
+head.type|ElementType|Identity / Properties|G
+arrowData.arrowType|ArrowType/Symbol|General Settings|N
+head.hasMemo|HasMemo|Identity / Properties|N
+arrowData.endArrow|EndArrowhead|General Settings|N
+endC|EndPoint|g|GS
+head.modiStamp|ModificationStamp|Identity / Properties|N
+memo.elemInfoString|ElementID(user string)|Identity / Properties|G
+penWeight|PenWeight|General Settings|N
+head.lockId|TeamWorkLock|Identity / Properties|N
+begC|BeginPoint|g|GS
+head.floorInd|Floor/Story|Identity / Properties|GS
+arrowData.arrowPen|ArrowPen|General Settings|N
+head.drwIndex|DrawIndex|Identity / Properties|GS
+head.renovationFilterGuid|RenovationFilter|Identity / Properties|N
+head.guid|GUID|Identity / Properties|G
+head.groupGuid|Group|Identity / Properties|N
+head.userId|TeamWorkOwner|Identity / Properties|N
+roomSeparator|ZoneBoundary(roomSeparator)|General Settings|GS
+head.rgr_layer|ReferenceLayer(group)|Identity / Properties|N
+ltypeInd|LineType|General Settings|GS
+head.renovationStatus|RenovationStatus|Identity / Properties|N

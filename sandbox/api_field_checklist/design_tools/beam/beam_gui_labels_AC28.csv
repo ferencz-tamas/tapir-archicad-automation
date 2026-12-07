@@ -1,0 +1,223 @@
+﻿Page,Dialog.Control,Kind,English,Hungarian,Proposed API field,Confidence,Basis
+Beam Tool Strings,STRS.20600.1,label,Beam,Gerenda,beamType.isSlanted / beamType.beamShape,auto-low,auto: words match DB name 'SlantedBeam' (0.67)
+Beam Tool Strings,STRS.20600.2,label,Beam Tool,Gerenda eszköz,,,
+Beam Tool Strings,STRS.20600.3,label,Always Show Outline,Körvonal mindig látható,,,
+Beam Tool Strings,STRS.20600.4,label,Beam Default Settings,Gerenda alapbeállításai,,,
+Beam Tool Strings,STRS.20600.5,label,Beam Selection Settings,Kijelölt gerendák beállításai,,,
+Beam Tool Strings,STRS.20600.6,label,Thickness and Offset,Vastagság és eltolás,,,
+Beam Tool Strings,STRS.20600.7,label,Overhead Line Type,Metszősík fölötti vonalak típusa,beamType.aboveViewLineType,auto-med,auto: words match DB name 'OverheadLinesLineType' (1.00)
+Beam Tool Strings,STRS.20600.8,label,Overhead Line Pen,Metszősík fölötti vonalak tolla,beamType.aboveViewLinePen,auto-med,auto: words match DB name 'OverheadLinesPen' (1.00)
+Beam Tool Strings,STRS.20600.9,label,Centerline Type,Tengelyvonal típusa,,,
+Beam Tool Strings,STRS.20600.10,label,Centerline Pen,Tengelyvonal tolla,,,
+Beam Tool Strings,STRS.20600.11,label,Beam Priority,Gerenda prioritása,,,
+Beam Tool Strings,STRS.20600.12,label,Hole Shape and Contour,Áttörés felület és kontúr,,,
+Beam Tool Strings,STRS.20600.13,label,Hole Size,Áttörés mérete,,,
+Beam Tool Strings,STRS.20600.14,label,Hole Position,Áttörés helyzete,,,
+Beam Tool Strings,STRS.20600.15,label,Geometry and Positioning,Geometria és elhelyezés,,,
+Beam Tool Strings,STRS.20600.16,label,Floor Plan and Section,Alaprajz és metszet,,,
+Beam Tool Strings,STRS.20600.18,label,Model,Modell,,,
+Beam Tool Strings,STRS.20600.19,label,Hole,Áttörés,,,
+Beam Tool Strings,STRS.20600.20,label,Show or Hide Reference Axis,Tengelyvonal mutatása vagy elrejtése,,,
+Beam Tool Strings,STRS.20600.21,label,Beam End Lines,Gerendavég vonalai,,,
+Beam Tool Strings,STRS.20600.22,label,Uncut Line Pen,Nézetvonalak tolla,beamType.belowViewLinePen,auto-med,auto: words match DB name 'UncutLinesPen' (1.00)
+Beam Tool Strings,STRS.20600.23,label,Cut Fill Pen,Metszeti kitöltés tolla,beamType.cutFillPen,auto-med,auto: words match DB name 'CutFillPen' (1.00)
+Beam Tool Strings,STRS.20600.24,label,Cut Fill Background Pen,Metszeti kitöltésháttér tolla,beamType.cutFillBackgroundPen,auto-med,auto: words match DB name 'CutFillBackgroundPen' (1.00)
+Beam Tool Strings,STRS.20600.25,label,Hidden Lines,Takart vonalak,beamType.hiddenLinePen / beamType.hiddenLineType,auto-med,auto: words match DB name 'HiddenLinesPen' (0.80)
+Beam Tool Strings,STRS.20600.26,label,Hidden Line Pen,Takart vonal tolla,beamType.hiddenLinePen,auto-med,auto: words match DB name 'HiddenLinesPen' (1.00)
+Beam Tool Strings,STRS.20600.27,label,Structure,Szerkezet,segment.assemblySegmentData.modelElemStructureType,auto-low,auto: words match DB name 'StructureType' (0.67)
+Beam Tool Strings,STRS.20600.28,label,Slant Angle,Dőlésszög,beamType.slantAngle,auto-med,auto: words match DB name 'SlantAngle' (1.00)
+Beam Tool Strings,STRS.20600.29,label,Show,Megjelenítés,beamType.visibility,auto-low,auto: words match DB name 'ShowOnStories(Visibility)' (0.67)
+Beam Tool Strings,STRS.20600.30,label,Hide,Elrejtés,,,
+Beam Tool Strings,STRS.20600.31,label,By MVO,Modellnézet-beállítások szerint,,,
+Beam Tool Strings,STRS.20600.32,heading,CUT SURFACES,METSZETI FELÜLETEK,,,
+Beam Tool Strings,STRS.20600.36,label,Cut Lines,Metszeti vonalak,beamType.cutContourLinePen / beamType.cutContourLineType,auto-med,auto: words match DB name 'CutLinePen' (0.80)
+Beam Tool Strings,STRS.20600.37,label,Cut Line Pen,Metszeti vonalak tolla,beamType.cutContourLinePen,auto-med,auto: words match DB name 'CutLinePen' (1.00)
+Beam Tool Strings,STRS.20600.38,label,Separator Lines,Rétegelválasztó vonalak,,,
+Beam Tool Strings,STRS.20600.39,label,Separator Line Pen,Rétegelválasztó vonalak tolla,beamType.cutContourLinePen / beamType.belowViewLinePen / beamType.aboveViewLinePen,auto-low,auto: words match DB name 'CutLinePen' (0.67)
+Beam Tool Strings,STRS.20600.40,heading,OUTLINES,KONTÚR,,,
+Beam Tool Strings,STRS.20600.41,label,Uncut Lines,Nézetvonalak,beamType.belowViewLinePen / beamType.belowViewLineType,auto-med,auto: words match DB name 'UncutLinesPen' (0.80)
+Beam Tool Strings,STRS.20600.43,label,Overhead Lines,Metszősík fölötti vonalak,beamType.aboveViewLinePen / beamType.aboveViewLineType,auto-med,auto: words match DB name 'OverheadLinesPen' (0.80)
+Beam Tool Strings,STRS.20600.45,heading,SYMBOLS,ALAPRAJZI JEL,,,
+Beam Tool Strings,STRS.20600.47,label,Always Hide Reference Axis,Referenciatengely mindig rejtve,,,
+Beam Tool Strings,STRS.20600.48,label,Reference Axis Type,Tengelyvonal típusa,beamType.refLtype,auto-low,auto: words match DB name 'ReferenceLineType' (0.67)
+Beam Tool Strings,STRS.20600.49,label,Reference Axis Pen,Tengelyvonal tolla,beamType.refPen,auto-low,auto: words match DB name 'ReferenceLinePen' (0.67)
+Beam Tool Strings,STRS.20600.50,label,Both,Mindkettő,,,
+Beam Tool Strings,STRS.20600.51,label,Start,Eleje,,,
+Beam Tool Strings,STRS.20600.52,label,End,Vége,beamType.endC / segment.assemblySegmentData.endHeight / segment.endsMaterial,auto-low,auto: words match DB name 'EndCoordinate' (0.67)
+Beam Tool Strings,STRS.20600.53,label,None,Nincs,,,
+Beam Tool Strings,STRS.20600.54,label,Beam Cross Section,Gerenda keresztmetszete,segment.assemblySegmentData.circleBased,auto-low,auto: words match DB name 'CrossSectionShape' (0.67)
+Beam Tool Strings,STRS.20600.55,label,Beam Slant Angle,Gerenda dőlésszöge,beamType.slantAngle,auto-med,auto: words match DB name 'SlantAngle' (0.80)
+Beam Tool Strings,STRS.20600.56,label,Axis Rotation Angle,Tengely körüli elforgatás szöge,beamType.profileAngle,auto-low,auto: words match DB name 'ProfileRotationAngle' (0.67)
+Beam Tool Strings,STRS.20600.57,label,Uncut Line Type,Nézetvonal típusa,beamType.belowViewLineType,auto-med,auto: words match DB name 'UncutLinesLineType' (1.00)
+Beam Tool Strings,STRS.20600.58,heading,FLOOR PLAN DISPLAY,Alaprajzi megjelenítés,,,
+Beam Tool Strings,STRS.20600.59,label,Show on Stories,Megjelenítés ezen szinteken,beamType.visibility,auto-med,auto: words match DB name 'ShowOnStories(Visibility)' (1.00)
+Beam Tool Strings,STRS.20600.60,label,Home Story Only,Csak a honszinten,,,
+Beam Tool Strings,STRS.20600.61,label,Home & One Story Up,Honszinten és egy szinttel feljebb,,,
+Beam Tool Strings,STRS.20600.62,label,Home & One Story Down,Honszinten és egy szinttel lejjebb,,,
+Beam Tool Strings,STRS.20600.63,label,Home & One Story Up & Down,Honszinten és egy szinttel feljebb és lejjebb,,,
+Beam Tool Strings,STRS.20600.64,label,All Stories,Minden szinten,,,
+Beam Tool Strings,STRS.20600.65,label,All Relevant Stories,Minden kapcsolódó szinten,,,
+Beam Tool Strings,STRS.20600.66,label,Floor Plan Display,Alaprajzi megjelenítés,,,
+Beam Tool Strings,STRS.20600.67,label,Projected,Vetület,,,
+Beam Tool Strings,STRS.20600.68,label,Projected with Overhead,Vetület + metszősík fölötti részek,,,
+Beam Tool Strings,STRS.20600.69,label,Cut Only,Csak az elmetszett rész,,,
+Beam Tool Strings,STRS.20600.70,label,Outlines Only,Mindent nézetvonallal,,,
+Beam Tool Strings,STRS.20600.71,label,Overhead All,Mindent metszősík fölöttiként,,,
+Beam Tool Strings,STRS.20600.72,label,Show Projection,Vetület megjelenítése,,,
+Beam Tool Strings,STRS.20600.73,label,To Floor Plan Range,A szinttartományban,,,
+Beam Tool Strings,STRS.20600.74,label,To Absolute Display Limit,Az abszolút alsó határ felett,,,
+Beam Tool Strings,STRS.20600.75,label,Entire Element,Teljes elem,,,
+Beam Tool Strings,STRS.20600.76,label,Enable Skin Priorities,Rétegprioritások aktiválása,,,
+Beam Tool Strings,STRS.20600.78,label,Left Side Surface,Bal oldal felülete,segment.leftMaterial,auto-low,auto: words match DB name 'LeftSideMaterial' (0.67)
+Beam Tool Strings,STRS.20600.79,label,Top Surface,Felső felület,,,
+Beam Tool Strings,STRS.20600.80,label,Right Side Surface,Jobb oldal felülete,segment.rightMaterial,auto-low,auto: words match DB name 'RightSideMaterial' (0.67)
+Beam Tool Strings,STRS.20600.81,label,Bottom Surface,Alsó felület,,,
+Beam Tool Strings,STRS.20600.82,label,Extrusion Surface,Kihúzás felülete,segment.extrusionMaterial,auto-med,auto: words match DB name 'ExtrusionSurfaceMaterial' (0.80)
+Beam Tool Strings,STRS.20600.83,label,Ends Surface,Vég felülete,,,
+Beam Tool Strings,STRS.20600.84,label,Beam Favorite Settings,Gerenda kedvenc beállításai,,,
+Beam Tool Strings,STRS.20600.86,label,Show or Hide Contour Lines,Kontúrok megjelenítése/elrejtése,beamType.showContourLines,auto-med,auto: words match DB name 'ShowContourLines' (0.86)
+Beam Tool Strings,STRS.20600.88,label,Length,Hossz,,,
+Beam Tool Strings,STRS.20600.89,label,Beam Start Angle,Gerendakezdet szöge,,,
+Beam Tool Strings,STRS.20600.90,label,Beam End Angle,Gerendavég szöge,,,
+Beam Tool Strings,STRS.20600.91,label,Reference Axis and Offset,Referenciatengely és eltolás,beamType.offset,auto-low,auto: words match DB name 'ReferenceLineOffset' (0.67)
+Beam Tool Strings,STRS.20600.92,label,Vertical Curve,Függőleges ív,beamType.verticalCurveHeight,auto-med,auto: words match DB name 'VerticalCurveHeight' (0.80)
+Beam Tool Strings,STRS.20600.93,label,Select,Kijelölés,,,
+Beam Tool Strings,STRS.20600.94,label,Beam Length,Gerendahossz,,,
+Beam Tool Strings,STRS.20600.95,label,Fixed Beam Length,Állandó gerendahossz,,,
+Beam InfoBox HelpStrings,STRS.20601.1,label,Top,Felül,segment.topMaterial,auto-low,auto: words match DB name 'TopMaterial' (0.67)
+Beam InfoBox HelpStrings,STRS.20601.2,label,Base,Alul,,,
+Beam InfoBox HelpStrings,STRS.20601.3,label,Inclined option is not available for curved beam.,A ferde lehetőség nem érhető el íves gerendáknál.,,,
+Beam and Column SubTool Strings,STRS.20650.1,label,Beam Segment,Gerendaszakasz,,,
+Beam and Column SubTool Strings,STRS.20650.2,label,Column Segment,Oszlopszakasz,,,
+Beam and Column SubTool Strings,STRS.20650.3,label,Beam Segment Tool,Gerendaszakasz eszköz,,,
+Beam and Column SubTool Strings,STRS.20650.4,label,Column Segment Tool,Oszlopszakasz eszköz,,,
+Beam and Column SubTool Strings,STRS.20650.5,label,Beam Segment Favorite Settings,Gerendaszakasz kedvenc beállításai,,,
+Beam and Column SubTool Strings,STRS.20650.6,label,Beam Segment Selection Settings,Kijelölt gerendaszakaszok beállításai,,,
+Beam and Column SubTool Strings,STRS.20650.7,label,Beam Segment Default Settings,Gerendaszakasz alapbeállításai,,,
+Beam and Column SubTool Strings,STRS.20650.8,label,Column Segment Favorite Settings,Oszlopszakasz kedvenc beállításai,,,
+Beam and Column SubTool Strings,STRS.20650.9,label,Column Segment Selection Settings,Kijelölt oszlopszakaszok beállításai,,,
+Beam and Column SubTool Strings,STRS.20650.10,label,Column Segment Default Settings,Oszlopszakasz alapbeállításai,,,
+Beam and Column SubTool Strings,STRS.20650.12,label,Classification and Properties,Osztályozás és tulajdonságok,,,
+Beam and Column SubTool Strings,STRS.20650.14,label,Join,Csatlakozás,,,
+Beam and Column SubTool Strings,STRS.20650.16,label,Uniform:,Egységes:,,,
+Beam and Column SubTool Strings,STRS.20650.17,label,Segment,Szakasz,segment.assemblySegmentData.isHomogeneous,auto-low,auto: words match DB name 'HomogeneousSegment' (0.67)
+Beam and Column SubTool Strings,STRS.20650.18,label,Flexible Height,Változó magasság,segment.assemblySegmentData.nominalHeight,auto-low,auto: words match DB name 'Height(cross-section)' (0.67)
+Beam and Column SubTool Strings,STRS.20650.19,label,Fixed Height,Állandó magasság,segment.assemblySegmentData.nominalHeight,auto-low,auto: words match DB name 'Height(cross-section)' (0.67)
+Beam and Column SubTool Strings,STRS.20650.20,label,Flexible Length,Változó hossz,,,
+Beam and Column SubTool Strings,STRS.20650.21,label,Fixed Length,Állandó hossz,,,
+Beam and Column SubTool Strings,STRS.20650.22,label,Vertical,Függőleges,,,
+Beam and Column SubTool Strings,STRS.20650.23,label,Horizontal,Vízszintes,,,
+Common (all tools),STRS.20160.1,label,Selection Info and Favorites,Kijelölés infó és kedvencek,,,
+Common (all tools),STRS.20160.2,label,Listing,Listázás,,,
+Common (all tools),STRS.20160.3,label,Layer,Fólia,head.layer,auto-med,auto: words match DB name 'Layer' (1.00)
+Common (all tools),STRS.20160.4,label,Marker and Witness Line Options,Méret nyílhegy- és méretsegédvonal-beállításai,,,
+Common (all tools),STRS.20160.6,label,Custom Settings,Egyéni beállítások,,,
+Common (all tools),STRS.20160.7,label,Marker Custom Settings,Jel egyéni beállításai,,,
+Common (all tools),STRS.20160.8,label,Library Browser and Favorites,Könyvtárböngésző és kedvencek,,,
+Common (all tools),STRS.20160.9,label,Found %d%T library part(s):,%d%T talált könyvtári elem:,,,
+Common (all tools),STRS.20160.10,label,No library parts found,Könyvtárelem nem található,,,
+Common (all tools),STRS.20160.11,label,Found library parts:,Talált könyvtárelemek:,,,
+Common (all tools),STRS.20160.12,label,All libraries,Valamennyi könyvtár,,,
+Common (all tools),STRS.20160.13,label,Apply Structure's Settings,Km. saját beállításainak alkalmazása,,,
+Common (all tools),STRS.20160.14,label,Complex structure,Összetett szerkezet,,,
+Common (all tools),STRS.20160.15,label,Cut Fill,Metszeti kitöltés,beamType.cutFillPen,auto-med,auto: words match DB name 'CutFillPen' (0.80)
+Common (all tools),STRS.20160.16,label,Composite Structure,Réteges szerkezet,,,
+Common (all tools),STRS.20160.18,label,ID,ID,memo.elemInfoString / head.guid,auto-low,auto: words match DB name 'ElementID(text)' (0.67)
+Common (all tools),STRS.20160.19,label,Renovation,Átépítés,head.renovationFilterGuid / head.renovationStatus,auto-low,auto: words match DB name 'RenovationFilter' (0.67)
+Common (all tools),STRS.20160.20,label,Line Category,Vonalkategória,,,
+Common (all tools),STRS.20160.21,label,Drafting Line,Vázlatvonal,,,
+Common (all tools),STRS.20160.22,label,Cut Line,Metszeti vonal,beamType.cutContourLinePen / beamType.cutContourLineType,auto-med,auto: words match DB name 'CutLinePen' (0.80)
+Common (all tools),STRS.20160.23,label,Skin Separator Line,Réteges szerkezet elválasztó vonala,,,
+Common (all tools),STRS.20160.24,label,Fill Category,Kitöltéskategória,,,
+Common (all tools),STRS.20160.25,label,Drafting Fill,Vázlatkitöltés,,,
+Common (all tools),STRS.20160.26,label,Cover Fill,Fedő kitöltés,beamType.coverFillType / beamType.coverFillTransformation,auto-med,auto: words match DB name 'CoverFillType' (0.80)
+Common (all tools),STRS.20160.27,label,IFC Properties,IFC tulajdonságok,,,
+Common (all tools),STRS.20160.28,label,IFC Element Type Properties,IFC elemtípus tulajdonságok,,,
+Common (all tools),STRS.20160.30,label,IFC Type,IFC típus,,,
+Common (all tools),STRS.20160.31,label,use Palette to set default,Az alapértéket a palettán adhatja meg.,,,
+Common (all tools),STRS.20160.33,label,Location: %T,Hely: %T,,,
+Common (all tools),STRS.20160.34,label,%T,%T,,,
+Common (all tools),STRS.20160.37,label,Author: %T,Szerző: %T,,,
+Common (all tools),STRS.20160.38,label,License: %T,Licenc: %T,,,
+Common (all tools),STRS.20160.39,label,Download and Embed,Letöltés és beágyazás,,,
+Common (all tools),STRS.20160.40,label,Share GDL Object,GDL tárgy megosztása,,,
+Common (all tools),STRS.20160.41,label,Searching...,Keresés...,,,
+Common (all tools),STRS.20160.42,label,OR,VAGY,,,
+Common (all tools),STRS.20160.43,label,Bottom Elevation to %T,Alsó magasság: %Tig,,,
+Common (all tools),STRS.20160.44,label,Elevation to %T,Magasság e szinttől: %T,,,
+Common (all tools),STRS.20160.45,label,Pivot Line Elevation to %T,Vezérvonal magassága ettől: %T,,,
+Common (all tools),STRS.20160.46,label,Reference Line Elevation to %T,Referenciavonal magassága %T,,,
+Common (all tools),STRS.20160.47,label,Reference Plane Elevation to %T,Referenciasík magassága %T,,,
+Common (all tools),STRS.20160.48,label,Building Material,Építőanyag,segment.assemblySegmentData.buildingMaterial,auto-med,auto: words match DB name 'BuildingMaterial' (1.00)
+Common (all tools),STRS.20160.49,label,Surface:,Felület:,,,
+Common (all tools),STRS.20160.50,label,Surfaces:,Felületek:,,,
+Common (all tools),STRS.20160.51,label,Archicad IFC ID,Archicad IFC azonosító,,,
+Common (all tools),STRS.20160.52,label,External IFC ID,Külső IFC azonosító,,,
+Common (all tools),STRS.20160.53,heading,ID AND CATEGORIES,ID ÉS KATEGÓRIÁK,,,
+Common (all tools),STRS.20160.54,label,Manage IFC Properties...,IFC tulajdonságok kezelése...,,,
+Common (all tools),STRS.20160.55,label,Attributes,Attribútumok,,,
+Common (all tools),STRS.20160.56,label,Open Library Manager...,Könyvtárkezelő megnyitása...,,,
+Common (all tools),STRS.20160.57,label,Load Other Object...,Másik tárgy betöltése...,,,
+Common (all tools),STRS.20160.58,label,Go To BIM Components Portal...,BIM Components portál megnyitása...,,,
+Common (all tools),STRS.20160.59,label,Share GDL Object...,GDL tárgy megosztása...,,,
+Common (all tools),STRS.20160.60,label,Apply Transfer Settings,Átviteli beállítások alkalmazása,,,
+Common (all tools),STRS.20160.63,label,(Favorites only) Apply Settings Only,(Csak kedvencek) beállításainak alkalmazása,,,
+Common (all tools),STRS.20160.64,label,Search Active Library,Keresés az aktív könyvtárban,,,
+Common (all tools),STRS.20160.65,label,Search Favorites,Keresés a kedvencekben,,,
+Common (all tools),STRS.20160.66,label,Search BIM Components Portal,Keresés a BIM Components portálon,,,
+Common (all tools),STRS.20160.67,label,2D Favorite Previews,2D kedvenc előnézetek,,,
+Common (all tools),STRS.20160.68,label,3D Favorite Previews,3D kedvenc előnézetek,,,
+Common (all tools),STRS.20160.69,label,Clear Search,Keresés törlése,,,
+Common (all tools),STRS.20160.70,label,400,400,,,
+Common (all tools),STRS.20160.71,label,List,Lista,,,
+Common (all tools),STRS.20160.72,label,Medium Icons,Közepes ikonok,,,
+Common (all tools),STRS.20160.73,label,Large Icons,Nagy ikonok,,,
+Common (all tools),STRS.20160.74,label,Select in Library,Kiválasztás könyvtárból,,,
+Common (all tools),STRS.20160.75,label,Selection Info,Kijelölés infó,,,
+Common (all tools),STRS.20160.77,label,Tree View Above,Fa nézet fent,,,
+Common (all tools),STRS.20160.78,label,Tree View on Left,Fa nézet balra,,,
+Common (all tools),STRS.20160.79,label,Filter Empty Folders,Üres mappák szűrése,,,
+Common (all tools),STRS.20160.80,label,Waiting for Search Entry,Keresési feltételre vár,,,
+Common (all tools),STRS.20160.81,heading,RENOVATION,ÁTÉPÍTÉS,,,
+Common (all tools),STRS.20160.82,heading,IFC PROPERTIES,IFC TULAJDONSÁGOK,,,
+Common (all tools),STRS.20160.83,label,Redefine Favorite,Kedvenc újradefiniálása,,,
+Common (all tools),STRS.20160.84,label,Rename Favorite...,Kedvenc átnevezése...,,,
+Common (all tools),STRS.20160.85,label,Delete Favorite...,Kedvenc törlése...,,,
+Common (all tools),STRS.20160.86,label,Rename Folder...,Mappa átnevezése...,,,
+Common (all tools),STRS.20160.87,label,Delete Folder...,Mappa törlése...,,,
+Common (all tools),STRS.20160.88,label,Related Favorites,Kapcsolódó Kedvencek,,,
+Common (all tools),STRS.20160.89,label,Text Style,Szövegstílus,,,
+Common (all tools),STRS.20160.90,label,Classifications,Osztályozások,,,
+Common (all tools),STRS.20160.91,label,Various,Különböző,,,
+Common (all tools),STRS.20160.92,label,Properties,Tulajdonságok,,,
+Common (all tools),STRS.20160.93,label,Loaded Add-ons can control the number of Properties displayed. All Properties are displayed.,A betöltött kiegészítők befolyásolhatják a megjelenített tulajdonságok számát. Minden tulajdonság látható.,,,
+Common (all tools),STRS.20160.94,label,Loaded Add-ons can control the number of Properties displayed. Some properties are hidden.,A betöltött kiegészítők befolyásolhatják a megjelenített tulajdonságok számát. Néhány tulajdonság rejtve van.,,,
+Common (all tools),STRS.20160.95,label,Marker Text Style,Jel szövegstílusa,,,
+Common (all tools),STRS.20160.96,label,Story Levels Text Style,Emeleti szintek szövegstílusa,,,
+Common (all tools),STRS.20160.97,label,Title Text Style,Cím szövegstílusa,,,
+Common (all tools),STRS.20160.98,label,Stamp Text Style,Pecsét szövegstílusa,,,
+Common (all tools),STRS.20160.99,label,Name,Név,,,
+Common (all tools),STRS.20160.100,label,Nominal:,Névleges:,,,
+Common (all tools),STRS.20160.101,label,Total:,Összesen:,,,
+Common (all tools),STRS.20160.102,label,Reset to Default Settings,Visszaállítás az alapértékekre,,,
+Common (all tools),STRS.20160.103,label,Search Library Parts,Könyvtári elemek keresése,,,
+Common (all tools),STRS.20160.104,label,Folder View,Mappanézet,,,
+Common (all tools),STRS.20160.105,label,Folder View (with sources),Mappanézet (forrásokkal),,,
+Common (all tools),STRS.20160.106,label,SubType View,Altípus-nézet,,,
+Beam Settings - Positioning,20650.LeftText_0,label,Home Story:,Honszint:,head.floorInd,auto-low,auto: words match DB name 'Story' (0.67)
+Beam Settings - Positioning,20650.LeftText_1,label,Junction Order:,Csatlakozási sorrend:,,,
+Beam Settings - Positioning,20650.PopUp_0.1,option,%d. Story,%d. szint,head.floorInd,auto-low,auto: words match DB name 'Story' (0.67)
+Beam Settings - Positioning,20650.PopUp_0.3,option,Select Story...,Szint kiválasztása...,head.floorInd,auto-low,auto: words match DB name 'Story' (0.67)
+Beam Settings - Positioning,20650.RightText_0,label,to Project Zero,"Terv 0,00-tól",,,
+Beam Settings - End Cuts and Reference Axis,20652.LeftText_0,label,Start:,Kezdet:,,,
+Beam Settings - End Cuts and Reference Axis,20652.LeftText_1,label,End:,Vég:,beamType.endC / segment.assemblySegmentData.endHeight / segment.endsMaterial,auto-low,auto: words match DB name 'EndCoordinate' (0.67)
+Beam Settings - End Cuts and Reference Axis,20652.LeftText_2,label,Reference Axis:,Referenciatengely:,,,
+Beam Settings - End Cuts and Reference Axis,20652.LeftText_3,label,Axis Rotation:,Tengely körüli elforgatás:,,,
+Beam Settings - End Cuts and Reference Axis,20652.LeftText_4,label,Offset:,Eltolás:,,,
+Beam Settings - Model Attributes,20653.LeftText_0,label,Override Surfaces:,Felületek felülírása:,,,
+Beam Settings - Model Attributes,20653.LeftText_1,label,Custom Texture Alignment:,Egyéni 3D-textúraillesztés:,,,
+Beam Settings - Model Attributes,20653.PushCheck_6,label,Reset Textures,Textúrák visszaállítása,,,
+Beam Settings - Hole Attributes,20654.RightText_0,label,Shape:,Forma:,beamType.beamShape,auto-low,auto: words match DB name 'BeamShape' (0.67)
+Beam Settings - Hole Attributes,20654.RightText_1,label,Contours on Plan:,Alaprajzi ábrázolás:,beamType.holeContureOn,auto-low,auto: words match DB name 'ShowHoleContourOnPlan' (0.67)
+Beam Settings - Hole Attributes,20654.RightText_2,label,Size:,Méret:,,,
+Beam Settings - Hole Attributes,20654.RightText_3,label,Position:,Helyzet:,,,

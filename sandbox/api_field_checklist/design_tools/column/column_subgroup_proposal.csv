@@ -1,0 +1,67 @@
+﻿API Field,Name,Group,Proposed Subgroup,GUI heading,Basis
+columnType.coreSymbolType,FloorPlanSymbolType,Floor Plan and Section,FloorPlanSymbol,FLOOR PLAN SYMBOL,Name matches /FloorPlanSymbol|CoreSymbol|^Symbol/ -> heading 'FLOOR PLAN SYMBOL'
+columnType.cutFillPen,CutFillPen,Floor Plan and Section,CutSurfaces,CUT SURFACES,Name matches /^Core|Cut(Fill|Line)|Core\(Cut\)|Separator|^SectionContour|^SectionFill|^SectionLine|CutFillType/ -> heading 'CUT SURFACES'
+columnType.slantAngle,SlantAngle,Geometry and Positioning,,,
+segment.extrusionSurfaceMaterial,ExtrusionSurfaceMaterial,Model,,,
+segment.assemblySegmentData.modelElemStructureType,StructureType,Cross-Section (segment),CoreStructure,CORE STRUCTURE,Name matches /^Structure|Composite|^Profile$|^BuildingMaterial|CrossSectionProfile/ -> heading 'CORE STRUCTURE'
+segment.materialsChained,MaterialsChained,Model,,,
+columnType.coverFillForegroundPen,CoverFillForegroundPen,Model,,,
+columnType.slantDirectionAngle,SlantDirectionAngle,Geometry and Positioning,,,
+memo.elemInfoString,ElementID(text),Identity / General,,,
+columnType.aboveViewLineType,OverheadLinesLineType,Floor Plan and Section,Outlines,OUTLINES,Name matches /Uncut|Overhead|Hidden|Outline|^ContourPen|^ContourLine|ShowContour|ContourLine/ -> heading 'OUTLINES'
+head.floorInd,Story,Identity / General,,,
+columnType.isSlanted,SlantedColumn,Geometry and Positioning,,,
+columnType.useCoverFillFromSurface,UseFillFromSurface,Model,,,
+columnType.height,Height,Geometry and Positioning,,,
+columnType.hiddenLinePen,HiddenLinesPen,Floor Plan and Section,Outlines,OUTLINES,Name matches /Uncut|Overhead|Hidden|Outline|^ContourPen|^ContourLine|ShowContour|ContourLine/ -> heading 'OUTLINES'
+head.guid,ElementID(GUID),Identity / General,,,
+columnType.displayOption,DisplayOption,Floor Plan and Section,FloorPlanDisplay,FLOOR PLAN DISPLAY,Name matches /FloorPlanDisplay|^DisplayOption|ViewDepth|ShowOnStories|Projection|AutoOnStoryVisibility/ -> heading 'FLOOR PLAN DISPLAY'
+columnType.coreSymbolPen,FloorPlanSymbolPen,Floor Plan and Section,FloorPlanSymbol,FLOOR PLAN SYMBOL,Name matches /FloorPlanSymbol|CoreSymbol|^Symbol/ -> heading 'FLOOR PLAN SYMBOL'
+columnType.useCoverFill,UseFloorPlanFill,Model,,,
+segment.assemblySegmentData.endWidth,EndWidth,Cross-Section (segment),,,
+columnType.contLtype,CoreLineType,Floor Plan and Section,CutSurfaces,CUT SURFACES,Name matches /^Core|Cut(Fill|Line)|Core\(Cut\)|Separator|^SectionContour|^SectionFill|^SectionLine|CutFillType/ -> heading 'CUT SURFACES'
+segment.venThick,VeneerThickness,Model,,,
+columnType.aboveViewLinePen,OverheadLinesPen,Floor Plan and Section,Outlines,OUTLINES,Name matches /Uncut|Overhead|Hidden|Outline|^ContourPen|^ContourLine|ShowContour|ContourLine/ -> heading 'OUTLINES'
+columnType.venLinePen,VeneerLinePen,Floor Plan and Section,,,
+columnType.coreSymbolPar1,FloorPlanSymbolCrosshairLength,Floor Plan and Section,FloorPlanSymbol,FLOOR PLAN SYMBOL,Name matches /FloorPlanSymbol|CoreSymbol|^Symbol/ -> heading 'FLOOR PLAN SYMBOL'
+columnType.isFlipped,Mirrored,Geometry and Positioning,,,
+columnType.visibility,ShowOnStories(Visibility),Geometry and Positioning,FloorPlanDisplay,FLOOR PLAN DISPLAY,Name matches /FloorPlanDisplay|^DisplayOption|ViewDepth|ShowOnStories|Projection|AutoOnStoryVisibility/ -> heading 'FLOOR PLAN DISPLAY'
+segment.assemblySegmentData.circleBased,CrossSectionShape,Cross-Section (segment),,,
+segment.assemblySegmentData.nominalHeight,Depth,Cross-Section (segment),,,
+columnType.coverFillBackgroundPen,CoverFillBackgroundPen,Model,,,
+columnType.isAutoOnStoryVisibility,AutoOnStoryVisibility,Geometry and Positioning,FloorPlanDisplay,FLOOR PLAN DISPLAY,Name matches /FloorPlanDisplay|^DisplayOption|ViewDepth|ShowOnStories|Projection|AutoOnStoryVisibility/ -> heading 'FLOOR PLAN DISPLAY'
+head.drwIndex,DrawIndex,Identity / General,,,
+columnType.wrapping,WallWrapping,Floor Plan and Section,,,
+segment.assemblySegmentData.isWidthAndHeightLinked,WidthAndDepthLinked,Cross-Section (segment),,,
+columnType.corePen,Core(Cut)Pen,Floor Plan and Section,CutSurfaces,CUT SURFACES,Name matches /^Core|Cut(Fill|Line)|Core\(Cut\)|Separator|^SectionContour|^SectionFill|^SectionLine|CutFillType/ -> heading 'CUT SURFACES'
+segment.assemblySegmentData.endHeight,EndDepth,Cross-Section (segment),,,
+segment.assemblySegmentData.nominalWidth,Width/Diameter,Cross-Section (segment),,,
+columnType.topOffset,TopOffset,Geometry and Positioning,,,
+columnType.zoneRel,ZoneRelation,Floor Plan and Section,,,
+columnType.bottomOffset,BottomOffset,Geometry and Positioning,,,
+head.layer,Layer,Identity / General,,,
+columnType.viewDepthLimitation,ViewDepthLimitation,Floor Plan and Section,FloorPlanDisplay,FLOOR PLAN DISPLAY,Name matches /FloorPlanDisplay|^DisplayOption|ViewDepth|ShowOnStories|Projection|AutoOnStoryVisibility/ -> heading 'FLOOR PLAN DISPLAY'
+head.renovationStatus,RenovationStatus,Identity / General,,,
+segment.assemblySegmentData.profileAttr,Profile,Cross-Section (segment),CoreStructure,CORE STRUCTURE,Name matches /^Structure|Composite|^Profile$|^BuildingMaterial|CrossSectionProfile/ -> heading 'CORE STRUCTURE'
+head.renovationFilterGuid,RenovationFilter,Identity / General,,,
+columnType.coverFillOrientationComesFrom3D,CoverFillOrientationFrom3D,Model,,,
+columnType.coverFillTransformation,CoverFillTransformation,Model,,,
+columnType.coreAnchor,CoreAnchor,Floor Plan and Section,CutSurfaces,CUT SURFACES,Name matches /^Core|Cut(Fill|Line)|Core\(Cut\)|Separator|^SectionContour|^SectionFill|^SectionLine|CutFillType/ -> heading 'CUT SURFACES'
+columnType.coverFillTransformationType,CoverFillTransformationType,Model,,,
+segment.assemblySegmentData.buildingMaterial,BuildingMaterial,Cross-Section (segment),CoreStructure,CORE STRUCTURE,Name matches /^Structure|Composite|^Profile$|^BuildingMaterial|CrossSectionProfile/ -> heading 'CORE STRUCTURE'
+columnType.belowViewLineType,UncutLinesLineType,Floor Plan and Section,Outlines,OUTLINES,Name matches /Uncut|Overhead|Hidden|Outline|^ContourPen|^ContourLine|ShowContour|ContourLine/ -> heading 'OUTLINES'
+columnType.axisRotationAngle,RotationAngle,Geometry and Positioning,,,
+columnType.venLineType,VeneerLineType,Floor Plan and Section,,,
+columnType.coverFillType,CoverFillType,Model,,,
+columnType.belowViewLinePen,UncutLinesPen,Floor Plan and Section,Outlines,OUTLINES,Name matches /Uncut|Overhead|Hidden|Outline|^ContourPen|^ContourLine|ShowContour|ContourLine/ -> heading 'OUTLINES'
+segment.endsMaterial,EndsMaterial,Model,,,
+columnType.relativeTopStory,TopLinkStory(relative),Geometry and Positioning,,,
+segment.venBuildingMaterial,VeneerBuildingMaterial,Model,,,
+columnType.linkToSettings,LinkToStory,Geometry and Positioning,,,
+columnType.cutFillBackgroundPen,CutFillBackgroundPen,Floor Plan and Section,CutSurfaces,CUT SURFACES,Name matches /^Core|Cut(Fill|Line)|Core\(Cut\)|Separator|^SectionContour|^SectionFill|^SectionLine|CutFillType/ -> heading 'CUT SURFACES'
+segment.venType,VeneerType,Model,,,
+columnType.origoPos,Origin/PlacementPoint,Geometry and Positioning,,,
+columnType.hiddenLineType,HiddenLinesLineType,Floor Plan and Section,Outlines,OUTLINES,Name matches /Uncut|Overhead|Hidden|Outline|^ContourPen|^ContourLine|ShowContour|ContourLine/ -> heading 'OUTLINES'
+columnType.coreSymbolPar2,FloorPlanSymbolCrosshairDistance,Floor Plan and Section,FloorPlanSymbol,FLOOR PLAN SYMBOL,Name matches /FloorPlanSymbol|CoreSymbol|^Symbol/ -> heading 'FLOOR PLAN SYMBOL'
+head.groupGuid,GroupMembership,Identity / General,,,
+segment.assemblySegmentData.isHomogeneous,HomogeneousSegment,Cross-Section (segment),,,

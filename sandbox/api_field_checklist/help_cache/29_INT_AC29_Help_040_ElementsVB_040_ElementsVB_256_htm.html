@@ -1,0 +1,161 @@
+<!DOCTYPE HTML>
+<html>
+<head>
+
+ <meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+ <title>Morph Texture Mapping and Alignment</title>
+
+ <meta name="generator" content="Adobe RoboHelp 2019" />
+ <meta name="Originator" content="ImportMif" />
+ <meta name="OriginalFile" content="D:\_Munka_\AC29\INT_AC29_UP1_20260318_Current\040_ElementsVB.fm" />
+ <link rel="stylesheet" href="../../Archicad29.css" type="text/css" />
+
+ <script type="text/javascript" language="JavaScript">
+//<![CDATA[
+function reDo() {
+  if (innerWidth != origWidth || innerHeight != origHeight)
+     location.reload();
+}
+if ((parseInt(navigator.appVersion) == 4) && (navigator.appName == "Netscape")) {
+	origWidth = innerWidth;
+	origHeight = innerHeight;
+	onresize = reDo;
+}
+onerror = null; 
+//]]>
+</script>
+<style type="text/css">
+<!--
+div.WebHelpPopupMenu { position:absolute;
+left:0px;
+top:0px;
+z-index:4;
+visibility:hidden; }
+p.WebHelpNavBar { text-align:right; }
+-->
+</style>
+
+<script type="text/javascript" src="../../template/scripts/rh.min.js"></script>
+<script type="text/javascript" src="../../template/scripts/common.min.js"></script>
+<script type="text/javascript" src="../../template/scripts/topic.min.js"></script>
+<script type="text/javascript" src="../../template/scripts/constants.js"></script>
+<script type="text/javascript" src="../../template/scripts/utils.js"></script>
+<script type="text/javascript" src="../../template/scripts/mhutils.js"></script>
+<script type="text/javascript" src="../../template/scripts/mhlang.js"></script>
+<script type="text/javascript" src="../../template/scripts/mhver.js"></script>
+<script type="text/javascript" src="../../template/scripts/settings.js"></script>
+<script type="text/javascript" src="../../template/scripts/XmlJsReader.js"></script>
+<script type="text/javascript" src="../../template/scripts/loadparentdata.js"></script>
+<script type="text/javascript" src="../../template/scripts/loadscreen.js"></script>
+<script type="text/javascript" src="../../template/scripts/loadprojdata.js"></script>
+<script type="text/javascript" src="../../template/scripts/mhtopic.js"></script>
+ <link rel="stylesheet" type="text/css" href="../../template/styles/widgets.min.css">
+ <link rel="stylesheet" type="text/css" href="../../template/styles/topic.min.css">
+<script type="text/javascript" >
+gRootRelPath = "../..";
+gCommonRootRelPath = "../..";
+gTopicId = "7.1.16.0_10";
+</script>
+ <meta name="brsprev" value="_AC29_Help/040_ElementsVB/040_ElementsVB-255.htm">
+ <meta name="brsnext" value="_AC29_Help/040_ElementsVB/040_ElementsVB-257.htm">
+ <meta name="topic-breadcrumbs" content="Elements of the Virtual Building > Construction Elements > Morphs" />
+</head>
+
+<body dir="ltr">
+<script type="text/javascript" src="../../ehlpdhtm.js"></script>
+<div style="width: 100%; position: relative;" id="header">
+	<div class="breadcrumb">
+		<div><script type="text/javascript" language="javascript">//<![CDATA[
+document.write("<p  style=\"text-align:left;font-weight: normal;font-style: normal;text-decoration: none;\">");
+AddMasterBreadcrumbs("../../index.htm", "font-weight: normal;font-style: normal;text-decoration: none;", "&gt;", "Home", "../001_GettingHelp/001_GettingHelp-1.htm");
+document.write("<a style=\"font-weight: normal;font-style: normal;text-decoration: none;\" href=\"040_ElementsVB-1.htm\">Elements of the Virtual Building<\/a> &gt; <a style=\"font-weight: normal;font-style: normal;text-decoration: none;\" href=\"040_ElementsVB-2.htm\">Construction Elements<\/a> &gt; <a style=\"font-weight: normal;font-style: normal;text-decoration: none;\" href=\"040_ElementsVB-230.htm\">Morphs<\/a> &gt; Morph Texture Mapping and Alignment<\/p>");
+//]]></script>
+  </div>
+	</div>
+</div>
+
+
+ <p dir="ltr" class="FM_Heading4"><a name="XREF_88287_Texture_Mapping"></a>Morph Texture Mapping and Alignment</p>
+ <p dir="ltr" class="FM_BodyTitle">Texture Mapping</p>
+ <p dir="ltr" class="FM_Body">If your Morph uses a surface that includes a texture, you can control how that texture is displayed on the Morph surfaces.</p>
+ <p dir="ltr" class="FM_Body">The Texture Mapping definition (either Box or Planar) is shown in the Model Panel of Morph Selection Settings.</p>
+ <p dir="ltr" class="FM_Illustration"><img alt="BoxPlanar.png" style=" width:100%; margin-bottom:0.000pt; max-width:342.000pt;" id="image1393" src="BoxPlanar.png" />&nbsp;</p>
+ <p dir="ltr" class="FM_Body"><span style="font-weight : bold; ">Box Mapping:</span>&#160;This is the default, and the only option available if you have selected an entire Morph (see Box Mapping below).</p>
+ <p dir="ltr" class="FM_Body"><span style="font-weight : bold; ">Planar:</span>&#160;This option can only be chosen if your selection includes one or more faces. The “Planar” definition means that you can vary the plane from which the texture is projected onto the selected face, as well as set an individual texture alignment and origin for the face.</p>
+ <p dir="ltr" class="FM_BodyTitle">Box Mapping</p>
+ <p dir="ltr" class="FM_Body">For a Morph selected as a whole, and for default Morphs, the texture mapping is always “Box.”</p>
+ <p dir="ltr" class="FM_Body">“Box” means the pattern is projected onto the Morph from six planes (as from a box). Any given plane gets its texture from the direction of the closest of the six planes.</p>
+ <p dir="ltr" class="FM_Illustration"><img alt="BoxProjection.png" style=" width:100%; margin-bottom:0.000pt; max-width:214.500pt;" id="image1394" src="BoxProjection.png" />&nbsp;</p>
+ <p dir="ltr" class="FM_Body">The origin of the texture is at Project Zero.</p>
+ <p dir="ltr" class="FM_BodyTitle">Set Origin of Box Mapping</p>
+ <p dir="ltr" class="FM_FirstNumbered"><span class="FM_Number">1.<span style="padding-left: 10pt;" class="FMAutoNumber_1"></span></span>Select one or more Morphs.</p>
+ <p dir="ltr" class="FM_FollowNumbers"><span class="FM_Number">2.<span style="padding-left: 10pt;" class="FMAutoNumber_1"></span></span>Use <span style="font-weight : bold; ">Document &gt;&#160;Creative Imaging &gt;&#160;Align 3D Texture &gt; Set Origin</span>.</p>
+ <p dir="ltr" class="FM_FollowNumbers"><span class="FM_Number">3.<span style="padding-left: 10pt;" class="FMAutoNumber_1"></span></span>Click at the point (e.g. a corner) where you want the texture pattern to originate.</p>
+ <p dir="ltr" class="FM_FollowNumbers"><span class="FM_Number">4.<span style="padding-left: 10pt;" class="FMAutoNumber_1"></span></span>The origin is set. (If you selected multiple Morphs, the texture origin is in effect for all selected Morphs.)</p>
+ <p dir="ltr" class="FM_Illustration"><img alt="BoxOrigin1.png" style=" width:100%; margin-bottom:0.000pt; max-width:156.000pt;" id="image1395" src="BoxOrigin1.png" />&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<img alt="BoxOrigin2.png" style=" width:100%; margin-bottom:0.000pt; max-width:147.750pt;" id="image1396" src="BoxOrigin2.png" />&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<img alt="BoxOrigin3.png" style=" width:100%; margin-bottom:0.000pt; max-width:143.250pt;" id="image1397" src="BoxOrigin3.png" /></p>
+ <p dir="ltr" class="FM_BodyTitle">Set Direction of Box Mapping Texture</p>
+ <p dir="ltr" class="FM_FirstNumbered"><span class="FM_Number">1.<span style="padding-left: 10pt;" class="FMAutoNumber_1"></span></span>Select one or more Morphs.</p>
+ <p dir="ltr" class="FM_FollowNumbers"><span class="FM_Number">2.<span style="padding-left: 10pt;" class="FMAutoNumber_1"></span></span>Use <span style="font-weight : bold; ">Document &gt;&#160;Creative Imaging &gt;&#160;Align 3D Texture &gt; Set Direction</span>.</p>
+ <p dir="ltr" class="FM_FollowNumbers"><span class="FM_Number">3.<span style="padding-left: 10pt;" class="FMAutoNumber_1"></span></span>In the appearing dialog box, enter a rotation angle or draw a vector to reset its direction.</p>
+ <p dir="ltr" class="FM_BodyTitle"><span style="font-weight : normal; font-size  : 12.0pt; "><a name="CSH_628"></a></span>Reset Box Mapping</p>
+ <p dir="ltr" class="FM_Body">For Box Mapping, “reset” means that the texture origin returns to Project Zero.</p>
+ <p dir="ltr" class="FM_FirstNumbered"><span class="FM_Number">1.<span style="padding-left: 10pt;" class="FMAutoNumber_1"></span></span>Select one or more Morphs.</p>
+ <p dir="ltr" class="FM_FollowNumbers"><span class="FM_Number">2.<span style="padding-left: 10pt;" class="FMAutoNumber_1"></span></span>Do one of the following:</p>
+ <p dir="ltr" class="FM_Bulleted">•<span style="padding-left: 14pt;" class="FMAutoNumber_1"></span>Use <span style="font-weight : bold; ">Document &gt;&#160;Creative Imaging &gt;&#160;Align 3D Texture &gt; Reset</span>.</p>
+ <p dir="ltr" class="FM_Bulleted">•<span style="padding-left: 14pt;" class="FMAutoNumber_1"></span>Click <span style="font-weight : bold; ">Reset Texture</span>&#160;in Morph Selection Settings (Model Panel), or click the Reset button alongside <span style="font-weight : bold; ">Custom Texture</span> in the Info Box.</p>
+ <p dir="ltr" class="FM_Illustration"><img alt="ResetTextureMorph.png" style=" width:100%; margin-bottom:0.000pt; max-width:223.500pt;" id="image1398" src="ResetTextureMorph.png" />&nbsp;</p>
+ <p dir="ltr" class="FM_FollowNumbers"><span class="FM_Number">3.<span style="padding-left: 10pt;" class="FMAutoNumber_1"></span></span>The texture origin is reset.</p>
+ <p dir="ltr" class="FM_BodyTitle">Planar Mapping</p>
+ <p dir="ltr" class="FM_Body">This option can is available only if your selection includes one or more Morph faces. The “Planar” definition means that you can vary:</p>
+ <p dir="ltr" class="FM_Bulleted">•<span style="padding-left: 14pt;" class="FMAutoNumber_1"></span>the plane from which the texture is projected onto the selected face</p>
+ <p dir="ltr" class="FM_Bulleted">•<span style="padding-left: 14pt;" class="FMAutoNumber_1"></span>the texture origin separately for any face</p>
+ <p dir="ltr" class="FM_Bulleted">•<span style="padding-left: 14pt;" class="FMAutoNumber_1"></span>the texture alignment separately for any face</p>
+ <p dir="ltr" class="FM_BodyTitle">Set Texture Projection by Plane</p>
+ <p dir="ltr" class="FM_FirstNumbered"><span class="FM_Number">1.<span style="padding-left: 10pt;" class="FMAutoNumber_1"></span></span>Select one or more Morph faces.</p>
+ <p dir="ltr" class="FM_FollowNumbers"><span class="FM_Number">2.<span style="padding-left: 10pt;" class="FMAutoNumber_1"></span></span>Choose <span style="font-weight : bold; ">Document &gt;&#160;Creative Imaging &gt; Align 3D Texture. </span>(The Texture Mapping control in Morph Selection Settings automatically changes to “Planar.”)</p>
+ <p dir="ltr" class="FM_FollowNumbers"><span class="FM_Number">3.<span style="padding-left: 10pt;" class="FMAutoNumber_1"></span></span>Choose one of the following commands: <span style="font-weight : bold; ">Set Origin/Set Direction.</span></p>
+ <p dir="ltr" class="FM_FollowNumbers"><span class="FM_Number">4.<span style="padding-left: 10pt;" class="FMAutoNumber_1"></span></span>An editing square appears on the Morph face, representing a unit of the texture pattern.</p>
+ <p dir="ltr" class="FM_FollowNumbers"><span class="FM_Number">5.<span style="padding-left: 10pt;" class="FMAutoNumber_1"></span></span>Vary the editing plane to vary the texture projection.</p>
+ <p dir="ltr" class="FM_BodyTitle">Set Origin or Alignment by Plane</p>
+ <p dir="ltr" class="FM_FirstNumbered"><span class="FM_Number">1.<span style="padding-left: 10pt;" class="FMAutoNumber_1"></span></span>Select one or more Morph faces.</p>
+ <p dir="ltr" class="FM_FollowNumbers"><span class="FM_Number">2.<span style="padding-left: 10pt;" class="FMAutoNumber_1"></span></span>Choose <span style="font-weight : bold; ">Document &gt;&#160;Creative Imaging &gt; Align 3D Texture. </span>(The Texture Mapping control in Morph Selection Settings automatically changes to “Planar.”)</p>
+ <p dir="ltr" class="FM_FollowNumbers"><span class="FM_Number">3.<span style="padding-left: 10pt;" class="FMAutoNumber_1"></span></span>Choose one of the following commands: <span style="font-weight : bold; ">Set Origin/Set Direction.</span></p>
+ <p dir="ltr" class="FM_Illustration"><img alt="PlanarEdit1.png" style=" width:100%; margin-bottom:0.000pt; max-width:219.750pt;" id="image1399" src="PlanarEdit1.png" />&nbsp;</p>
+ <p dir="ltr" class="FM_FollowNumbers"><span class="FM_Number">4.<span style="padding-left: 10pt;" class="FMAutoNumber_1"></span></span>An editing square appears on the Morph face, representing a unit of the texture pattern.</p>
+ <p dir="ltr" class="FM_FollowNumbers"><span class="FM_Number">5.<span style="padding-left: 10pt;" class="FMAutoNumber_1"></span></span>Click anywhere on the square. A pet palette appears with the “Move” and “Rotate” options.</p>
+ <p dir="ltr" class="FM_Illustration"><img alt="PlanarEdit2.png" style=" width:100%; margin-bottom:0.000pt; max-width:165.000pt;" id="image1400" src="PlanarEdit2.png" />&nbsp;</p>
+ <p dir="ltr" class="FM_FollowNumbers"><span class="FM_Number">6.<span style="padding-left: 10pt;" class="FMAutoNumber_1"></span></span>Do one of the following:</p>
+ <p dir="ltr" class="FM_Bulleted">•<span style="padding-left: 14pt;" class="FMAutoNumber_1"></span>Drag the square and click to place. The clicked point represents the origin of the texture pattern on that face.</p>
+ <p dir="ltr" class="FM_Bulleted">•<span style="padding-left: 14pt;" class="FMAutoNumber_1"></span>Choose the Move icon to drag the texture and realign its origin (same effect as above).</p>
+ <p dir="ltr" class="FM_Bulleted">•<span style="padding-left: 14pt;" class="FMAutoNumber_1"></span>Choose the Rotate icon to rotate the texture direction on that face.</p>
+ <p dir="ltr" class="FM_FollowNumbers"><span class="FM_Number">7.<span style="padding-left: 10pt;" class="FMAutoNumber_1"></span></span>Click anywhere outside the square with the hammer cursor to complete the operation.</p>
+ <p dir="ltr" class="FM_XVideo"><a href="https://youtu.be/Oyj2NMq00qM">Watch the Video</a></p>
+ <div style="width: 100%; position: relative;" id="footer">
+	<div class="footer">
+		Copyright © 2026 by <a href="https://www.graphisoft.com">Graphisoft</a>.
+		All rights reserved. <span>Graphisoft is part of the <a 
+		 href="https://www.nemetschek.com">Nemetschek Group</a></span>
+	</div>
+<script type="text/javascript">
+if (location.href.substr(0,4) == "http") {
+	var vs = document.getElementsByClassName('FM_XVideo');
+	var vsl = vs.length;
+	for (var i = vsl - 1; i >= 0; i--) {
+	var v = vs[i];
+	try {
+	var href = v.getElementsByTagName('a')[0].href;
+	} catch(err) {
+		continue;
+	}
+	var ytid = href.replace("https://youtu.be/", "");
+	var vt = '<iframe id="ytplayer" type="text/html" width="640" height="360" src="https://www.youtube.com/embed/' + 
+	ytid + '?autoplay=0" frameborder="0"></iframe>';
+	v.innerHTML = vt;
+	};
+}
+</script>
+	
+
+</div>
+</body>
+</html>

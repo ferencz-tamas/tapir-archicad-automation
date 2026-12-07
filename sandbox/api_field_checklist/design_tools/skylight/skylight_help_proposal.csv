@@ -1,0 +1,3 @@
+﻿Tool,API Field (ours),Match,Label EN (help),Label HU (help),HU status,Group (help),Subgroup (help),Source,Screenshot,Screenshot EN url,Screenshot HU url
+skylight,skylightType.openingBase.width,auto 1.00,Width,Szélesség,paired,Skylight Preview and Positioning,,"https://help.graphisoft.com/AC/29/INT/_AC29_Help/150_UserInterfaceToolSettings/150_UserInterfaceToolSettings-21.htm (text ""Width"")",,,
+skylight,skylightType.openingBase.height,auto 1.00,Height,Magasság,paired,Skylight Preview and Positioning,,"https://help.graphisoft.com/AC/29/INT/_AC29_Help/150_UserInterfaceToolSettings/150_UserInterfaceToolSettings-21.htm (text ""Height"")",,,

@@ -1,0 +1,37 @@
+head.renovationFilterGuid|RenovationFilterGUID|i|N
+perspCam.lenNext|BezierDirectionLengthNext|Marker|N
+perspCam.persp.sunAngSets.day|SunDateDay|m|N
+head.renovationStatus|RenovationStatus|i|N
+perspCam.persp.sunAngSets.sunAltitude|SunAltitude|m|N
+head.drwIndex|DrawIndex|i|GS
+perspCam.persp.sunAngSets.minute|SunTimeMinute|m|N
+perspCam.waitFrames|FramesToWaitHere|Marker|N
+perspCam.persp.azimuth|Rotation/Azimuth|g|N
+perspCam.persp.target|TargetPosition(X,Y)|g|N
+perspCam.prevCam|PreviousCameraInPath|Marker|N
+camSetGuid|CameraSetMembership|i|N
+head.floorInd|Floor(story index)|i|GS
+perspCam.pen|Pen(path/camera pen)|Marker|N
+perspCam.persp.rollAngle|RollAngle|g|N
+perspCam.persp.viewCone|FieldOfView/ViewCone|g|N
+head.layer|Layer|i|GS
+perspCam.persp.sunAngSets.sunPosOpt|SunPositionOption|m|N
+perspCam.persp.sunAngSets.hour|SunTimeHour|m|N
+perspCam.dirAng|BezierDirectionAngle|Marker|N
+perspCam.nextCam|NextCameraInPath|Marker|N
+head.groupGuid|GroupGUID|i|N
+perspCam.lenPrev|BezierDirectionLengthPrevious|Marker|N
+head.guid|ElementGUID|i|N
+memo.elemInfoString|ID(element identifier)|i|G
+perspCam.persp.sunAngSets.month|SunDateMonth|m|N
+head.hotlinkGuid|HotlinkGUID|i|G
+perspCam.persp.targetZ|TargetHeight(Z)|g|N
+perspCam.persp.distance|Distance(camera-to-target)|g|N
+perspCam.persp.sunAngSets.second|SunTimeSecond|m|N
+perspCam.persp.cameraZ|CameraHeight(Z)|g|N
+perspCam.active|Active(in path)|Marker|N
+perspCam.persp.isTwoPointPersp|TwoPointPerspective|g|N
+perspCam.persp.sunAngSets.sunAzimuth|SunAzimuth|m|N
+perspCam.persp.pos|CameraPosition(X,Y)|g|N
+head.modiStamp|ModificationStamp|i|N
+perspCam.persp.sunAngSets.year|SunDateYear|m|N

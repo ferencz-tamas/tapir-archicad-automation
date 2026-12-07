@@ -1,0 +1,124 @@
+<!DOCTYPE HTML>
+<html>
+<head>
+
+ <meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+ <title>Define Trimming Bodies</title>
+
+ <meta name="generator" content="Adobe RoboHelp 2019" />
+ <meta name="Originator" content="ImportMif" />
+ <meta name="OriginalFile" content="D:\_Munka_\AC29\INT_AC29_UP1_20260318_Current\040_ElementsVB.fm" />
+ <link rel="stylesheet" href="../../Archicad29.css" type="text/css" />
+
+ <script type="text/javascript" language="JavaScript">
+//<![CDATA[
+function reDo() {
+  if (innerWidth != origWidth || innerHeight != origHeight)
+     location.reload();
+}
+if ((parseInt(navigator.appVersion) == 4) && (navigator.appName == "Netscape")) {
+	origWidth = innerWidth;
+	origHeight = innerHeight;
+	onresize = reDo;
+}
+onerror = null; 
+//]]>
+</script>
+<style type="text/css">
+<!--
+div.WebHelpPopupMenu { position:absolute;
+left:0px;
+top:0px;
+z-index:4;
+visibility:hidden; }
+p.WebHelpNavBar { text-align:right; }
+-->
+</style>
+
+<script type="text/javascript" src="../../template/scripts/rh.min.js"></script>
+<script type="text/javascript" src="../../template/scripts/common.min.js"></script>
+<script type="text/javascript" src="../../template/scripts/topic.min.js"></script>
+<script type="text/javascript" src="../../template/scripts/constants.js"></script>
+<script type="text/javascript" src="../../template/scripts/utils.js"></script>
+<script type="text/javascript" src="../../template/scripts/mhutils.js"></script>
+<script type="text/javascript" src="../../template/scripts/mhlang.js"></script>
+<script type="text/javascript" src="../../template/scripts/mhver.js"></script>
+<script type="text/javascript" src="../../template/scripts/settings.js"></script>
+<script type="text/javascript" src="../../template/scripts/XmlJsReader.js"></script>
+<script type="text/javascript" src="../../template/scripts/loadparentdata.js"></script>
+<script type="text/javascript" src="../../template/scripts/loadscreen.js"></script>
+<script type="text/javascript" src="../../template/scripts/loadprojdata.js"></script>
+<script type="text/javascript" src="../../template/scripts/mhtopic.js"></script>
+ <link rel="stylesheet" type="text/css" href="../../template/styles/widgets.min.css">
+ <link rel="stylesheet" type="text/css" href="../../template/styles/topic.min.css">
+<script type="text/javascript" >
+gRootRelPath = "../..";
+gCommonRootRelPath = "../..";
+gTopicId = "7.1.7.0_1";
+</script>
+ <meta name="brsprev" value="_AC29_Help/040_ElementsVB/040_ElementsVB-90.htm">
+ <meta name="brsnext" value="_AC29_Help/040_ElementsVB/040_ElementsVB-92.htm">
+ <meta name="topic-breadcrumbs" content="Elements of the Virtual Building > Construction Elements > Trim Elements to Roof or Shell" />
+</head>
+
+<body dir="ltr">
+<script type="text/javascript" src="../../ehlpdhtm.js"></script>
+<div style="width: 100%; position: relative;" id="header">
+	<div class="breadcrumb">
+		<div><script type="text/javascript" language="javascript">//<![CDATA[
+document.write("<p  style=\"text-align:left;font-weight: normal;font-style: normal;text-decoration: none;\">");
+AddMasterBreadcrumbs("../../index.htm", "font-weight: normal;font-style: normal;text-decoration: none;", "&gt;", "Home", "../001_GettingHelp/001_GettingHelp-1.htm");
+document.write("<a style=\"font-weight: normal;font-style: normal;text-decoration: none;\" href=\"040_ElementsVB-1.htm\">Elements of the Virtual Building<\/a> &gt; <a style=\"font-weight: normal;font-style: normal;text-decoration: none;\" href=\"040_ElementsVB-2.htm\">Construction Elements<\/a> &gt; <a style=\"font-weight: normal;font-style: normal;text-decoration: none;\" href=\"040_ElementsVB-90.htm\">Trim Elements to Roof or Shell<\/a> &gt; Define Trimming Bodies<\/p>");
+//]]></script>
+  </div>
+	</div>
+</div>
+
+
+ <p dir="ltr" class="FM_Heading4"><a name="XREF_64727_Define_Trimming"></a>Define Trim<a name="CSH_372"></a>ming Bodies</p>
+ <p dir="ltr" class="FM_Body">The trimming element is always either a Roof or a Shell. The Roof/Shell has a “trimming body” attached, which represents the direction and shape in which it will execute the trim on the other element(s).</p>
+ <p dir="ltr" class="FM_Body">Since a Roof/Shell shape is often quite complex in itself, it may be difficult to visualize exactly what will happen when you embark on a Trim operation. To see these trimming bodies while you work (in the 3D window only), turn on <span style="font-weight : bold; ">Trimming Bodies</span> in the<span style="font-weight : bold; ">&#160;View &gt; On-Screen View Options</span> menu.</p>
+ <p dir="ltr" class="FM_Body">Note that all the trimming bodies (except the “editable” one for Shells), in fact represent bodies that are extended infinitely upward or downward (this is not shown in the feedback).</p>
+ <p dir="ltr" class="FM_Body">By default, the Roof’s trimming body is “Pivot lines down”, that is, the pivot line is the boundary of the trimming body, and the body extends downward from there.</p>
+ <p dir="ltr" class="FM_Illustration"><img alt="PivotLinesDown.png" style=" width:100%; margin-bottom:0.000pt; max-width:180.000pt;" id="image339" src="PivotLinesDown.png" />&nbsp;</p>
+ <p dir="ltr" class="FM_Body">For a Shell, the default body is defined as “downward extrusion” from the Shell membrane.</p>
+ <p dir="ltr" class="FM_Illustration"><img alt="DownwardExtrusion.png" style=" width:100%; margin-bottom:0.000pt; max-width:245.250pt;" id="image340" src="DownwardExtrusion.png" />&nbsp;</p>
+ <p dir="ltr" class="FM_Body">However, you can change the geometry of this trimming body in Roof or Shell Settings: Use the “Trimming bodies” control in the Model panel of Shell (Roof) Settings.</p>
+ <p dir="ltr" class="FM_BodyNext">The trimming body options are illustrated here for both Roofs and Shells:</p>
+ <p dir="ltr" class="FM_Illustration"><img alt="PivotandContour.png" style=" width:100%; margin-bottom:0.000pt; max-width:240.750pt;" id="image341" src="PivotandContour.png" />&nbsp;</p>
+ <p dir="ltr" class="FM_IllustrationText">Pivot Lines down - Contours down</p>
+ <p dir="ltr" class="FM_Illustration"><img alt="ShellTrimmings.png" style=" width:100%; margin-bottom:0.000pt; max-width:325.500pt;" id="image342" src="ShellTrimmings.png" />&nbsp;</p>
+ <p dir="ltr" class="FM_IllustrationText">Downward extrusion - Upward extrusion - Editable</p>
+ <p dir="ltr" class="FM_BodyTitle">Editable Trimming Body (Shell)</p>
+ <p dir="ltr" class="FM_Body">For a Shell whose trimming body is set to “Editable”, the selected Shell will show a line connecting the two ends of the Shell profile. (This line represents the limit of the trimming body.) This line is editable, allowing you to change the shape of the trimming body.</p>
+ <p dir="ltr" class="FM_Illustration"><img alt="EditInsideBody.png" style=" width:100%; margin-bottom:0.000pt; max-width:234.000pt;" id="image343" src="EditInsideBody.png" />&nbsp;&nbsp;&nbsp;<img alt="EditInsideBody2.png" style=" width:100%; margin-bottom:0.000pt; max-width:190.500pt;" id="image344" src="EditInsideBody2.png" /></p>
+ <p dir="ltr" class="FM_Note"><span style="font-weight : bold; ">Note:</span> If you created a profile that is a closed polygon, you cannot edit this bottom line.</p>
+ <div style="width: 100%; position: relative;" id="footer">
+	<div class="footer">
+		Copyright © 2026 by <a href="https://www.graphisoft.com">Graphisoft</a>.
+		All rights reserved. <span>Graphisoft is part of the <a 
+		 href="https://www.nemetschek.com">Nemetschek Group</a></span>
+	</div>
+<script type="text/javascript">
+if (location.href.substr(0,4) == "http") {
+	var vs = document.getElementsByClassName('FM_XVideo');
+	var vsl = vs.length;
+	for (var i = vsl - 1; i >= 0; i--) {
+	var v = vs[i];
+	try {
+	var href = v.getElementsByTagName('a')[0].href;
+	} catch(err) {
+		continue;
+	}
+	var ytid = href.replace("https://youtu.be/", "");
+	var vt = '<iframe id="ytplayer" type="text/html" width="640" height="360" src="https://www.youtube.com/embed/' + 
+	ytid + '?autoplay=0" frameborder="0"></iframe>';
+	v.innerHTML = vt;
+	};
+}
+</script>
+	
+
+</div>
+</body>
+</html>

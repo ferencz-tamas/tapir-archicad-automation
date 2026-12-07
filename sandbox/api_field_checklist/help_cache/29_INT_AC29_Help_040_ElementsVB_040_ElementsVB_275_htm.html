@@ -1,0 +1,125 @@
+<!DOCTYPE HTML>
+<html>
+<head>
+
+ <meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+ <title>Best Practices for Intersections: Conceptual Design Phase</title>
+
+ <meta name="generator" content="Adobe RoboHelp 2019" />
+ <meta name="Originator" content="ImportMif" />
+ <meta name="OriginalFile" content="D:\_Munka_\AC29\INT_AC29_UP1_20260318_Current\040_ElementsVB.fm" />
+ <link rel="stylesheet" href="../../Archicad29.css" type="text/css" />
+
+ <script type="text/javascript" language="JavaScript">
+//<![CDATA[
+function reDo() {
+  if (innerWidth != origWidth || innerHeight != origHeight)
+     location.reload();
+}
+if ((parseInt(navigator.appVersion) == 4) && (navigator.appName == "Netscape")) {
+	origWidth = innerWidth;
+	origHeight = innerHeight;
+	onresize = reDo;
+}
+onerror = null; 
+//]]>
+</script>
+<style type="text/css">
+<!--
+div.WebHelpPopupMenu { position:absolute;
+left:0px;
+top:0px;
+z-index:4;
+visibility:hidden; }
+p.WebHelpNavBar { text-align:right; }
+-->
+</style>
+
+<script type="text/javascript" src="../../template/scripts/rh.min.js"></script>
+<script type="text/javascript" src="../../template/scripts/common.min.js"></script>
+<script type="text/javascript" src="../../template/scripts/topic.min.js"></script>
+<script type="text/javascript" src="../../template/scripts/constants.js"></script>
+<script type="text/javascript" src="../../template/scripts/utils.js"></script>
+<script type="text/javascript" src="../../template/scripts/mhutils.js"></script>
+<script type="text/javascript" src="../../template/scripts/mhlang.js"></script>
+<script type="text/javascript" src="../../template/scripts/mhver.js"></script>
+<script type="text/javascript" src="../../template/scripts/settings.js"></script>
+<script type="text/javascript" src="../../template/scripts/XmlJsReader.js"></script>
+<script type="text/javascript" src="../../template/scripts/loadparentdata.js"></script>
+<script type="text/javascript" src="../../template/scripts/loadscreen.js"></script>
+<script type="text/javascript" src="../../template/scripts/loadprojdata.js"></script>
+<script type="text/javascript" src="../../template/scripts/mhtopic.js"></script>
+ <link rel="stylesheet" type="text/css" href="../../template/styles/widgets.min.css">
+ <link rel="stylesheet" type="text/css" href="../../template/styles/topic.min.css">
+<script type="text/javascript" >
+gRootRelPath = "../..";
+gCommonRootRelPath = "../..";
+gTopicId = "7.1.18.0_5";
+</script>
+ <meta name="brsprev" value="_AC29_Help/040_ElementsVB/040_ElementsVB-274.htm">
+ <meta name="brsnext" value="_AC29_Help/040_ElementsVB/040_ElementsVB-276.htm">
+ <meta name="topic-breadcrumbs" content="Elements of the Virtual Building > Construction Elements > Element Intersections" />
+</head>
+
+<body dir="ltr">
+<script type="text/javascript" src="../../ehlpdhtm.js"></script>
+<div style="width: 100%; position: relative;" id="header">
+	<div class="breadcrumb">
+		<div><script type="text/javascript" language="javascript">//<![CDATA[
+document.write("<p  style=\"text-align:left;font-weight: normal;font-style: normal;text-decoration: none;\">");
+AddMasterBreadcrumbs("../../index.htm", "font-weight: normal;font-style: normal;text-decoration: none;", "&gt;", "Home", "../001_GettingHelp/001_GettingHelp-1.htm");
+document.write("<a style=\"font-weight: normal;font-style: normal;text-decoration: none;\" href=\"040_ElementsVB-1.htm\">Elements of the Virtual Building<\/a> &gt; <a style=\"font-weight: normal;font-style: normal;text-decoration: none;\" href=\"040_ElementsVB-2.htm\">Construction Elements<\/a> &gt; <a style=\"font-weight: normal;font-style: normal;text-decoration: none;\" href=\"040_ElementsVB-270.htm\">Element Intersections<\/a> &gt; Best Practices for Intersections: Conceptual Design Phase<\/p>");
+//]]></script>
+  </div>
+	</div>
+</div>
+
+
+ <p dir="ltr" class="FM_Heading4"><a name="XREF_71056_Conceptual_Design"></a>Best Practices for Intersections: Conceptual Design Phase</p>
+ <p dir="ltr" class="FM_Body">In this phase, you often can only estimate what the final structure will be. For maximum flexibility, and to avoid modeling errors as the design undergoes changes (e.g. structures are replaced or composite layers are edited), try the following:</p>
+ <p dir="ltr" class="FM_BodyTitle">Use Composite Slabs with At Least Two Skins</p>
+ <p dir="ltr" class="FM_Body">This way, you can add finishes to the structures on either side, without the details falling apart.</p>
+ <p dir="ltr" class="FM_Note"><span style="font-weight : bold; ">Note:</span>&#160;In the early design phase, a composite that consists of a single skin will also work well, if the top of the monolithic structure is considered as the core top)</p>
+ <p dir="ltr" class="FM_Illustration"><img alt="ModelAdjust1.png" style=" width:100%; margin-bottom:0.000pt; max-width:237.000pt;" id="image1489" src="ModelAdjust1.png" />&nbsp;</p>
+ <p dir="ltr" class="FM_BodyTitle">Use Wall Reference Lines Consistently</p>
+ <p dir="ltr" class="FM_Bulleted">•<span style="padding-left: 14pt;" class="FMAutoNumber_1"></span><span style="font-weight : bold; ">Flip Wall along Reference Line: </span>This command flips (or mirrors) a selected Wall along its reference line. The reference line stays in place, but the body of the Wall flips to the other side. The openings do not change their opening direction.</p>
+ <p dir="ltr" class="FM_Note">For example, you may use this command if you initially modeled the project using single-skin Walls to represent core structures, then start adding additional skins at a later design phase.</p>
+ <p dir="ltr" class="FM_Seealso">See <span style="text-decoration : underline; "></span><a href="040_ElementsVB-7.htm#XREF_79183_Flip_Wall_Along"><span style="text-decoration : underline; ">Flip Wall Along Reference Line</span></a><span style="text-decoration : underline; "></span>.</p>
+ <p dir="ltr" class="FM_Bulleted">•<span style="padding-left: 14pt;" class="FMAutoNumber_1"></span><span style="font-weight : bold; ">Modify Reference Line:</span>&#160;This command moves the reference line without changing the Walls’ position on the Floor Plan.</p>
+ <p dir="ltr" class="FM_Note">For example, use this command if you are migrating an older project in which a Wall Reference Line was set to Outside Face: Modify the reference line to Core Outside, without moving the geometry of the Wall itself.</p>
+ <p dir="ltr" class="FM_Seealso">See <span style="text-decoration : underline; "></span><a href="040_ElementsVB-19.htm#XREF_66860_Modify_Wall"><span style="text-decoration : underline; ">Modify Wall Reference Line</span></a><span style="text-decoration : underline; "></span>.</p>
+ <p dir="ltr" class="FM_BodyTitle">Anchor Door/Window Reveal to Wall Core</p>
+ <p dir="ltr" class="FM_BodyNext">Anchor the Door/Window reveal to either the Wall face or the Wall core. </p>
+ <p dir="ltr" class="FM_Body">For example, you anchor a window to a composite Wall’s core. If you later make changes in the composite structure (e.g. thicker insulation), the reveal depth will automatically adjust to maintain the window’s distance relative to the Wall’s core skin.</p>
+ <p dir="ltr" class="FM_Seealso">See <span style="text-decoration : underline; "></span><a href="040_ElementsVB-312.htm#XREF_94580_Anchor_Reveal"><span style="text-decoration : underline; ">Anchor Reveal</span></a><span style="text-decoration : underline; "></span>.</p>
+ <p dir="ltr" class="FM_Illustration"><img alt="AnchorWindowOnOff.png" style=" width:100%; margin-bottom:0.000pt; max-width:411.750pt;" id="image1490" src="AnchorWindowOnOff.png" />&nbsp;</p>
+ <p dir="ltr" class="FM_IllustrationText">On the right, the window position adjusts automatically to the change in Wall thickness, because it is anchored to the Wall core</p>
+ <div style="width: 100%; position: relative;" id="footer">
+	<div class="footer">
+		Copyright © 2026 by <a href="https://www.graphisoft.com">Graphisoft</a>.
+		All rights reserved. <span>Graphisoft is part of the <a 
+		 href="https://www.nemetschek.com">Nemetschek Group</a></span>
+	</div>
+<script type="text/javascript">
+if (location.href.substr(0,4) == "http") {
+	var vs = document.getElementsByClassName('FM_XVideo');
+	var vsl = vs.length;
+	for (var i = vsl - 1; i >= 0; i--) {
+	var v = vs[i];
+	try {
+	var href = v.getElementsByTagName('a')[0].href;
+	} catch(err) {
+		continue;
+	}
+	var ytid = href.replace("https://youtu.be/", "");
+	var vt = '<iframe id="ytplayer" type="text/html" width="640" height="360" src="https://www.youtube.com/embed/' + 
+	ytid + '?autoplay=0" frameborder="0"></iframe>';
+	v.innerHTML = vt;
+	};
+}
+</script>
+	
+
+</div>
+</body>
+</html>

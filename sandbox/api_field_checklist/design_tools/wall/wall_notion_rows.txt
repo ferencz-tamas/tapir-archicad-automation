@@ -1,0 +1,68 @@
+contPen|CutLinePen(quirk)|f|N
+oppInd / oppEndInd|OppositeMaterialEdgeIndices|Internal edge references|N
+thickness|WallThickness(begin)|g|GS
+contPen3D|ContourPenInThe3DWindow|f|N
+poly (+ memo)|PolygonOutline(Polygonal walls)|g|N
+viewDepthLimitation|ShowProjection|f|N
+profileType|CrossSectionProfileType|m|G
+head.hotlinkGuid|HotlinkMembership|i|G
+refMat|ReferenceSideMaterial|m|G
+buildingMaterial|BuildingMaterial|m|G
+wallConnPriority|PriorityValue|m|N
+hasWindow|HasWindow(output only)|m|N
+visibility|ShowOnStories|f|G
+head.rgr_layer|HeadRgrLayer(internal)|i|N
+offsetFromOutside|DistancerefLineOutsideFace(output only)|g|N
+begC|WallStartPoint(graphical)|g|GS
+hasDoor|HasDoor(output only)|m|N
+elemInfoString (memo)|ID(Element Information / Info Box)|i|G
+angle|Arc/BendAngle|g|G
+cutFillBackgroundPen|OverrideCutFillPens(background)|f|G
+inheritEndSurface|InheritEndSurfaceFromAdjoiningWall|m|N
+displayOption|FloorPlanDisplay|f|N
+referenceLineLocation|ReferenceLineLocation|g|G
+head.guid|GUID(internal identifier)|i|G
+slantBeta|SlantAngle(Double-slanted wall)|g|G
+logHeight|LogHeight(Log wall)|g|N
+rLinInd / rLinEndInd|ReferenceLineEdgeIndices|Internal edge references|N
+composite|Composite|m|G
+head.hasMemo|HeadHasMemo(internal)|i|N
+relativeTopStory|TopLinkedStory(relative)|g|G
+thickness1|WallThickness(end)|g|GS
+sequence|JunctionSequence(multi-wall junctions)|m|N
+contLtype|CutLinesLinetype|f|N
+linkToSettings|TopLink(story + relation)|g|N
+profileAttr|Profile|m|G
+aboveViewLineType|OverheadLinesLinetype|f|N
+head.renovationStatus|RenovationStatus|i|N
+bottomOffset|BottomOffset(from home story)|g|G
+head.groupGuid|GroupMembership|i|N
+modelElemStructureType|StructureType(Basic / Composite / Profiled)|m|G
+polyCanChange|AllowCornerCorrection(L/T connections)|m|N
+head.lockId|TeamworkReservation|i|N
+head.drwIndex|DrawingOrder(Bring to Front / Send to Back)|i|GS
+zoneRel|ZoneRelation|m|G
+offset|BaseLineOffsetFromReferenceLine|g|GS
+useCompositePriority|UseCompositePriority|m|N
+height|Height|g|GS
+endC|WallEndPoint(graphical)|g|GS
+head.modiStamp|HeadModiStamp(internal)|i|N
+aboveViewLinePen|UncutLinePen(quirk)|f|N
+cutFillPen|OverrideCutFillPens(foreground)|f|G
+flipped|Flip/MirrorToReferenceLine|g|G
+isAutoOnStoryVisibility|AutoOnStoryVisibility|f|G
+topOffset|TopOffset(when top-linked)|g|G
+head.layer|Layer|i|GS
+sidMat|SideSurfacesMaterial|m|G
+(unidentified)|WallEndLines|f|N
+head.userId|TeamworkOwner|i|N
+materialsChained|ChainSurfaceMaterials|m|N
+type|GeometryMethod(Straight / Trapezoid / Polygonal)|g|G
+refInd / refEndInd|ReferenceMaterialEdgeIndices|Internal edge references|N
+head.floorInd|HomeStory|g|GS
+oppMat|OppositeSideMaterial|m|G
+alignTexture|AlignTextureMapping|m|N
+slantAlpha|SlantAngle(Slanted wall)|g|G
+beamFlags|LogWallFlags(half-log, quadric, left/right log…)|g|N
+head.renovationFilterGuid|RenovationFilter|i|N
+belowViewLineType|"OutlinesOnly"ModeLinetype|f|N

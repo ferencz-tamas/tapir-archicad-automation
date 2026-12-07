@@ -1,0 +1,39 @@
+﻿API Field,Name,Group,Proposed Subgroup,GUI heading,Basis
+head.renovationFilterGuid,RenovationFilter,Identity / General,,,
+floorFillInd,CoverFillType,Floor Plan and Section,CoverFills,COVER FILLS,Name matches /CoverFill|FloorPlanFill|UseFillFromSurface|UseFloorPlanFill|UseVectorial3DHatch|FillFromSurface/ -> heading 'COVER FILLS'
+linkToSettings,LinkToStory,Geometry and Positioning,,,
+head.renovationStatus,RenovationStatus,Identity / General,,,
+memo.elemInfoString,ElementID,Identity / General,,,
+floorFillPen,CoverFillPen,Floor Plan and Section,CoverFills,COVER FILLS,Name matches /CoverFill|FloorPlanFill|UseFillFromSurface|UseFloorPlanFill|UseVectorial3DHatch|FillFromSurface/ -> heading 'COVER FILLS'
+head.layer,Layer,Identity / General,,,
+head.guid,UniqueID(GUID),Identity / General,,,
+showLines,ShowLines(secondary lines visibility),Model,,,
+visibilityFill,ShowCoverFillOnStory,Floor Plan and Section,CoverFills,COVER FILLS,Name matches /CoverFill|FloorPlanFill|UseFillFromSurface|UseFloorPlanFill|UseVectorial3DHatch|FillFromSurface/ -> heading 'COVER FILLS'
+head.groupGuid,GroupMembership,Identity / General,,,
+useLocalOrigo,UseLocalOriginForFill,Floor Plan and Section,,,
+sectContPen,SectionContourPen,Floor Plan and Section,CutSurfaces,CUT SURFACES,Name matches /^Core|Cut(Fill|Line)|Core\(Cut\)|Separator|^SectionContour|^SectionFill|^SectionLine|CutFillType/ -> heading 'CUT SURFACES'
+levelLines,LevelLines/Sublines,Geometry and Positioning,,,
+head.modiStamp,ModificationStamp,Identity / General,,,
+head.drwIndex,DrawIndex,Identity / General,,,
+level,Level(base plane height),Geometry and Positioning,,,
+cutFillBackgroundPen,CutFillBackgroundPen,Model,CutSurfaces,CUT SURFACES,Name matches /^Core|Cut(Fill|Line)|Core\(Cut\)|Separator|^SectionContour|^SectionFill|^SectionLine|CutFillType/ -> heading 'CUT SURFACES'
+head.floorInd,Story,Identity / General,,,
+useFloorFill,UseCoverFill,Floor Plan and Section,CoverFills,COVER FILLS,Name matches /CoverFill|FloorPlanFill|UseFillFromSurface|UseFloorPlanFill|UseVectorial3DHatch|FillFromSurface/ -> heading 'COVER FILLS'
+ltypeInd,ContourLineType,Floor Plan and Section,Outlines,OUTLINES,Name matches /Uncut|Overhead|Hidden|Outline|^ContourPen|^ContourLine|ShowContour|ContourLine/ -> heading 'OUTLINES'
+floorFillBGPen,CoverFillBackgroundPen,Floor Plan and Section,CoverFills,COVER FILLS,Name matches /CoverFill|FloorPlanFill|UseFillFromSurface|UseFloorPlanFill|UseVectorial3DHatch|FillFromSurface/ -> heading 'COVER FILLS'
+levelPen,LevelLinesPen,Floor Plan and Section,,,
+buildingMaterial,BuildingMaterial,Model,,,
+visibilityCont,ShowContourOnStory,Floor Plan and Section,Outlines,OUTLINES,Name matches /Uncut|Overhead|Hidden|Outline|^ContourPen|^ContourLine|ShowContour|ContourLine/ -> heading 'OUTLINES'
+contPen,ContourPen,Floor Plan and Section,Outlines,OUTLINES,Name matches /Uncut|Overhead|Hidden|Outline|^ContourPen|^ContourLine|ShowContour|ContourLine/ -> heading 'OUTLINES'
+topMat,TopMaterial,Model,,,
+skirtLevel,SkirtBottomLevel,Geometry and Positioning,,,
+sideMat,SideMaterial,Model,,,
+locOrigo,CoverFillOrigin,Floor Plan and Section,CoverFills,COVER FILLS,Name matches /CoverFill|FloorPlanFill|UseFillFromSurface|UseFloorPlanFill|UseVectorial3DHatch|FillFromSurface/ -> heading 'COVER FILLS'
+poly (+ memo coords/pends/parcs),MeshPolygonOutline/Holes,Geometry and Positioning,Outlines,OUTLINES,Name matches /Uncut|Overhead|Hidden|Outline|^ContourPen|^ContourLine|ShowContour|ContourLine/ -> heading 'OUTLINES'
+smoothRidges,RidgesAndValleys(All Sharp/Smooth/User),Model,,,
+botMat,BottomMaterial,Model,,,
+head.type,ElementType,Identity / General,,,
+cutFillPen,CutFillPen,Model,CutSurfaces,CUT SURFACES,Name matches /^Core|Cut(Fill|Line)|Core\(Cut\)|Separator|^SectionContour|^SectionFill|^SectionLine|CutFillType/ -> heading 'CUT SURFACES'
+fillAngle,CoverFillAngle,Floor Plan and Section,CoverFills,COVER FILLS,Name matches /CoverFill|FloorPlanFill|UseFillFromSurface|UseFloorPlanFill|UseVectorial3DHatch|FillFromSurface/ -> heading 'COVER FILLS'
+materialsChained,MaterialsChained,Model,,,
+skirt,SkirtType,Geometry and Positioning,,,

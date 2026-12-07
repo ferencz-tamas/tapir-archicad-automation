@@ -1,0 +1,4 @@
+﻿Tool,API Field (ours),Match,Label EN (help),Label HU (help),HU status,Group (help),Subgroup (help),Source,Screenshot,Screenshot EN url,Screenshot HU url
+camera,perspCam.persp.distance,auto 1.00,Distance,Távolság,paired,,,"https://help.graphisoft.com/AC/29/INT/_AC29_Help/150_UserInterfaceToolSettings/150_UserInterfaceToolSettings-42.htm (text ""Distance"")",,,
+camera,perspCam.persp.viewCone,auto 1.00,View Cone,Látószög,paired,,,"https://help.graphisoft.com/AC/29/INT/_AC29_Help/150_UserInterfaceToolSettings/150_UserInterfaceToolSettings-42.htm (text ""View Cone"")",,,
+camera,perspCam.persp.rollAngle,auto 1.00,Roll Angle,Elforgatás,paired,,,"https://help.graphisoft.com/AC/29/INT/_AC29_Help/150_UserInterfaceToolSettings/150_UserInterfaceToolSettings-42.htm (text ""Roll Angle"")",,,

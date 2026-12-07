@@ -1,0 +1,127 @@
+<!DOCTYPE HTML>
+<html>
+<head>
+
+ <meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+ <title>Moving Wall Openings</title>
+
+ <meta name="generator" content="Adobe RoboHelp 2019" />
+ <meta name="Originator" content="ImportMif" />
+ <meta name="OriginalFile" content="D:\_Munka_\AC29\INT_AC29_UP1_20260318_Current\040_ElementsVB.fm" />
+ <link rel="stylesheet" href="../../Archicad29.css" type="text/css" />
+
+ <script type="text/javascript" language="JavaScript">
+//<![CDATA[
+function reDo() {
+  if (innerWidth != origWidth || innerHeight != origHeight)
+     location.reload();
+}
+if ((parseInt(navigator.appVersion) == 4) && (navigator.appName == "Netscape")) {
+	origWidth = innerWidth;
+	origHeight = innerHeight;
+	onresize = reDo;
+}
+onerror = null; 
+//]]>
+</script>
+<style type="text/css">
+<!--
+div.WebHelpPopupMenu { position:absolute;
+left:0px;
+top:0px;
+z-index:4;
+visibility:hidden; }
+p.WebHelpNavBar { text-align:right; }
+-->
+</style>
+
+<script type="text/javascript" src="../../template/scripts/rh.min.js"></script>
+<script type="text/javascript" src="../../template/scripts/common.min.js"></script>
+<script type="text/javascript" src="../../template/scripts/topic.min.js"></script>
+<script type="text/javascript" src="../../template/scripts/constants.js"></script>
+<script type="text/javascript" src="../../template/scripts/utils.js"></script>
+<script type="text/javascript" src="../../template/scripts/mhutils.js"></script>
+<script type="text/javascript" src="../../template/scripts/mhlang.js"></script>
+<script type="text/javascript" src="../../template/scripts/mhver.js"></script>
+<script type="text/javascript" src="../../template/scripts/settings.js"></script>
+<script type="text/javascript" src="../../template/scripts/XmlJsReader.js"></script>
+<script type="text/javascript" src="../../template/scripts/loadparentdata.js"></script>
+<script type="text/javascript" src="../../template/scripts/loadscreen.js"></script>
+<script type="text/javascript" src="../../template/scripts/loadprojdata.js"></script>
+<script type="text/javascript" src="../../template/scripts/mhtopic.js"></script>
+ <link rel="stylesheet" type="text/css" href="../../template/styles/widgets.min.css">
+ <link rel="stylesheet" type="text/css" href="../../template/styles/topic.min.css">
+<script type="text/javascript" >
+gRootRelPath = "../..";
+gCommonRootRelPath = "../..";
+gTopicId = "7.3.1.0_9";
+</script>
+ <meta name="brsprev" value="_AC29_Help/040_ElementsVB/040_ElementsVB-313.htm">
+ <meta name="brsnext" value="_AC29_Help/040_ElementsVB/040_ElementsVB-315.htm">
+ <meta name="topic-breadcrumbs" content="Elements of the Virtual Building > Dedicated Object Tools > Doors/Windows" />
+</head>
+
+<body dir="ltr">
+<script type="text/javascript" src="../../ehlpdhtm.js"></script>
+<div style="width: 100%; position: relative;" id="header">
+	<div class="breadcrumb">
+		<div><script type="text/javascript" language="javascript">//<![CDATA[
+document.write("<p  style=\"text-align:left;font-weight: normal;font-style: normal;text-decoration: none;\">");
+AddMasterBreadcrumbs("../../index.htm", "font-weight: normal;font-style: normal;text-decoration: none;", "&gt;", "Home", "../001_GettingHelp/001_GettingHelp-1.htm");
+document.write("<a style=\"font-weight: normal;font-style: normal;text-decoration: none;\" href=\"040_ElementsVB-1.htm\">Elements of the Virtual Building<\/a> &gt; <a style=\"font-weight: normal;font-style: normal;text-decoration: none;\" href=\"040_ElementsVB-304.htm\">Dedicated Object Tools<\/a> &gt; <a style=\"font-weight: normal;font-style: normal;text-decoration: none;\" href=\"040_ElementsVB-305.htm\">Doors/Windows<\/a> &gt; Moving Wall Openings<\/p>");
+//]]></script>
+  </div>
+	</div>
+</div>
+
+
+ <p dir="ltr" class="FM_Heading4"><a name="XREF_74378_Moving_Wall"></a>Moving Wall Openings</p>
+ <p dir="ltr" class="FM_Body">Use the <span style="font-weight : bold; ">Drag</span>, <span style="font-weight : bold; ">Rotate</span>, <span style="font-weight : bold; ">Mirror</span>&#160;and <span style="font-weight : bold; ">Elevate</span>&#160;commands to move wall openings (i.e. Doors and Windows). All these operations are available in the Floor Plan, Section/Elevation/IE windows and the 3D Window, for slanted and straight Walls only.</p>
+ <p dir="ltr" class="FM_Body">Door/Windows do not need to be dragged by their hotspots. After selecting the Window/Door, choose the drag, move or multiply command, then click anywhere in the view to define the starting and ending points of the operation’s vector.</p>
+ <p dir="ltr" class="FM_Illustration"><img alt="DragWindowFreely.png" style=" width:100%; margin-bottom:0.000pt; max-width:119.250pt;" id="image1596" src="DragWindowFreely.png" />&nbsp;</p>
+ <p dir="ltr" class="FM_Body">Windows/Doors may be dragged/moved/copied along with other Element types in one step. In the following image you can see that the Column is dragged. The Windows, selected together with the column, will also be dragged within their Wall by a distance that equals the component of the Drag vector.</p>
+ <p dir="ltr" class="FM_Illustration"><img alt="DragWindowsDoorsColumns.png" style=" width:100%; margin-bottom:0.000pt; max-width:231.000pt;" id="image1597" src="DragWindowsDoorsColumns.png" />&nbsp;</p>
+ <p dir="ltr" class="FM_BulletedNext">•<span style="padding-left: 14pt;" class="FMAutoNumber_1"></span>Windows/Doors may be moved across multiple Wall elements. You can drag or copy a Window from one Wall and end up in another Wall element.</p>
+ <p dir="ltr" class="FM_Illustration"><img alt="DragWindowsInSectionToOtherWall.png" style=" width:100%; margin-bottom:0.000pt; max-width:227.250pt;" id="image1598" src="DragWindowsInSectionToOtherWall.png" />&nbsp;</p>
+ <p dir="ltr" class="FM_Body">Moving an opening across multiple elements works only if the Wall elements involved have their reference-side wall planes all in the same plane. If there are two vertical Walls involved, their Reference Lines must be aligned in a single vertical plane. If they are slanted Walls, their Reference Wall sides must align in a single slanted plane. The thicknesses and other attributes of these Walls, however, do not need to be identical; the Walls involved do not even need to be connected to each other.</p>
+ <p dir="ltr" class="FM_Body">Also, when you stretch a Wall with the Marquee, the Windows/Doors included in the Marquee will also be dragged/copied, so they retain their position relative to the end of the Wall.</p>
+ <p dir="ltr" class="FM_Illustration"><img alt="DragWindowWithMarquee.png" style=" width:100%; margin-bottom:0.000pt; max-width:239.250pt;" id="image1599" src="DragWindowWithMarquee.png" />&nbsp;</p>
+ <p dir="ltr" class="FM_BodyTitle"><a name="XREF_60873_Rotating_a_Window"></a>Rotating a Window or Door</p>
+ <p dir="ltr" class="FM_BodyNext">To rotate Doors and Windows,<span style="font-weight : bold; ">&#160;</span>select the opening and click the <span style="font-weight : bold; ">Rotate</span>&#160;command (from Edit menu or pet palette). The selected opening will rotate by 180 degrees around its center (there is no need to draw any vector). Any number of openings can be rotated at the same time.</p>
+ <p dir="ltr" class="FM_Illustration"><img alt="38_1.PNG" style=" width:100%; margin-bottom:0.000pt; max-width:75.000pt;" id="image1600" src="38_1.PNG" />&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<img alt="38_2.PNG" style=" width:100%; margin-bottom:0.000pt; max-width:84.750pt;" id="image1601" src="38_2.PNG" /></p>
+ <p dir="ltr" class="FM_Note"><span style="font-weight : bold; ">Note:</span>&#160;Rotated text blocks, labels, dimensions and fill polygon area labels are always readable from the bottom and the right side of the drawing.</p>
+ <p dir="ltr" class="FM_BodyTitle"><a name="XREF_26674_Mirroring_a_Window"></a>Mirroring a Window or Door</p>
+ <p dir="ltr" class="FM_Body">To mirror a Door or Window,<span style="font-weight : bold; ">&#160;</span>select the opening and click the <span style="font-weight : bold; ">Mirror</span>&#160;command (from <span style="font-weight : bold; ">Edit</span>&#160;menu or pet palette, or use <span style="font-weight : bold; ">Ctrl+M</span>). The pencil cursor appears. Click either on an edge of the host wall or outside the wall. The Door/Window will be mirrored (with its opening direction flipped laterally) along the axis where you click. If you click outside the host Wall, the mirroring axis is the line perpendicular to the Wall at the clicked point. (With trapezoidal walls, the mirroring axis is perpendicular to the reference axis.)</p>
+ <p dir="ltr" class="FM_Illustration"><img alt="38_6.PNG" style=" width:100%; margin-bottom:1.477pt; max-width:81.000pt;" id="image1602" src="38_6.PNG" />&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<img alt="38_7.PNG" style=" width:100%; margin-bottom:0.000pt; max-width:76.500pt;" id="image1603" src="38_7.PNG" /></p>
+ <p dir="ltr" class="FM_Bulleted">•<span style="padding-left: 14pt;" class="FMAutoNumber_1"></span>Mirroring can create an opening that falls entirely beyond the end of the wall. You can then select and move it in the same plane as the original host wall.</p>
+ <p dir="ltr" class="FM_BodyTitle"><a name="XREF_37924_Stretching_Doors"></a>Stretching Doors and Windows</p>
+ <p dir="ltr" class="FM_Seealso">See <span style="text-decoration : underline; "></span><a href="040_ElementsVB-285.htm#XREF_11590_Stretching_Objects"><span style="text-decoration : underline; ">Stretching Objects</span></a><span style="text-decoration : underline; "></span>.</p>
+ <div style="width: 100%; position: relative;" id="footer">
+	<div class="footer">
+		Copyright © 2026 by <a href="https://www.graphisoft.com">Graphisoft</a>.
+		All rights reserved. <span>Graphisoft is part of the <a 
+		 href="https://www.nemetschek.com">Nemetschek Group</a></span>
+	</div>
+<script type="text/javascript">
+if (location.href.substr(0,4) == "http") {
+	var vs = document.getElementsByClassName('FM_XVideo');
+	var vsl = vs.length;
+	for (var i = vsl - 1; i >= 0; i--) {
+	var v = vs[i];
+	try {
+	var href = v.getElementsByTagName('a')[0].href;
+	} catch(err) {
+		continue;
+	}
+	var ytid = href.replace("https://youtu.be/", "");
+	var vt = '<iframe id="ytplayer" type="text/html" width="640" height="360" src="https://www.youtube.com/embed/' + 
+	ytid + '?autoplay=0" frameborder="0"></iframe>';
+	v.innerHTML = vt;
+	};
+}
+</script>
+	
+
+</div>
+</body>
+</html>

@@ -1,0 +1,53 @@
+head.renovationStatus|RenovationStatus|i|N
+head.groupGuid|Group|i|N
+note1.just|TextJustification|Text / Marker|N
+staticLevel|FixedLevelValue|m|N
+note1.arrowData.endArrow|ArrowheadAtEnd|Text / Marker|N
+note1.arrowData.arrowPen|ArrowheadPen|Text / Marker|N
+note1.rowAnchor|TextRowAnchor|Text / Marker|N
+note1.useLeaderLine|UseLeaderLine|Text / Marker|N
+note1.arrowData.arrowSize|ArrowheadSize|Text / Marker|N
+note1.anchorPoint|TextAnchorPoint|Text / Marker|N
+head.drwIndex|DrawOrderIndex|i|GS
+note1.content / contentUStr|CustomText/ValueText|Text / Marker|N
+head.renovationFilterGuid|RenovationFilter|i|N
+note1.arrowData.arrowType|LeaderArrowheadType|Text / Marker|N
+angle|MarkerRotationAngle|g|N
+note1.effectBits|TextEffects|Text / Marker|N
+note1.pos|TextAnchorPosition|g|N
+note1.frame|TextHasFrame|Text / Marker|N
+parentGuid|ReferenceElement|m|N
+parentType|ReferenceElementType|m|N
+note1.backgroundPen|BackgroundFillPen|Text / Marker|N
+note1.faceBits|TextStyle|Text / Marker|N
+note1.leaderPen|LeaderLinePen|Text / Marker|N
+head.floorInd|HomeStory(Floor)|i|GS
+note1.noteAngle|TextRotationAngle|Text / Marker|N
+memo.elemInfoString|ElementID(Info String)|i|G
+head.layer|Layer|i|GS
+origin|DimensioningOrigin|g|N
+note1.widthFactor|TextWidthScale|Text / Marker|N
+markerSize|MarkerSize|Text / Marker|N
+note1.noteSize|TextSize|Text / Marker|N
+note1.midC|LeaderLineMidpoint|g|N
+note1.notePen|TextPen|Text / Marker|N
+dimForm|Symbol(marker shape)|Text / Marker|N
+note1.arrowData.begArrow|ArrowheadAtStart|Text / Marker|N
+note1.framePen|FramePen|Text / Marker|N
+note1.begC|LeaderLineStartPoint|g|N
+note1.spacingFactor|TextLineSpacingScale|Text / Marker|N
+loc|MarkerLocation|g|N
+note1.leaderShape|LeaderLineShape|Text / Marker|N
+head.guid|GUID|i|N
+note1.noteLayer|TextLayer|i|N
+note1.contentType|TextContentType|Text / Marker|N
+note1.opaque|TextHasBackgroundFill|Text / Marker|N
+level|LevelValue|m|N
+note2.*|SecondaryDimensionText(mirrors note1 under note2)|Text / Marker|N
+note1.noteFont|Font|Text / Marker|N
+note1.fixPos|FixedTextPosition|g|N
+note1.anchorAtTextEnd|LeaderLineAnchoredAtTextEnd|Text / Marker|N
+pen|Pen|Display|N
+note1.endC|LeaderLineEndPoint|g|N
+needPlus|Show"+"SignForPositiveValues|Text / Marker|N
+note1.leaderLineType|LeaderLineType|Text / Marker|N

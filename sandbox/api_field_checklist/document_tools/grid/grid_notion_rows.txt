@@ -1,0 +1,21 @@
+gridColor|MainGridLineColor|Display|N
+nLineMainX|NumberOfMainGridHorizontalLines|Main Grid|N
+backColor|BackgroundColor|Display|N
+snapStepY|SnapGridVerticalSpacing|Cursor Snap|N
+gridOffsY|GridYOffset|Main Grid|N
+snapOffsY|SnapGridVerticalOffset|Cursor Snap|N
+snapOffsX|SnapGridHorizontalOffset|Cursor Snap|N
+gridSwitch|ShowGrid(visibility)|Main Grid|N
+nLineMainY|NumberOfMainGridVerticalLines|Main Grid|N
+snapStepX|SnapGridHorizontalSpacing|Cursor Snap|N
+gridAngle|GridRotationAngle|Main Grid|N
+gridMode|Gravity/SnapMode(none/grid/snap)|Cursor Snap|N
+spaceMainX|MainGridHorizontalSpacing|Main Grid|N
+status|GridStatus|Cursor Snap|N
+gridOffsZ|GridZOffset|Main Grid|N
+spaceAuxX|AuxiliaryGridHorizontalSpacing|Auxiliary Grid|N
+gridOffsX|GridXOffset|Main Grid|N
+nLineAuxX|NumberOfAuxiliaryHorizontalLines|Auxiliary Grid|N
+spaceMainY|MainGridVerticalSpacing|Main Grid|N
+spaceAuxY|AuxiliaryGridVerticalSpacing|Auxiliary Grid|N
+nLineAuxY|NumberOfAuxiliaryVerticalLines|Auxiliary Grid|N

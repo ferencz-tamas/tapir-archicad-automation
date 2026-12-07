@@ -1,0 +1,240 @@
+<!DOCTYPE HTML>
+<html>
+<head>
+
+ <meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+ <title>Specific Element Intersections and Junctions</title>
+
+ <meta name="generator" content="Adobe RoboHelp 2019" />
+ <meta name="Originator" content="ImportMif" />
+ <meta name="OriginalFile" content="D:\_Munka_\AC29\INT_AC29_UP1_20260318_Current\040_ElementsVB.fm" />
+ <link rel="stylesheet" href="../../Archicad29.css" type="text/css" />
+
+ <script type="text/javascript" language="JavaScript">
+//<![CDATA[
+function reDo() {
+  if (innerWidth != origWidth || innerHeight != origHeight)
+     location.reload();
+}
+if ((parseInt(navigator.appVersion) == 4) && (navigator.appName == "Netscape")) {
+	origWidth = innerWidth;
+	origHeight = innerHeight;
+	onresize = reDo;
+}
+onerror = null; 
+//]]>
+</script>
+<style type="text/css">
+<!--
+div.WebHelpPopupMenu { position:absolute;
+left:0px;
+top:0px;
+z-index:4;
+visibility:hidden; }
+p.WebHelpNavBar { text-align:right; }
+-->
+</style>
+
+<script type="text/javascript" src="../../template/scripts/rh.min.js"></script>
+<script type="text/javascript" src="../../template/scripts/common.min.js"></script>
+<script type="text/javascript" src="../../template/scripts/topic.min.js"></script>
+<script type="text/javascript" src="../../template/scripts/constants.js"></script>
+<script type="text/javascript" src="../../template/scripts/utils.js"></script>
+<script type="text/javascript" src="../../template/scripts/mhutils.js"></script>
+<script type="text/javascript" src="../../template/scripts/mhlang.js"></script>
+<script type="text/javascript" src="../../template/scripts/mhver.js"></script>
+<script type="text/javascript" src="../../template/scripts/settings.js"></script>
+<script type="text/javascript" src="../../template/scripts/XmlJsReader.js"></script>
+<script type="text/javascript" src="../../template/scripts/loadparentdata.js"></script>
+<script type="text/javascript" src="../../template/scripts/loadscreen.js"></script>
+<script type="text/javascript" src="../../template/scripts/loadprojdata.js"></script>
+<script type="text/javascript" src="../../template/scripts/mhtopic.js"></script>
+ <link rel="stylesheet" type="text/css" href="../../template/styles/widgets.min.css">
+ <link rel="stylesheet" type="text/css" href="../../template/styles/topic.min.css">
+<script type="text/javascript" >
+gRootRelPath = "../..";
+gCommonRootRelPath = "../..";
+gTopicId = "7.1.18.0_2";
+</script>
+ <meta name="brsprev" value="_AC29_Help/040_ElementsVB/040_ElementsVB-271.htm">
+ <meta name="brsnext" value="_AC29_Help/040_ElementsVB/040_ElementsVB-273.htm">
+ <meta name="topic-breadcrumbs" content="Elements of the Virtual Building > Construction Elements > Element Intersections" />
+</head>
+
+<body dir="ltr">
+<script type="text/javascript" src="../../ehlpdhtm.js"></script>
+<div style="width: 100%; position: relative;" id="header">
+	<div class="breadcrumb">
+		<div><script type="text/javascript" language="javascript">//<![CDATA[
+document.write("<p  style=\"text-align:left;font-weight: normal;font-style: normal;text-decoration: none;\">");
+AddMasterBreadcrumbs("../../index.htm", "font-weight: normal;font-style: normal;text-decoration: none;", "&gt;", "Home", "../001_GettingHelp/001_GettingHelp-1.htm");
+document.write("<a style=\"font-weight: normal;font-style: normal;text-decoration: none;\" href=\"040_ElementsVB-1.htm\">Elements of the Virtual Building<\/a> &gt; <a style=\"font-weight: normal;font-style: normal;text-decoration: none;\" href=\"040_ElementsVB-2.htm\">Construction Elements<\/a> &gt; <a style=\"font-weight: normal;font-style: normal;text-decoration: none;\" href=\"040_ElementsVB-270.htm\">Element Intersections<\/a> &gt; Specific Element Intersections and Junctions<\/p>");
+//]]></script>
+  </div>
+	</div>
+</div>
+
+
+ <p dir="ltr" class="FM_Heading4"><a name="XREF_89547_Specific_Element"></a>Specific Element Intersections and Junctions</p>
+ <p dir="ltr" class="FM_Body">See the following sections for specifics on element intersections:</p>
+ <p dir="ltr" class="FM_CrossRef"><a href="#XREF_41668_Wall_Wall_Junctions">Wall-Wall Intersections</a></p>
+ <p dir="ltr" class="FM_CrossRef"><a href="#XREF_57655_Beam_Beam_Junctions">Beam-Beam Intersections</a></p>
+ <p dir="ltr" class="FM_CrossRef"><a href="#XREF_55744_Wall_Beam_Wall">Wall-Beam; Wall-Column; Column-Slab; Column-Beam, Wall-Slab</a></p>
+ <p dir="ltr" class="FM_CrossRef"><a href="#XREF_98779_Slab_Finishes_and">Wall-Slab Intersection: Slab Finishes and Opening Thresholds</a></p>
+ <p dir="ltr" class="FM_CrossRef"><a href="#XREF_73403_Junctions">Intersections involving Shell, Roof, or Morph</a></p>
+ <p dir="ltr" class="FM_CrossRef"><a href="#XREF_76545_Intersecting">Intersecting Elements with Identical Priorities</a></p>
+ <p dir="ltr" class="FM_CrossRef"><a href="#XREF_14082_Line_elimination">Line Elimination Between Model Elements</a></p>
+
+ <p dir="ltr" class="FM_CrossRef"><a href="040_ElementsVB-151.htm#XREF_62409_Curtain_Wall_Frame">Curtain Wall Frame Intersections</a></p>
+
+ <p dir="ltr" class="FM_BodyTitle"><a name="XREF_41668_Wall_Wall_Junctions"></a>Wall-Wall Intersections</p>
+ <p dir="ltr" class="FM_BodyTitle2">Requires Reference Line intersection</p>
+ <p dir="ltr" class="FM_Body">For Wall-Wall junctions, it is not enough that they collide: their reference lines must also intersect. The element (or skin) with the higher-priority Building Material will cut the one of a lower priority.</p>
+ <p dir="ltr" class="FM_BodyTitle2">For Equal-Priority Walls: Set Junction Order</p>
+ <p dir="ltr" class="FM_Body">If two or more Walls meet (their reference lines intersect), use <span style="font-weight : bold; ">Junction Order</span>&#160;to control the element level junction. Changing Junction Order determines which two Walls meet first, before others join the intersection.</p>
+ <p dir="ltr" class="FM_Body">Set <span style="font-weight : bold; ">Junction Order</span> in the Model Panel or Info Box of Wall Settings.</p>
+ <p dir="ltr" class="FM_XVideo"><a href="https://youtu.be/vw0V561gVog">Watch the Video</a></p>
+ <p dir="ltr" class="FM_Illustration"><img alt="ModelJunctionOrder.png" style=" width:100%; margin-bottom:0.000pt; max-width:480.750pt;" id="image1473" src="ModelJunctionOrder.png" />&nbsp;</p>
+ <p dir="ltr" class="FM_Illustration"><img alt="ModelJunctionOrder_2.png" style=" width:100%; margin-bottom:0.000pt; max-width:480.750pt;" id="image1474" src="ModelJunctionOrder_2.png" />&nbsp;</p>
+ <p dir="ltr" class="FM_BodyTitle"><a name="XREF_57655_Beam_Beam_Junctions"></a>Beam-Beam Intersections</p>
+ <p dir="ltr" class="FM_Body">Requires Geometry Collision or Reference Line intersection.</p>
+ <p dir="ltr" class="FM_Body">For maximum flexibility in Beam-Beam intersections, make sure their reference lines intersect. In this case, the Beams do not actually have to collide. The Beams will auto-stretch into each other along their reference lines. </p>
+ <p dir="ltr" class="FM_Body">You can also intersect beams by simply colliding them, even if the reference lines do not intersect. In this case, however, the Beams will stop each other; the Beams will not auto-stretch further along their reference lines. The element (or skin) with the higher-priority Building Material will cut the one of a lower priority.</p>
+ <p dir="ltr" class="FM_XVideo"><a href="https://youtu.be/MjHf--Wppbc">Watch the Video</a></p>
+ <p dir="ltr" class="FM_Body">If two or more Beams meet (their reference lines intersect), then use <span style="font-weight : bold; ">Junction Order</span> to control the junction.</p>
+ <p dir="ltr" class="FM_Illustration"><img alt="junctions3way.png" style=" width:100%; margin-bottom:0.000pt; max-width:480.750pt;" id="image1475" src="junctions3way.png" />&nbsp;</p>
+ <p dir="ltr" class="FM_Body">Here, the Beams use Junction Orders as follows:</p>
+ <p dir="ltr" class="FM_Bulleted">•<span style="padding-left: 14pt;" class="FMAutoNumber_1"></span>Transparent Beam = 8</p>
+ <p dir="ltr" class="FM_Bulleted">•<span style="padding-left: 14pt;" class="FMAutoNumber_1"></span>Weaker green Beam = 7</p>
+ <p dir="ltr" class="FM_Bulleted">•<span style="padding-left: 14pt;" class="FMAutoNumber_1"></span>Stronger blue Beam = 9</p>
+ <p dir="ltr" class="FM_Illustration"><img alt="3Dbeams.png" style=" width:100%; margin-bottom:0.000pt; max-width:481.500pt;" id="image1476" src="3Dbeams.png" />&nbsp;</p>
+ <p dir="ltr" class="FM_BodyTitle"><a name="XREF_55744_Wall_Beam_Wall"></a>Wall-Beam; Wall-Column; Column-Slab; Column-Beam, Wall-Slab </p>
+ <p dir="ltr" class="FM_Body">Requires Geometry Collision.</p>
+ <p dir="ltr" class="FM_Body">The element (or skin) with the higher-priority Building Material will cut the one of a lower priority.</p>
+ <p dir="ltr" class="FM_Body"><span style="font-weight : bold; ">Exception for Wrapped Column intersections with Composite Walls:</span>&#160;</p>
+ <p dir="ltr" class="FM_Body">When placing a “Wrapped” Column that intersects a composite Wall, the Column will break through the core skins of the composite Wall regardless of skin priorities. </p>
+ <p dir="ltr" class="FM_Illustration"><img alt="ModelColumnWrapped.png" style=" width:100%; margin-bottom:0.000pt; max-width:63.000pt;" id="image1477" src="ModelColumnWrapped.png" />&nbsp;</p>
+ <p dir="ltr" class="FM_Body">Wrapping Wall skins will be added to the column veneer in 3D. However, they will not be calculated in listings.</p>
+ <p dir="ltr" class="FM_XVideo"><a href="https://youtu.be/u9MPjbtx4uc">Watch the Video</a></p>
+ <p dir="ltr" class="FM_BodyTitle">Wall-Slab Intersection: <a name="XREF_98779_Slab_Finishes_and"></a>Slab Finishes and Opening Thresholds</p>
+ <p dir="ltr" class="FM_Body">A special case pertains, to allow continuous finishes between rooms within an interior openings threshold.</p>
+ <p dir="ltr" class="FM_Body">When an Opening (Door or Window) in a Wall is flush with the top of a Slab, then the Slab's finish skins will continue through the Wall regardless of skin intersection priorities (down to the Slab’s core skin). If the Opening is not flush with the Slab, then the regular priority-based connections are in effect.</p>
+ <p dir="ltr" class="FM_Illustration"><img alt="Wall_OpeningSlab.png" style=" width:100%; margin-bottom:0.000pt; max-width:480.750pt;" id="image1478" src="Wall_OpeningSlab.png" />&nbsp;</p>
+ <p dir="ltr" class="FM_Body">In the image:</p>
+ <p dir="ltr" class="FM_Note"><span style="font-weight : bold; ">Left: </span>Window and Door are flush with the Slab’s top. Therefore, the Slab's finish skins do not form priority-based junctions with the Wall's skins. Instead, the Slab’s finish skins remain continuous.</p>
+ <p dir="ltr" class="FM_Note"><span style="font-weight : bold; ">Right:</span> Window and Door are not flush (they are elevated above the Slab), so the usual rules for priority-based connections are in effect between the Slab and Wall skins.</p>
+ <p dir="ltr" class="FM_BodyTitle"><a name="XREF_73403_Junctions"></a>Intersections involving Shell, Roof, or Morph</p>
+ <p dir="ltr" class="FM_Body"><span style="font-weight : bold; ">Requires Geometry Collision, and Trim or Merge command</span>.</p>
+ <p dir="ltr" class="FM_Body">If your intersection includes a Shell, Roof or Morph, you must use <span style="font-weight : bold; ">Design &gt;&#160;Connect &gt; Merge Elements</span>&#160;to ensure correct intersections. </p>
+ <p dir="ltr" class="FM_Body">If a Shell or Roof acts as a trimming element (<span style="font-weight : bold; ">Design &gt;&#160;Connect &gt; Trim Elements to Roof/Shell</span>) it will be merged with the trimmed element; you do not need to use the Merge Elements command again to achieve correct intersections.</p>
+ <p dir="ltr" class="FM_Body">Once merged, the element (or skin) with the higher-priority Building Material will cut the one of a lower priority.</p>
+ <p dir="ltr" class="FM_RelatedTopics">Related topics:</p>
+ <p dir="ltr" class="FM_CrossRef"><a href="040_ElementsVB-90.htm#XREF_73985_Trim_Elements_with">Trim Elements to Roof or Shell</a></p>
+ <p dir="ltr" class="FM_CrossRef"><a href="040_ElementsVB-97.htm#XREF_29201_Merge_Elements">Merge Elements: Roofs, Shells, Morphs</a></p>
+ <p dir="ltr" class="FM_BodyTitle"><a name="XREF_76545_Intersecting"></a>Intersecting Elements with Identical Priorities</p>
+ <p dir="ltr" class="FM_Body">When various, colliding construction elements have the same intersection priority (for example, elements that have the same building material), the following intersection order will prevail:</p>
+ <p dir="ltr" class="FM_Note">Morph &gt;&#160;Column &gt;&#160;Beam &gt;&#160;Slab &gt;&#160;Wall &gt;&#160;Shell &gt; Roof</p>
+ <p dir="ltr" class="FM_Illustration"><img alt="ElementOrder.png" style=" width:100%; margin-bottom:0.000pt; max-width:482.250pt;" id="image1479" src="ElementOrder.png" />&nbsp;</p>
+ <p dir="ltr" class="FM_BodyTitle"><a name="XREF_14082_Line_elimination"></a>Line Elimination Between Model Elements</p>
+ <p dir="ltr" class="FM_Body">If two elements (same or different construction element types) meet in a model view, such as Section, Elevation and 3D Document, the following line elimination rules apply. </p>
+ <p dir="ltr" class="FM_Bulleted">•<span style="padding-left: 14pt;" class="FMAutoNumber_1"></span>Same Building Material: Both lines are eliminated, hatches are visually merged</p>
+ <p dir="ltr" class="FM_Bulleted">•<span style="padding-left: 14pt;" class="FMAutoNumber_1"></span>Different Building Materials</p>
+ <p dir="ltr" class="FM_NoteBulleted">–<span style="padding-left: 12pt;" class="FMAutoNumber_1"></span>Different Line Weight: The line with the thicker pen will remain, regardless of Line Type</p>
+ <p dir="ltr" class="FM_NoteBulleted">–<span style="padding-left: 12pt;" class="FMAutoNumber_1"></span>Same Line Weight, different Lines: The solid line will be kept, and the other lines are eliminated.</p>
+
+ <table dir="ltr" class="CellBorder" style="width: 100%; float: alignleft; " cellspacing="0px">
+  <tr style="height: 100%; ">
+  <td colspan="2" style="width : 478.140pt; vertical-align : top;">
+  <p dir="ltr" class="FM_TableHeading">Walls in Section: Which Lines Are Eliminated?</p>
+</td>
+</tr>
+  <tr style="height: 100%; ">
+  <td style="width : 319.695pt; vertical-align : top;">
+  <p dir="ltr" class="FM_TableBody">Same Building Material</p>
+  <p dir="ltr" class="FM_TableBody"><span style="font-weight : bold; ">Both lines are eliminated</span></p>
+</td>
+  <td style="width : 158.444pt; ">
+  <div align="center"><img alt="LineElimination1.png" style=" width:100%; max-width:135.750pt;" id="image1480" src="LineElimination1.png" />
+  </div>
+  <p dir="ltr" class="FM_TableBody">&nbsp;</p>
+</td>
+</tr>
+  <tr style="height: 100%; ">
+  <td style="width : 319.695pt; vertical-align : top;">
+  <p dir="ltr" class="FM_TableBody">Different Building Materials</p>
+  <p dir="ltr" class="FM_TableBody">Same Cut Fill</p>
+</td>
+  <td style="width : 158.444pt; ">
+  <div align="center"><img alt="LineElimination2.png" style=" width:100%; max-width:135.750pt;" id="image1481" src="LineElimination2.png" />
+  </div>
+  <p dir="ltr" class="FM_TableBody">&nbsp;</p>
+</td>
+</tr>
+  <tr style="height: 100%; ">
+  <td style="width : 319.695pt; vertical-align : top;">
+  <p dir="ltr" class="FM_TableBody">Different Building Materials</p>
+  <p dir="ltr" class="FM_TableBody">Same Line weights</p>
+  <p dir="ltr" class="FM_TableBody"><span style="font-weight : bold; ">Solid line is kept</span>, other lines eliminated</p>
+</td>
+  <td style="width : 158.444pt; ">
+  <div align="center"><img alt="LineElimination3.png" style=" width:100%; max-width:135.750pt;" id="image1482" src="LineElimination3.png" />
+  </div>
+  <p dir="ltr" class="FM_TableBody">&nbsp;</p>
+</td>
+</tr>
+  <tr style="height: 100%; ">
+  <td style="width : 319.695pt; vertical-align : top;">
+  <p dir="ltr" class="FM_TableBody">Different Building Materials</p>
+  <p dir="ltr" class="FM_TableBody">Different Line weights</p>
+  <p dir="ltr" class="FM_TableBody"><span style="font-weight : bold; ">Thicker line is kept</span> (regardless of Line Type)</p>
+</td>
+  <td style="width : 158.444pt; ">
+  <div align="center"><img alt="LineElimination4.png" style=" width:100%; max-width:135.750pt;" id="image1483" src="LineElimination4.png" />
+  </div>
+  <p dir="ltr" class="FM_TableBody">&nbsp;</p>
+</td>
+</tr>
+ </table>
+
+ <p dir="ltr" class="FM_Note"><span style="font-weight : bold; ">Notes:</span>&#160;</p>
+ <p dir="ltr" class="FM_NoteBulleted">–<span style="padding-left: 12pt;" class="FMAutoNumber_1"></span>These rules don’t apply on the Floor Plan, where all lines are drawn. To determine which line is visible, you can use Display Order. <span style="font-style : italic; color   : #0000ff; ">See</span><span class="FM_Hypertext">&#160;</span><a href="../030_Interaction/030_Interaction-102.htm#XREF_80350_Display_Order"><span class="FM_Hypertext">Display Order</span></a><span class="FM_Hypertext"></span><span style="font-style : italic; color   : #0000ff; ">.</span></p>
+ <p dir="ltr" class="FM_NoteBulleted">–<span style="padding-left: 12pt;" class="FMAutoNumber_1"></span>For Composite and Complex Profile elements, line control is customizable by the user in the attribute settings dialogs.</p>
+ <p dir="ltr" class="FM_Body">If one or both elements do not use a Building Material (e.g. two objects), the above logic is applied to the Cut Fills. Thus, identical Cut Fills between two objects will eliminate both lines.</p>
+ <p dir="ltr" class="FM_Illustration"><img alt="CoffeeMakers.png" style=" width:100%; margin-bottom:0.000pt; max-width:263.250pt;" id="image1484" src="CoffeeMakers.png" />&nbsp;</p>
+ <p dir="ltr" class="FM_IllustrationText">Wall/Slab and Kitchen Cabinet in Section - from left:<br />Cabinet has different Cut Fill; Cabinet has the same Cut Fill.</p>
+ <p dir="ltr" class="FM_Bulleted">•<span style="padding-left: 14pt;" class="FMAutoNumber_1"></span>If you want to retain the dividing line, change the Layer Intersection Group number of one of the elements. </p>
+ <p dir="ltr" class="FM_Seealso">See<span class="FM_Hypertext">&#160;</span><a href="../025_Attributes/025_Attributes-8.htm#XREF_22888_Use_Layers_to"><span class="FM_Hypertext">Use layers to prevent intersections</span></a><span class="FM_Hypertext"></span>.</p>
+ <p dir="ltr" class="FM_Body">In Elevations and 3D views, dividing lines will always be eliminated between two elements when:</p>
+ <p dir="ltr" class="FM_Bulleted">•<span style="padding-left: 14pt;" class="FMAutoNumber_1"></span>they have the same surface, and</p>
+ <p dir="ltr" class="FM_Bulleted">•<span style="padding-left: 14pt;" class="FMAutoNumber_1"></span>the surfaces are co-planar.</p>
+ <p dir="ltr" class="FM_Illustration"><img alt="SurfaceLines.png" style=" width:100%; margin-bottom:0.000pt; max-width:479.250pt;" id="image1485" src="SurfaceLines.png" />&nbsp;</p>
+ <p dir="ltr" class="FM_IllustrationText">Walls/Slab/Roof in 3D - from left: Same Surface, co-planar; Different Surfaces, co-planar; Same Surfaces, in different planes</p>
+ <div style="width: 100%; position: relative;" id="footer">
+	<div class="footer">
+		Copyright © 2026 by <a href="https://www.graphisoft.com">Graphisoft</a>.
+		All rights reserved. <span>Graphisoft is part of the <a 
+		 href="https://www.nemetschek.com">Nemetschek Group</a></span>
+	</div>
+<script type="text/javascript">
+if (location.href.substr(0,4) == "http") {
+	var vs = document.getElementsByClassName('FM_XVideo');
+	var vsl = vs.length;
+	for (var i = vsl - 1; i >= 0; i--) {
+	var v = vs[i];
+	try {
+	var href = v.getElementsByTagName('a')[0].href;
+	} catch(err) {
+		continue;
+	}
+	var ytid = href.replace("https://youtu.be/", "");
+	var vt = '<iframe id="ytplayer" type="text/html" width="640" height="360" src="https://www.youtube.com/embed/' + 
+	ytid + '?autoplay=0" frameborder="0"></iframe>';
+	v.innerHTML = vt;
+	};
+}
+</script>
+	
+
+</div>
+</body>
+</html>

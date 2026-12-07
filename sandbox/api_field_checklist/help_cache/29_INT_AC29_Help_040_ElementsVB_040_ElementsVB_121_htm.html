@@ -1,0 +1,214 @@
+<!DOCTYPE HTML>
+<html>
+<head>
+
+ <meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+ <title>Edit Shell Hole</title>
+
+ <meta name="generator" content="Adobe RoboHelp 2019" />
+ <meta name="Originator" content="ImportMif" />
+ <meta name="OriginalFile" content="D:\_Munka_\AC29\INT_AC29_UP1_20260318_Current\040_ElementsVB.fm" />
+ <link rel="stylesheet" href="../../Archicad29.css" type="text/css" />
+
+ <script type="text/javascript" language="JavaScript">
+//<![CDATA[
+function reDo() {
+  if (innerWidth != origWidth || innerHeight != origHeight)
+     location.reload();
+}
+if ((parseInt(navigator.appVersion) == 4) && (navigator.appName == "Netscape")) {
+	origWidth = innerWidth;
+	origHeight = innerHeight;
+	onresize = reDo;
+}
+onerror = null; 
+//]]>
+</script>
+<style type="text/css">
+<!--
+div.WebHelpPopupMenu { position:absolute;
+left:0px;
+top:0px;
+z-index:4;
+visibility:hidden; }
+p.WebHelpNavBar { text-align:right; }
+-->
+</style>
+
+<script type="text/javascript" src="../../template/scripts/rh.min.js"></script>
+<script type="text/javascript" src="../../template/scripts/common.min.js"></script>
+<script type="text/javascript" src="../../template/scripts/topic.min.js"></script>
+<script type="text/javascript" src="../../template/scripts/constants.js"></script>
+<script type="text/javascript" src="../../template/scripts/utils.js"></script>
+<script type="text/javascript" src="../../template/scripts/mhutils.js"></script>
+<script type="text/javascript" src="../../template/scripts/mhlang.js"></script>
+<script type="text/javascript" src="../../template/scripts/mhver.js"></script>
+<script type="text/javascript" src="../../template/scripts/settings.js"></script>
+<script type="text/javascript" src="../../template/scripts/XmlJsReader.js"></script>
+<script type="text/javascript" src="../../template/scripts/loadparentdata.js"></script>
+<script type="text/javascript" src="../../template/scripts/loadscreen.js"></script>
+<script type="text/javascript" src="../../template/scripts/loadprojdata.js"></script>
+<script type="text/javascript" src="../../template/scripts/mhtopic.js"></script>
+ <link rel="stylesheet" type="text/css" href="../../template/styles/widgets.min.css">
+ <link rel="stylesheet" type="text/css" href="../../template/styles/topic.min.css">
+<script type="text/javascript" >
+gRootRelPath = "../..";
+gCommonRootRelPath = "../..";
+gTopicId = "";
+</script>
+ <meta name="brsprev" value="_AC29_Help/040_ElementsVB/040_ElementsVB-120.htm">
+ <meta name="brsnext" value="_AC29_Help/040_ElementsVB/040_ElementsVB-122.htm">
+ <meta name="topic-breadcrumbs" content="Elements of the Virtual Building > Construction Elements > Shells" />
+</head>
+
+<body dir="ltr">
+<script type="text/javascript" src="../../ehlpdhtm.js"></script>
+<div style="width: 100%; position: relative;" id="header">
+	<div class="breadcrumb">
+		<div><script type="text/javascript" language="javascript">//<![CDATA[
+document.write("<p  style=\"text-align:left;font-weight: normal;font-style: normal;text-decoration: none;\">");
+AddMasterBreadcrumbs("../../index.htm", "font-weight: normal;font-style: normal;text-decoration: none;", "&gt;", "Home", "../001_GettingHelp/001_GettingHelp-1.htm");
+document.write("<a style=\"font-weight: normal;font-style: normal;text-decoration: none;\" href=\"040_ElementsVB-1.htm\">Elements of the Virtual Building<\/a> &gt; <a style=\"font-weight: normal;font-style: normal;text-decoration: none;\" href=\"040_ElementsVB-2.htm\">Construction Elements<\/a> &gt; <a style=\"font-weight: normal;font-style: normal;text-decoration: none;\" href=\"040_ElementsVB-99.htm\">Shells<\/a> &gt; Edit Shell Hole<\/p>");
+//]]></script>
+  </div>
+	</div>
+</div>
+
+
+ <p dir="ltr" class="FM_Heading4"><a name="TOC_Edit_Shell_Hole"></a><a name="XREF_77076_Edit_Polygonal"></a>Edit Shell Hole</p>
+
+ <p dir="ltr" class="FM_Seealso">For information on customizing Shell edge surface, see <span style="text-decoration : underline; "></span><a href="040_ElementsVB-124.htm#XREF_96566_Customize_Edge_of"><span style="text-decoration : underline; ">Customize Edge of Shell or Edge of Shell Hole</span></a><span style="text-decoration : underline; "></span>.</p>
+
+ <p dir="ltr" class="FM_Body">The Shell hole is created by an editable cutting body. The cutting body is visible when you select the hole itself, not the Shell.</p>
+
+ <p dir="ltr" class="FM_Body">To select the hole, zoom in on the hole and click its edge.</p>
+
+ <p dir="ltr" class="FM_Note"><span style="font-weight : bold; ">Note:</span>&#160;When selecting the hole, you must click the hole on the side of the Shell that coincides with the profile line. Hole edge selection is not available on the side of the Shell opposite to the profile line.</p>
+
+ <div align="center"><img alt="CuttingBodyShell.png" style=" width:100%; margin-bottom:0.000pt; max-width:185.250pt;" id="image562" src="CuttingBodyShell.png" />
+ </div>
+ <p dir="ltr" class="FM_Illustration">&nbsp;</p>
+
+ <p dir="ltr" class="FM_Body">Each cutting body is specific to its own Shell and cannot cut any other elements. However, a Shell that bends back upon itself is automatically cut twice (or more) by the single cutting body.</p>
+
+ <div align="center"><img alt="DoubleHoleShell.png" style=" width:100%; margin-bottom:0.000pt; max-width:263.250pt;" id="image563" src="DoubleHoleShell.png" />
+ </div>
+ <p dir="ltr" class="FM_Illustration">&nbsp;</p>
+
+ <p dir="ltr" class="FM_Body">When you move the Shell as a whole from one place to another, the cutting body moves with it. However, editing the Shell itself (e.g. its profile or drawing its contour) will not affect the hole geometry.</p>
+
+ <p dir="ltr" class="FM_BodyTitle">Edit Extrusion Length of Cutting Body</p>
+
+ <p dir="ltr" class="FM_BodyNext">To limit the extent of the hole’s cutting body, select the hole and use the <span style="font-weight : bold; ">Edit Extrusion Length</span>&#160;command from the pet palette to change the length of the cutting body. This way, for example, you can eliminate a hole created by a cutting body that runs through both sides of your Shell.</p>
+
+ <div align="center"><img alt="HoleExtrusionEdit.png" style=" width:100%; margin-bottom:0.000pt; max-width:239.250pt;" id="image564" src="HoleExtrusionEdit.png" />
+ </div>
+ <p dir="ltr" class="FM_Illustration">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</p>
+
+ <div align="center"><img alt="SingleHoleShell.png" style=" width:100%; margin-bottom:0.000pt; max-width:185.250pt;" id="image565" src="SingleHoleShell.png" />
+ </div>
+ <p dir="ltr" class="FM_BodyTitle">Edit Hole Contour</p>
+
+ <p dir="ltr" class="FM_BodyNext">Select the hole so that you see its cutting body. Edit either the hole edge itself, or the contour of the cutting body (the result is the same). Use the familiar polygon editing commands from the pet palette.</p>
+
+ <div align="center"><img alt="EditShellHole1.png" style=" width:100%; margin-bottom:0.000pt; max-width:252.750pt;" id="image566" src="EditShellHole1.png" />
+ </div>
+ <p dir="ltr" class="FM_Illustration">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</p>
+
+ <div align="center"><img alt="EditShellHole2.png" style=" width:100%; margin-bottom:0.000pt; max-width:178.500pt;" id="image567" src="EditShellHole2.png" />
+ </div>
+ <p dir="ltr" class="FM_BodyTitle">Edit Hole on its Own Plane</p>
+
+ <p dir="ltr" class="FM_BodyNext">The cutting body that creates the hole has its own plane. When you select the hole, you can edit the hole on this plane using the pet palette commands marked here. Then the hole plane is also displayed.</p>
+
+ <div align="center"><img alt="EditHoleOwnPlane.png" style=" width:100%; margin-bottom:0.000pt; max-width:222.750pt;" id="image568" src="EditHoleOwnPlane.png" />
+ </div>
+ <p dir="ltr" class="FM_Illustration">&nbsp;</p>
+
+ <p dir="ltr" class="FM_Bulleted">•<span style="padding-left: 14pt;" class="FMAutoNumber_1"></span><span style="font-weight : bold; ">Turn Hole Plane:</span>&#160;This command rotates the hole plane, and thereby changes the hole geometry within the Shell. You can also rotate the hole itself.</p>
+
+ <p dir="ltr" class="FM_Seealso">See <span style="text-decoration : underline; "></span><a href="#XREF_35557_Rotate_cutting"><span style="text-decoration : underline; ">Rotate cutting body to change hole geometry</span></a><span style="text-decoration : underline; "></span>.</p>
+
+ <p dir="ltr" class="FM_BodyNext">Select the <span style="font-weight : bold; ">Turn Hole Plane</span> command. Define the rotation arc, then move the cursor to rotate the plane.</p>
+
+ <div align="center"><img alt="TurnHolePlane.png" style=" width:100%; margin-bottom:0.000pt; max-width:411.000pt;" id="image569" src="TurnHolePlane.png" />
+ </div>
+ <p dir="ltr" class="FM_Illustration">&nbsp;</p>
+
+ <p dir="ltr" class="FM_Bulleted">•<span style="padding-left: 14pt;" class="FMAutoNumber_1"></span><span style="font-weight : bold; ">Drag, Rotate, Mirror Hole:</span> These edits move the hole on its own plane.</p>
+
+ <div align="center"><img alt="DragHolePlane.png" style=" width:100%; margin-bottom:0.000pt; max-width:417.000pt;" id="image570" src="DragHolePlane.png" />
+ </div>
+ <p dir="ltr" class="FM_Illustration">&nbsp;</p>
+
+ <p dir="ltr" class="FM_BodyTitle">Edit Hole on Horizontal/Vertical Project Planes</p>
+
+ <p dir="ltr" class="FM_Bulleted">•<span style="padding-left: 14pt;" class="FMAutoNumber_1"></span>Drag or Drag a Copy Horizontally/Vertically</p>
+
+ <p dir="ltr" class="FM_BodyNext">These commands drags the hole itself (or a copy) on the project’s horizontal/vertical planes.</p>
+
+ <div align="center"><img alt="DragHoleHoriz.png" style=" width:100%; margin-bottom:0.000pt; max-width:250.500pt;" id="image571" src="DragHoleHoriz.png" />
+ </div>
+ <p dir="ltr" class="FM_Illustration">&nbsp;&nbsp;&nbsp;</p>
+
+ <div align="center"><img alt="DragHoleHoriz1.png" style=" width:100%; margin-bottom:0.000pt; max-width:238.500pt;" id="image572" src="DragHoleHoriz1.png" />
+ </div>
+ <p dir="ltr" class="FM_Illustration">&nbsp;&nbsp;&nbsp;</p>
+
+ <div align="center"><img alt="DragHoleHoriz2.png" style=" width:100%; margin-bottom:0.000pt; max-width:250.500pt;" id="image573" src="DragHoleHoriz2.png" />
+ </div>
+ <p dir="ltr" class="FM_BodyTitle"><a name="XREF_35557_Rotate_cutting"></a>Rotate cutting body to change hole geometry</p>
+
+ <p dir="ltr" class="FM_Body">One way to change the hole geometry is to free-rotate its cutting body.</p>
+
+ <p dir="ltr" class="FM_FirstNumbered"><span class="FM_Number">1.<span style="padding-left: 10pt;" class="FMAutoNumber_1"></span></span>Select the hole.</p>
+
+ <p dir="ltr" class="FM_FollowNumbers"><span class="FM_Number">2.<span style="padding-left: 10pt;" class="FMAutoNumber_1"></span></span>Use the Free Rotate command from the pet palette.</p>
+
+ <p dir="ltr" class="FM_FollowNumbers"><span class="FM_Number">3.<span style="padding-left: 10pt;" class="FMAutoNumber_1"></span></span>Define a rotation axis with two clicks.</p>
+
+ <p dir="ltr" class="FM_FollowNumbers"><span class="FM_Number">4.<span style="padding-left: 10pt;" class="FMAutoNumber_1"></span></span>Define the starting point of the rotation arc with a third click, then free rotate the cutting body to its desired location.</p>
+
+ <p dir="ltr" class="FM_FollowNumbers"><span class="FM_Number">5.<span style="padding-left: 10pt;" class="FMAutoNumber_1"></span></span>Click to complete.</p>
+
+ <div align="center"><img alt="FreeRotateHoleStart.png" style=" width:100%; margin-bottom:0.000pt; max-width:137.250pt;" id="image574" src="FreeRotateHoleStart.png" />
+ </div>
+ <p dir="ltr" class="FM_Illustration">&nbsp;</p>
+
+ <div align="center"><img alt="FreeRotateHole1.png" style=" width:100%; margin-bottom:0.000pt; max-width:185.250pt;" id="image575" src="FreeRotateHole1.png" />
+ </div>
+ <p dir="ltr" class="FM_Illustration">&nbsp;</p>
+
+ <div align="center"><img alt="FreeRotateHole2.png" style=" width:100%; margin-bottom:0.000pt; max-width:135.750pt;" id="image576" src="FreeRotateHole2.png" />
+ </div>
+ <p dir="ltr" class="FM_XVideo"><a href="https://youtu.be/Ac_WxtGTK4U">Watch the Video</a></p>
+
+ <div style="width: 100%; position: relative;" id="footer">
+	<div class="footer">
+		Copyright © 2026 by <a href="https://www.graphisoft.com">Graphisoft</a>.
+		All rights reserved. <span>Graphisoft is part of the <a 
+		 href="https://www.nemetschek.com">Nemetschek Group</a></span>
+	</div>
+<script type="text/javascript">
+if (location.href.substr(0,4) == "http") {
+	var vs = document.getElementsByClassName('FM_XVideo');
+	var vsl = vs.length;
+	for (var i = vsl - 1; i >= 0; i--) {
+	var v = vs[i];
+	try {
+	var href = v.getElementsByTagName('a')[0].href;
+	} catch(err) {
+		continue;
+	}
+	var ytid = href.replace("https://youtu.be/", "");
+	var vt = '<iframe id="ytplayer" type="text/html" width="640" height="360" src="https://www.youtube.com/embed/' + 
+	ytid + '?autoplay=0" frameborder="0"></iframe>';
+	v.innerHTML = vt;
+	};
+}
+</script>
+	
+
+</div>
+</body>
+</html>

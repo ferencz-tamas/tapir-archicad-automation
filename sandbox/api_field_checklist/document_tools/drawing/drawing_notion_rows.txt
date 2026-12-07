@@ -1,0 +1,60 @@
+customNumber / linkInfo.number|ID/Number(resolved)|i|GS
+API_DrawingLinkInfo.linkPath|SourceFilePath|Source / Link|N
+storedInProject|StoredInProject|i|N
+parentOriginalScale|ParentOriginalScale|f|N
+title.flipped|DrawingTitleFlipped|i|N
+numberingType|IDIsCustom|i|GS
+penTableIndex|PenTable(index)|f|N
+(resolved via ACAPI_Navigator_GetNavigatorItem)|SourceID|Source / Link|N
+pageNumberY|NumberOfPages(Y)|g|N
+title.useUniformTextFormat|DrawingTitleUseUniformTextFormat|i|N
+title.useUniformSymbolPens|DrawingTitleUseUniformSymbolPens|i|N
+drawingScale|DrawingScale(output only)|f|GS
+ratio|Scale/Ratio|g|GS
+isInNumbering|IncludeInNumbering|i|GS
+borderPen|BorderPen|f|N
+borderLineType|BorderLineType|f|N
+memo.elemInfoString|ElementID(info string)|i|G
+modelOffset|ModelOffset|g|GS
+head.floorInd|HomeStory|i|GS
+title.previewMode|DrawingTitlePreviewMode|i|N
+sortIndex|SortIndex|i|N
+isTransparentBk|TransparentBackground|f|N
+title.guid|DrawingTitlePlacedTitleObjectGUID|i|G
+isMultiPageDrawing|IsMultiPageDrawing|i|N
+pageNumberX|NumberOfPages(X)|g|N
+nameType|NameIsCustom|i|GS
+API_DrawingLinkInfo.idfTypeID|ContentType(Drawing/Image/PDF)|Source / Link|N
+title.font|DrawingTitleFont|i|N
+API_DrawingLinkInfo.linkTypeID|LinkType|Source / Link|N
+poly|Clip/FramePolygon|g|GS
+title.faceBits|DrawingTitleStyle|i|N
+head.layer|Layer|i|GS
+head.drwIndex|DrawIndex|i|GS
+title.textPen|DrawingTitleTextPen|i|N
+title.libInd|DrawingTitleLibraryPart|i|GS
+rasterizeDPI|RasterizePDFAtDPI|f|N
+name / linkInfo.name|Name(resolved/effective)|i|GS
+useOwnOrigoAsAnchor|UseDrawingsOwnOriginAsAnchor|g|N
+(resolved via ACAPI_Navigator_GetNavigatorItem)|SourceName|Source / Link|N
+pos|PlacementPosition|g|GS
+colorMode|Color/B&W/GrayscaleOutput|f|N
+borderSize|BorderThickness|f|N
+anchorPoint|AnchorPoint|g|N
+bounds|BoundingBox|g|G
+API_DrawingLinkInfo.linkGuid|SourceView/DrawingGUID|Source / Link|N
+drawingGuid|DrawingGUID(autotext identification)|i|G
+manualUpdate|UpdateManually|i|N
+API_DrawingLinkInfo.viewPath|SourceViewPath|Source / Link|N
+isScheduleAdjusted|IsScheduleAdjusted|i|N
+pageOffset|PageOffset|g|N
+title.textSize|DrawingTitleTextSize|i|N
+offset|Offset(computed)|g|N
+isCutWithFrame|ClipWithFramePolygon|g|GS
+includeInAutoTextsAndIES|IncludeInAutoTexts&IES|i|N
+hasBorderLine|ShowBorderLine|f|N
+penTableUsageMode|PenTableUsageMode|f|N
+angle|RotationAngle|g|GS
+title.pen|DrawingTitleSymbolPen|i|N
+(derived: !viewDeleted && linkGuid != APINULLGuid)|HasValidSource|Source / Link|N
+head.guid|ElementGUID|i|G

@@ -1,0 +1,36 @@
+curtainWallType.overheadLineType / overheadLinePen|OverheadLineType/Pen|f|N
+curtainWallType.zoneRel|ZoneRelation|i|N
+curtainWallType.angle|Angle|g|G
+curtainWallType.planeOffset|PlaneOffset|g|N
+curtainWallType.cutProjectionMode|CutProjectionMode|f|N
+curtainWallType.distanceOutside|DistanceOutside|g|N
+curtainWallType.linkToSettings|LinkToStory|f|N
+curtainWallType.head.floorInd|HomeStory|i|GS
+curtainWallType.isAutoOnStoryVisibility|AutoOnStoryVisibility|f|N
+curtainWallType.usePanelTypesAttributes|UsePanelTypesAttributes|m|N
+segmentData / cornerFrameData / boundaryFrameData / junctionData / accessoryData + real Frame/Panel/Junction/Accessory sub-elements|SubElements(out of scope)|Sub-elements (out of scope)|N
+curtainWallType.storyRelLevel|BaseLevel|g|N
+curtainWallType.displayOption|FloorPlanDisplayOption|f|N
+curtainWallType.planeMatrix|PlaneMatrix|g|N
+curtainWallType.frameCutLineType / frameCutLinePen|FrameCutLineType/Pen|f|N
+curtainWallType.nominalWidth|NominalWidth|g|N
+curtainWallType.head.layer|Layer|i|GS
+curtainWallType.boundaryFramePosition|BoundaryFramePosition|g|N
+curtainWallType.flipped|Flipped|g|G
+curtainWallType.distanceInside|DistanceInside|g|N
+curtainWallType.height|Height|g|G
+curtainWallType.pen|Pen|f|N
+curtainWallType.cutFillBackgroundPen|CutFillBackgroundPen|m|N
+curtainWallType.head.drwIndex|DrawIndex|i|GS
+curtainWallType.viewDepthLimitation|ViewDepthLimitation|f|N
+curtainWallType.overheadProjectionMode|OverheadProjectionMode|f|N
+curtainWallType.polygon|BasePolygon|g|N
+curtainWallType.visibility|StoryVisibility|f|N
+curtainWallType.uncutProjectionMode|UncutProjectionMode|f|N
+curtainWallType.offset|PanelOffsetToReferencePlane|g|N
+curtainWallType.head + memo elemInfoString|ID/InfoString|i|G
+curtainWallType.cutFillPen|CutFillPen|m|N
+curtainWallType.placementMethod|PlacementMethod|g|N
+curtainWallType.panelCutLineType / panelCutLinePen|PanelCutLineType/Pen|f|N
+curtainWallType.uncutLineType / uncutLinePen|UncutLineType/Pen|f|N
+curtainWallType.useFrameTypesAttributes|UseFrameTypesAttributes|m|N

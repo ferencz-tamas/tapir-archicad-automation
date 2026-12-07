@@ -1,0 +1,5 @@
+﻿Tool,API Field (ours),Match,Label EN (help),Label HU (help),HU status,Group (help),Subgroup (help),Source,Screenshot,Screenshot EN url,Screenshot HU url
+figure,,,Figure Size,Kép mérete,paired,Figure Preview and Positioning,,"https://help.graphisoft.com/AC/29/INT/_AC29_Help/150_UserInterfaceToolSettings/150_UserInterfaceToolSettings-41.htm (text ""Figure Size"")",,,
+figure,,,Hint,Tipp,paired,Figure Preview and Positioning,,"https://help.graphisoft.com/AC/29/INT/_AC29_Help/150_UserInterfaceToolSettings/150_UserInterfaceToolSettings-41.htm (text ""Hint"")",,,
+figure,,,Resolution,Felbontás,paired,Figure Preview and Positioning,,"https://help.graphisoft.com/AC/29/INT/_AC29_Help/150_UserInterfaceToolSettings/150_UserInterfaceToolSettings-41.htm (text ""Resolution"")",,,
+figure,,,Insert Figure using 1 to 1 pixel correspondence with screen resolution,Beillesztés 1x1 képpont megfeleltetéssel a képernyőfelbontáshoz,paired,Figure Preview and Positioning,,"https://help.graphisoft.com/AC/29/INT/_AC29_Help/150_UserInterfaceToolSettings/150_UserInterfaceToolSettings-41.htm (text ""Insert Figure using 1 to 1 pixel correspondence with screen resolution"")",,,

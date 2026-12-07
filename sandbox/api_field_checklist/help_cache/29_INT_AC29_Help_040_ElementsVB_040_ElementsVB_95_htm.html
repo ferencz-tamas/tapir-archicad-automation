@@ -1,0 +1,141 @@
+<!DOCTYPE HTML>
+<html>
+<head>
+
+ <meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+ <title>Trim Elements to Roof: Manual Trim</title>
+
+ <meta name="generator" content="Adobe RoboHelp 2019" />
+ <meta name="Originator" content="ImportMif" />
+ <meta name="OriginalFile" content="D:\_Munka_\AC29\INT_AC29_UP1_20260318_Current\040_ElementsVB.fm" />
+ <link rel="stylesheet" href="../../Archicad29.css" type="text/css" />
+
+ <script type="text/javascript" language="JavaScript">
+//<![CDATA[
+function reDo() {
+  if (innerWidth != origWidth || innerHeight != origHeight)
+     location.reload();
+}
+if ((parseInt(navigator.appVersion) == 4) && (navigator.appName == "Netscape")) {
+	origWidth = innerWidth;
+	origHeight = innerHeight;
+	onresize = reDo;
+}
+onerror = null; 
+//]]>
+</script>
+<style type="text/css">
+<!--
+div.WebHelpPopupMenu { position:absolute;
+left:0px;
+top:0px;
+z-index:4;
+visibility:hidden; }
+p.WebHelpNavBar { text-align:right; }
+-->
+</style>
+
+<script type="text/javascript" src="../../template/scripts/rh.min.js"></script>
+<script type="text/javascript" src="../../template/scripts/common.min.js"></script>
+<script type="text/javascript" src="../../template/scripts/topic.min.js"></script>
+<script type="text/javascript" src="../../template/scripts/constants.js"></script>
+<script type="text/javascript" src="../../template/scripts/utils.js"></script>
+<script type="text/javascript" src="../../template/scripts/mhutils.js"></script>
+<script type="text/javascript" src="../../template/scripts/mhlang.js"></script>
+<script type="text/javascript" src="../../template/scripts/mhver.js"></script>
+<script type="text/javascript" src="../../template/scripts/settings.js"></script>
+<script type="text/javascript" src="../../template/scripts/XmlJsReader.js"></script>
+<script type="text/javascript" src="../../template/scripts/loadparentdata.js"></script>
+<script type="text/javascript" src="../../template/scripts/loadscreen.js"></script>
+<script type="text/javascript" src="../../template/scripts/loadprojdata.js"></script>
+<script type="text/javascript" src="../../template/scripts/mhtopic.js"></script>
+ <link rel="stylesheet" type="text/css" href="../../template/styles/widgets.min.css">
+ <link rel="stylesheet" type="text/css" href="../../template/styles/topic.min.css">
+<script type="text/javascript" >
+gRootRelPath = "../..";
+gCommonRootRelPath = "../..";
+gTopicId = "7.1.7.0_3";
+</script>
+ <meta name="brsprev" value="_AC29_Help/040_ElementsVB/040_ElementsVB-92.htm">
+ <meta name="brsnext" value="_AC29_Help/040_ElementsVB/040_ElementsVB-96.htm">
+ <meta name="topic-breadcrumbs" content="Elements of the Virtual Building > Construction Elements > Trim Elements to Roof or Shell" />
+</head>
+
+<body dir="ltr">
+<script type="text/javascript" src="../../ehlpdhtm.js"></script>
+<div style="width: 100%; position: relative;" id="header">
+	<div class="breadcrumb">
+		<div><script type="text/javascript" language="javascript">//<![CDATA[
+document.write("<p  style=\"text-align:left;font-weight: normal;font-style: normal;text-decoration: none;\">");
+AddMasterBreadcrumbs("../../index.htm", "font-weight: normal;font-style: normal;text-decoration: none;", "&gt;", "Home", "../001_GettingHelp/001_GettingHelp-1.htm");
+document.write("<a style=\"font-weight: normal;font-style: normal;text-decoration: none;\" href=\"040_ElementsVB-1.htm\">Elements of the Virtual Building<\/a> &gt; <a style=\"font-weight: normal;font-style: normal;text-decoration: none;\" href=\"040_ElementsVB-2.htm\">Construction Elements<\/a> &gt; <a style=\"font-weight: normal;font-style: normal;text-decoration: none;\" href=\"040_ElementsVB-90.htm\">Trim Elements to Roof or Shell<\/a> &gt; Trim Elements to Roof: Manual Trim<\/p>");
+//]]></script>
+  </div>
+	</div>
+</div>
+
+
+ <p dir="ltr" class="FM_Heading4"><a name="XREF_61871_Manual_Trim"></a>Trim Elements to Roof: Manual Trim</p>
+ <p dir="ltr" class="FM_Body">Use the manual Trim workflow if you want to trim one or more model elements to a specific Roof or Shell while deciding which parts (e.g. inside or outside) of the trimmed elements should remain.</p>
+ <p dir="ltr" class="FM_Seealso">For the automatic trim logic, to trim several selected elements automatically in one step, see: <span style="text-decoration : underline; "></span><a href="040_ElementsVB-92.htm#XREF_46087_Automatic_Trim"><span style="text-decoration : underline; ">Trim Multiple Selected Elements: Automatic Trim</span></a><span style="text-decoration : underline; "></span>.</p>
+ <p dir="ltr" class="FM_Seealso">For the regular element trimming command, see: <span class="FM_Hypertext"></span><a href="../030_Interaction/030_Interaction-89.htm#XREF_58236_Trimming_Elements"><span class="FM_Hypertext">Trim Elements Using Scissors</span></a><span class="FM_Hypertext"></span><span class="FM_Hypertext" style="font-weight : bold; font-size  : 14.0pt; ">.</span></p>
+ <p dir="ltr" class="FM_BodyTitle">Manual <a name="XREF_91071_Example_3"></a>Trim: Example</p>
+ <p dir="ltr" class="FM_Body">Suppose you have two intersecting Shells as shown. (A V-shaped Shell and a tunnel-shaped Shell running through it.) You wish to trim them so that</p>
+ <p dir="ltr" class="FM_Bulleted">•<span style="padding-left: 14pt;" class="FMAutoNumber_1"></span><span style="font-style : italic; ">only</span>&#160;that part of the tunnel-shaped Shell that is <span style="font-style : italic; ">inside</span> the V-shell should remain; and</p>
+ <p dir="ltr" class="FM_Bulleted">•<span style="padding-left: 14pt;" class="FMAutoNumber_1"></span>the outside parts of the tunnel should be chopped off; and</p>
+ <p dir="ltr" class="FM_Bulleted">•<span style="padding-left: 14pt;" class="FMAutoNumber_1"></span>the V-shaped Shell should be cut to make holes for the tunnel</p>
+ <p dir="ltr" class="FM_Illustration"><img alt="TrimInside1.png" style=" width:100%; margin-bottom:0.000pt; max-width:201.000pt;" id="image356" src="TrimInside1.png" />&nbsp;</p>
+ <p dir="ltr" class="FM_Body">The automatic trimming logic will not suffice; you would end up with the inside part missing, which is not what you want:</p>
+ <p dir="ltr" class="FM_Illustration"><img alt="AutoTrimResult.png" style=" width:100%; margin-bottom:0.000pt; max-width:173.250pt;" id="image357" src="AutoTrimResult.png" />&nbsp;</p>
+ <p dir="ltr" class="FM_Seealso">See <span style="text-decoration : underline; "></span><a href="040_ElementsVB-92.htm#XREF_46087_Automatic_Trim"><span style="text-decoration : underline; ">Trim Multiple Selected Elements: Automatic Trim</span></a><span style="text-decoration : underline; "></span>.</p>
+ <p dir="ltr" class="FM_Body">Instead, use the following trimming workflow:</p>
+ <p dir="ltr" class="FM_FirstNumbered"><span class="FM_Number">1.<span style="padding-left: 10pt;" class="FMAutoNumber_1"></span></span>Select the Shell you want to trim (the tunnel).</p>
+ <p dir="ltr" class="FM_FollowNumbers"><span class="FM_Number">2.<span style="padding-left: 10pt;" class="FMAutoNumber_1"></span></span>From the context menu, choose <span style="font-weight : bold; ">Connect &gt; Trim Elements to Roof/Shell </span>(also available in Standard toolbar)<span style="font-weight : bold; ">.</span></p>
+ <p dir="ltr" class="FM_Illustration"><img alt="ManualTrim3.png" style=" width:100%; margin-bottom:0.000pt; max-width:379.500pt;" id="image358" src="ManualTrim3.png" />&nbsp;</p>
+ <p dir="ltr" class="FM_FollowNumbers"><span class="FM_Number">3.<span style="padding-left: 10pt;" class="FMAutoNumber_1"></span></span>Now you must select the trimming element.</p>
+ <p dir="ltr" class="FM_Note"><span style="font-weight : bold; ">Note</span>&#160;that the cursor has changed to a little roof. Use it to click the element to use as the trimming element (here, the V-shaped shell, with red feedback).</p>
+ <p dir="ltr" class="FM_Note"><span style="font-weight : bold; ">Note:</span>&#160;If Trimming Bodies are not on, they will appear here automatically for the duration of the trimming operation.</p>
+ <p dir="ltr" class="FM_Illustration"><img alt="ManualTrimIcon.png" style=" width:100%; margin-bottom:0.000pt; max-width:327.000pt;" id="image359" src="ManualTrimIcon.png" />&nbsp;</p>
+ <p dir="ltr" class="FM_Illustration"><img alt="ManualTrim2.png" style=" width:100%; margin-bottom:0.000pt; max-width:363.000pt;" id="image360" src="ManualTrim2.png" />&nbsp;</p>
+ <p dir="ltr" class="FM_BulletedNext">•<span style="padding-left: 14pt;" class="FMAutoNumber_1"></span>Now you must select the part of the tunnel that you want to <span style="font-style : italic; ">retain</span>. Move the cursor over the parts of the tunnel (inside and outside of the V-shell) and see how the blue feedback identifies them: This indicates the options for which parts of the tunnel can be retained after the trim:</p>
+ <p dir="ltr" class="FM_Illustration"><img alt="ManualTrim4.png" style=" width:100%; margin-bottom:0.000pt; max-width:229.500pt;" id="image361" src="ManualTrim4.png" />&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<img alt="ManualTrim5.png" style=" width:100%; margin-bottom:0.000pt; max-width:222.750pt;" id="image362" src="ManualTrim5.png" /></p>
+ <p dir="ltr" class="FM_FollowNumbers"><span class="FM_Number">4.<span style="padding-left: 10pt;" class="FMAutoNumber_1"></span></span>You want to<span style="font-weight : bold; "> retain</span> the part that is inside, so click on that part. The trim is executed.</p>
+ <p dir="ltr" class="FM_Note"><span style="font-weight : bold; ">Note:</span>&#160;Alternatively, Ctrl-click one of the parts to eliminate it. The feedback will always show in blue the part that will be retained.</p>
+ <p dir="ltr" class="FM_Illustration"><img alt="ManualTrim6.png" style=" width:100%; margin-bottom:0.000pt; max-width:233.250pt;" id="image363" src="ManualTrim6.png" />&nbsp;</p>
+ <p dir="ltr" class="FM_Body">Now you must trim the other element, the V-shaped Shell, to cut holes for the tunnel. Repeat the trimming process:</p>
+ <p dir="ltr" class="FM_FirstNumbered"><span class="FM_Number">1.<span style="padding-left: 10pt;" class="FMAutoNumber_1"></span></span>Select the Shell you want to trim (the V-shell).</p>
+ <p dir="ltr" class="FM_FollowNumbers"><span class="FM_Number">2.<span style="padding-left: 10pt;" class="FMAutoNumber_1"></span></span>From the context menu, choose <span style="font-weight : bold; ">Connect &gt; Trim Elements to Roof/Shell </span>(also available in Standard toolbar).</p>
+ <p dir="ltr" class="FM_FollowNumbers"><span class="FM_Number">3.<span style="padding-left: 10pt;" class="FMAutoNumber_1"></span></span>Now, with the little roof cursor, you must choose the trimming element: in this case, the tunnel. It will now be shown with red feedback.</p>
+ <p dir="ltr" class="FM_Illustration"><img alt="ManualTunnel1.png" style=" width:100%; margin-bottom:0.000pt; max-width:162.750pt;" id="image364" src="ManualTunnel1.png" />&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<img alt="ManualTunnelTrimmer.png" style=" width:100%; margin-bottom:0.000pt; max-width:222.000pt;" id="image365" src="ManualTunnelTrimmer.png" /></p>
+ <p dir="ltr" class="FM_FollowNumbers"><span class="FM_Number">4.<span style="padding-left: 10pt;" class="FMAutoNumber_1"></span></span>Now select the part of the V-shell that you want to retain. Move the cursor and see how the blue feedback identifies the options for which parts can be retained after the trim:</p>
+ <p dir="ltr" class="FM_FollowNumbersNext"><span class="FM_Number">5.<span style="padding-left: 10pt;" class="FMAutoNumber_1"></span></span>Click on the part of the V-Shell to be retained. The trim is executed.</p>
+ <p dir="ltr" class="FM_Illustration"><img alt="ManualTrim7.png" style=" width:100%; margin-bottom:0.000pt; max-width:212.250pt;" id="image366" src="ManualTrim7.png" />&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<img alt="ManualTrim8.png" style=" width:100%; margin-bottom:0.000pt; max-width:191.250pt;" id="image367" src="ManualTrim8.png" /></p>
+ <div style="width: 100%; position: relative;" id="footer">
+	<div class="footer">
+		Copyright © 2026 by <a href="https://www.graphisoft.com">Graphisoft</a>.
+		All rights reserved. <span>Graphisoft is part of the <a 
+		 href="https://www.nemetschek.com">Nemetschek Group</a></span>
+	</div>
+<script type="text/javascript">
+if (location.href.substr(0,4) == "http") {
+	var vs = document.getElementsByClassName('FM_XVideo');
+	var vsl = vs.length;
+	for (var i = vsl - 1; i >= 0; i--) {
+	var v = vs[i];
+	try {
+	var href = v.getElementsByTagName('a')[0].href;
+	} catch(err) {
+		continue;
+	}
+	var ytid = href.replace("https://youtu.be/", "");
+	var vt = '<iframe id="ytplayer" type="text/html" width="640" height="360" src="https://www.youtube.com/embed/' + 
+	ytid + '?autoplay=0" frameborder="0"></iframe>';
+	v.innerHTML = vt;
+	};
+}
+</script>
+	
+
+</div>
+</body>
+</html>

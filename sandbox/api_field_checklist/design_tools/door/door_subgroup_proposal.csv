@@ -1,0 +1,52 @@
+﻿API Field,Name,Group,Proposed Subgroup,GUI heading,Basis
+door.owner,HostWall(Owner),Identity / General,,,
+door.openingBase.cutLineType,CutLineType,Floor Plan and Section,CutSurfaces,CUT SURFACES,Name matches /^Core|Cut(Fill|Line)|Core\(Cut\)|Separator|^SectionContour|^SectionFill|^SectionLine|CutFillType/ -> heading 'CUT SURFACES'
+door.openingBase.height,Height,Geometry and Positioning,,,
+door.openingBase.sectBGPen,CutFillBackgroundPen,Model,CutSurfaces,CUT SURFACES,Name matches /^Core|Cut(Fill|Line)|Core\(Cut\)|Separator|^SectionContour|^SectionFill|^SectionLine|CutFillType/ -> heading 'CUT SURFACES'
+door.openingBase.belowViewLinePen,UncutLinePen,Floor Plan and Section,SymbolOutline,SYMBOL & OUTLINE,Name matches /Uncut|Overhead|Hidden|Outline|^ContourPen|^ContourLine|ShowContour|ContourLine/ -> heading 'SYMBOL & OUTLINE'
+door.openingBase.subFloorThickness,SubFloorThickness(Threshold correction),Geometry and Positioning,,,
+door.revealDepthFromSide,RevealDepthFromSide(calculated),Opening Direction,,,
+door.reveal,UseReveal,Opening Direction,,,
+door.startPoint,Position(Polygonal Wall),Geometry and Positioning,,,
+door.head.type.typeID,ElementType,Identity / General,,,
+door.openingBase.displayOption,FloorPlanDisplay,Floor Plan and Section,FloorPlanDisplay,FLOOR PLAN DISPLAY,Name matches /FloorPlanDisplay|^DisplayOption|ViewDepth|ShowOnStories|Projection|AutoOnStoryVisibility/ -> heading 'FLOOR PLAN DISPLAY'
+door.objLoc,PositionAlongWall,Geometry and Positioning,,,
+door.openingBase.lookId,2DLookGroupID,Floor Plan and Section,,,
+door.openingBase.libInd,LibraryPart/ObjectType,Identity / General,,,
+door.openingBase.aboveViewLinePen,OverheadLinePen,Floor Plan and Section,SymbolOutline,SYMBOL & OUTLINE,Name matches /Uncut|Overhead|Hidden|Outline|^ContourPen|^ContourLine|ShowContour|ContourLine/ -> heading 'SYMBOL & OUTLINE'
+door.openingBase.belowViewLineType,UncutLines(line type),Floor Plan and Section,SymbolOutline,SYMBOL & OUTLINE,Name matches /Uncut|Overhead|Hidden|Outline|^ContourPen|^ContourLine|ShowContour|ContourLine/ -> heading 'SYMBOL & OUTLINE'
+door.head.drwIndex,DrawIndex,Identity / General,,,
+door.openingBase.sectFill,CutFillType,Model,CutSurfaces,CUT SURFACES,Name matches /^Core|Cut(Fill|Line)|Core\(Cut\)|Separator|^SectionContour|^SectionFill|^SectionLine|CutFillType/ -> heading 'CUT SURFACES'
+door.head.groupGuid,GroupMembership,Identity / General,,,
+door.openingBase.wallCutUsing,InheritWallGables,Opening Direction,,,
+door.head.guid,ElementGUID,Identity / General,,,
+door.openingBase.useObjPens,UseObjectsPens,Floor Plan and Section,,,
+door.openingBase.mat,Material,Model,,,
+door.openingBase.pen,Pen,Floor Plan and Section,,,
+door.head.layer,Layer,Identity / General,,,
+door.jambDepthHead,RevealInsetTop,Opening Direction,,,
+door.dirVector,DirectionVector(Polygonal Wall),Geometry and Positioning,,,
+door.openingBase.sectFillPen,CutFillPen,Model,CutSurfaces,CUT SURFACES,Name matches /^Core|Cut(Fill|Line)|Core\(Cut\)|Separator|^SectionContour|^SectionFill|^SectionLine|CutFillType/ -> heading 'CUT SURFACES'
+door.revealDepthLocation,RevealDepthReferenceLine,Opening Direction,,,
+door.openingBase.verticalLink.linkType,VerticalAnchorType,Geometry and Positioning,,,
+door.openingBase.useObjLtypes,UseObjectsLineTypes,Floor Plan and Section,,,
+door.revealDepthOffset,RevealDepthOffset,Opening Direction,,,
+door.jambDepth2,RevealInsetRight,Opening Direction,,,
+door.openingBase.useObjSectAttrs,UseObjectsCutSurfaceAttributes,Model,,,
+door.directionType,PlacementOnSlantedWall,Geometry and Positioning,,,
+door.openingBase.aboveViewLineType,OverheadLines(line type),Floor Plan and Section,SymbolOutline,SYMBOL & OUTLINE,Name matches /Uncut|Overhead|Hidden|Outline|^ContourPen|^ContourLine|ShowContour|ContourLine/ -> heading 'SYMBOL & OUTLINE'
+door.jambDepth,RevealInsetLeft,Opening Direction,,,
+door.openingBase.ltypeInd,LineType,Floor Plan and Section,,,
+door.openingBase.useObjMaterials,UseObjectsMaterials,Model,,,
+door.openingBase.verticalLink.linkValue,VerticalAnchorStoryIndex,Geometry and Positioning,,,
+door.openingBase.sectContPen,CutFillContourPen,Model,CutSurfaces,CUT SURFACES,Name matches /^Core|Cut(Fill|Line)|Core\(Cut\)|Separator|^SectionContour|^SectionFill|^SectionLine|CutFillType/ -> heading 'CUT SURFACES'
+door.openingBase.reflected,Mirror(flip vertically),Opening Direction,,,
+door.lower,Threshold/SillHeight,Geometry and Positioning,,,
+door.head.floorInd,Story,Identity / General,,,
+door.jambDepthSill,RevealInsetBottom,Opening Direction,,,
+door.openingBase.markGuid,DimensionMarkerSymbol,Floor Plan and Section,,,
+door.openingBase.oSide,Mirror(flip horizontally / opening side),Opening Direction,,,
+memo.elemInfoString,ID(Element ID string),Identity / General,,,
+door.openingBase.refSide,ReferenceSide,Opening Direction,,,
+door.fixPoint,AnchorPoint(Fix Point),Geometry and Positioning,,,
+door.openingBase.width,Width,Geometry and Positioning,,,

@@ -1,0 +1,133 @@
+<!DOCTYPE HTML>
+<html>
+<head>
+
+ <meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+ <title>How to Make Sure Elements Collide for Best Cleanup Results</title>
+
+ <meta name="generator" content="Adobe RoboHelp 2019" />
+ <meta name="Originator" content="ImportMif" />
+ <meta name="OriginalFile" content="D:\_Munka_\AC29\INT_AC29_UP1_20260318_Current\040_ElementsVB.fm" />
+ <link rel="stylesheet" href="../../Archicad29.css" type="text/css" />
+
+ <script type="text/javascript" language="JavaScript">
+//<![CDATA[
+function reDo() {
+  if (innerWidth != origWidth || innerHeight != origHeight)
+     location.reload();
+}
+if ((parseInt(navigator.appVersion) == 4) && (navigator.appName == "Netscape")) {
+	origWidth = innerWidth;
+	origHeight = innerHeight;
+	onresize = reDo;
+}
+onerror = null; 
+//]]>
+</script>
+<style type="text/css">
+<!--
+div.WebHelpPopupMenu { position:absolute;
+left:0px;
+top:0px;
+z-index:4;
+visibility:hidden; }
+p.WebHelpNavBar { text-align:right; }
+-->
+</style>
+
+<script type="text/javascript" src="../../template/scripts/rh.min.js"></script>
+<script type="text/javascript" src="../../template/scripts/common.min.js"></script>
+<script type="text/javascript" src="../../template/scripts/topic.min.js"></script>
+<script type="text/javascript" src="../../template/scripts/constants.js"></script>
+<script type="text/javascript" src="../../template/scripts/utils.js"></script>
+<script type="text/javascript" src="../../template/scripts/mhutils.js"></script>
+<script type="text/javascript" src="../../template/scripts/mhlang.js"></script>
+<script type="text/javascript" src="../../template/scripts/mhver.js"></script>
+<script type="text/javascript" src="../../template/scripts/settings.js"></script>
+<script type="text/javascript" src="../../template/scripts/XmlJsReader.js"></script>
+<script type="text/javascript" src="../../template/scripts/loadparentdata.js"></script>
+<script type="text/javascript" src="../../template/scripts/loadscreen.js"></script>
+<script type="text/javascript" src="../../template/scripts/loadprojdata.js"></script>
+<script type="text/javascript" src="../../template/scripts/mhtopic.js"></script>
+ <link rel="stylesheet" type="text/css" href="../../template/styles/widgets.min.css">
+ <link rel="stylesheet" type="text/css" href="../../template/styles/topic.min.css">
+<script type="text/javascript" >
+gRootRelPath = "../..";
+gCommonRootRelPath = "../..";
+gTopicId = "7.1.18.0_3";
+</script>
+ <meta name="brsprev" value="_AC29_Help/040_ElementsVB/040_ElementsVB-272.htm">
+ <meta name="brsnext" value="_AC29_Help/040_ElementsVB/040_ElementsVB-274.htm">
+ <meta name="topic-breadcrumbs" content="Elements of the Virtual Building > Construction Elements > Element Intersections" />
+</head>
+
+<body dir="ltr">
+<script type="text/javascript" src="../../ehlpdhtm.js"></script>
+<div style="width: 100%; position: relative;" id="header">
+	<div class="breadcrumb">
+		<div><script type="text/javascript" language="javascript">//<![CDATA[
+document.write("<p  style=\"text-align:left;font-weight: normal;font-style: normal;text-decoration: none;\">");
+AddMasterBreadcrumbs("../../index.htm", "font-weight: normal;font-style: normal;text-decoration: none;", "&gt;", "Home", "../001_GettingHelp/001_GettingHelp-1.htm");
+document.write("<a style=\"font-weight: normal;font-style: normal;text-decoration: none;\" href=\"040_ElementsVB-1.htm\">Elements of the Virtual Building<\/a> &gt; <a style=\"font-weight: normal;font-style: normal;text-decoration: none;\" href=\"040_ElementsVB-2.htm\">Construction Elements<\/a> &gt; <a style=\"font-weight: normal;font-style: normal;text-decoration: none;\" href=\"040_ElementsVB-270.htm\">Element Intersections<\/a> &gt; How to Make Sure Elements Collide for Best Cleanup Results<\/p>");
+//]]></script>
+  </div>
+	</div>
+</div>
+
+
+ <p dir="ltr" class="FM_Heading4"><a name="XREF_82776_How_to_Make_Sure"></a>How to Make Sure Elements Collide for Best Cleanup Results</p>
+ <p dir="ltr" class="FM_Body">Use the following techniques and features to ensure that your elements collide as needed.</p>
+ <p dir="ltr" class="FM_BodyTitle">Define Wall/Slab Core as the Reference Line/Plane</p>
+ <p dir="ltr" class="FM_Body">Place the Slab reference plane at the top of the core.</p>
+ <p dir="ltr" class="FM_Body">Place the Wall reference line along the Wall core (outside or inside).</p>
+ <p dir="ltr" class="FM_Body">You can assign a Slab’s reference plane, or a Wall’s reference line, to run along the element core, in addition to its faces.</p>
+ <p dir="ltr" class="FM_Body">This way, when you edit the Wall or Slab (e.g. adds skins or changes the thickness), the Wall/Slab core connections remain constant, and the elements’ positions relative to their reference line remain unchanged.</p>
+ <p dir="ltr" class="FM_RelatedTopics">Related topics:</p>
+ <p dir="ltr" class="FM_CrossRef"><a href="040_ElementsVB-7.htm#XREF_42795_Wall_Reference">Wall Reference Line</a></p>
+ <p dir="ltr" class="FM_CrossRef"><a href="040_ElementsVB-126.htm#XREF_22293_Slab_Reference">Slab Reference Plane</a></p>
+ <p dir="ltr" class="FM_BodyTitle">Link Wall/Column/Zone Tops to Story Above</p>
+ <p dir="ltr" class="FM_Body">You can link the tops of Walls, Columns and Zones to a story. Use this feature to ensure that these elements stay properly connected to the structure or ceiling above them even after you edit story heights.</p>
+ <p dir="ltr" class="FM_Seealso">See <span style="text-decoration : underline; "></span><a href="040_ElementsVB-5.htm#XREF_89721_Define_Toplink_for"><span style="text-decoration : underline; ">Define Toplink for construction elements and zones</span></a><span style="text-decoration : underline; "></span>.</p>
+ <p dir="ltr" class="FM_BodyTitle">Adjust Elements to Slabs</p>
+ <p dir="ltr" class="FM_Body">Use this function (<span style="font-weight : bold; ">Edit &gt;&#160;Reshape &gt; Adjust Elements to Slabs</span>) to easily adjust elements (Walls, Columns, or horizontal Beams) to specific levels of one or more Slabs that are located above and/or below them.</p>
+
+ <p dir="ltr" class="FM_Body">Suppose you are migrating an older-version Archicad file in which the Wall bases are placed on the tops of Slabs. As of Archicad 17, the Walls can extend past the Slab’s finish level to its core, which is what you want. To speed up this process, select multiple Walls and then use the <span style="font-weight : bold; ">Adjust Elements to Slabs</span>&#160;command to extend them all to the Slab core with a single click.</p>
+
+ <p dir="ltr" class="FM_Seealso">See <span style="text-decoration : underline; "></span><a href="../030_Interaction/030_Interaction-87.htm#XREF_27930_Adjust_Elements_to"><span style="text-decoration : underline; ">Adjust Elements to Slabs</span></a><span style="text-decoration : underline; "></span>.</p>
+ <p dir="ltr" class="FM_Body">The intersections will now clean up nicely, provided that your Building Materials are consistent. The element (or skin) with the higher-priority Building Material will cut the one of a lower priority. </p>
+ <p dir="ltr" class="FM_Note"><span style="font-weight : bold; ">Note:</span>&#160;If a Door/Window is linked to the bottom of a Wall, the Adjust Elements to Slabs command will automatically recalculate the offset to retain the opening position.</p>
+ <p dir="ltr" class="FM_Illustration"><img alt="ModelAdjustElements.png" style=" width:100%; margin-bottom:0.000pt; max-width:481.500pt;" id="image1486" src="ModelAdjustElements.png" />&nbsp;</p>
+ <p dir="ltr" class="FM_BodyTitle">Anchor Door/Window to a Story</p>
+ <p dir="ltr" class="FM_Body">When placing new Doors/Windows, it is best to anchor them to a Story level rather than to the base of the Wall, to ensure they remain in place.</p>
+ <p dir="ltr" class="FM_Body">However, if your Door/Window is linked to the bottom of a Wall, the Adjust Elements to Slabs command will automatically recalculate the offset to retain the opening position.</p>
+ <p dir="ltr" class="FM_BodyTitle">Let the Cursor Help You</p>
+ <p dir="ltr" class="FM_Body">When you work with composite elements, the cursor can snap to each separate skin and component in all model views. This way you can make sure that you are aligning elements correctly to the core of other elements. </p>
+ <div style="width: 100%; position: relative;" id="footer">
+	<div class="footer">
+		Copyright © 2026 by <a href="https://www.graphisoft.com">Graphisoft</a>.
+		All rights reserved. <span>Graphisoft is part of the <a 
+		 href="https://www.nemetschek.com">Nemetschek Group</a></span>
+	</div>
+<script type="text/javascript">
+if (location.href.substr(0,4) == "http") {
+	var vs = document.getElementsByClassName('FM_XVideo');
+	var vsl = vs.length;
+	for (var i = vsl - 1; i >= 0; i--) {
+	var v = vs[i];
+	try {
+	var href = v.getElementsByTagName('a')[0].href;
+	} catch(err) {
+		continue;
+	}
+	var ytid = href.replace("https://youtu.be/", "");
+	var vt = '<iframe id="ytplayer" type="text/html" width="640" height="360" src="https://www.youtube.com/embed/' + 
+	ytid + '?autoplay=0" frameborder="0"></iframe>';
+	v.innerHTML = vt;
+	};
+}
+</script>
+	
+
+</div>
+</body>
+</html>

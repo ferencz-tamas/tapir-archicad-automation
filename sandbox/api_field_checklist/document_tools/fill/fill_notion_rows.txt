@@ -1,0 +1,58 @@
+hatchType.poly.nSubPolys|BoundaryContourCount(incl. holes)|Polygon|N
+hatchType.note.anchorAtTextEnd|AreaTextLeaderAnchorAtTextEnd|f|N
+memo.elemInfoString|ElementID|i|G
+hatchType.hatchFlags (APIHatch_HasBkgRGBColor)|UseCustomBackgroundColor|f|N
+hatchType.hatchOrientation.type|FillOriginType|g|G
+head.layer|Layer|i|GS
+hatchType.hatchFlags (APIHatch_HasFgRGBColor)|UseCustomForegroundColor|f|N
+hatchType.note.backgroundPen|AreaTextBackgroundPen|f|N
+hatchType.contPen.penIndex|ContourPen|f|G
+hatchType.note.useLeaderLine|AreaTextLeaderLineEnabled|f|N
+hatchType.determination|FillCategory(Drafting/Cover/Cut)|f|N
+memo.coords|BoundaryCoordinates|Polygon|G
+hatchType.note.faceBits|AreaTextStyle|f|N
+hatchType.hatchOrientation.flags|FillOrientationFlags|g|N
+hatchType.showArea|ShowAreaText|f|G
+hatchType.hatchOrientation.matrix00 / matrix10|FillDirectionVector|g|N
+head.renovationStatus|RenovationStatus|i|N
+hatchType.note.noteLayer|AreaTextLayer|f|N
+hatchType.note.contentType|AreaTextContentType|f|N
+memo.pends|ContourEndIndices|Polygon|G
+hatchType.roomSpecial|RoomAreaCorrection%|f|G
+hatchType.note.pos|AreaTextPosition|f|N
+hatchType.hatchFlags (APIHatch_OverrideBkgPen)|OverrideBackgroundPen|f|N
+hatchType.foregroundRGB|ForegroundColor(RGB)|f|N
+hatchType.poly.nArcs|BoundaryArcSegmentCount|Polygon|N
+hatchType.hatchType|FillSubtype(Vectorial / Building Material)|i|N
+hatchType.penWeight|ContourPenWeight(override)|f|N
+hatchType.fillPen.colorOverridePenIndex|ForegroundPenColorOverride|f|N
+hatchType.note.noteAngle|AreaTextAngle|f|N
+hatchType.note.fixPos|AreaTextFixedPosition|f|N
+head.guid|ElementGUID|i|G
+hatchType.ltypeInd|ContourLineType|f|N
+hatchType.hatchFlags (APIHatch_OverrideFillInd)|OverrideFillPattern|f|N
+hatchType.note.frame|AreaTextHasFrame|f|N
+memo.vertexIDs|VertexIDs|Polygon|N
+hatchType.note.content / contentUStr|AreaTextContent|f|N
+hatchType.note.begC / midC / endC|AreaTextLeaderLinePoints|f|N
+hatchType.fillBGPen|BackgroundPen|f|G
+head.floorInd|HomeStory|i|GS
+hatchType.backgroundRGB|BackgroundColor(RGB)|f|N
+hatchType.fillInd|FillPattern|f|G
+hatchType.buildingMaterial|BuildingMaterial|f|G
+hatchType.note.notePen|AreaTextPen|f|N
+head.groupGuid|GroupMembership|i|N
+hatchType.note.noteSize|AreaTextSize|f|N
+hatchType.fillPen.penIndex|ForegroundPen|f|G
+hatchType.hatchOrientation.matrix01 / matrix11|FillDistortionVector|g|N
+hatchType.hatchFlags (APIHatch_OverrideFgPen)|OverrideForegroundPen|f|N
+head.drwIndex|DrawOrderIndex|i|GS
+hatchType.hatchOrientation.origo|FillOrigin(Origo)|g|N
+hatchType.hatchOrientation.innerRadius|CircularDistortionInnerRadius|g|N
+hatchType.note.noteFont|AreaTextFont|f|N
+hatchType.contPen.colorOverridePenIndex|ContourPenColorOverride|f|N
+hatchType.note.framePen|AreaTextFramePen|f|N
+hatchType.note.opaque|AreaTextHasBackground|f|N
+memo.parcs|ArcSegments|Polygon|G
+hatchType.poly.nCoords|BoundaryVertexCount|Polygon|N
+head.renovationFilterGuid|RenovationFilter|i|N

@@ -8,6 +8,7 @@
 #include "RawElementFields.inc"
 
 #include <cstdint>
+#include <cstdio>
 #include <string>
 #include <type_traits>
 
@@ -59,6 +60,40 @@ typename std::enable_if<!std::is_arithmetic<T>::value && !std::is_enum<T>::value
     os.Add (name, GS::UniString (text.c_str ()));
 }
 
+// Archicad attribute index (the number of a pen-independent attribute: layer, composite, building material, ...)
+void AddRawValue (GS::ObjectState& os, const char* name, const API_AttributeIndex& value)
+{
+    os.Add (name, static_cast<double> (GetAttributeIndex (value)));
+}
+
+// GUIDs as text
+void AddRawValue (GS::ObjectState& os, const char* name, const API_Guid& value)
+{
+    os.Add (name, APIGuidToString (value));
+}
+
+// "Overridden" pens / attributes: the value, or the text (not overridden)
+template<typename T>
+void AddRawValue (GS::ObjectState& os, const char* name, const APIOptional<T>& value)
+{
+    if (value.hasValue) {
+        AddRawValue (os, name, value.value);
+    } else {
+        os.Add (name, GS::UniString ("(not overridden)"));
+    }
+}
+
+// 8-bit text members
+template<size_t N>
+void AddRawValue (GS::ObjectState& os, const char* name, const char (&value)[N])
+{
+    size_t length = 0;
+    while (length < N && value[length] != '\0') {
+        ++length;
+    }
+    os.Add (name, GS::UniString (std::string (value, length).c_str ()));
+}
+
 // Unicode text members (zone name / number, ...)
 template<size_t N>
 void AddRawValue (GS::ObjectState& os, const char* name, const GS::uchar_t (&value)[N])
@@ -66,9 +101,38 @@ void AddRawValue (GS::ObjectState& os, const char* name, const GS::uchar_t (&val
     os.Add (name, GS::UniString (value));
 }
 
+// The polygon of the element as readable text: poly.coords = "(x, y); (x, y); ..." (several polygons separated by " | "),
+// poly.arcs = "corner 1->2: 48.1 deg; ...". Both keys are always present, empty when the element has no polygon memo.
+void AddPolygonText (const API_Guid& guid, GS::ObjectState& os)
+{
+    const double pi = 3.14159265358979323846;
+    std::string coords, arcs;
+    const auto polygons = GetPolygonsFromMemoCoords (guid);
+    char buf[128];
+    for (size_t p = 0; p < polygons.size (); ++p) {
+        if (p > 0) {
+            coords += " | ";
+            arcs += " | ";
+        }
+        for (size_t i = 0; i < polygons[p].coords.size (); ++i) {
+            std::snprintf (buf, sizeof (buf), "%s(%.4f, %.4f)", i > 0 ? "; " : "", polygons[p].coords[i].x, polygons[p].coords[i].y);
+            coords += buf;
+        }
+        for (size_t i = 0; i < polygons[p].arcs.size (); ++i) {
+            const API_PolyArc& a = polygons[p].arcs[i];
+            std::snprintf (buf, sizeof (buf), "%scorner %d->%d: %.2f deg", i > 0 ? "; " : "", static_cast<int> (a.begIndex), static_cast<int> (a.endIndex), a.arcAngle * 180.0 / pi);
+            arcs += buf;
+        }
+    }
+    os.Add ("poly.coords", GS::UniString (coords.c_str ()));
+    os.Add ("poly.arcs", GS::UniString (arcs.c_str ()));
+}
+
 }
 
 #define RAW_FIELD(name, member) AddRawValue (fields, name, member);
+// position (offset:size) of a top-level member inside the element struct, for the raw byte dump
+#define RAW_MEMBER(name, whole, member) layout += std::string (name) + ":" + std::to_string (reinterpret_cast<const char*> (&(member)) - reinterpret_cast<const char*> (&(whole))) + ":" + std::to_string (sizeof (member)) + ";";
 #endif
 
 DumpRawElementFieldsCommand::DumpRawElementFieldsCommand () :
@@ -142,49 +206,77 @@ GS::ObjectState DumpRawElementFieldsCommand::Execute (const GS::ObjectState& par
     const API_ElemTypeID typeID = GetElemTypeId (elem.header);
 
     GS::ObjectState fields;
+    const unsigned char* rawBase = nullptr;
+    size_t rawSize = 0;
+    std::string layout;
     RAW_HEAD_FIELDS
     switch (typeID) {
-        case API_WallID:         RAW_FIELDS_API_WallID         break;
-        case API_ColumnID:       RAW_FIELDS_API_ColumnID       break;
-        case API_BeamID:         RAW_FIELDS_API_BeamID         break;
-        case API_WindowID:       RAW_FIELDS_API_WindowID       break;
-        case API_DoorID:         RAW_FIELDS_API_DoorID         break;
-        case API_ObjectID:       RAW_FIELDS_API_ObjectID       break;
-        case API_LampID:         RAW_FIELDS_API_LampID         break;
-        case API_SlabID:         RAW_FIELDS_API_SlabID         break;
-        case API_RoofID:         RAW_FIELDS_API_RoofID         break;
-        case API_MeshID:         RAW_FIELDS_API_MeshID         break;
-        case API_ZoneID:         RAW_FIELDS_API_ZoneID         break;
-        case API_CurtainWallID:  RAW_FIELDS_API_CurtainWallID  break;
-        case API_ShellID:        RAW_FIELDS_API_ShellID        break;
-        case API_MorphID:        RAW_FIELDS_API_MorphID        break;
-        case API_SkylightID:     RAW_FIELDS_API_SkylightID     break;
-        case API_StairID:        RAW_FIELDS_API_StairID        break;
-        case API_RailingID:      RAW_FIELDS_API_RailingID      break;
-        case API_OpeningID:      RAW_FIELDS_API_OpeningID      break;
-        case API_DimensionID:    RAW_FIELDS_API_DimensionID    break;
-        case API_LevelDimensionID:RAW_FIELDS_API_LevelDimensionID break;
-        case API_RadialDimensionID:RAW_FIELDS_API_RadialDimensionID break;
-        case API_AngleDimensionID:RAW_FIELDS_API_AngleDimensionID break;
-        case API_TextID:         RAW_FIELDS_API_TextID         break;
-        case API_LabelID:        RAW_FIELDS_API_LabelID        break;
-        case API_LineID:         RAW_FIELDS_API_LineID         break;
-        case API_ArcID:          RAW_FIELDS_API_ArcID          break;
-        case API_CircleID:       RAW_FIELDS_API_CircleID       break;
-        case API_PolyLineID:     RAW_FIELDS_API_PolyLineID     break;
-        case API_SplineID:       RAW_FIELDS_API_SplineID       break;
-        case API_PictureID:      RAW_FIELDS_API_PictureID      break;
-        case API_DrawingID:      RAW_FIELDS_API_DrawingID      break;
-        case API_HatchID:        RAW_FIELDS_API_HatchID        break;
-        case API_HotspotID:      RAW_FIELDS_API_HotspotID      break;
-        case API_CutPlaneID:     RAW_FIELDS_API_CutPlaneID     break;
-        case API_ElevationID:    RAW_FIELDS_API_ElevationID    break;
-        case API_InteriorElevationID:RAW_FIELDS_API_InteriorElevationID break;
-        case API_DetailID:       RAW_FIELDS_API_DetailID       break;
-        case API_WorksheetID:    RAW_FIELDS_API_WorksheetID    break;
-        case API_CameraID:       RAW_FIELDS_API_CameraID       break;
+        case API_WallID:         RAW_FIELDS_API_WallID RAW_LAYOUT_API_WallID break;
+        case API_ColumnID:       RAW_FIELDS_API_ColumnID RAW_LAYOUT_API_ColumnID break;
+        case API_BeamID:         RAW_FIELDS_API_BeamID RAW_LAYOUT_API_BeamID break;
+        case API_WindowID:       RAW_FIELDS_API_WindowID RAW_LAYOUT_API_WindowID break;
+        case API_DoorID:         RAW_FIELDS_API_DoorID RAW_LAYOUT_API_DoorID break;
+        case API_ObjectID:       RAW_FIELDS_API_ObjectID RAW_LAYOUT_API_ObjectID break;
+        case API_LampID:         RAW_FIELDS_API_LampID RAW_LAYOUT_API_LampID break;
+        case API_SlabID:         RAW_FIELDS_API_SlabID RAW_LAYOUT_API_SlabID break;
+        case API_RoofID:         RAW_FIELDS_API_RoofID RAW_LAYOUT_API_RoofID break;
+        case API_MeshID:         RAW_FIELDS_API_MeshID RAW_LAYOUT_API_MeshID break;
+        case API_ZoneID:         RAW_FIELDS_API_ZoneID RAW_LAYOUT_API_ZoneID break;
+        case API_CurtainWallID:  RAW_FIELDS_API_CurtainWallID RAW_LAYOUT_API_CurtainWallID break;
+        case API_ShellID:        RAW_FIELDS_API_ShellID RAW_LAYOUT_API_ShellID break;
+        case API_MorphID:        RAW_FIELDS_API_MorphID RAW_LAYOUT_API_MorphID break;
+        case API_SkylightID:     RAW_FIELDS_API_SkylightID RAW_LAYOUT_API_SkylightID break;
+        case API_StairID:        RAW_FIELDS_API_StairID RAW_LAYOUT_API_StairID break;
+        case API_RailingID:      RAW_FIELDS_API_RailingID RAW_LAYOUT_API_RailingID break;
+        case API_OpeningID:      RAW_FIELDS_API_OpeningID RAW_LAYOUT_API_OpeningID break;
+        case API_DimensionID:    RAW_FIELDS_API_DimensionID RAW_LAYOUT_API_DimensionID break;
+        case API_LevelDimensionID:RAW_FIELDS_API_LevelDimensionID RAW_LAYOUT_API_LevelDimensionID break;
+        case API_RadialDimensionID:RAW_FIELDS_API_RadialDimensionID RAW_LAYOUT_API_RadialDimensionID break;
+        case API_AngleDimensionID:RAW_FIELDS_API_AngleDimensionID RAW_LAYOUT_API_AngleDimensionID break;
+        case API_TextID:         RAW_FIELDS_API_TextID RAW_LAYOUT_API_TextID break;
+        case API_LabelID:        RAW_FIELDS_API_LabelID RAW_LAYOUT_API_LabelID break;
+        case API_LineID:         RAW_FIELDS_API_LineID RAW_LAYOUT_API_LineID break;
+        case API_ArcID:          RAW_FIELDS_API_ArcID RAW_LAYOUT_API_ArcID break;
+        case API_CircleID:       RAW_FIELDS_API_CircleID RAW_LAYOUT_API_CircleID break;
+        case API_PolyLineID:     RAW_FIELDS_API_PolyLineID RAW_LAYOUT_API_PolyLineID break;
+        case API_SplineID:       RAW_FIELDS_API_SplineID RAW_LAYOUT_API_SplineID break;
+        case API_PictureID:      RAW_FIELDS_API_PictureID RAW_LAYOUT_API_PictureID break;
+        case API_DrawingID:      RAW_FIELDS_API_DrawingID RAW_LAYOUT_API_DrawingID break;
+        case API_HatchID:        RAW_FIELDS_API_HatchID RAW_LAYOUT_API_HatchID break;
+        case API_HotspotID:      RAW_FIELDS_API_HotspotID RAW_LAYOUT_API_HotspotID break;
+        case API_CutPlaneID:     RAW_FIELDS_API_CutPlaneID RAW_LAYOUT_API_CutPlaneID break;
+        case API_ElevationID:    RAW_FIELDS_API_ElevationID RAW_LAYOUT_API_ElevationID break;
+        case API_InteriorElevationID:RAW_FIELDS_API_InteriorElevationID RAW_LAYOUT_API_InteriorElevationID break;
+        case API_DetailID:       RAW_FIELDS_API_DetailID RAW_LAYOUT_API_DetailID break;
+        case API_WorksheetID:    RAW_FIELDS_API_WorksheetID RAW_LAYOUT_API_WorksheetID break;
+        case API_CameraID:       RAW_FIELDS_API_CameraID RAW_LAYOUT_API_CameraID break;
         default:
             return CreateErrorResponse (APIERR_BADPARS, GS::UniString::Printf ("Element type %s is not supported yet.", GetElementTypeNonLocalizedName (typeID).ToCStr ().Get ()));
+    }
+
+    if (rawBase != nullptr) {   // the complete struct as bytes, with the position of every member (also the reserved fillers)
+        static const char digits[] = "0123456789abcdef";
+        std::string bytes;
+        bytes.reserve (rawSize * 2);
+        for (size_t i = 0; i < rawSize; ++i) {
+            bytes += digits[rawBase[i] >> 4];
+            bytes += digits[rawBase[i] & 0xF];
+        }
+        fields.Add ("raw.bytes", GS::UniString (bytes.c_str ()));
+        fields.Add ("raw.layout", GS::UniString (layout.c_str ()));
+    }
+
+    switch (typeID) {   // polygon (coordinates + arcs) of the polygon based elements
+        case API_WallID:
+        case API_SlabID:
+        case API_MeshID:
+        case API_ZoneID:
+        case API_HatchID:
+        case API_PolyLineID:
+            AddPolygonText (elem.header.guid, fields);
+            break;
+        default:
+            break;
     }
 
     {   // the Info Box ID (memo)

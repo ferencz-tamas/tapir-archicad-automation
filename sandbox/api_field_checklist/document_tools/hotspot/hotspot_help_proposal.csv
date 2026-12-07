@@ -1,0 +1,2 @@
+﻿Tool,API Field (ours),Upstream member,Get/Set key,Label EN (help),Label HU (help),HU status,Group (help),Subgroup (help),Source,Screenshot,Screenshot EN url,Screenshot HU url
+Hotspot,hotspot.pen,API_HotspotType::pen,penIndex,Color,Szín [AC28 dialog],from AC28 dialog,Color,,"https://help.graphisoft.com/AC/29/INT/_AC29_Help/150_UserInterfaceToolSettings/150_UserInterfaceToolSettings-40.htm (heading ""Hotspot Color Panel""; text ""Click the Color drop-down menu to either type a Pencolor number (1-255) for the Hotspot"")",,,
