@@ -56,6 +56,9 @@ GS::Optional<GS::UniString> CommandBase::GetSchemaDefinitions () const
             schemas.Push (responseSchema.Get ());
         }
         mSchemaDefinitions = GetCommonSchemaDefinitionsFor (schemas);
+        if (mSchemaDefinitions.HasValue ()) {
+            mSchemaDefinitions = ToArchicadSchema (mSchemaDefinitions.Get ());
+        }
     });
     return mSchemaDefinitions;
 }
@@ -75,6 +78,71 @@ GS::Optional<GS::UniString> CommandBase::GetRawResponseSchema () const
 GS::Optional<GS::UniString> CommandBase::GetResponseSchema () const
 {
     return {};
+}
+
+ArchicadSchemaCommand::ArchicadSchemaCommand (GS::Owner<CommandBase> command) :
+    mCommand (std::move (command))
+{
+}
+
+GS::String ArchicadSchemaCommand::GetName () const
+{
+    return mCommand->GetName ();
+}
+
+GS::String ArchicadSchemaCommand::GetNamespace () const
+{
+    return mCommand->GetNamespace ();
+}
+
+GS::Optional<GS::UniString> ArchicadSchemaCommand::GetSchemaDefinitions () const
+{
+    return mCommand->GetSchemaDefinitions ();
+}
+
+GS::Optional<GS::UniString> ArchicadSchemaCommand::GetInputParametersSchema () const
+{
+    // The schema never changes; call_once because Archicad may ask from more than one thread. Archicad parses it
+    // while Tapir registers its commands, so it gets the compact text (ToArchicadSchema).
+    std::call_once (mInputParametersSchemaOnce, [this] () {
+        mInputParametersSchema = mCommand->GetInputParametersSchema ();
+        if (mInputParametersSchema.HasValue ()) {
+            mInputParametersSchema = ToArchicadSchema (mInputParametersSchema.Get ());
+        }
+    });
+    return mInputParametersSchema;
+}
+
+GS::Optional<GS::UniString> ArchicadSchemaCommand::GetResponseSchema () const
+{
+    return mCommand->GetResponseSchema ();
+}
+
+API_AddOnCommandExecutionPolicy ArchicadSchemaCommand::GetExecutionPolicy () const
+{
+    return mCommand->GetExecutionPolicy ();
+}
+
+#ifdef ServerMainVers_2600
+bool ArchicadSchemaCommand::IsProcessWindowVisible () const
+{
+    return mCommand->IsProcessWindowVisible ();
+}
+#endif
+
+GS::ObjectState ArchicadSchemaCommand::Execute (const GS::ObjectState& parameters, GS::ProcessControl& processControl) const
+{
+    return mCommand->Execute (parameters, processControl);
+}
+
+void ArchicadSchemaCommand::OnResponseValidationFailed (const GS::ObjectState& response) const
+{
+    mCommand->OnResponseValidationFailed (response);
+}
+
+GSErrCode InstallArchicadSchemaCommand (GS::Owner<CommandBase> command)
+{
+    return ACAPI_AddOnAddOnCommunication_InstallAddOnCommandHandler (GS::NewOwned<ArchicadSchemaCommand> (std::move (command)));
 }
 
 GS::ObjectState CreateErrorResponse (GSErrCode errorCode, const GS::UniString& errorMessage)
@@ -180,6 +248,45 @@ void FreeNavigatorView (API_NavigatorView& navigatorView)
     BMKillPtr ((GSPtr*) &navigatorView.dimPrefs);
 }
 
+// The state of UndoableBatchScope. Commands run on Archicad's main thread, one at a time.
+static int  undoableBatchDepth = 0;
+static bool undoableBatchBodyFailed = false;
+
+UndoableBatchScope::UndoableBatchScope ()
+{
+    if (undoableBatchDepth == 0) {
+        undoableBatchBodyFailed = false;
+    }
+    ++undoableBatchDepth;
+}
+
+UndoableBatchScope::~UndoableBatchScope ()
+{
+    --undoableBatchDepth;
+}
+
+bool UndoableBatchScope::BodyFailed () const
+{
+    return undoableBatchBodyFailed;
+}
+
+bool UndoableBatchScope::IsOpen ()
+{
+    return undoableBatchDepth > 0;
+}
+
+GSErrCode CallUndoableCommand (const GS::UniString& undoString, const std::function<GSErrCode ()>& body)
+{
+    if (!UndoableBatchScope::IsOpen ()) {
+        return ACAPI_CallUndoableCommand (undoString, body);
+    }
+    const GSErrCode err = body ();
+    if (err != NoError) {
+        undoableBatchBodyFailed = true;
+    }
+    return err;
+}
+
 bool IsDryRun (const GS::ObjectState& parameters)
 {
     bool dryRun = false;
@@ -192,7 +299,7 @@ GSErrCode CallUndoableCommandUnlessDryRun (bool dryRun, const GS::UniString& und
     if (dryRun) {
         return NoError;
     }
-    return ACAPI_CallUndoableCommand (undoString, write);
+    return CallUndoableCommand (undoString, write);
 }
 
 void AddDryRunField (GS::ObjectState& response, bool dryRun)
@@ -214,7 +321,7 @@ GSErrCode CallUndoableCommandOrDryRun (bool dryRun, const GS::UniString& undoStr
     if (dryRun) {
         return body ();
     }
-    return ACAPI_CallUndoableCommand (undoString, body);
+    return CallUndoableCommand (undoString, body);
 }
 
 GS::ObjectState CreateWouldChangeExecutionResult (const GS::ObjectState& wouldChange)
@@ -363,6 +470,16 @@ bool   IsSame2DCoordinate (const API_Coord& c1, const API_Coord& c2)
 bool   IsSame2DCoordinate (const GS::ObjectState& o1, const GS::ObjectState& o2)
 {
     return IsSame2DCoordinate (Get2DCoordinateFromObjectState (o1), Get2DCoordinateFromObjectState (o2));
+}
+
+// Archicad may store an angle normalized to another full turn, so angles are compared modulo 2 pi.
+bool IsSameDirection (double angle1, double angle2)
+{
+    const double fullTurn = 2.0 * 3.14159265358979323846;
+    double diff = std::fmod (angle1 - angle2, fullTurn);
+    if (diff < 0.0)
+        diff += fullTurn;
+    return diff < 1e-6 || fullTurn - diff < 1e-6;
 }
 
 API_Coord Get2DCoordinateFromObjectState (const GS::ObjectState& objectState)
@@ -640,6 +757,28 @@ API_OverriddenPen GetOverriddenPenFromObjectState (const GS::ObjectState& os)
     }
     return pen;
 }
+
+API_Guid GetModelViewOptionGuid (const API_ModelViewOptions_Head& head, const GS::UniString& name)
+{
+    if (head.guid != APINULLGuid) {
+        return head.guid;
+    }
+
+    API_ModelViewOptions_Head searchHead = {};
+    searchHead.index = head.index;
+    CHTruncate (name.ToCStr (CC_UTF8).Get (), searchHead.name, sizeof (searchHead.name));
+    if (ACAPI_Navigator_ModelViewOptions_Search (&searchHead) != NoError || searchHead.index != head.index) {
+        return APINULLGuid;
+    }
+    return searchHead.guid;
+}
+
+void AddModelViewOptionId (GS::ObjectState& os, const API_Guid& guid)
+{
+    if (guid != APINULLGuid) {
+        os.Add ("modelViewOptionId", CreateGuidObjectState (guid));
+    }
+}
 #endif
 
 GS::UniString CoverFillTransformationTypeToString (API_CoverFillTransformationTypeID type)
@@ -883,6 +1022,45 @@ void AddBeamSectionFromMemo (const API_Guid& elemGuid, GS::ObjectState& os)
     }
 }
 
+// One cut of a Beam (#3238), in the shape of the BeamEndCut definition: customAngle only for a
+// Custom cut, the only type that uses it.
+GS::ObjectState CreateAssemblySegmentCutObjectState (const API_AssemblySegmentCutData& cut)
+{
+    GS::ObjectState os;
+    switch (cut.cutType) {
+        case APIAssemblySegmentCut_Horizontal:
+            os.Add ("cutType", GS::UniString ("Horizontal"));
+            break;
+        case APIAssemblySegmentCut_Vertical:
+            os.Add ("cutType", GS::UniString ("Vertical"));
+            break;
+        case APIAssemblySegmentCut_Custom:
+        default:
+            os.Add ("cutType", GS::UniString ("Custom"));
+            os.Add ("customAngle", cut.customAngle);
+            break;
+    }
+    return os;
+}
+
+// The cuts at the start and at the end of a Beam (#3238), or at the bottom and at the top of a
+// Column (#3299): the first and the last of its nSegments + 1 cuts; the ones between are the
+// joints of its segments.
+void AddEndCutsFromMemo (const API_Guid& elemGuid, GS::ObjectState& os)
+{
+    API_ElementMemo memo = {};
+    const GS::OnExit guard ([&memo] () { ACAPI_DisposeElemMemoHdls (&memo); });
+    if (ACAPI_Element_GetMemo (elemGuid, &memo, APIMemoMask_AssemblySegmentCut) != NoError || memo.assemblySegmentCuts == nullptr) {
+        return;
+    }
+    const GSSize nCuts = BMGetPtrSize (reinterpret_cast<GSPtr> (memo.assemblySegmentCuts)) / sizeof (API_AssemblySegmentCutData);
+    if (nCuts < 2) {
+        return;
+    }
+    os.Add ("begCut", CreateAssemblySegmentCutObjectState (memo.assemblySegmentCuts[0]));
+    os.Add ("endCut", CreateAssemblySegmentCutObjectState (memo.assemblySegmentCuts[nCuts - 1]));
+}
+
 void AddPolygonFromMemoCoords (const API_Guid& elemGuid, GS::ObjectState& os, const GS::String& coordsFieldName, const GS::Optional<GS::String>& arcsFieldName)
 {
     const auto& coords = os.AddList<GS::ObjectState> (coordsFieldName);
@@ -1111,12 +1289,39 @@ API_Coord3D Get3DCoordinateFromObjectState (const GS::ObjectState& objectState)
     return coordinate;
 }
 
+// Archicad keeps a color component as a 16-bit integer, converting the double by truncating
+// component * 65535 to unsigned short: a value outside 0...1 wraps around (1.2 became 0.2), and
+// k / 65535, which Archicad itself returns, became k - 1 whenever the product came out a hair below k,
+// so every write of what a Get read lowered it by 1/65535 (#3429). The value is clamped to 0...1 and
+// sent as the nearest 16-bit step plus a quarter step, which truncating and rounding both turn into
+// that step; 0 and 1 are sent exactly.
+static double ToArchicadColorComponent (double value)
+{
+    if (!(value > 0.0)) {
+        return 0.0;
+    }
+    if (value >= 1.0) {
+        return 1.0;
+    }
+    const double step = std::round (value * 65535.0);
+    if (step <= 0.0) {
+        return 0.0;
+    }
+    if (step >= 65535.0) {
+        return 1.0;
+    }
+    return (step + 0.25) / 65535.0;
+}
+
 API_RGBColor GetColorFromObjectState (const GS::ObjectState& objectState)
 {
     API_RGBColor color = {};
     objectState.Get ("red", color.f_red);
     objectState.Get ("green", color.f_green);
     objectState.Get ("blue", color.f_blue);
+    color.f_red = ToArchicadColorComponent (color.f_red);
+    color.f_green = ToArchicadColorComponent (color.f_green);
+    color.f_blue = ToArchicadColorComponent (color.f_blue);
     return color;
 }
 
@@ -2101,7 +2306,7 @@ GS::ObjectState ExecuteForEachIdInList (
     if (dryRun) {
         forEachItem ();
     } else {
-        const GSErrCode err = ACAPI_CallUndoableCommand (undoName, forEachItem);
+        const GSErrCode err = CallUndoableCommand (undoName, forEachItem);
         if (err != NoError && !itemsVisited) {
             // Archicad did not start the undoable command, so no item was handled: an empty
             // executionResults list would read as if nothing had been asked.
@@ -2206,6 +2411,20 @@ bool OpenDatabaseIfNeverOpened (const API_Guid& databaseId)
         return ACAPI_Window_ChangeWindow (&database) == NoError;
     }
     return false;
+}
+
+void OpenDatabasesIfNeverOpened (const GS::Array<API_Guid>& databaseIds)
+{
+    API_WindowInfo startingWindow = {};
+    const bool hasStartingWindow = ACAPI_Window_GetCurrentWindow (&startingWindow) == NoError;
+    bool openedWindow = false;
+    for (const API_Guid& databaseId : databaseIds) {
+        openedWindow = OpenDatabaseIfNeverOpened (databaseId) || openedWindow;
+    }
+    if (openedWindow && hasStartingWindow) {
+        ACAPI_Database_ChangeCurrentDatabase (&startingWindow);
+        ACAPI_Window_ChangeWindow (&startingWindow);
+    }
 }
 
 bool LoadElementHeaderByGuid (const API_Guid& elementGuid, API_Elem_Head& elementHeader)
@@ -2399,4 +2618,60 @@ GS::UniString DeleteUnfinishedElement (const API_Guid& elementGuid)
         return "so it was not created";
     }
     return GS::UniString ("and Archicad refused to delete it again, so it was left in the project with elementId ") + APIGuidToString (elementGuid);
+}
+
+GSErrCode GetSolidElementLinksOfElement (const API_Guid& elemGuid, SolidElementLinksOfElement& links)
+{
+    GS::Array<API_Guid> operators;
+    if (ACAPI_Element_SolidLink_GetOperators (elemGuid, &operators) == NoError) {
+        for (const API_Guid& operatorGuid : operators) {
+            SolidElementLink link;
+            link.other = operatorGuid;
+            if (ACAPI_Element_SolidLink_GetOperation (elemGuid, operatorGuid, &link.operation) != NoError ||
+                ACAPI_Element_SolidLink_GetFlags (elemGuid, operatorGuid, &link.flags) != NoError) {
+                return APIERR_GENERAL;
+            }
+            links.operators.Push (link);
+        }
+    }
+    GS::Array<API_Guid> targets;
+    if (ACAPI_Element_SolidLink_GetTargets (elemGuid, &targets) == NoError) {
+        for (const API_Guid& targetGuid : targets) {
+            SolidElementLink link;
+            link.other = targetGuid;
+            if (ACAPI_Element_SolidLink_GetOperation (targetGuid, elemGuid, &link.operation) != NoError ||
+                ACAPI_Element_SolidLink_GetFlags (targetGuid, elemGuid, &link.flags) != NoError) {
+                return APIERR_GENERAL;
+            }
+            links.targets.Push (link);
+        }
+    }
+    return NoError;
+}
+
+// The name of every story by its index.
+std::map<short, GS::UniString> GetStoryNames ()
+{
+    std::map<short, GS::UniString> names;
+    API_StoryInfo storyInfo = {};
+    if (ACAPI_ProjectSetting_GetStorySettings (&storyInfo) == NoError && storyInfo.data != nullptr) {
+        const short storyCount = storyInfo.lastStory - storyInfo.firstStory + 1;
+        for (short i = 0; i < storyCount; ++i) {
+            const API_StoryType& story = (*storyInfo.data)[i];
+            names[story.index] = GS::UniString (story.uName);
+        }
+    }
+    BMKillHandle (reinterpret_cast<GSHandle*> (&storyInfo.data));
+    return names;
+}
+
+// The renovation status as the commands name it (#/RenovationStatus).
+const char* RenovationStatusToString (API_RenovationStatusType status)
+{
+    switch (status) {
+        case API_ExistingStatus:   return "Existing";
+        case API_NewStatus:        return "New";
+        case API_DemolishedStatus: return "Demolished";
+        default:                   return "Undefined";
+    }
 }

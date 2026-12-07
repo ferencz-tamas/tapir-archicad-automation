@@ -933,7 +933,7 @@ var gSchemaDefinitions = {
             },
             "warnings": {
                 "type": "array",
-                "description": "What still refers to the deleted attribute: elements from hotlinked modules, a tool default, Favorite, attribute or rule that could not be written. What could not be rewritten to the replacement keeps a copy of the deleted attribute, whose attribute id the last warning names. For Layer: a tool default or Favorite that is still on the deleted layer.",
+                "description": "What still refers to the deleted attribute: elements from hotlinked modules, a tool default, Favorite, attribute or rule that could not be written. What could not be rewritten to the replacement keeps a copy of the deleted attribute, whose attribute id the last warning names. For Layer: a tool default or Favorite that is still on the deleted layer, and, with dryRun, the view and layout databases that were not read, by name (one Archicad reports as not existing yet, such as a view of a new project never opened, holds no element and is skipped, also without dryRun; one that could not be read for another reason is listed with its error, while without dryRun it stops the deletion with an error that names it).",
                 "items": {
                     "type": "string"
                 }
@@ -2211,7 +2211,7 @@ var gSchemaDefinitions = {
             "longitude": { "type": "number", "description": "Longitude in degrees." },
             "latitude": { "type": "number", "description": "Latitude in degrees." },
             "altitude": { "type": "number", "description": "Altitude in meters." },
-            "north": { "type": "number", "description": "The north direction in radians." },
+            "north": { "type": "number", "description": "The direction of geographic north in the project's XY plane, in radians (not degrees, unlike longitude and latitude). Counted counterclockwise, like the sun azimuth, which it turns by the same angle." },
             "year": { "type": "integer", "minimum": 0, "maximum": 65535 },
             "month": { "type": "integer", "minimum": 1, "maximum": 12 },
             "day": { "type": "integer", "minimum": 1, "maximum": 31 },
@@ -2414,7 +2414,7 @@ var gSchemaDefinitions = {
     },
     "ElementStateType": {
         "type": "string",
-        "description": "How GetElementChangesSince finds the changed elements between this state and another one. ModificationStamp (the default) compares the modification stamps of the elements, so any change to a tracked element counts. 3DModel compares the 3D model of the elements, so only a change that alters the 3D model counts, and capturing it generates the 3D model of the project. Two states can only be compared when they were captured with the same type. With either type the changes come from Archicad's element difference generator, which tracks the model elements: 2D elements such as texts, labels and hatches can be missing from the result even when they were created, modified or deleted.",
+        "description": "How GetElementChangesSince finds the changed elements between this state and another one. ModificationStamp (the default) compares the modification stamps of the elements, so any change to a tracked element counts. 3DModel compares the 3D model of the elements, so only a change that alters the 3D model counts, and capturing it generates the 3D model of the project; Archicad only sees the 3D model while the 3D window is the current window, so a 3DModel state can only be captured, and compared with the current project, from the 3D window, and the commands fail from other windows. Two states can only be compared when they were captured with the same type. With either type the changes come from Archicad's element difference generator, which tracks the model elements: 2D elements such as texts, labels and hatches can be missing from the result even when they were created, modified or deleted.",
         "enum": [
             "ModificationStamp",
             "3DModel"
@@ -3455,8 +3455,7 @@ var gSchemaDefinitions = {
                 "type": "number"
             },
             "lineType": {
-                "type": "string",
-                "enum": ["Solid", "Dashed", "Symbol"]
+                "$ref": "#/LineTypeKind"
             },
             "period": {
                 "type": "number"
@@ -4295,6 +4294,10 @@ var gSchemaDefinitions = {
             "modifiersIncludeStretch": {
                 "type": "boolean",
                 "description": "True when profileModifiers were measured on the stretched profile, so a modifier whose dimension crosses a stretch zone includes the stretch; false when they were measured on the element's original (unstretched) profile, without the stretch. Absent when neither profile carries modifiers."
+            },
+            "measuredOnProfileAttribute": {
+                "type": "boolean",
+                "description": "True when Archicad returned no profile of this beam or column segment, or one without its profile attribute and modifiers, so width, height and profileModifiers were measured on the profile attribute itself, as GetProfiles measures them: they leave out the segment's own size and stretch (its nominal size is in GetDetailsOfElements). Absent otherwise."
             }
         },
         "additionalProperties": false,
@@ -4676,8 +4679,7 @@ var gSchemaDefinitions = {
                 "type": "integer"
             },
             "cutFillOrientation": {
-                "type": "string",
-                "enum": ["ProjectOrigin", "ElementOrigin", "FitToSkin"]
+                "$ref": "#/CutFillOrientation"
             },
             "thermalConductivity": {
                 "type": "number"
@@ -4872,6 +4874,44 @@ var gSchemaDefinitions = {
                 "$ref": "#/ErrorItem"
             }
         ]
+    },
+    "HotlinkNodeChanged": {
+        "type": "object",
+        "description": "The result of a successful relink or update of a hotlink node.",
+        "properties": {
+            "success": {
+                "type": "boolean",
+                "enum": [ true ]
+            },
+            "hotlinkNodeId": {
+                "$ref": "#/HotlinkNodeId",
+                "description": "The id the node has afterwards, the one GetHotlinks lists and the commands that take a node need from now on. Archicad may give a relinked or updated node a new id and move its placed instances to it; the id given is then no longer the node."
+            }
+        },
+        "additionalProperties": false,
+        "required": [
+            "success",
+            "hotlinkNodeId"
+        ]
+    },
+    "HotlinkNodeChangedOrFailed": {
+        "type": "object",
+        "description": "The node's id afterwards, or why the change failed.",
+        "oneOf": [
+            {
+                "$ref": "#/HotlinkNodeChanged"
+            },
+            {
+                "$ref": "#/FailedExecutionResult"
+            }
+        ]
+    },
+    "HotlinkNodeChangeResults": {
+        "type": "array",
+        "description": "One result per requested node, in order: success with the id the node has afterwards, or why it failed.",
+        "items": {
+            "$ref": "#/HotlinkNodeChangedOrFailed"
+        }
     },
     "HotlinkOwnersOfElement": {
         "type": "object",
@@ -5322,11 +5362,11 @@ var gSchemaDefinitions = {
             },
             "width": {
                 "type": "number",
-                "minimum": 0.0, "exclusiveMinimum": true
+                "minimum": 0.0, "not": {"enum": [0.0]}
             },
             "height": {
                 "type": "number",
-                "minimum": 0.0, "exclusiveMinimum": true,
+                "minimum": 0.0, "not": {"enum": [0.0]},
                 "description": "Only used for the Rectangular type."
             }
         },
@@ -5742,14 +5782,13 @@ var gSchemaDefinitions = {
             },
             "z": {
                 "type": "number",
-                "description": "Z value of the coordinate."
+                "description": "Z value of the coordinate. 0 when left out."
             }
         },
         "additionalProperties": false,
         "required": [
             "x",
-            "y",
-            "z"
+            "y"
         ]
     },
     "CoordinateSystem3D": {
@@ -6047,15 +6086,21 @@ var gSchemaDefinitions = {
         "properties": {
             "red": {
                 "type": "number",
-                "description": "Red value between 0.0 and 1.0"
+                "description": "Red value between 0.0 and 1.0",
+                "minimum": 0,
+                "maximum": 1
             },
             "green": {
                 "type": "number",
-                "description": "Green value between 0.0 and 1.0"
+                "description": "Green value between 0.0 and 1.0",
+                "minimum": 0,
+                "maximum": 1
             },
             "blue": {
                 "type": "number",
-                "description": "Blue value between 0.0 and 1.0"
+                "description": "Blue value between 0.0 and 1.0",
+                "minimum": 0,
+                "maximum": 1
             }
         },
         "additionalProperties": false,
@@ -6592,10 +6637,31 @@ var gSchemaDefinitions = {
         ]
     },
     "NavigatorItemIdOrDatabaseIdAndWindowType": {
-        "description": "Identifies the window to change to. Either a navigatorItemId on its own (the navigator item's saved view settings are applied), or a windowType optionally narrowed to a specific databaseId, or a databaseId on its own (its window type is resolved automatically).",
-        "oneOf": [
+        "description": "Identifies the window to change to. Either a navigatorItemId (the navigator item's saved view settings are applied; a windowType, databaseId or storyIndex given with it is ignored), or a windowType optionally narrowed to a specific databaseId, or a databaseId on its own (its window type is resolved automatically).",
+        "anyOf": [
             {
-                "$ref": "#/NavigatorItemIdArrayItem"
+                "type": "object",
+                "properties": {
+                    "navigatorItemId": {
+                        "$ref": "#/NavigatorItemId"
+                    },
+                    "windowType": {
+                        "$ref": "#/WindowType",
+                        "description": "Ignored when navigatorItemId is given."
+                    },
+                    "databaseId": {
+                        "$ref": "#/DatabaseId",
+                        "description": "Ignored when navigatorItemId is given."
+                    },
+                    "storyIndex": {
+                        "type": "integer",
+                        "description": "Ignored when navigatorItemId is given."
+                    }
+                },
+                "additionalProperties": false,
+                "required": [
+                    "navigatorItemId"
+                ]
             },
             {
                 "$ref": "#/DatabaseIdAndWindowType"
@@ -6768,7 +6834,26 @@ var gSchemaDefinitions = {
             "Empty",
             "Symbol",
             "LinearGradient",
-            "RadialGradient"
+            "RadialGradient",
+            "Image"
+        ]
+    },
+    "LineTypeKind": {
+        "type": "string",
+        "description": "The kind of a Line attribute (line type): a solid, a dashed or a symbol line.",
+        "enum": [
+            "Solid",
+            "Dashed",
+            "Symbol"
+        ]
+    },
+    "CutFillOrientation": {
+        "type": "string",
+        "description": "The orientation of a Building Material's cut fill.",
+        "enum": [
+            "ProjectOrigin",
+            "ElementOrigin",
+            "FitToSkin"
         ]
     },
     "ProfileUseWith": {
@@ -6980,7 +7065,8 @@ var gSchemaDefinitions = {
         "type": "string",
         "enum": [
             "Straight",
-            "Trapezoid"
+            "Trapezoid",
+            "Polygonal"
         ],
         "description": "The wall's plan outline shape, distinct from its cross section shape."
     },
@@ -7146,7 +7232,7 @@ var gSchemaDefinitions = {
             "Modified",
             "Unknown"
         ],
-        "description": "The Drawing Manager's Status column: UpToDate (OK) when the drawing matches its source, Modified when the source changed since the drawing was last updated, Unknown when the status cannot be determined (e.g. a missing external source)."
+        "description": "The Drawing Manager's Status column: UpToDate (OK) when the drawing matches its source, Modified when the source changed since the drawing was last updated, Unknown when the status cannot be determined (e.g. a missing external source). Unknown also covers a status Archicad has not worked out yet, as right after the project is opened or after a model change; opening the Drawing Manager (or its Check Status button) works it out without opening a layout. Opening a layout (ChangeWindow) updates its auto-update drawings, so a read afterwards shows them UpToDate, not their real status."
     },
     "DrawingLinkType": {
         "type": "string",
@@ -7899,7 +7985,7 @@ var gSchemaDefinitions = {
     },
     "AssociativeWitnessPoint": {
         "type": "object",
-        "description": "A witness point of a dimension. Give elementId (with line, inIndex, special, nodeType, nodeStatus and nodeId as needed) for a point associated with an element, or only coordinate for a static point that is not associated with any element, like a point added by hand on empty space. elementId together with coordinate gives an associative point at that location on the element. Points on wall faces (line true) only work on a dimension whose direction is perpendicular to the faces: Archicad rejects or removes a dimension that is even slightly oblique to them (#2505).",
+        "description": "A witness point of a dimension. Give elementId (with line, inIndex, special, nodeType, nodeStatus and nodeId as needed, or on a polygon element vertexIndex instead of inIndex and nodeId) for a point associated with an element, or only coordinate (or coordinate3D) for a static point that is not associated with any element, like a point added by hand on empty space. elementId together with coordinate gives an associative point at that location on the element. Points on wall faces (line true) only work on a dimension whose direction is perpendicular to the faces: Archicad rejects or removes a dimension that is even slightly oblique to them (#2505).",
         "properties": {
             "elementId": {
                 "$ref": "#/ElementId"
@@ -7908,13 +7994,17 @@ var gSchemaDefinitions = {
                 "$ref": "#/Coordinate2D",
                 "description": "Without elementId: the position of a static (non-associative) witness point; the other fields are ignored for a static point. With elementId: the location of the associative point on the referenced element (written to its base location), e.g. where the dimension line crosses a long or oblique wall face; without it Archicad chooses the point, e.g. the middle of a wall edge. Archicad does not keep it on wall faces (line true): it moves the point to the middle of the face (reported in Archicad 30, #2505). Whether it is kept on other kinds of base is not verified."
             },
+            "coordinate3D": {
+                "$ref": "#/Coordinate3D",
+                "description": "Instead of coordinate, only for a static point (without elementId): its position in 3D, written to the point's 3D location (API_Base loc3D, which GetDimensionData returns as coordinate3D) and its x and y to its plan position. A level mark placed by hand in a 3D Document stores the 3D point it measures this way (#3551). Not together with coordinate. When Archicad does not keep it, the command reports an error instead of creating the dimension."
+            },
             "line": {
                 "type": "boolean",
-                "description": "True for a point on an edge of the element rather than on a node (API_Base line), e.g. on a wall face or on an edge of a slab. On a polygon edge (a Slab, Zone, Roof, Mesh or Fill) give coordinate too, a point on that edge: without it Archicad places the point at (0, 0), and the command reports an error instead of creating the dimension (#3004)."
+                "description": "True for a point on an edge of the element rather than on a node (API_Base line), e.g. on a wall face or on an edge of a slab. On a polygon edge (a Slab, Zone, Roof, Mesh, Fill or Polyline) give coordinate too, a point on that edge, or vertexIndex, which puts the point in the middle of a straight edge: without either Archicad places the point at (0, 0), and the command reports an error instead of creating the dimension (#3004, #633)."
             },
             "inIndex": {
                 "type": "integer",
-                "description": "Subindex of the element's node (API_Base inIndex). On a polygon element (a Slab, for example) the 1-based index of the vertex among all the coordinates of the element's polygon, as GetPolygonVertexIdsOfElements returns it; with line true it is the edge from that vertex to the next. Always give it together with nodeId there: the vertexId of that vertex, or with line true the edgeId of that edge."
+                "description": "Subindex of the element's node (API_Base inIndex). On a polygon element (a Slab, for example) the 1-based index of the vertex among all the coordinates of the element's polygon, as GetPolygonVertexIdsOfElements returns it; with line true it is the edge from that vertex to the next. Always give it together with nodeId there: the vertexId of that vertex, also with line true."
             },
             "special": {
                 "type": "integer"
@@ -7928,7 +8018,17 @@ var gSchemaDefinitions = {
             "nodeId": {
                 "type": "number",
                 "minimum": 0.0,
-                "description": "Polygon vertex or edge ID (API_Base node_id), for elements with a polygon: the vertexId of the vertex at inIndex, or with line true the edgeId of the edge that starts at inIndex, as GetPolygonVertexIdsOfElements returns them. It is the ID Archicad keeps for the vertex or edge, not its position in the polygon: on an edited slab it can be any number, and an edge's ID differs from the ID of its start vertex (#3034). With a nodeId that is not the ID of the vertex or edge at inIndex, or without inIndex, Archicad does not attach the point to the element, and the command reports an error instead of creating the dimension (#3004)."
+                "description": "Polygon vertex ID (API_Base node_id), for elements with a polygon: the vertexId of the vertex at inIndex, as GetPolygonVertexIdsOfElements returns it, also with line true, where inIndex is the start point of the edge (the DevKit documents node_id as the polygon vertex id, not the edgeId, #633). It is the ID Archicad keeps for the vertex, not its position in the polygon: on an edited slab it can be any number. With a nodeId that is not the vertexId of the point at inIndex, or without inIndex, Archicad does not attach the point to the element, and the command reports an error instead of creating the dimension (#3004)."
+            },
+            "vertexIndex": {
+                "type": "integer",
+                "minimum": 0,
+                "description": "Instead of inIndex and nodeId: the 0-based position of a vertex in a contour of the element's polygon (contourIndex, the outline by default), for a Slab, Roof, Mesh, Fill or Polyline. It counts the vertices in the order of polygonOutline in GetDetailsOfElements, starting at 0 with its first point, as GetPolygonVertexIdsOfElements lists the points of the contour; the closing point that repeats the first vertex is not counted. The command looks up the inIndex and the vertex ID (nodeId) itself; a polygon without vertex IDs (a Polyline, for example) gets nodeId 0. Not on a Zone: the Archicad API gives no vertex IDs for a zone's polygon and Archicad 30 did not attach a zone point by its inIndex alone, so vertexIndex on a Zone is an error (https://archicad-api.com/limits/). With line true it is the edge from this vertex to the next one, which the command refers to by the vertexId of this vertex; without a coordinate the point is put in the middle of a straight edge (an arc edge needs coordinate). A vertexIndex out of range, or on an element without a polygon, is an error. Not together with inIndex or nodeId (#633)."
+            },
+            "contourIndex": {
+                "type": "integer",
+                "minimum": 0,
+                "description": "The contour vertexIndex counts in: 0 (the default) for the outline, 1 and up for the holes in the order of holes in GetDetailsOfElements, as the contours of GetPolygonVertexIdsOfElements. Only with vertexIndex."
             }
         },
         "additionalProperties": false
@@ -8275,7 +8375,7 @@ var gSchemaDefinitions = {
             "depth": {
                 "type": "number",
                 "description": "How far each segment looks. Applied to every segment. Defaults to 1.0.",
-                "minimum": 0.0, "exclusiveMinimum": true
+                "minimum": 0.0, "not": {"enum": [0.0]}
             },
             "name": {
                 "type": "string",
@@ -8655,7 +8755,7 @@ var gSchemaDefinitions = {
             },
             "isEditable": {
                 "type": "boolean",
-                "description": "Whether users may edit the value of the property on elements (Property Manager: Editable)."
+                "description": "Whether users may edit the value of the property on elements. The Archicad API keeps custom properties editable: false fails the item, and leaves the property as it was, when the property still reads editable afterwards."
             },
             "groupId": {
                 "$ref": "#/PropertyGroupId",
@@ -8801,6 +8901,124 @@ var gSchemaDefinitions = {
         "required": [
             "propertyId"
         ]
+    },
+    "PropertyValueSummary": {
+        "type": "object",
+        "description": "The values a property has across a set of elements, as Archicad displays them in the project's units: the distinct values with their counts, the blanks, and the elements the property does not apply to.",
+        "properties": {
+            "propertyId": {
+                "$ref": "#/PropertyId"
+            },
+            "elementCount": {
+                "type": "integer",
+                "description": "The number of elements read."
+            },
+            "notAvailableCount": {
+                "type": "integer",
+                "description": "The number of elements the property is not available for (it does not apply to them, or Archicad could not evaluate it)."
+            },
+            "blank": {
+                "type": "object",
+                "description": "The elements whose value is empty.",
+                "properties": {
+                    "count": {
+                        "type": "integer"
+                    },
+                    "sampleElements": {
+                        "$ref": "#/Elements",
+                        "description": "A few of them, when samples were asked for."
+                    }
+                },
+                "additionalProperties": false,
+                "required": [
+                    "count"
+                ]
+            },
+            "distinctValueCount": {
+                "type": "integer",
+                "description": "The number of different non-empty values."
+            },
+            "values": {
+                "type": "array",
+                "description": "The values, the most frequent first.",
+                "items": {
+                    "type": "object",
+                    "properties": {
+                        "value": {
+                            "type": "string",
+                            "description": "The value as Archicad displays it."
+                        },
+                        "count": {
+                            "type": "integer",
+                            "description": "The number of elements with this value."
+                        },
+                        "sampleElements": {
+                            "$ref": "#/Elements",
+                            "description": "A few elements with this value, when samples were asked for."
+                        }
+                    },
+                    "additionalProperties": false,
+                    "required": [
+                        "value",
+                        "count"
+                    ]
+                }
+            },
+            "valuesTruncated": {
+                "type": "boolean",
+                "description": "True when more values qualified than were listed."
+            }
+        },
+        "additionalProperties": false,
+        "required": [
+            "propertyId",
+            "elementCount",
+            "notAvailableCount",
+            "blank",
+            "distinctValueCount",
+            "values"
+        ]
+    },
+    "PropertyCriterion": {
+        "type": "object",
+        "properties": {
+            "propertyId": {
+                "$ref": "#/PropertyId"
+            },
+            "propertyName": {
+                "type": "string",
+                "description": "Case-insensitive property definition name, as shown in the project's language. An error is returned when it matches no property, or properties in more than one group and propertyGroupName is not given. Prefer propertyId in scripts that must work in any language."
+            },
+            "propertyGroupName": {
+                "type": "string",
+                "description": "Case-insensitive property group name, to choose between properties of the same name in different groups."
+            },
+            "operator": {
+                "type": "string",
+                "description": "Evaluation operator. Default is 'equals'. hasValue (alias hasAnyValue) matches a property with a value, isUserUndefined (alias isUndefined) one set to undefined by the user, isNotAvailable one that does not apply to the element. isDefault matches a property whose value comes from its default, hasCustomValue one whose value was set on the element (also to undefined). Archicad gives the default status only together with the evaluated value, so isDefault and hasCustomValue take as long as reading the value, also for expression properties.",
+                "enum": [
+                    "equals",
+                    "notEquals",
+                    "contains",
+                    "greaterThan",
+                    "lessThan",
+                    "greaterOrEqual",
+                    "lessOrEqual",
+                    "hasValue",
+                    "hasAnyValue",
+                    "isUndefined",
+                    "isUserUndefined",
+                    "isNotAvailable",
+                    "isDefault",
+                    "hasCustomValue"
+                ]
+            },
+            "value": {
+                "type": "string",
+                "description": "Expected value as a string. Required for the comparison operators. For number, integer, length, area, volume and angle properties, equals, notEquals and the range operators compare numbers in internal units (m, m², m³, rad) written with a decimal point, independent of the project's display settings; other properties compare the displayed text, case-insensitively."
+            }
+        },
+        "additionalProperties": false
     },
     "PropertyIds": {
         "type": "array",
@@ -12217,7 +12435,7 @@ var gSchemaDefinitions = {
             "Unknown"
         ]
     },
-    "DrawingPrimitiveRenovationStatus": {
+    "RenovationStatus": {
         "type": "string",
         "enum": [
             "Undefined",
@@ -12372,7 +12590,7 @@ var gSchemaDefinitions = {
             },
             "surfaceType": {
                 "type": "integer",
-                "description": "The surface type of the polygon: the numeric value of API_SurfaceTypeID as ACAPI_Polygon_PolygonId2SurfaceType returns it."
+                "description": "The surface type of the polygon: the numeric value of API_SurfaceTypeID as ACAPI_Polygon_PolygonId2SurfaceType returns it. 0 (APISurfaceType_NotSpecified) for a polygon Archicad has no surface type for: surface types exist only for beams, columns, slabs, walls, shells and roofs, so every polygon of a window, door or other GDL-based element has 0."
             }
         },
         "additionalProperties": false,
@@ -13313,7 +13531,7 @@ var gSchemaDefinitions = {
             },
             "saveFlags": {
                 "type": "object",
-                "description": "Which settings the view stores: the \"stored in this view\" checkboxes of the View Settings dialog. A stored setting whose name field is empty is a custom (unnamed) one; a setting that is not stored is not part of the view at all, which the name fields alone cannot tell apart. Always complete in a GetViewSettings response. In SetViewSettings every flag is optional, a flag that is not given keeps its current value, and a flag given here overrides the one implied by drawingScale, zoom, structureDisplay or saveZoom.",
+                "description": "Which settings the view stores: the \"stored in this view\" checkboxes of the View Settings dialog. A stored setting whose name field is empty is a custom (unnamed) one; a setting that is not stored is not part of the view at all, which the name fields alone cannot tell apart. Always complete in a GetViewSettings response. In SetViewSettings every flag is optional, a flag that is not given keeps its current value, and a flag given here overrides the one implied by drawingScale, zoom, rotation, translation, structureDisplay or saveZoom.",
                 "properties": {
                     "zoom": {
                         "type": "boolean",
@@ -13349,7 +13567,7 @@ var gSchemaDefinitions = {
             },
             "rotation": {
                 "type": "number",
-                "description": "View rotation angle in radians, derived from transformationMatrix. Read via GetViewSettings; use SetViewRotation to change it."
+                "description": "View rotation angle in radians, derived from transformationMatrix. Archicad keeps the rotation only together with a stored zoom, so giving it to SetViewSettings also turns saveFlags.zoom on, as SetViewRotation does: a view that stores no zoom and is given no zoom gets the extent of its elements as zoom box. The item fails, writing nothing, when saveFlags.zoom is given as false, or when the view stores no zoom, none is given and it has no elements."
             },
             "transformationMatrix": {
                 "type": "array",
@@ -13362,7 +13580,7 @@ var gSchemaDefinitions = {
             },
             "translation": {
                 "type": "object",
-                "description": "SetViewSettings only: the translation part of the view transformation (indices 3 and 7 of transformationMatrix), so that view coordinates = rotation applied to model coordinates + translation. rotation leaves the translation as it is; without this field the translation is not changed. {x: 0, y: 0} clears it. Never returned by GetViewSettings (read it from transformationMatrix).",
+                "description": "SetViewSettings only: the translation part of the view transformation (indices 3 and 7 of transformationMatrix), so that view coordinates = rotation applied to model coordinates + translation. rotation leaves the translation as it is; without this field the translation is not changed. {x: 0, y: 0} clears it. Like rotation, it is kept only together with a stored zoom and turns saveFlags.zoom on the same way. Never returned by GetViewSettings (read it from transformationMatrix).",
                 "properties": {
                     "x": { "type": "number" },
                     "y": { "type": "number" }
@@ -13960,6 +14178,14 @@ var gSchemaDefinitions = {
                 "$ref": "#/AttributeId",
                 "description": "Present when the cross section uses a custom extruded profile rather than a building material."
             },
+            "begCut": {
+                "$ref": "#/BeamEndCut",
+                "description": "The cut at the start (begCoordinate) of the beam."
+            },
+            "endCut": {
+                "$ref": "#/BeamEndCut",
+                "description": "The cut at the end (endCoordinate) of the beam."
+            },
             "segments": {
                 "type": "array",
                 "description": "The surfaces and the geometry (cross section, taper and length) of each segment of the beam, in the order of the beam's segments (segmentIndex of a BeamSegment).",
@@ -13982,12 +14208,17 @@ var gSchemaDefinitions = {
     },
     "CurtainWallPatternSize": {
         "type": "number",
-        "minimum": 0.0,
-        "exclusiveMinimum": true
+        "minimum": 0.0, "not": {"enum": [0.0]}
     },
     "CurtainWallFlexibleIndex": {
         "type": "integer",
         "minimum": 0
+    },
+    "NewElementDrawIndex": {
+        "type": "integer",
+        "minimum": 1,
+        "maximum": 14,
+        "description": "Optional Display Order level (1 to 14) of the new element, the drawIndex GetDetailsOfElements returns and SetDetailsOfElements sets. The element is moved to it right after it is created, in the same undo step. When omitted the new element stays where Archicad puts it: on the default level of its type, on top of the elements already there. When Archicad does not keep the level, the new element is deleted again and the item fails, naming the level it got."
     },
     "ShellClass": {
         "type": "string",
@@ -15135,6 +15366,14 @@ var gSchemaDefinitions = {
                 "$ref": "#/ColumnVeneer",
                 "description": "The veneer of the first segment, the key ModifyColumns and CreateColumns write to all segments, so it can be sent back as it is read. Each segment's own veneer is in segments."
             },
+            "begCut": {
+                "$ref": "#/BeamEndCut",
+                "description": "The cut at the bottom of the column (the first of its cuts)."
+            },
+            "endCut": {
+                "$ref": "#/BeamEndCut",
+                "description": "The cut at the top of the column (the last of its cuts)."
+            },
             "segments": {
                 "type": "array",
                 "description": "The segments of the column, in the order Archicad keeps them: the surfaces, the cross section, the taper and the length of each.",
@@ -15149,6 +15388,29 @@ var gSchemaDefinitions = {
             "zCoordinate",
             "height",
             "bottomOffset"
+        ]
+    },
+    "BeamEndCut": {
+        "type": "object",
+        "description": "The cut at one end of a beam or a column (the end cuts of the Beam Settings and the Column Settings): horizontal, vertical, or at a custom angle, for example a 45 degree cut tip.",
+        "properties": {
+            "cutType": {
+                "type": "string",
+                "enum": [
+                    "Horizontal",
+                    "Vertical",
+                    "Custom"
+                ],
+                "description": "Horizontal or Vertical cut the end along that plane; Custom cuts it at customAngle."
+            },
+            "customAngle": {
+                "type": "number",
+                "description": "The angle of a Custom cut in radians (45 degrees is 0.785398), as Archicad stores it. Only with cutType Custom: a write gives it exactly then, and a read returns it only then. Read a beam or column whose end you cut by hand in Archicad to see which angle gives which cut. For a column, the Column Settings dialog (End Cuts and Axis) shows 90 degrees plus this angle: 0.392699 (22.5 degrees) shows 112.50 degrees, and a negative angle tilts the cut the other way (-22.5 degrees shows 67.50 degrees)."
+            }
+        },
+        "additionalProperties": false,
+        "required": [
+            "cutType"
         ]
     },
     "BeamSegmentSurfaces": {
@@ -15398,12 +15660,12 @@ var gSchemaDefinitions = {
             },
             "width": {
                 "type": "number",
-                "minimum": 0.0, "exclusiveMinimum": true,
+                "minimum": 0.0, "not": {"enum": [0.0]},
                 "description": "Cross section width of this segment (at its start when it is tapered)."
             },
             "depth": {
                 "type": "number",
-                "minimum": 0.0, "exclusiveMinimum": true,
+                "minimum": 0.0, "not": {"enum": [0.0]},
                 "description": "Cross section depth (height) of this segment (at its start when it is tapered)."
             },
             "isWidthAndHeightLinked": {
@@ -15428,7 +15690,7 @@ var gSchemaDefinitions = {
             },
             "length": {
                 "$ref": "#/AssemblySegmentLengthModification",
-                "description": "The length scheme of this segment. Refused when Archicad returns no scheme for the segment."
+                "description": "The length scheme of this segment. Refused when Archicad returns no scheme for the segment. The lengths are read back after the write and written once more when Archicad stored others; the item fails, naming the stored lengths, when it still keeps others (proportions count by their share of the Proportional segments)."
             }
         },
         "additionalProperties": false
@@ -15628,12 +15890,12 @@ var gSchemaDefinitions = {
             },
             "width": {
                 "type": "number",
-                "minimum": 0.0, "exclusiveMinimum": true,
+                "minimum": 0.0, "not": {"enum": [0.0]},
                 "description": "Cross section width of the segment (at its start, for a tapered segment)."
             },
             "height": {
                 "type": "number",
-                "minimum": 0.0, "exclusiveMinimum": true,
+                "minimum": 0.0, "not": {"enum": [0.0]},
                 "description": "Cross section height of the segment (at its start, for a tapered segment)."
             },
             "isWidthAndHeightLinked": {
@@ -15658,12 +15920,12 @@ var gSchemaDefinitions = {
             },
             "endWidth": {
                 "type": "number",
-                "minimum": 0.0, "exclusiveMinimum": true,
+                "minimum": 0.0, "not": {"enum": [0.0]},
                 "description": "Cross section width at the end of a tapered segment. Archicad uses it only when isHomogeneous is false."
             },
             "endHeight": {
                 "type": "number",
-                "minimum": 0.0, "exclusiveMinimum": true,
+                "minimum": 0.0, "not": {"enum": [0.0]},
                 "description": "Cross section height at the end of a tapered segment. Archicad uses it only when isHomogeneous is false."
             },
             "isEndWidthAndHeightLinked": {
@@ -16365,7 +16627,7 @@ var gSchemaDefinitions = {
             },
             "size": {
                 "type": "number",
-                "minimum": 0, "exclusiveMinimum": true,
+                "minimum": 0, "not": {"enum": [0]},
                 "description": "The arrowhead size in mm."
             },
             "pen": {
@@ -17177,7 +17439,7 @@ var gSchemaDefinitions = {
             },
             "length": {
                 "type": "number",
-                "minimum": 0.0, "exclusiveMinimum": true,
+                "minimum": 0.0, "not": {"enum": [0.0]},
                 "description": "The length of one repetition (API_RailingDistributionData::length)."
             },
             "patternAmount": {
@@ -17798,6 +18060,20 @@ var gSchemaDefinitions = {
             "aboveViewLineTypeId": {
                 "$ref": "#/AttributeId",
                 "description": "Line type of the curtain wall's view above the cut plane on the floor plan, the overhead lines (API_CurtainWallType::overheadLineType). Omitted when not set."
+            },
+            "frameClasses": {
+                "type": "array",
+                "description": "The custom frame classes of the curtain wall (API_ElementMemo::cWallFrameDefaults), as ModifyCurtainWallClasses changes them. Omitted when Archicad cannot return them.",
+                "items": {
+                    "$ref": "#/CurtainWallFrameClass"
+                }
+            },
+            "panelClasses": {
+                "type": "array",
+                "description": "The panel classes of the curtain wall (API_ElementMemo::cWallPanelDefaults), as ModifyCurtainWallClasses changes them. Omitted when Archicad cannot return them.",
+                "items": {
+                    "$ref": "#/CurtainWallPanelClass"
+                }
             }
         },
         "additionalProperties": false,
@@ -17823,6 +18099,91 @@ var gSchemaDefinitions = {
             "pen",
             "belowViewLinePen",
             "aboveViewLinePen"
+        ]
+    },
+    "CurtainWallFrameClass": {
+        "type": "object",
+        "description": "A custom frame class of a curtain wall: the defaults its frames of that class take.",
+        "properties": {
+            "classIndex": {
+                "type": "integer",
+                "description": "The number of the frame class, as the frames and the cells of CreateCurtainWalls and ModifyCurtainWallFrames number it: 4 is the first custom frame class of the curtain wall, 5 the second and so on (0 to 3 are the built-in Deleted, Division, Corner and Boundary classes, which are not listed)."
+            },
+            "className": {
+                "type": "string",
+                "description": "The name of the frame class, as the Curtain Wall Settings list it and GetDetailsOfElements returns it for a frame."
+            },
+            "frameContour": {
+                "type": "object",
+                "description": "The contour of the frames of the class. a1 and a2 are equal and add up to the width of the frame in its Frame Settings (a 60 mm wide frame has a1 and a2 of 0.03); b2 is its depth outside (h) and b1 + b2 its whole depth (b).",
+                "properties": {
+                    "a1": {
+                        "type": "number",
+                        "description": "Contour width inside: half of the frame width."
+                    },
+                    "a2": {
+                        "type": "number",
+                        "description": "Contour width outside: half of the frame width."
+                    },
+                    "b1": {
+                        "type": "number",
+                        "description": "Contour length inside: the frame depth minus b2."
+                    },
+                    "b2": {
+                        "type": "number",
+                        "description": "Contour length outside."
+                    }
+                },
+                "additionalProperties": false,
+                "required": [
+                    "a1",
+                    "a2",
+                    "b1",
+                    "b2"
+                ]
+            }
+        },
+        "additionalProperties": false,
+        "required": [
+            "classIndex",
+            "className",
+            "frameContour"
+        ]
+    },
+    "CurtainWallPanelClass": {
+        "type": "object",
+        "description": "A panel class of a curtain wall: the defaults its panels of that class take.",
+        "properties": {
+            "classIndex": {
+                "type": "integer",
+                "description": "The number of the panel class, as the panels, the cells of CreateCurtainWalls and ModifyCurtainWallPanels number it: 1 is the first panel class of the curtain wall, 2 the second and so on."
+            },
+            "className": {
+                "type": "string",
+                "description": "The name of the panel class, as the Curtain Wall Settings list it and GetDetailsOfElements returns it for a panel."
+            },
+            "thickness": {
+                "type": "number",
+                "description": "The thickness of the panels of the class."
+            },
+            "outerSurfaceId": {
+                "$ref": "#/AttributeId",
+                "description": "The surface on the outer side of the panels (API_CWPanelType::outerSurfaceMaterial). Omitted when the class does not override it, so the panels show the surface of their building material."
+            },
+            "innerSurfaceId": {
+                "$ref": "#/AttributeId",
+                "description": "The surface on the inner side of the panels (API_CWPanelType::innerSurfaceMaterial). Omitted when the class does not override it."
+            },
+            "edgeSurfaceId": {
+                "$ref": "#/AttributeId",
+                "description": "The surface of the edges of the panels (API_CWPanelType::cutSurfaceMaterial). Omitted when the class does not override it."
+            }
+        },
+        "additionalProperties": false,
+        "required": [
+            "classIndex",
+            "className",
+            "thickness"
         ]
     },
     "CurtainWallSegmentDetails": {
@@ -19396,12 +19757,12 @@ var gSchemaDefinitions = {
             },
             "widthFactor": {
                 "type": "number",
-                "minimum": 0, "exclusiveMinimum": true,
+                "minimum": 0, "not": {"enum": [0]},
                 "description": "Width scale of the characters (1 is 100 %)."
             },
             "spacingFactor": {
                 "type": "number",
-                "minimum": 0, "exclusiveMinimum": true,
+                "minimum": 0, "not": {"enum": [0]},
                 "description": "Spacing scale between the characters (1 is 100 %)."
             }
         },
@@ -19424,7 +19785,7 @@ var gSchemaDefinitions = {
             },
             "size": {
                 "type": "number",
-                "minimum": 0, "exclusiveMinimum": true,
+                "minimum": 0, "not": {"enum": [0]},
                 "description": "The marker size, the API's markerData.markerSize, which the DevKit calls the size in millimeters at the drawing scale. Compare it with the marker size of the Dimension Settings before relying on it: on Archicad 29 a linear dimension whose dialog showed 1.0 read 2.5 here."
             }
         },
@@ -19449,7 +19810,7 @@ var gSchemaDefinitions = {
             },
             "advanced": {
                 "type": "boolean",
-                "description": "Centered method: use the advanced logic (API advanced)."
+                "description": "Centered method: use the advanced logic (API advanced). Give it with method Centered: Archicad 29 did not keep it on a linear dimension with the Flexible method (#3422)."
             }
         },
         "additionalProperties": false
@@ -19529,7 +19890,7 @@ var gSchemaDefinitions = {
             },
             "arrowSize": {
                 "type": "number",
-                "minimum": 0, "exclusiveMinimum": true,
+                "minimum": 0, "not": {"enum": [0]},
                 "description": "The size of the arrowhead in millimeters (API arrowData.arrowSize)."
             }
         },
@@ -20783,7 +21144,7 @@ var gSchemaDefinitions = {
             "method": {
                 "$ref": "#/StairHeadroomMethod"
             },
-            "height": { "type": "number", "minimum": 0.0, "exclusiveMinimum": true, "description": "The height of the headroom." },
+            "height": { "type": "number", "minimum": 0.0, "not": {"enum": [0.0]}, "description": "The height of the headroom." },
             "leftOffset": { "type": "number", "description": "The offset of the headroom from the left side of the stair." },
             "rightOffset": { "type": "number", "description": "The offset of the headroom from the right side of the stair." }
         },
@@ -21951,8 +22312,7 @@ var gSchemaDefinitions = {
             },
             "levelAngle": {
                 "type": "number",
-                "minimum": 0.0,
-                "exclusiveMinimum": true
+                "minimum": 0.0, "not": {"enum": [0.0]}
             },
             "height": {
                 "type": "number",
@@ -21960,8 +22320,7 @@ var gSchemaDefinitions = {
             },
             "angle": {
                 "type": "number",
-                "minimum": 0.0,
-                "exclusiveMinimum": true,
+                "minimum": 0.0, "not": {"enum": [0.0]},
                 "description": "The same as levelAngle, as GetDetailsOfElements reads it."
             }
         },
@@ -22079,7 +22438,7 @@ var gSchemaDefinitions = {
                 "items": {
                     "$ref": "#/DesignOptionIdArrayItem"
                 },
-                "description": "The list of active design options in the combination."
+                "description": "The list of active design options in the combination. A combination has one active design option per set, so at most one option of each set may be listed; two options of the same set give an error and the combination is not created."
             }
         },
         "additionalProperties": false,
@@ -22330,7 +22689,7 @@ var gSchemaDefinitions = {
             },
             "north": {
                 "type": "number",
-                "description": "north direction in radians"
+                "description": "The direction of geographic north in the project's XY plane, in radians (not degrees, unlike longitude and latitude). Counted counterclockwise, like the sun azimuth, which it turns by the same angle."
             }
         },
         "additionalProperties": false,
@@ -22387,7 +22746,7 @@ var gSchemaDefinitions = {
             },
             "north": {
                 "type": "number",
-                "description": "north direction in radians"
+                "description": "The direction of geographic north in the project's XY plane, in radians (not degrees, unlike longitude and latitude). Counted counterclockwise, like the sun azimuth, which it turns by the same angle."
             }
         },
         "additionalProperties": false,
@@ -22512,7 +22871,7 @@ var gSchemaDefinitions = {
         "properties": {
             "azimuth": {
                 "type": "number",
-                "description": "The sun azimuth in degrees: the direction of the sun in the project's XY plane, as the 3D Projection Settings show it."
+                "description": "The sun azimuth in degrees: the direction of the sun in the project's XY plane, as the 3D Projection Settings show it. It is counted counterclockwise, not clockwise like a compass bearing: azimuth = north of the project location (converted from radians to degrees) - the compass bearing of the sun (clockwise from geographic north), modulo 360. With north 0 it is 360 - the compass bearing: a morning sun at bearing 100 (east) has azimuth 260."
             },
             "altitude": {
                 "type": "number",
@@ -22871,7 +23230,7 @@ var gSchemaDefinitions = {
             },
             "roomLSize": {
                 "type": "number",
-                "minimum": 0.0, "exclusiveMinimum": true,
+                "minimum": 0.0, "not": {"enum": [0.0]},
                 "description": "Letter size of the zone (roomLSize of the Archicad API) in millimetres, not in metres like the other lengths. The zone stamps of the current Archicad libraries size their texts with their own parameters (GetGDLParametersOfElements, SetGDLParametersOfElements), so this value may not change how the stamp looks."
             },
             "referencePosition": {
@@ -22924,7 +23283,7 @@ var gSchemaDefinitions = {
     },
     "ZoneCoverFill": {
         "type": "object",
-        "description": "The cover fill of a zone on the floor plan. GetDetailsOfElements returns every field; when setting, only the given fields are changed.",
+        "description": "The cover fill of a zone on the floor plan. GetDetailsOfElements returns every field; when setting, only the given fields are changed. ModifyZones and SetDetailsOfElements read the zone back: a useLocalOrigo, locOrigo or fillAngle that Archicad did not keep makes the item fail and is named in it; the other details given are applied (#3409).",
         "properties": {
             "use": {
                 "type": "boolean",
@@ -23356,7 +23715,7 @@ var gSchemaDefinitions = {
             },
             "rasterizeDPI": {
                 "type": "number",
-                "minimum": 0, "exclusiveMinimum": true,
+                "minimum": 0, "not": {"enum": [0]},
                 "description": "The resolution, in dots per inch, a PDF drawing is rasterized at (API_DrawingType::rasterizeDPI)."
             },
             "anchorPoint": {
@@ -23404,7 +23763,7 @@ var gSchemaDefinitions = {
     "TypeSpecificSettings": {
         "description": "Defines the modifiable type-specific settings for an element. Used as input for SET requests.",
         "type": "object",
-        "oneOf": [
+        "anyOf": [
             {
                 "$ref": "#/WallSettings"
             },
@@ -23495,7 +23854,8 @@ var gSchemaDefinitions = {
         "$ref": "#/PropertyDataType"
             },
             "isEditable": {
-        "type": "boolean"
+        "type": "boolean",
+        "description": "Whether users may edit the value of the property on elements. The Archicad API keeps custom properties editable, so send true: false gives an error item, and creates no property, when the new property still reads editable."
             },
             "defaultValue": {
         "$ref": "#/PropertyDefaultValue",
@@ -23878,7 +24238,7 @@ var gSchemaDefinitions = {
             },
             "name": {
                 "type": "string",
-                "description": "The name of the library part, as GetAvailableLibraryParts returns it in documentName and GetDetailsOfElements in libPart.name."
+                "description": "The name of the library part, as GetAvailableLibraryParts returns it in documentName or fileName, FindLibraryParts in name and GetDetailsOfElements in libPart.name. It is found with or without the '.gsm' extension."
             },
             "unId": {
                 "type": "string",
@@ -26204,10 +26564,12 @@ var gSchemaDefinitions = {
                 "$ref": "#/ElectricalLoads"
             },
             "voltageDrop": {
-                "type": "number"
+                "type": "number",
+                "description": "The voltage drop as Archicad's API reports it (ElectricalCircuit::GetVoltageDrop), passed on unchanged. Not a voltage drop in volts or percent: in Archicad 30 build 3001 it equals the wiring type's cross-sectional area (mm2) times estimatedCableLength (m), and the load has no effect on it (#3451). To estimate the drop, use the circuit's demandLoad, voltage and estimatedCableLength with the crossSectionalArea of its wiring type from GetElectricalProjectSettings."
             },
             "estimatedCableLength": {
-                "type": "number"
+                "type": "number",
+                "description": "The estimated cable length of the circuit, in meters."
             }
         },
         "additionalProperties": false,
@@ -27505,7 +27867,8 @@ var gSchemaDefinitions = {
         "type": "object",
         "properties": {
             "domain": {
-                "$ref": "#/MEPDomain"
+                "$ref": "#/MEPDomain",
+                "description": "Ventilation or Piping: Archicad has no Flexible Segment tool in the CableCarrier domain, and a segment asked for in it gets an error item."
             },
             "controlPoints": {
                 "type": "array",
@@ -27564,7 +27927,7 @@ var gSchemaDefinitions = {
             "length": {
                 "type": "number",
                 "description": "Optional length of the take-off in meters, set after placing it; must be positive. The length of the Take-Off tool when not given.",
-                "minimum": 0, "exclusiveMinimum": true
+                "minimum": 0, "not": {"enum": [0]}
             },
             "defaults": {
                 "type": "object",
@@ -29034,7 +29397,11 @@ var gSchemaDefinitions = {
             },
             "storyIndex": {
                 "type": "integer",
-                "description": "The index of the story the element is assigned to in the IFC model."
+                "description": "The index of the story the element is assigned to in the IFC model: its home story, whose IfcBuildingStorey contains it."
+            },
+            "story": {
+                "$ref": "#/IFCObject",
+                "description": "The IfcBuildingStorey that contains the element in the IFC model."
             }
         },
         "additionalProperties": false,
@@ -29403,7 +29770,7 @@ var gSchemaDefinitions = {
         "properties": {
             "name": {
                 "type": "string",
-                "description": "The name of the loaded library part file with its extension, as returned in the fileName field of GetAvailableLibraryParts or the name field of FindLibraryParts (e.g. 'Door 26.gsm')."
+                "description": "The name of the loaded library part: its file name, as returned in the fileName field of GetAvailableLibraryParts or the name field of FindLibraryParts (e.g. 'Door 26.gsm'), or its documentName. It is found with or without the '.gsm' extension."
             },
             "index": {
                 "type": "integer",
@@ -29663,7 +30030,7 @@ var gSchemaDefinitions = {
             },
             "day": {
                 "type": "integer",
-                "description": "1 to 31. Archicad can also report 0, which SetGDLDate accepts back.",
+                "description": "1 to 31, at most the days of the month: SetGDLDate refuses 30 February or 31 April. Archicad can also report 0, which SetGDLDate accepts back.",
                 "minimum": 0,
                 "maximum": 31
             },
@@ -29883,7 +30250,7 @@ var gSchemaDefinitions = {
         "properties": {
             "name": {
                 "type": "string",
-                "description": "The name of the loaded library part file with its extension, as returned in the fileName field of GetAvailableLibraryParts (e.g. 'My Door.gsm')."
+                "description": "The name of the loaded library part: its file name, as returned in the fileName field of GetAvailableLibraryParts (e.g. 'My Door.gsm'), or its documentName. It is found with or without the '.gsm' extension."
             }
         },
         "additionalProperties": false,
@@ -30201,7 +30568,7 @@ var gSchemaDefinitions = {
             },
             "size": {
                 "type": "integer",
-                "description": "The size of the section content in bytes. Missing when Archicad could not read the section, for example a protected one without its password."
+                "description": "The size of the section content in bytes; for a text section whose raw data Archicad does not give, the length of its text in UTF-8. Missing when Archicad could not read the section, for example a protected one without its password."
             },
             "isText": {
                 "type": "boolean",
@@ -30388,7 +30755,7 @@ var gSchemaDefinitions = {
         "properties": {
             "name": {
                 "type": "string",
-                "description": "The name of the loaded library part file with its extension, as returned in the fileName field of GetAvailableLibraryParts (e.g. 'Door 26.gsm')."
+                "description": "The name of the loaded library part: its file name, as returned in the fileName field of GetAvailableLibraryParts (e.g. 'Door 26.gsm'), or its documentName. It is found with or without the '.gsm' extension."
             }
         },
         "additionalProperties": false,
@@ -31028,7 +31395,7 @@ var gSchemaDefinitions = {
             },
             "folderPath": {
                 "type": "array",
-                "description": "The path of the folder the Favorite is in, as Archicad gives it. Empty for the root folder.",
+                "description": "The folder the Favorite is in, the folder names from the root of the Favorites palette down, without the root itself, in the form the folder commands take (e.g. the folderPath of GetFavoriteContents). Empty for the root folder.",
                 "items": {
                     "type": "string"
                 }
@@ -34042,7 +34409,7 @@ var gSchemaDefinitions = {
     },
     "AnalyticalEdgeLoadCustomData": {
         "type": "object",
-        "description": "The curve of an analytical edge load. CreateAnalyticalLoads needs at least one curve.",
+        "description": "The curve of an analytical edge load. CreateAnalyticalLoads needs at least one curve, and stores it only for a load on a CustomEdge part.",
         "properties": {
             "curve": {
                 "type": "array",
@@ -34058,7 +34425,7 @@ var gSchemaDefinitions = {
     },
     "AnalyticalSurfaceLoadCustomData": {
         "type": "object",
-        "description": "The contour of an analytical surface load. CreateAnalyticalLoads needs at least one curve.",
+        "description": "The contour of an analytical surface load. CreateAnalyticalLoads needs at least one curve, and stores it only for a load on a CustomSurface part.",
         "properties": {
             "contour": {
                 "type": "array",
@@ -34282,7 +34649,8 @@ var gSchemaDefinitions = {
                 "type": "number"
             },
             "drawIndex": {
-                "type": "number"
+                "type": "number",
+                "description": "The element's level in Archicad's Display Order: a whole number from 1 to 14, where an element of a higher level is drawn over one of a lower level (1 is the back, 14 the front). Among the elements of the same level the order is the placing order. Set it with drawIndex of SetDetailsOfElements."
             },
             "hotlinkId": {
                 "$ref": "#/ElementId",
@@ -34845,12 +35213,12 @@ var gSchemaDefinitions = {
             "totalHeight": {
                 "type": "number",
                 "description": "Total height of the stair.",
-                "minimum": 0.0, "exclusiveMinimum": true
+                "minimum": 0.0, "not": {"enum": [0.0]}
             },
             "flightWidth": {
                 "type": "number",
                 "description": "Width of the stair flight.",
-                "minimum": 0.0, "exclusiveMinimum": true
+                "minimum": 0.0, "not": {"enum": [0.0]}
             },
             "stepNum": {
                 "type": "integer",
@@ -34860,12 +35228,12 @@ var gSchemaDefinitions = {
             "riserHeight": {
                 "type": "number",
                 "description": "Height of each riser.",
-                "minimum": 0.0, "exclusiveMinimum": true
+                "minimum": 0.0, "not": {"enum": [0.0]}
             },
             "treadDepth": {
                 "type": "number",
                 "description": "Depth (going) of each tread.",
-                "minimum": 0.0, "exclusiveMinimum": true
+                "minimum": 0.0, "not": {"enum": [0.0]}
             },
             "finishVisible": {
                 "type": "boolean",
@@ -35495,7 +35863,7 @@ var gSchemaDefinitions = {
                 "type": "integer"
             },
             "renovationStatus": {
-                "$ref": "#/DrawingPrimitiveRenovationStatus"
+                "$ref": "#/RenovationStatus"
             },
             "lineType": {
                 "$ref": "#/AttributeIdArrayItem",
@@ -36841,7 +37209,7 @@ var gSchemaDefinitions = {
     },
     "DimensionPreferencesUpdate": {
         "type": "object",
-        "description": "The Dimensions page: the dimension standard and the format (unit, decimals, extra accuracy and zero handling) of each dimension type.",
+        "description": "The Dimensions page: the dimension standard and the format (unit, decimals, extra accuracy and zero handling) of each dimension type. The page is read back after writing; a given field Archicad kept (Archicad 29 keeps the formats of the dimension standard) fails the item, naming the field.",
         "properties": {
             "dimensionStandardIndex": {
                 "type": "integer",
@@ -37559,7 +37927,8 @@ var gSchemaDefinitions = {
                 "type": "number"
             },
             "drawIndex": {
-                "type": "number"
+                "type": "number",
+                "description": "The element's level in Archicad's Display Order: a whole number from 1 to 14, where an element of a higher level is drawn over one of a lower level (1 is the back, 14 the front). Among the elements of the same level the order is the placing order. Set it with drawIndex of SetDetailsOfElements."
             },
             "hotlinkId": {
                 "$ref": "#/ElementId",
@@ -37939,15 +38308,15 @@ var gSchemaDefinitions = {
             },
             "showLineAtBeginning": {
                 "type": "boolean",
-                "description": "Show line at the beginning point."
+                "description": "Show line at the beginning point. SetSectionsAndElevationsDetails reads it back and fails the item when Archicad did not keep it."
             },
             "showLineAtMiddle": {
                 "type": "boolean",
-                "description": "Show line at the middle point."
+                "description": "Show line at the middle point. SetSectionsAndElevationsDetails reads it back and fails the item when Archicad did not keep it."
             },
             "showLineAtEnd": {
                 "type": "boolean",
-                "description": "Show line at the end point."
+                "description": "Show line at the end point. SetSectionsAndElevationsDetails reads it back and fails the item when Archicad did not keep it."
             },
             "textSize": {
                 "type": "number",
@@ -38258,12 +38627,12 @@ var gSchemaDefinitions = {
             },
             "winderStepNumBackward": {
                 "type": "integer",
-                "description": "Optional, 1 by default. The number of winder steps before a Winder turn (Number of Winder Steps backward).",
+                "description": "Optional, 1 by default. The number of winder steps before a Winder turn (Number of Winder Steps backward), used when numOfWindersType is Fixed. With Fixed, Archicad often refuses a stair with fewer than 2 winder steps on a side (#3152): give 2 or more on both sides.",
                 "minimum": 0
             },
             "winderStepNumForward": {
                 "type": "integer",
-                "description": "Optional, 1 by default. The number of winder steps after a Winder turn (Number of Winder Steps forward).",
+                "description": "Optional, 1 by default. The number of winder steps after a Winder turn (Number of Winder Steps forward), used when numOfWindersType is Fixed. With Fixed, Archicad often refuses a stair with fewer than 2 winder steps on a side (#3152): give 2 or more on both sides.",
                 "minimum": 0
             },
             "numOfWindersType": {
@@ -38286,6 +38655,10 @@ var gSchemaDefinitions = {
                 "type": "integer",
                 "description": "Optional, 2 by default. The number of steps on a DividedLanding turn when dividedLandingNumOfWindersType is Fixed (Fixed Number of Goings).",
                 "minimum": 0
+            },
+            "symmetricalLandingOffset": {
+                "type": "boolean",
+                "description": "Optional, false by default. Whether the lead edge offset and the trail edge offset of the landing of this turn are linked (Lead Edge Offset and Trail Edge Offset are linked)."
             }
         },
         "additionalProperties": false,
@@ -38453,6 +38826,10 @@ var gSchemaDefinitions = {
             "dividedLandingFixedNumOfSteps": {
                 "type": "integer",
                 "description": "The number of steps on a DividedLanding turn whose division method is Fixed."
+            },
+            "symmetricalLandingOffset": {
+                "type": "boolean",
+                "description": "Whether the lead edge offset and the trail edge offset of the landing of this turn are linked."
             }
         },
         "additionalProperties": false,

@@ -404,7 +404,7 @@
          "items": {
           "$ref": "#/DesignOptionIdArrayItem"
          },
-         "description": "The list of active design options in the combination."
+         "description": "The list of active design options in the combination. A combination has one active design option per set, so at most one option of each set may be listed; two options of the same set give a failed execution result and the combination is not changed."
         }
        },
        "additionalProperties": false,
@@ -923,10 +923,26 @@
        "type": "object",
        "oneOf": [
         {
-         "$ref": "#/HotlinkDesignOptionsByNode"
+         "properties": {
+          "hotlinkNodeId": {
+           "$ref": "#/HotlinkNodeId"
+          }
+         },
+         "additionalProperties": false,
+         "required": [
+          "hotlinkNodeId"
+         ]
         },
         {
-         "$ref": "#/HotlinkDesignOptionsByElement"
+         "properties": {
+          "elementId": {
+           "$ref": "#/ElementId"
+          }
+         },
+         "additionalProperties": false,
+         "required": [
+          "elementId"
+         ]
         }
        ]
       }
@@ -1068,7 +1084,9 @@
      "isMainModel"
     ]
    },
-   "grasshopperComponents": [],
+   "grasshopperComponents": [
+    "GetDefaultDesignOptionComponent"
+   ],
    "example": {
     "path": "archicad-addon/Examples/DesignOptions/GetDefaultDesignOption.py",
     "url": "https://github.com/ENZYME-APD/tapir-archicad-automation/blob/main/archicad-addon/Examples/DesignOptions/GetDefaultDesignOption.py",
@@ -1887,28 +1905,6 @@
    ],
    "description": "MainModelOnly: the view shows only the main model, no design option. Standard: the view shows a design option combination. Custom: the view shows a set of design options modified by the user, without a name. Missing: the combination of the view was deleted."
   },
-  "HotlinkDesignOptionsByNode": {
-   "properties": {
-    "hotlinkNodeId": {
-     "$ref": "#/HotlinkNodeId"
-    }
-   },
-   "additionalProperties": false,
-   "required": [
-    "hotlinkNodeId"
-   ]
-  },
-  "HotlinkDesignOptionsByElement": {
-   "properties": {
-    "elementId": {
-     "$ref": "#/ElementId"
-    }
-   },
-   "additionalProperties": false,
-   "required": [
-    "elementId"
-   ]
-  },
   "Guid": {
    "type": "string",
    "description": "A Globally Unique Identifier (or Universally Unique Identifier) in its string representation as defined in RFC 4122.",
@@ -2162,7 +2158,7 @@
      "items": {
       "$ref": "#/DesignOptionIdArrayItem"
      },
-     "description": "The list of active design options in the combination."
+     "description": "The list of active design options in the combination. A combination has one active design option per set, so at most one option of each set may be listed; two options of the same set give an error and the combination is not created."
     }
    },
    "additionalProperties": false,

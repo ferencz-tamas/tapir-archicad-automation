@@ -163,7 +163,7 @@ Parameters:
 
 - `activeDesignOptionsInCombinations` (array of object, required)
   - `designOptionCombinationId` (DesignOptionCombinationId, required)
-  - `activeDesignOptions` (array of DesignOptionIdArrayItem, required): The list of active design options in the combination.
+  - `activeDesignOptions` (array of DesignOptionIdArrayItem, required): The list of active design options in the combination. A combination has one active design option per set, so at most one option of each set may be listed; two options of the same set give a failed execution result and the combination is not changed.
 
 Returns:
 
@@ -365,7 +365,7 @@ Group: Design Options Commands. Added in Tapir 2.0.0. Docs: https://archicad-api
 
 Parameters:
 
-- `hotlinks` (array of HotlinkDesignOptionsByNode or HotlinkDesignOptionsByElement, required): The hotlink nodes (hotlinkNodeId from GetHotlinks) and placed hotlink instances (elementId of a Hotlink element) to read the design option table of.
+- `hotlinks` (array of object or object, required): The hotlink nodes (hotlinkNodeId from GetHotlinks) and placed hotlink instances (elementId of a Hotlink element) to read the design option table of.
 
 Returns:
 
@@ -420,6 +420,8 @@ Returns:
 
 - `isMainModel` (boolean, required): True when new elements go to the Main Model, false when they go to designOption.
 - `designOption` (DesignOptionDetails): The default design option, which new elements go to. Only present when isMainModel is false.
+
+Grasshopper: `GetDefaultDesignOptionComponent`
 
 Example: [archicad-addon/Examples/DesignOptions/GetDefaultDesignOption.py](https://github.com/ENZYME-APD/tapir-archicad-automation/blob/main/archicad-addon/Examples/DesignOptions/GetDefaultDesignOption.py): Reads the default design option with GetDefaultDesignOption, before and after making a new option the default. Creates a design option set with one option, puts the default back as it was and deletes the set at the end. Requires Archicad 29 or later.
 
@@ -711,16 +713,6 @@ object
 
 string ("MainModelOnly", "Standard", "Custom", "Missing"): MainModelOnly: the view shows only the main model, no design option. Standard: the view shows a design option combination. Custom: the view shows a set of design options modified by the user, without a name. Missing: the combination of the view was deleted.
 
-### HotlinkDesignOptionsByNode
-
-object
-- `hotlinkNodeId` (HotlinkNodeId, required)
-
-### HotlinkDesignOptionsByElement
-
-object
-- `elementId` (ElementId, required)
-
 ### Guid
 
 string: A Globally Unique Identifier (or Universally Unique Identifier) in its string representation as defined in RFC 4122.
@@ -814,7 +806,7 @@ object
 
 object
 - `name` (string, required): The name of the design option combination.
-- `activeDesignOptions` (array of DesignOptionIdArrayItem, required): The list of active design options in the combination.
+- `activeDesignOptions` (array of DesignOptionIdArrayItem, required): The list of active design options in the combination. A combination has one active design option per set, so at most one option of each set may be listed; two options of the same set give an error and the combination is not created.
 
 ### ElementsOfDesignOption
 

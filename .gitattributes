@@ -19,5 +19,14 @@ docs/**/index.md linguist-generated
 docs/sitemap.xml linguist-generated
 docs/robots.txt linguist-generated
 
+# tools/self_host_fonts.py: the website's fonts, copied from Google Fonts (run by hand)
+docs/assets/fonts/** linguist-generated
+
+# tools/render_share_images.js: the link preview images, drawn from the pages (run by hand)
+docs/assets/share/*.png linguist-generated
+
 # tools/generate_element_field_table.py
 archicad-addon/Sources/ElementFieldTable.cpp linguist-generated
+
+# archicad-addon/Test/FieldAudit/field_round_trip_audit.py, run on a live Archicad (#3227)
+archicad-addon/Test/FieldAudit/results/*.json linguist-generated
