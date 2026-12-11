@@ -68,6 +68,33 @@ They complement each other; none is meant to replace the other.
 Settings stays the guided way: typed, checked, with drop-downs. The JSON components are the general way
 for the cases it does not cover.
 
+## Schema mode (second step)
+
+Some of what Settings does well can be offered by the JSON components too, as an **optional** mode, so the
+free mode stays as described above.
+
+A *Schema* menu on Serialize JSON (and Deserialize JSON), saved with the definition: `Free` (default) or
+`<Tool> / <Panel>`, taken from the existing `ToolSettings/<Tool>.json` tables. In a schema mode:
+
+- Keys are checked against the table. An unknown key, or one that Archicad only reads, gives a warning
+  instead of being dropped silently (what Settings does today).
+- Values are converted to the field's type (number, boolean, enum) and a wrong one is an error message.
+- The allowed values of an enum field are shown in the input's tooltip.
+- One value for all elements, or exactly as many as elements, else an error (the rule of the tool components).
+
+Taken over in both modes: elements are handled one by one (a list or tree branch per element), and Sync keeps
+the wires of an input that still exists when it rebuilds the inputs, as Settings' `Rebuild` does.
+
+Not taken over, on purpose:
+
+- One typed input per setting (`SettingKind`). That is Settings itself; a JSON component stays one wire per object.
+- The options value list (#4005). It is a general component and stays one.
+- *Lock Structure* writing `null` in a schema mode, because the `null` would reach the Add-On.
+
+The cost is a second code path and the upkeep of the tables, which exist and have a checker already. When
+the schema mode reaches parity, Settings and Read Settings could be hidden (`GH_Exposure.hidden`) for a
+release and removed in the next, as the repository does for replaced components. That is a later decision.
+
 ## Things to decide
 
 1. **Code or design.** jSwan and Tapir are both MIT. Either port the code, keeping jSwan's copyright
@@ -81,10 +108,13 @@ for the cases it does not cover.
 5. **Sync and wires.** jSwan rebuilds the Serialize's inputs when it syncs, which drops their wires.
    Keeping the wires of an input that still exists (as Settings' `Rebuild` does) is better.
 6. **Null.** Whether *Lock Structure* is offered at all on a component that feeds the Add-On.
+7. **Schema mode.** Whether it is wanted at all, and whether it is a second pull request (proposed) or part
+   of the first.
 
 ## Steps
 
 1. The two components and their icons, in `Utilities`, with a test in `TapirGrasshopperPlugin.Tests`
-   (round trip: Deserialize, Serialize with Sync, same JSON).
+   (round trip: Deserialize, Serialize with Sync, same JSON). Sync keeps the wires of inputs that still exist.
 2. The Grasshopper guide (`docs/grasshopper/index.html`) with the workflow above.
 3. An example definition: Refresh, Deserialize, change, Serialize, Execute on Walls.
+4. Later, a separate pull request: the schema mode (menu, checks, typed values, tooltips).
