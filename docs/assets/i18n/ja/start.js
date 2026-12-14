@@ -26,6 +26,8 @@
         '<strong>手動でインストールしたい場合：</strong><a href="https://github.com/ENZYME-APD/tapir-archicad-automation/releases/latest">最新リリース</a>からお使いの Archicad バージョン用の <code>TapirAddOn_AC&lt;version&gt;_Win.apx</code> または <code>TapirAddOn_AC&lt;version&gt;_Mac.zip</code> をダウンロードし、Archicad で <em>Options &gt; Add-On Manager &gt; Edit List of Available Add-Ons &gt; Add</em> を開いてファイルを選び、<em>OK</em> をクリックします。',
     'Tapir keeps itself up to date: it tells you when a new version is out and installs it for you.':
         'Tapir は自動で最新の状態を保ちます。新しいバージョンが出ると知らせ、インストールまで行います。',
+    'No <em>Tapir</em> menu after a restart, or the installer blocked? <a href="../help/">Troubleshooting</a> walks through the checks.':
+        '再起動しても <em>Tapir</em> メニューが出ない、またはインストーラーがブロックされた場合は、<a href="../help/">トラブルシューティング</a>で順に確認できます。',
     'Uninstall or remove Tapir': 'Tapir のアンインストール・削除',
     'Close Archicad, run the installer again, select the Archicad versions and click <em>Uninstall</em>. If Tapir was installed for all users of the computer, choose that option first (it needs administrator rights).':
         'Archicad を閉じ、インストーラーをもう一度実行して Archicad のバージョンを選び、<em>アンインストール</em>をクリックします。このコンピューターのすべてのユーザー用にインストールした場合は、先にそのオプションを選んでください（管理者権限が必要です）。',
@@ -47,8 +49,8 @@
         'ほかのサーバーがすでに書かれている場合は残したまま、<span class="mono">mcpServers</span> の中に <span class="mono">ArchicadTapir</span> の項目だけを追加し、その前の項目の後ろにカンマを付けます。',
     'With a project open in Archicad, ask it: "What Archicad projects do I have open?" An AI assistant can change the model too, so try changes on a copy of your project first.':
         'Archicad でプロジェクトを開いた状態で、「開いている Archicad プロジェクトはどれですか?」と聞いてください。AI アシスタントはモデルを変更することもできるので、変更はまずプロジェクトのコピーで試してください。',
-    '<a href="../ai/#mcp-servers">The full setup for Claude, Antigravity, Codex and local models, and what to do when it does not work</a>':
-        '<a href="../ai/#mcp-servers">Claude、Antigravity、Codex、ローカルモデルの詳しい設定と、うまくいかないときの対処法</a>',
+    '<a href="../mcp/#mcp-servers">The full setup for Claude, Antigravity, Codex and local models, and what to do when it does not work</a>':
+        '<a href="../mcp/#mcp-servers">Claude、Antigravity、Codex、ローカルモデルの詳しい設定と、うまくいかないときの対処法</a>',
 
     // 4. More scripts
     'Add more scripts': 'スクリプトを追加',

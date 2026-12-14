@@ -1,4 +1,5 @@
 #include "ProjectCommands.hpp"
+#include "ElementCreationCommands.hpp"
 #include "MigrationHelper.hpp"
 #include "Location.hpp"
 #include "FileSystem.hpp"
@@ -609,8 +610,7 @@ GS::Optional<GS::UniString> InterpretAutoTextsCommand::GetInputParametersSchema 
                 "type": "array",
                 "description": "The autotexts to resolve, either as they are written in the content of a Text or Label element, e.g. '<LAYOUTID>' or '<PROPERTY-69A58F6F-DD3B-478D-B5EF-09A16BD0C548>', or as bare keys without the surrounding '<' and '>', e.g. 'LAYOUTID'.",
                 "items": {
-                    "type": "string",
-                    "minLength": 1
+                    "$ref": "#/AutoTextExpression"
                 },
                 "minItems": 1
             },
@@ -637,17 +637,7 @@ GS::Optional<GS::UniString> InterpretAutoTextsCommand::GetRawResponseSchema () c
                 "items": {
                     "oneOf": [
                         {
-                            "type": "object",
-                            "properties": {
-                                "value": {
-                                    "type": "string",
-                                    "description": "The resolved value of the autotext."
-                                }
-                            },
-                            "additionalProperties": false,
-                            "required": [
-                                "value"
-                            ]
+                            "$ref": "#/InterpretedAutoText"
                         },
                         {
                             "$ref": "#/ErrorItem"
@@ -902,8 +892,7 @@ GS::Optional<GS::UniString> GetNoteAutotextsCommand::GetInputParametersSchema ()
                 "description": "The type of the element that owns the note, e.g. 'Dimension', 'RadialDimension', 'LevelDimension' or 'AngleDimension'."
             },
             "dimensionAppearance": {
-                "type": "string",
-                "enum": ["Linear", "Cumulative", "Baseline", "Elevation"],
+                "$ref": "#/DimensionAppearance",
                 "description": "Optional dimension type, as in the Dimension Settings, whose note autotexts are listed when noteOwnerType is 'Dimension'. Defaults to Linear. Not allowed with other owner types."
             }
         },
@@ -1822,6 +1811,14 @@ GS::ObjectState CreateProjectInfoGroupsCommand::Execute (const GS::ObjectState& 
                 continue;
             }
 
+            // Archicad 30 puts a new group first, so the groups of one call came out in reverse order
+            // before the template's; the command puts it at the end of the list, as documented.
+            const GSErrCode moveErr = ACAPI_ProjectInfo_MoveGroup (groupGuid, std::nullopt);
+            if (moveErr != NoError) {
+                projectInfoGroupIdsOrErrors (CreateProjectInfoErrorResponse (moveErr, "The Project Info group was created first in the list, but could not be moved to the end"));
+                continue;
+            }
+
             projectInfoGroupIdsOrErrors (CreateIdObjectState ("projectInfoGroupId", groupGuid));
         }
         return NoError;
@@ -2056,6 +2053,20 @@ GS::String GetHotlinksCommand::GetName () const
     return "GetHotlinks";
 }
 
+GS::Optional<GS::UniString> GetHotlinksCommand::GetInputParametersSchema () const
+{
+    return R"({
+        "type": "object",
+        "properties": {
+            "sourceLocation": {
+                "type": "string",
+                "description": "Optional. Only the hotlink nodes of this source file are listed (the location of a top level node). Archicad keeps a node it created without a placed instance even after it is deleted, so a script lists the nodes of its own file with it. All nodes are listed when it is not given."
+            }
+        },
+        "additionalProperties": false
+    })";
+}
+
 GS::Optional<GS::UniString> GetHotlinksCommand::GetRawResponseSchema () const
 {
     return R"({
@@ -2077,7 +2088,8 @@ static GS::Optional<GS::UniString> GetLocationOfHotlink (const API_Guid& hotlink
     API_HotlinkNode hotlinkNode = {};
     hotlinkNode.guid = hotlinkGuid;
 
-    ACAPI_Hotlink_GetHotlinkNode (&hotlinkNode);
+    bool enableUnplaced = true;     // also a node created and not placed yet (#3502)
+    ACAPI_Hotlink_GetHotlinkNode (&hotlinkNode, &enableUnplaced);
     if (hotlinkNode.sourceLocation == nullptr) {
         return GS::NoValue;
     }
@@ -2089,9 +2101,11 @@ static GS::Optional<GS::UniString> GetLocationOfHotlink (const API_Guid& hotlink
 // one of its own modules) makes the node tree cyclic once its cache is updated: the node then
 // shows up again among its own descendants. Such a node is listed, but its children are not
 // walked again, otherwise the recursion never ends and Archicad crashes on a stack overflow.
+// `listed` collects every node written, so GetHotlinks can add the nodes the tree leaves out.
 static GS::ObjectState DumpHotlinkWithChildren (const API_Guid& hotlinkGuid,
     GS::HashTable<API_Guid, GS::Array<API_Guid>>& hotlinkTree,
-    GS::HashSet<API_Guid>& path)
+    GS::HashSet<API_Guid>& path,
+    GS::HashSet<API_Guid>& listed)
 {
     GS::ObjectState hotlinkNodeOS;
 
@@ -2105,7 +2119,8 @@ static GS::ObjectState DumpHotlinkWithChildren (const API_Guid& hotlinkGuid,
     hotlinkNodeOS.Add ("hotlinkNodeId", CreateGuidObjectState (hotlinkGuid));
     API_HotlinkNode hotlinkNode = {};
     hotlinkNode.guid = hotlinkGuid;
-    if (ACAPI_Hotlink_GetHotlinkNode (&hotlinkNode) == NoError) {
+    bool enableUnplaced = true;
+    if (ACAPI_Hotlink_GetHotlinkNode (&hotlinkNode, &enableUnplaced) == NoError) {
         hotlinkNodeOS.Add ("name", GS::UniString (hotlinkNode.name));
         hotlinkNodeOS.Add ("type", hotlinkNode.type == APIHotlink_XRef ? "XRef" : "Module");
     }
@@ -2122,7 +2137,10 @@ static GS::ObjectState DumpHotlinkWithChildren (const API_Guid& hotlinkGuid,
         }
     }
 
-    if (path.Contains (hotlinkGuid)) {
+    listed.Add (hotlinkGuid);
+    // An unplaced node is not in the tree (and the tree is empty when it could not be read):
+    // Retrieve asserts on a missing key, so such a node is listed without children.
+    if (path.Contains (hotlinkGuid) || !hotlinkTree.ContainsKey (hotlinkGuid)) {
         return hotlinkNodeOS;
     }
 
@@ -2131,7 +2149,7 @@ static GS::ObjectState DumpHotlinkWithChildren (const API_Guid& hotlinkGuid,
         path.Add (hotlinkGuid);
         const auto& listAdder = hotlinkNodeOS.AddList<GS::ObjectState> ("children");
         for (const API_Guid& childNodeGuid : children) {
-            listAdder (DumpHotlinkWithChildren (childNodeGuid, hotlinkTree, path));
+            listAdder (DumpHotlinkWithChildren (childNodeGuid, hotlinkTree, path, listed));
         }
         path.Delete (hotlinkGuid);
     }
@@ -2139,19 +2157,49 @@ static GS::ObjectState DumpHotlinkWithChildren (const API_Guid& hotlinkGuid,
     return hotlinkNodeOS;
 }
 
-GS::ObjectState GetHotlinksCommand::Execute (const GS::ObjectState& /*parameters*/, GS::ProcessControl& /*processControl*/) const
+GS::ObjectState GetHotlinksCommand::Execute (const GS::ObjectState& parameters, GS::ProcessControl& /*processControl*/) const
 {
     GS::ObjectState response;
-    const auto& listAdder = response.AddList<GS::ObjectState> ("hotlinks");
+    const auto& allAdder = response.AddList<GS::ObjectState> ("hotlinks");
+    GS::UniString sourcePath;
+    const bool filtered = parameters.Get ("sourceLocation", sourcePath) && !sourcePath.IsEmpty ();
+    const IO::Location sourceLocation (sourcePath);
+    const auto listAdder = [&] (const GS::ObjectState& hotlinkNodeOS) {
+        GS::UniString location;
+        if (!filtered || (hotlinkNodeOS.Get ("location", location) && IO::Location (location) == sourceLocation)) {
+            allAdder (hotlinkNodeOS);
+        }
+    };
 
     for (API_HotlinkTypeID type : {APIHotlink_Module, APIHotlink_XRef}) {
+        GS::HashTable<API_Guid, GS::Array<API_Guid>> hotlinkTree;
+        GS::HashSet<API_Guid> listed;
         API_Guid hotlinkRootNodeGuid = APINULLGuid;
         if (ACAPI_Hotlink_GetHotlinkRootNodeGuid (&type, &hotlinkRootNodeGuid) == NoError) {
-            GS::HashTable<API_Guid, GS::Array<API_Guid>> hotlinkTree;
-            if (ACAPI_Hotlink_GetHotlinkNodeTree (&hotlinkRootNodeGuid, &hotlinkTree) == NoError) {
+            if (ACAPI_Hotlink_GetHotlinkNodeTree (&hotlinkRootNodeGuid, &hotlinkTree) == NoError &&
+                hotlinkTree.ContainsKey (hotlinkRootNodeGuid)) {
                 GS::HashSet<API_Guid> path;
                 for (const API_Guid& childNodeGuid : hotlinkTree.Retrieve (hotlinkRootNodeGuid)) {
-                    listAdder (DumpHotlinkWithChildren (childNodeGuid, hotlinkTree, path));
+                    listAdder (DumpHotlinkWithChildren (childNodeGuid, hotlinkTree, path, listed));
+                }
+            }
+        }
+
+        // A node created (CreateHotlinkNodes) and not placed yet is not in the tree, but it is in
+        // the project: CreateHotlinkNodes returns it as existing and MergeFile refuses its file.
+        // Such nodes are listed after the tree, with no instances (#3502). AC25 has no way to ask
+        // for them, so there the list is what the tree gives.
+        bool enableUnplaced = true;
+        GS::Array<API_Guid> allNodes;
+        if (ACAPI_Hotlink_GetHotlinkNodes (&type, &allNodes, &enableUnplaced) == NoError) {
+            for (const API_Guid& nodeGuid : allNodes) {
+                if (!listed.Contains (nodeGuid)) {
+                    GS::HashSet<API_Guid> path;
+                    GS::ObjectState unplacedNodeOS = DumpHotlinkWithChildren (nodeGuid, hotlinkTree, path, listed);
+                    if (!unplacedNodeOS.Contains ("instances")) {
+                        unplacedNodeOS.AddList<GS::ObjectState> ("instances");     // none placed, whatever the read says
+                    }
+                    listAdder (unplacedNodeOS);
                 }
             }
         }
@@ -4037,7 +4085,7 @@ GS::Optional<GS::UniString> SaveProjectCommand::GetInputParametersSchema () cons
         "properties": {
             "projectPath": {
                 "type": "string",
-                "description": "Optional. Full path of a .pln file to save the project to, as File > Save As does: the open project then refers to that file. This saves an untitled project, or one opened from an older Archicad version, which cannot be saved in place. An existing file at the path is overwritten, unless overwrite is false. When omitted, or when it is the project's own file, the project is saved in place, which keeps the refusal of a project opened read-only."
+                "description": "Optional. Full path of a .pln file to save the project to, as File > Save As does: the open project then refers to that file. This saves an untitled project, or one opened from an older Archicad version, which cannot be saved in place. An existing file at the path is overwritten, unless overwrite is false. When omitted, or when it is the project's own file, the project is saved in place, which keeps the refusal of a project opened read-only. A save in place of a project opened from an older Archicad version shows Archicad's alert that the file will no longer open in earlier versions, and the command waits until someone answers it (Cancel answers APIERR_READONLY); the API cannot tell such a project apart beforehand, so save it to a new path the first time, after which saves in place work without the alert."
             },
             "overwrite": {
                 "type": "boolean",
@@ -4106,7 +4154,7 @@ static GS::UniString DescribeSaveInPlaceFailure (GSErrCode err)
 {
     switch (err) {
         case APIERR_READONLY:
-            return "Failed to save the project (APIERR_READONLY): it is open read-only (from an archive, or a file that is locked or open elsewhere) or has never been saved; save it to a new file with projectPath. A save from another window than the Floor Plan also fails this way when the Floor Plan window could not be activated.";
+            return "Failed to save the project (APIERR_READONLY): it is open read-only (from an archive, or a file that is locked or open elsewhere) or has never been saved, or it was opened from an older Archicad version and Archicad's alert about saving it in the new version was cancelled; save it to a new file with projectPath. A save from another window than the Floor Plan also fails this way when the Floor Plan window could not be activated.";
         case APIERR_REFUSEDCMD:
             return "Failed to save the project (APIERR_REFUSEDCMD): Archicad refused the command, as it does while another add-on command or an unfinished input such as a selection rectangle is running. Try again when Archicad is idle.";
         default:
@@ -4166,7 +4214,7 @@ GS::Optional<GS::UniString> SaveAsModuleFileCommand::GetInputParametersSchema ()
         "properties": {
             "moduleFilePath": {
                 "type": "string",
-                "description": "Absolute path of the .mod file to write. An existing file is overwritten, unless overwrite is false. The current window must be a floor plan, section, elevation or detail."
+                "description": "Absolute path of the .mod file to write. An existing file is overwritten, unless overwrite is false. The current window must be a floor plan, section, elevation or detail, or the 3D window, from which the floor plan is used (the front window stays as it is)."
             },
             "overwrite": {
                 "type": "boolean",
@@ -4225,9 +4273,37 @@ GS::ObjectState SaveAsModuleFileCommand::Execute (const GS::ObjectState& paramet
     if (!overwriteRefusal.IsEmpty ()) {
         return CreateFailedExecutionResult (APIERR_BADPARS, overwriteRefusal);
     }
+    // ACAPI_ProjectOperation_SaveAsModuleFile needs the current database to be a floor plan, section,
+    // elevation or detail (APIERR_BADDATABASE otherwise, ACAPI_Automate.h). The 3D window shows the
+    // floor plan's model, but its database is the 3D model's: with the 3D window in front the save
+    // answered APIERR_BADDATABASE (AC30 INT, merge_file after the 3D window checks). So there the
+    // floor plan database is made current for the save (not the front window) and put back.
+    API_DatabaseInfo currentDatabase = {};
+    const bool hasCurrentDatabase = ACAPI_Database_GetCurrentDatabase (&currentDatabase) == NoError;
+    API_DatabaseInfo previousDatabase = {};
+    bool switched = false;
+    if (hasCurrentDatabase && currentDatabase.typeID == APIWind_3DModelID) {
+        const GSErrCode switchErr = SwitchCurrentDatabaseToFloorPlan (previousDatabase, switched);
+        if (switchErr != NoError) {
+            return CreateFailedExecutionResult (switchErr, "Failed to save the module file: the 3D window is in front, and the floor plan, which Archicad saves a module from, could not be made the current database. Nothing was written.");
+        }
+    }
     const GSErrCode err = ACAPI_ProjectOperation_SaveAsModuleFile (&location, heads.IsEmpty () ? nullptr : &heads);
+    if (switched) {
+        const GSErrCode backErr = ACAPI_Database_ChangeCurrentDatabase (&previousDatabase);
+        if (backErr != NoError) {
+            return CreateFailedExecutionResult (backErr, GS::UniString (err == NoError ? "The module file was saved" : "The module file was not saved") +
+                GS::UniString::Printf (", but the 3D model's database could not be made current again after the save from the floor plan (error code %d): the floor plan is the current database now.", static_cast<int> (backErr)));
+        }
+    }
+    if (err == APIERR_BADDATABASE) {
+        return CreateFailedExecutionResult (err, "Failed to save the module file: Archicad saves a module only from a floor plan, section, elevation or detail, and the current window is none of these. Change to one of them (ChangeWindow), or use the 3D window, from which the floor plan is used.");
+    }
+    if (err == APIERR_BADINDEX) {
+        return CreateFailedExecutionResult (err, "Failed to save the module file: no element to save (none of the given elements, or nothing selected).");
+    }
     if (err != NoError) {
-        return CreateFailedExecutionResult (err, "Failed to save the module file: no elements to save (nothing selected?), the current window is not a model window, or the file cannot be written.");
+        return CreateFailedExecutionResult (err, GS::UniString::Printf ("Failed to save the module file (error code %d): the file cannot be written, or Archicad refused the save.", static_cast<int> (err)));
     }
     return CreateSuccessfulExecutionResult ();
 }
@@ -4350,14 +4426,12 @@ GS::Optional<GS::UniString> SaveCurrentWindowAsImageCommand::GetInputParametersS
                 "description": "Optional, true by default. false refuses to save when a file already exists at imageFilePath, and writes nothing."
             },
             "format": {
-                "type": "string",
-                "description": "Optional. The image file format; omitted, it comes from the extension of imageFilePath (.png, .jpg or .jpeg, .bmp, .tif or .tiff, .gif).",
-                "enum": ["png", "jpg", "bmp", "tiff", "gif"]
+                "$ref": "#/ImageFormat",
+                "description": "Optional. When omitted, inferred from the extension of imageFilePath (.png, .jpg or .jpeg, .bmp, .tif or .tiff, .gif)."
             },
             "colorDepth": {
-                "type": "string",
-                "description": "Optional, trueColor by default. The color depth of the image, as in the Save as picture dialog.",
-                "enum": ["blackAndWhite", "16Colors", "256Colors", "16Grays", "256Grays", "trueColor", "trueColorWithAlpha"]
+                "$ref": "#/ImageColorDepth",
+                "description": "Optional, trueColor by default."
             },
             "dithered": {
                 "type": "boolean",
@@ -4587,11 +4661,11 @@ GS::Optional<GS::UniString> GetCurrentViewImageCommand::GetRawResponseSchema () 
             },
             "width": {
                 "type": "integer",
-                "description": "The width of the image in pixels."
+                "description": "The width of the image in pixels, as encoded (on a Retina Mac twice the window's size in points)."
             },
             "height": {
                 "type": "integer",
-                "description": "The height of the image in pixels."
+                "description": "The height of the image in pixels, as encoded (on a Retina Mac twice the window's size in points)."
             }
         },
         "additionalProperties": false,
@@ -4649,12 +4723,25 @@ GS::ObjectState GetCurrentViewImageCommand::Execute (const GS::ObjectState& para
         return CreateErrorResponse (APIERR_GENERAL, GS::UniString ("Failed to encode the image of the ") + windowName + " window.");
     }
 
+    // GetWidth and GetHeight are in logical units (points on a Retina Mac), while the encoded
+    // image has GetResolutionFactor times as many pixels (#3752): report the size the encoded
+    // image's own header gives, which is the size of what the caller decodes.
+    PictureFileFormat encodedFormat = PictureFileFormat::Unknown;
+    UInt32 pixelWidth = 0;
+    UInt32 pixelHeight = 0;
+    if (!GetPictureFileInfo (reinterpret_cast<const unsigned char*> (memChannel.GetDestination ()), memChannel.GetDataSize (), encodedFormat, pixelWidth, pixelHeight) ||
+        pixelWidth == 0 || pixelHeight == 0) {
+        const double resolutionFactor = nativeImage.GetResolutionFactor () > 0.0 ? nativeImage.GetResolutionFactor () : 1.0;
+        pixelWidth = static_cast<UInt32> (std::lround (nativeImage.GetWidth () * resolutionFactor));
+        pixelHeight = static_cast<UInt32> (std::lround (nativeImage.GetHeight () * resolutionFactor));
+    }
+
     auto str = Base64Converter::Encode (memChannel.GetDestination (), memChannel.GetDataSize ());
     str.DeleteAll (GS::UniChar (char ('\n')));
     return GS::ObjectState (
         "image", str,
-        "width", static_cast<Int32> (nativeImage.GetWidth ()),
-        "height", static_cast<Int32> (nativeImage.GetHeight ()));
+        "width", static_cast<Int32> (pixelWidth),
+        "height", static_cast<Int32> (pixelHeight));
 #else
     UNUSED_PARAMETER (parameters);
     return CreateErrorResponse (APIERR_NOTSUPPORTED, "Available from Archicad 30.");
@@ -4998,7 +5085,8 @@ GS::ObjectState GetCoordinateOriginsCommand::Execute (const GS::ObjectState& /*p
     return response;
 }
 
-// The fields of File > Info > Project Notes, in the order of API_ProjectNoteInfo.
+// The fields of API_ProjectNoteInfo, in its order: fields of File > Info > Project Info, not of the Project Notes
+// palette, which the Archicad API does not reach (#4026). notes holds 1023 bytes, the others 255.
 static const char* ProjectNotesPropertiesSchema = R"(
             "client": {
                 "type": "string",
@@ -5042,7 +5130,7 @@ static const char* ProjectNotesPropertiesSchema = R"(
             },
             "dateOfIssue": {
                 "type": "string",
-                "description": "Date of issue (free text, as typed in Project Notes)."
+                "description": "Date of issue (free text, as typed in Project Info)."
             },
             "keywords": {
                 "type": "string",
@@ -5050,7 +5138,7 @@ static const char* ProjectNotesPropertiesSchema = R"(
             },
             "notes": {
                 "type": "string",
-                "description": "Notes."
+                "description": "The Notes field of the Project Info (File > Info > Project Info), at most 1023 bytes. Not the text of the Project Notes palette (File > Info > Project Notes), which the Archicad API cannot read or write."
             })";
 
 GetProjectNotesCommand::GetProjectNotesCommand () :
@@ -5325,31 +5413,8 @@ GS::Optional<GS::UniString> GetSunSettingsCommand::GetRawResponseSchema () const
                 "description": "The sun position for the project's date, time and location."
             },
             "sunLight": {
-                "type": "object",
-                "description": "The sun and ambient light settings of the project. Missing when Archicad cannot report them.",
-                "properties": {
-                    "sunColor": {
-                        "$ref": "#/ColorRGB"
-                    },
-                    "sunIntensity": {
-                        "type": "integer",
-                        "description": "The intensity of the sun light in percent."
-                    },
-                    "ambientColor": {
-                        "$ref": "#/ColorRGB"
-                    },
-                    "ambientIntensity": {
-                        "type": "integer",
-                        "description": "The intensity of the ambient light in percent."
-                    }
-                },
-                "additionalProperties": false,
-                "required": [
-                    "sunColor",
-                    "sunIntensity",
-                    "ambientColor",
-                    "ambientIntensity"
-                ]
+                "$ref": "#/SunLightSettings",
+                "description": "Missing when Archicad cannot report them."
             }
         },
         "additionalProperties": false,
@@ -5921,7 +5986,7 @@ GS::ObjectState SetLast3DDefaultLevelsCommand::Execute (const GS::ObjectState& p
     }
 
     GS::Array<double> levels;
-    parameters.Get ("levels", levels);
+    GetDoubleList (parameters, "levels", levels);
     if (levels.GetSize () != typeIDs.GetSize ()) {
         return CreateFailedExecutionResult (APIERR_BADPARS, "levels must contain one level for each of elementTypes.");
     }
@@ -7029,17 +7094,7 @@ static GS::ObjectState SetReferenceLevelsPage (const GS::ObjectState& pageFields
 
 #endif
 
-// The "required" list of a preferences object: every field in the response of
-// GetProjectPreferences, none in the input of SetProjectPreferences, where a
-// missing field keeps its value.
-static GS::UniString GetProjectPreferencesRequiredFields (bool allFieldsRequired, const GS::UniString& fields)
-{
-    if (allFieldsRequired) {
-        return GS::UniString ("\"required\": [") + fields + "]";
-    }
-    return "\"required\": []";
-}
-
+// Complete preference reads and partial updates use separate shared contracts.
 static GS::UniString GetWorkingUnitsSchema (bool allFieldsRequired)
 {
     if (allFieldsRequired) {
@@ -7090,135 +7145,26 @@ static GS::UniString GetFloorPlanCutPlaneSchema (bool allFieldsRequired)
 
 static GS::UniString GetLegacySchema (bool allFieldsRequired)
 {
-    GS::UniString schema = R"({
-        "type": "object",
-        "description": "The Legacy page: settings kept for compatibility with projects made in earlier Archicad versions.",
-        "properties": {
-            "columnIntersectionPriority": {
-                "type": "integer",
-                "description": "The priority of columns when they intersect other elements, as set on the page."
-            },
-            "aboveHomeStoryLineTypeId": {
-                "$ref": "#/AttributeId",
-                "description": "The line type of construction elements shown above their home story. It affects library parts only when their Use Symbol Linetypes checkbox is off, and not ghost story elements."
-            },
-            "belowHomeStoryLineTypeId": {
-                "$ref": "#/AttributeId",
-                "description": "The line type of construction elements shown below their home story. It affects library parts only when their Use Symbol Linetypes checkbox is off, and not ghost story elements."
-            },
-            "roofContourDisplay": {
-                "type": "string",
-                "description": "How roofs are shown: with all their visible contours, or only with their top surface (the earlier way).",
-                "enum": [
-                    "AllVisibleContours",
-                    "OnlyTheTopSurface"
-                ]
-            },
-            "useLegacyIntersections": {
-                "type": "boolean",
-                "description": "Use the legacy intersection and surface methods for model elements."
-            },
-            "hideZonesOnSections": {
-                "type": "boolean",
-                "description": "Hide zones on sections."
-            }
-        },
-        "additionalProperties": false,
-        )";
-    schema += GetProjectPreferencesRequiredFields (allFieldsRequired, R"("columnIntersectionPriority", "aboveHomeStoryLineTypeId", "belowHomeStoryLineTypeId", "roofContourDisplay", "useLegacyIntersections", "hideZonesOnSections")");
-    schema += R"(
-    })";
-    return schema;
+    if (allFieldsRequired) {
+        return R"({"$ref": "#/LegacyPreferences"})";
+    }
+    return R"({"$ref": "#/LegacyPreferencesUpdate"})";
 }
 
 static GS::UniString GetImagingAndCalculationSchema (bool allFieldsRequired)
 {
-    GS::UniString schema = R"({
-        "type": "object",
-        "description": "The Imaging and Calculation page of the Work Environment (Options > Work Environment), not of the Project Preferences: these settings belong to the user's Archicad, not to the project.",
-        "properties": {
-            "autoRebuild3D": {
-                "type": "boolean",
-                "description": "Rebuild the 3D window whenever it is brought to the front."
-            },
-            "activate3DOnChange": {
-                "type": "boolean",
-                "description": "Bring the 3D window to the front whenever the 3D projection settings or the rendering mode change."
-            },
-            "keepZoomedSection": {
-                "type": "boolean",
-                "description": "Keep the magnified detail of a section window when it is rebuilt."
-            },
-            "showProgressWindow": {
-                "type": "boolean",
-                "description": "Show the 3D progress window."
-            },
-            "interruptOnError": {
-                "type": "boolean",
-                "description": "Interrupt imaging processes with error messages."
-            },
-            "progressSounds": {
-                "type": "boolean",
-                "description": "Play sounds for 3D processes."
-            },
-            "generate3DReport": {
-                "type": "boolean",
-                "description": "Write the 3D report."
-            },
-            "reportLevel": {
-                "type": "string",
-                "description": "The level of detail of the 3D report.",
-                "enum": [
-                    "No",
-                    "Brief",
-                    "Short",
-                    "Detailed",
-                    "Full"
-                ]
-            },
-            "selectedElementsListing": {
-                "type": "string",
-                "description": "How selected elements are listed: ShowAlert asks each time, ListAll lists every selected element, UseFilters applies the filters set for the listing.",
-                "enum": [
-                    "ShowAlert",
-                    "ListAll",
-                    "UseFilters"
-                ]
-            }
-        },
-        "additionalProperties": false,
-        )";
-    schema += GetProjectPreferencesRequiredFields (allFieldsRequired, R"("autoRebuild3D", "activate3DOnChange", "keepZoomedSection", "showProgressWindow", "interruptOnError", "progressSounds", "generate3DReport", "reportLevel", "selectedElementsListing")");
-    schema += R"(
-    })";
-    return schema;
+    if (allFieldsRequired) {
+        return R"({"$ref": "#/ImagingAndCalculationPreferences"})";
+    }
+    return R"({"$ref": "#/ImagingAndCalculationPreferencesUpdate"})";
 }
 
 static GS::UniString GetLayoutsSchema (bool allFieldsRequired)
 {
-    GS::UniString schema = R"({
-        "type": "object",
-        "description": "The Layouts page.",
-        "properties": {
-            "masterItemsColor": {
-                "$ref": "#/ColorRGB",
-                "description": "The color master items are shown in on layouts, when useOwnMasterItemsColor is false."
-            },
-            "useOwnMasterItemsColor": {
-                "type": "boolean",
-                "description": "Show the master items in their own colors instead of masterItemsColor."
-            },
-            "adjustDrawingFrameToViewZoom": {
-                "type": "boolean",
-                "description": "When a model view is placed onto a layout, fit its drawing frame to the zoomed area of the view."
-            }
-        },
-        "additionalProperties": false,
-        )";
-    schema += GetProjectPreferencesRequiredFields (allFieldsRequired, R"("masterItemsColor", "useOwnMasterItemsColor", "adjustDrawingFrameToViewZoom")");
-    schema += R"(
-    })";
-    return schema;
+    if (allFieldsRequired) {
+        return R"({"$ref": "#/LayoutPreferences"})";
+    }
+    return R"({"$ref": "#/LayoutPreferencesUpdate"})";
 }
 
 // Not named Get...Schema: the docs generator reads such a call without
@@ -7226,94 +7172,16 @@ static GS::UniString GetLayoutsSchema (bool allFieldsRequired)
 static GS::UniString BuildDataSafetySchema ()
 {
     return R"({
-        "type": "object",
-        "description": "The Data Safety page. Read only: Archicad does not let add-ons change it, so SetProjectPreferences has no dataSafety page.",
-        "properties": {
-            "temporaryFolder": {
-                "type": "string",
-                "description": "The path of the folder Archicad keeps its temporary files in; empty when Archicad gives none."
-            }
-        },
-        "additionalProperties": false,
-        "required": [
-            "temporaryFolder"
-        ]
+        "$ref": "#/DataSafetyPreferences"
     })";
 }
 
 static GS::UniString GetCalculationRulesSchema (bool allFieldsRequired)
 {
-    GS::UniString schema = R"({
-        "type": "object",
-        "description": "The Calculation Rules page: the conditional rules that leave small holes out of element quantities, and the fills counted as insulation and air in walls, roofs and shells. A list given to SetProjectPreferences replaces the whole list on the page.",
-        "properties": {
-            "elementRules": {
-                "type": "array",
-                "description": "The conditional element rules. Each rule ignores the holes smaller than its holeLimit in a quantity (propertyType) of the given element types.",
-                "items": {
-                    "type": "object",
-                    "properties": {
-                        "propertyType": {
-                            "type": "string",
-                            "description": "The quantity the rule applies to. Volume rules can apply to walls, slabs, roofs, shells and beams, Surface rules to walls, slabs, roofs and shells, Length rules to walls only.",
-                            "enum": [
-                                "Volume",
-                                "Surface",
-                                "Length"
-                            ]
-                        },
-                        "holeLimit": {
-                            "type": "number",
-                            "description": "The hole size limit: holes smaller than this are ignored in the quantity. In SI units, as Archicad stores it.",
-                            "minimum": 0
-                        },
-                        "elementTypes": {
-                            "type": "array",
-                            "description": "The element types the rule applies to.",
-                            "items": {
-                                "type": "string",
-                                "enum": [
-                                    "Wall",
-                                    "Slab",
-                                    "Roof",
-                                    "Shell",
-                                    "Beam"
-                                ]
-                            },
-                            "minItems": 1
-                        }
-                    },
-                    "additionalProperties": false,
-                    "required": [
-                        "propertyType",
-                        "holeLimit",
-                        "elementTypes"
-                    ]
-                }
-            },
-            "wallInsulationFills": {
-                "$ref": "#/AttributeIds",
-                "description": "The fills counted as insulation in walls."
-            },
-            "wallAirFills": {
-                "$ref": "#/AttributeIds",
-                "description": "The fills counted as air in walls."
-            },
-            "roofInsulationFills": {
-                "$ref": "#/AttributeIds",
-                "description": "The fills counted as insulation in roofs."
-            },
-            "shellInsulationFills": {
-                "$ref": "#/AttributeIds",
-                "description": "The fills counted as insulation in shells."
-            }
-        },
-        "additionalProperties": false,
-        )";
-    schema += GetProjectPreferencesRequiredFields (allFieldsRequired, R"("elementRules", "wallInsulationFills", "wallAirFills", "roofInsulationFills", "shellInsulationFills")");
-    schema += R"(
-    })";
-    return schema;
+    if (allFieldsRequired) {
+        return R"({"$ref": "#/CalculationRulePreferences"})";
+    }
+    return R"({"$ref": "#/CalculationRulePreferencesUpdate"})";
 }
 
 GetProjectPreferencesCommand::GetProjectPreferencesCommand () :
@@ -8404,12 +8272,30 @@ GS::ObjectState CreateHotlinkNodesCommand::Execute (const GS::ObjectState& param
                 API_HotlinkNode createdNode = {};
                 createdNode.guid = hotlinkNode.guid;
                 if (ACAPI_Hotlink_GetHotlinkNode (&createdNode, &enableUnplaced) == NoError) {
-                    const GS::UniString createdName (createdNode.name);
+                    GS::UniString createdName (createdNode.name);
+                    if (createdName != requestedName) {
+                        // Archicad names a new node after its source file (measured in 28 to 30); the name is set
+                        // once more on the node it created, and read back again.
+                        GS::ucsncpy (createdNode.name, requestedName.ToUStr (), API_UniLongNameLen - 1);
+                        createdNode.name[API_UniLongNameLen - 1] = 0;
+                        if (ACAPI_Hotlink_ModifyHotlinkNode (&createdNode) == NoError) {
+                            API_HotlinkNode renamedNode = {};
+                            renamedNode.guid = hotlinkNode.guid;
+                            if (ACAPI_Hotlink_GetHotlinkNode (&renamedNode, &enableUnplaced) == NoError) {
+                                createdName = GS::UniString (renamedNode.name);
+                            }
+                        }
+                    }
                     if (createdName != requestedName) {
                         ACAPI_Hotlink_DeleteHotlinkNode (&hotlinkNode.guid);
+                        API_HotlinkNode keptNode = {};
+                        keptNode.guid = hotlinkNode.guid;
+                        const bool deleted = ACAPI_Hotlink_GetHotlinkNode (&keptNode, &enableUnplaced) != NoError;
                         results (CreateErrorResponse (APIERR_GENERAL,
                             "Archicad did not apply the name \"" + requestedName + "\" to the hotlink node of " + sourcePath +
-                            " (it named it \"" + createdName + "\"), so the node was not created. Leave out name to create it under the file name."));
+                            " (it named it \"" + createdName + "\"), " +
+                            (deleted ? GS::UniString ("so the node was not created.") : GS::UniString ("and refused to delete the node again, so it stays as " + APIGuidToString (hotlinkNode.guid) + ".")) +
+                            " Leave out name to create it under the file name."));
                         continue;
                     }
                 }
@@ -8528,10 +8414,14 @@ GS::ObjectState CreateHotlinkInstancesCommand::Execute (const GS::ObjectState& p
                     elements (CreateErrorResponse (APIERR_BADINDEX, NotALayerMessage (layerIndex)));
                     continue;
                 }
-            } else if (!LayerExists (element.header.layer)) {
-                // The hotlink tool's default layer was deleted: every placement failed with
-                // APIERR_BADINDEX. Use the built-in Archicad layer instead, which cannot be deleted.
-                element.header.layer = ACAPI_CreateAttributeIndex (1);
+            } else {
+                // The hotlink tool's default layer can be deleted, and Archicad refuses the placement
+                // with APIERR_BADINDEX: name that layer instead of placing the instance on another one.
+                const GS::Optional<GS::ObjectState> missingLayer = GetMissingDefaultLayerError (element.header, &instanceData, true);
+                if (missingLayer.HasValue ()) {
+                    elements (*missingLayer);
+                    continue;
+                }
             }
             Int32 floorIndex;
             if (instanceData.Get ("floorIndex", floorIndex)) {
@@ -9043,11 +8933,29 @@ static GS::ObjectState RemoveHotlinkNodes (const GS::ObjectState& parameters, Ho
                     (isDelete ? ": nothing was deleted." : ": nothing was broken.")));
                 continue;
             }
-            if (IsHotlinkNodeReadable (node.guid)) {
+            // Archicad keeps the node of a file in its hotlink cache after its placed instances are
+            // deleted or broken: it is then only readable as an unplaced node (measured on AC30,
+            // #3502). The hotlink is gone from the model, so that counts as removed; a node still
+            // read among the placed ones, or one that had no instance to remove, was kept.
+            API_HotlinkNode placedNode = {};
+            placedNode.guid = node.guid;
+            const bool keptPlaced = ACAPI_Hotlink_GetHotlinkNode (&placedNode) == NoError;
+            if (keptPlaced || (instancesBefore.IsEmpty () && IsHotlinkNodeReadable (node.guid))) {
                 executionResults (CreateFailedExecutionResult (APIERR_GENERAL, "Archicad kept the hotlink node " + name +
                     (instancesBefore.IsEmpty ()
-                        ? GS::UniString (", which has no placed instances. If it was relinked, its instances moved to the node whose id ChangeHotlinkNodes or UpdateHotlinks returned; GetHotlinks lists it.")
+                        // A node with no placed instance (made by CreateHotlinkNodes and never placed) is kept
+                        // by Archicad: the call returns NoError and the node stays (#3502, AC29).
+                        ? GS::UniString (": it has no placed instance, and Archicad does not ") + (isDelete ? "delete" : "break") +
+                          " such a node. MergeFile of its file still works, it uses this node. If it was relinked, its instances moved to the node whose id ChangeHotlinkNodes or UpdateHotlinks returned; GetHotlinks lists it."
                         : GS::UniString (" after removing its placed instances."))));
+                continue;
+            }
+            // Deleting asks for the node to go, and Archicad keeps it (unplaced) after it deleted its placed
+            // instances: that is reported, as for a node that had no placed instance (#3520). Breaking keeps
+            // the node by design (its elements stay), so a break with no placed instance left is a success.
+            if (isDelete && IsHotlinkNodeReadable (node.guid)) {
+                executionResults (CreateFailedExecutionResult (APIERR_GENERAL, GS::UniString::Printf ("Deleted: the %u placed instance(s) of the hotlink node ", static_cast<unsigned> (instancesBefore.GetSize ())) + name +
+                    " and their elements. Kept: the node itself, which Archicad keeps with no placed instance and does not delete; MergeFile of its file uses it and GetHotlinks lists it."));
                 continue;
             }
             executionResults (CreateSuccessfulExecutionResult ());
@@ -9075,7 +8983,7 @@ GS::Optional<GS::UniString> BreakHotlinkNodesCommand::GetInputParametersSchema (
         "properties": {
             "hotlinkNodes": {
                 "type": "array",
-                "description": "The hotlink nodes to break, from GetHotlinks or CreateHotlinkNodes. The elements of each node's placed instances stay in the project as ordinary elements, no longer tied to the source file, as the Hotlink Manager's Break Hotlink does. In Teamwork the Hotlink and XRef management has to be reserved first (ReserveHotlinkCacheManagement).",
+                "description": "The hotlink nodes to break, from GetHotlinks or CreateHotlinkNodes. The elements of each node's placed instances stay in the project as ordinary elements, no longer tied to the source file, as the Hotlink Manager's Break Hotlink does. Archicad keeps the node afterwards with no placed instance, and a node that had no placed instance to break is an error item. In Teamwork the Hotlink and XRef management has to be reserved first (ReserveHotlinkCacheManagement).",
                 "items": {
                     "$ref": "#/HotlinkNodeReference"
                 }
@@ -9126,7 +9034,7 @@ GS::Optional<GS::UniString> DeleteHotlinkNodesCommand::GetInputParametersSchema 
         "properties": {
             "hotlinkNodes": {
                 "type": "array",
-                "description": "The hotlink nodes to delete, from GetHotlinks or CreateHotlinkNodes. Each node is removed together with its placed instances and their elements, as the Hotlink Manager's Delete does; use BreakHotlinkNodes instead to keep the elements. In Teamwork the Hotlink and XRef management has to be reserved first (ReserveHotlinkCacheManagement).",
+                "description": "The hotlink nodes to delete, from GetHotlinks or CreateHotlinkNodes. Each node's placed instances are deleted with their elements, as the Hotlink Manager's Delete does. Archicad keeps the node itself afterwards, with no placed instance, so the item is an error that says the instances were deleted and the node kept; a node that had no placed instance to delete is an error item too; use BreakHotlinkNodes instead to keep the elements. In Teamwork the Hotlink and XRef management has to be reserved first (ReserveHotlinkCacheManagement).",
                 "items": {
                     "$ref": "#/HotlinkNodeReference"
                 }
@@ -9177,7 +9085,7 @@ GS::Optional<GS::UniString> MergeFileCommand::GetInputParametersSchema () const
         "properties": {
             "sourceLocation": {
                 "type": "string",
-                "description": "Absolute path of the file to merge: an Archicad project (.pln, .pla) or module (.mod). It cannot be a file the project already hotlinks: breaking that hotlink would turn its placed instances into ordinary elements too."
+                "description": "Absolute path of the file to merge: an Archicad project (.pln, .pla) or module (.mod). It cannot be a file the project already hotlinks with placed instances: breaking that hotlink would turn them into ordinary elements too. A node of the file with no placed instance (from CreateHotlinkNodes, or left by an earlier merge) is used for the merge, and Archicad keeps it afterwards with no placed instance; one that takes a single story, or whose reference story is not story 0 of the file, is refused."
             },
             "origin": {
                 "$ref": "#/HotlinkOrigin",
@@ -9249,10 +9157,36 @@ GS::ObjectState MergeFileCommand::Execute (const GS::ObjectState& parameters, GS
     }
     // Breaking a hotlink node breaks every instance placed from it, so a file the project already
     // hotlinks would lose its hotlinks as well.
+    // A node of the file with no placed instance (CreateHotlinkNodes without CreateHotlinkInstances)
+    // breaks nothing, and Archicad neither deletes nor breaks it while it is unplaced (#3502), so the
+    // merge places its instance from that node. Archicad keeps the node in its cache after the
+    // break, unplaced (measured on AC30), so the next merge of the file goes through it again.
     const GS::Optional<API_Guid> existingNode = FindHotlinkNodeBySource (sourceLocation);
+    API_Guid unplacedNodeGuid = APINULLGuid;
     if (existingNode.HasValue ()) {
-        return CreateErrorResponse (APIERR_BADPARS, "The file is already hotlinked in the project (hotlinkNodeId " + APIGuidToString (existingNode.Get ()) +
-            "): merging it would break that hotlink too. Nothing was changed.");
+        GS::Array<API_Guid> existingInstances;
+        API_HotlinkNode existing = {};
+        existing.guid = existingNode.Get ();
+        bool enableUnplaced = true;
+        // As in RemoveHotlinkNodes, a node whose instances cannot be read has none placed.
+        const GSErrCode instancesErr = ACAPI_Hotlink_GetHotlinkInstances (&existing.guid, &existingInstances);
+        const bool isUnplaced = (instancesErr != NoError || existingInstances.IsEmpty ()) &&
+            ACAPI_Hotlink_GetHotlinkNode (&existing, &enableUnplaced) == NoError;
+        if (!isUnplaced) {
+            return CreateErrorResponse (APIERR_BADPARS, "The file is already hotlinked in the project (hotlinkNodeId " + APIGuidToString (existingNode.Get ()) +
+                "): merging it would break that hotlink too. Nothing was changed.");
+        }
+        if (existing.storyRangeType != APIHotlink_AllStories) {
+            return CreateErrorResponse (APIERR_BADPARS, "The project has a hotlink node of the file with no placed instance (hotlinkNodeId " + APIGuidToString (existingNode.Get ()) +
+                ") that takes a single story of it, so a merge through it would leave out the other stories. Nothing was changed.");
+        }
+        // The merge puts story 0 of the file on floorIndex; a node with another reference story
+        // (CreateHotlinkNodes' refFloorIndex) could shift the file's stories.
+        if (existing.refFloorInd != 0) {
+            return CreateErrorResponse (APIERR_BADPARS, "The project has a hotlink node of the file with no placed instance (hotlinkNodeId " + APIGuidToString (existingNode.Get ()) +
+                ") whose reference story is not story 0 of the file, so a merge through it could put the file's stories on other stories. Nothing was changed.");
+        }
+        unplacedNodeGuid = existingNode.Get ();
     }
 
     API_Coord3D origin = {};
@@ -9299,28 +9233,33 @@ GS::ObjectState MergeFileCommand::Execute (const GS::ObjectState& parameters, GS
             return stepErr;
         };
 
-        // 1. The node, every story of the file, its story 0 as the reference story.
-        API_HotlinkNode hotlinkNode = {};
-        hotlinkNode.type = APIHotlink_Module;
-        hotlinkNode.storyRangeType = APIHotlink_AllStories;
-        hotlinkNode.refFloorInd = 0;
-        const GS::UniString nodeName = lastLocalName.ToString ();
-        GS::ucsncpy (hotlinkNode.name, nodeName.ToUStr (), API_UniLongNameLen - 1);
-        hotlinkNode.name[API_UniLongNameLen - 1] = 0;
-        // API_HotlinkNode's destructor frees sourceLocation (see CreateHotlinkNodes); on failure it is
-        // freed here and nulled.
-        IO::Location* ownedLocation = new IO::Location (sourceLocation);
-        hotlinkNode.sourceLocation = ownedLocation;
+        // 1. The node, every story of the file, its story 0 as the reference story; or the file's
+        // node that has no placed instance (see above).
+        API_Guid nodeGuid = unplacedNodeGuid;
+        GSErrCode apiErr = NoError;
+        if (nodeGuid == APINULLGuid) {
+            API_HotlinkNode hotlinkNode = {};
+            hotlinkNode.type = APIHotlink_Module;
+            hotlinkNode.storyRangeType = APIHotlink_AllStories;
+            hotlinkNode.refFloorInd = 0;
+            const GS::UniString nodeName = lastLocalName.ToString ();
+            GS::ucsncpy (hotlinkNode.name, nodeName.ToUStr (), API_UniLongNameLen - 1);
+            hotlinkNode.name[API_UniLongNameLen - 1] = 0;
+            // API_HotlinkNode's destructor frees sourceLocation (see CreateHotlinkNodes); on failure it is
+            // freed here and nulled.
+            IO::Location* ownedLocation = new IO::Location (sourceLocation);
+            hotlinkNode.sourceLocation = ownedLocation;
 #ifdef ServerMainVers_2800
-        ACAPI_Hotlink_GetHotlinkStoryInfo (&hotlinkNode);
+            ACAPI_Hotlink_GetHotlinkStoryInfo (&hotlinkNode);
 #endif
-        GSErrCode apiErr = ACAPI_Hotlink_CreateHotlinkNode (&hotlinkNode);
-        if (apiErr != NoError) {
-            delete ownedLocation;
-            hotlinkNode.sourceLocation = nullptr;
-            return fail (apiErr, "Failed to read the file as a hotlink module: it must be an Archicad project or module file that can be read, and not the open project.");
+            apiErr = ACAPI_Hotlink_CreateHotlinkNode (&hotlinkNode);
+            if (apiErr != NoError) {
+                delete ownedLocation;
+                hotlinkNode.sourceLocation = nullptr;
+                return fail (apiErr, "Failed to read the file as a hotlink module: it must be an Archicad project or module file that can be read, and not the open project.");
+            }
+            nodeGuid = hotlinkNode.guid;
         }
-        const API_Guid nodeGuid = hotlinkNode.guid;
 
         // 2. One instance of it. The instance is gone after the break, so it goes on the ARCHICAD
         // Layer, which cannot be deleted, rather than on a default layer that may be hidden or gone.

@@ -6,6 +6,9 @@
 <title data-i18n>Archicad automation roadmap | Tapir</title>
 <meta name="description" data-i18n-attrs="content" content="How to ask for a feature in Tapir, the Archicad add-on, what people are asking for now, what shipped from the old list and which ideas are still open.">
 <link rel="canonical" href="https://archicad-api.com/roadmap/">
+<!-- For AI assistants and search engines: the site as Markdown (tools/generate_llm_files.py) and what Tapir is. -->
+<link rel="alternate" type="text/markdown" href="index.md" title="This page as Markdown">
+<link rel="alternate" type="text/plain" href="../llms.txt" title="llms.txt">
 <!-- search engines: the page's place in the site, as the crumb above its heading shows it -->
 <script type="application/ld+json">
 {
@@ -132,9 +135,10 @@
                         <h3 data-i18n>The issue bot picks it up</h3>
                         <p data-i18n>
                             A clear, wanted request is built like a fix: the bot writes it and opens a pull request, and you are asked
-                            to try it, as testers' <a href="../test/">community test runners</a> do. A large one is split into parts. When the design is open, the bot describes the choices and a
+                            to try it, as testers' <a href="../test/">community test runners</a> do. A large one is still one pull request, tested as a whole; pieces that work on their own become issues of their own. When the design is open, the bot describes the choices and a
                             maintainer decides.
                         </p>
+                        <p data-i18n>Rather write it yourself? <a href="../dev/">How Tapir works</a> shows where the code lives and what a pull request needs.</p>
                         <ol class="ui-board" aria-label="What a request goes through" data-i18n-attrs="aria-label">
                             <li>
                                 <div class="ui-frame" aria-hidden="true">
@@ -150,6 +154,7 @@
                     <div class="body">
                         <h3 data-i18n>It ships on a Monday</h3>
                         <p data-i18n>Merged changes are released every Monday. The release notes list them, and the add-on offers to update itself.</p>
+                        <p data-i18n>The installers of the newest release, and how often each release is downloaded, are on the <a href="../downloads/">Downloads</a> page.</p>
                         <ol class="ui-board" aria-label="The update in Archicad" data-i18n-attrs="aria-label">
                             <li>
                                 <div class="ui-frame" aria-hidden="true">
@@ -165,22 +170,28 @@
 
         <!-- Filled by next-release.js from next-release.json (site-data branch), written hourly by
              tools/release_notes.py --json: the lines of the next release's notes, by group. Hidden when
-             the file cannot be read or the next release brings nothing yet. -->
+             the file cannot be read; when nothing merged since the last release has a line yet, it says so. -->
         <div class="dim" aria-hidden="true" id="next-dim" hidden><i></i><span data-i18n>Coming next</span><i></i></div>
         <section aria-labelledby="next" id="next-release" hidden>
             <div class="sec-head">
                 <h2 id="next" data-i18n>Coming <em>on Monday.</em></h2>
-                <p id="next-when" data-text="Merged since version {version} and coming in the release on {date}. Each line is the one the release notes will carry, in English." data-i18n-attrs="data-text"></p>
+                <p id="next-when" data-text="Merged since version {version} and coming in the release on {date}. Each line is the one the release notes will carry, in English."
+                   data-empty="Nothing merged since version {version} is listed for the release on {date} yet. A change shows here within an hour of being merged, with the line the release notes will carry."
+                   data-text-next="Version {next}: merged since version {version} and coming in the release on {date}. Each line is the one the release notes will carry, in English."
+                   data-empty-next="Nothing merged since version {version} is listed for version {next}, the release on {date}, yet. A change shows here within an hour of being merged, with the line the release notes will carry."
+                   data-i18n-attrs="data-text data-empty data-text-next data-empty-next"></p>
             </div>
-            <div class="two" id="next-groups"
+            <div class="two cascade" id="next-groups"
                  data-archicad="In Archicad" data-scripts="Scripts" data-grasshopper="Grasshopper" data-commands="For scripts and AI assistants" data-fixed="Fixed"
                  data-changed="What changes"
                  data-script-one="1 new script" data-script-many="{count} new scripts"
                  data-component-one="1 new component" data-component-many="{count} new components"
                  data-command-one="1 new command" data-command-many="{count} new commands"
                  data-fix-one="1 fix" data-fix-many="{count} fixes"
+                 data-change-one="1 change" data-change-many="{count} changes"
                  data-command-list="The new commands"
-                 data-i18n-attrs="data-archicad data-scripts data-grasshopper data-commands data-fixed data-changed data-script-one data-script-many data-component-one data-component-many data-command-one data-command-many data-fix-one data-fix-many data-command-list"></div>
+                 data-more-one="Show 1 more" data-more-many="Show {count} more"
+                 data-i18n-attrs="data-more-one data-more-many data-archicad data-scripts data-grasshopper data-commands data-fixed data-changed data-script-one data-script-many data-component-one data-component-many data-command-one data-command-many data-fix-one data-fix-many data-change-one data-change-many data-command-list"></div>
         </section>
 
         <div class="dim" aria-hidden="true"><i></i><span data-i18n>What is being asked for now</span><i></i></div>
@@ -299,11 +310,13 @@
                 <span class="lab">Product</span>
                 <ul>
                     <li><a href="../start/">Get started</a></li>
+                    <li><a href="../help/">Troubleshooting</a></li>
                     <li><a href="../scripts/">Scripts</a></li>
                     <li><a href="../scripts/share/">Share a script</a></li>
                     <li><a href="../grasshopper/">Grasshopper guide</a></li>
                     <li><a href="../grasshopper-components/">Grasshopper components</a></li>
                     <li><a href="../ai/">Tapir and AI</a></li>
+                    <li><a href="../mcp/">Tapir Archicad MCP server</a></li>
                 </ul>
             </div>
             <div>
@@ -312,10 +325,12 @@
                     <li><a href="../docs/">All docs</a></li>
                     <li><a href="../archicad-addon/">Commands</a></li>
                     <li><a href="../tutorials/">Tutorials</a></li>
+                    <li><a href="../dev/">How Tapir works</a></li>
                     <li><a href="../api-coverage/">API coverage</a></li>
                     <li><a href="../gh-coverage/">Grasshopper coverage</a></li>
                     <li><a href="../field-coverage/">Field coverage</a></li>
                     <li><a href="../limits/">API limits</a></li>
+                    <li><a href="../pager/">Pager</a></li>
                 </ul>
             </div>
             <div>

@@ -3,6 +3,7 @@
 #include "APIEnvir.h"
 #include "ACAPinc.h"
 #include "DGModule.hpp"
+#include "UCPopup.hpp"
 #include "ThreadedExecutor.hpp"
 #include "Process.hpp"
 #include "Config.hpp"
@@ -14,6 +15,7 @@
 #include "RepositoryDownloadState.hpp"
 
 #include <atomic>
+#include <chrono>
 #include <memory>
 #include <mutex>
 #include <utility>
@@ -22,7 +24,7 @@
 class TapirPalette final : public DG::Palette,
     public DG::PanelObserver,
     public DG::ButtonItemObserver,
-    public DG::PopUpObserver,
+    public DG::UserControlObserver,
     public DG::CompoundItemObserver
 {
 public:
@@ -58,6 +60,31 @@ public:
     // Looks up the latest release on its own thread; once it is done, the palette and the menu show the result, it
     // is saved for the next starts, and with showResult CheckForUpdates runs again to tell it.
     static void StartUpdateLookup (bool showResult);
+
+    // The spinner (#2193): shows in the palette whenever Archicad works through Tapir, on the main thread. The text
+    // over the script pop-up says what runs, with a spinning ring at its right end; the Stop button takes the Run
+    // button's place while what runs can be stopped (a command that calls CommandProgress::Step, or a script that
+    // shows its progress), else Run stays, disabled. Nothing moves, and the star is disabled meanwhile.
+    // BeginCommandSpinner and EndCommandSpinner: ArchicadSchemaCommand::Execute, around every outermost command.
+    // After the last command the spinner keeps turning for a moment (a timer animates it), so the many short
+    // commands of an MCP client or a script show one spinner, not a flicker.
+    static void BeginCommandSpinner (const GS::UniString& commandName);
+    static void EndCommandSpinner ();
+    // CommandProgress: the running command can be stopped (Esc, or the Stop button); stopped: it was. Repaints at
+    // once, as the command keeps the main thread. what: the text when no command began the spinner. Returns false
+    // and shows nothing when the palette is not open. EndCommandProgress: the command can no longer be stopped.
+    // GetStopButtonScreenRect: false while the Stop button of a command is not shown.
+    static bool ShowCommandProgress (const GS::UniString& what, bool stopped);
+    static void EndCommandProgress ();
+    static bool GetStopButtonScreenRect (double& left, double& top, double& right, double& bottom);
+    // ShowScriptProgress (the command): a script's progress between its commands, with its text and its Stop button,
+    // until EndScriptProgress (also called when the palette's own script that showed it ends). Returns false and
+    // shows nothing when the palette is not open; stopRequested tells whether the Stop button was clicked since the
+    // progress began.
+    static bool ShowScriptProgress (const GS::UniString& text, bool& stopRequested);
+    static void EndScriptProgress ();
+    // The timer's: turns the ring between commands, and ends the spinner a moment after the last.
+    static void TickProgress ();
 
     static constexpr short ScriptShortcutSlotCount = 6;
     void RunShortcutSlot (short slotIndex);   // 0-based, 0..ScriptShortcutSlotCount-1
@@ -175,11 +202,48 @@ private:
     };
 
     DG::IconButton tapirButton;
-    DG::PopUp      scriptSelectionPopUp;
+    // The script list: Archicad's own pop-up control (UC263), as in its Info Box, not the system's combo box.
+    UC::PopupControl scriptSelectionPopUp;
+    short            scriptPopUpSelection = 0;   // the item selected before the latest change, for Reload scripts
     DG::IconButton runScriptButton;
     DG::IconButton favouriteButton;   // the star: adds the selected script to the favourites or removes it
     DG::IconButton scriptManagerButton;   // opens the Script Manager (#2408)
     DG::IconButton editButton;            // opens the selected script in an editor; only for the user's own scripts
+    // The spinner (#2193): hidden unless Archicad works through Tapir. The text item covers the script pop-up and
+    // draws the ring at its right end; the Stop item covers the Run button.
+    DG::UserItem   progressTextItem;
+    DG::UserItem   progressStopItem;
+    class ProgressDrawer;
+    ProgressDrawer* progressDrawer = nullptr;   // owned; deleted by DetachProgressDrawer, where its type is complete
+    struct ProgressState {
+        bool          commandRunning = false;    // between BeginCommandSpinner and EndCommandSpinner
+        GS::UniString commandText;               // in plain words (CommandPhrase)
+        GS::UniString commandName;               // the command's own name, in the text's tooltip
+        bool          commandStoppable = false;  // a CommandProgress shows
+        bool          commandStopped = false;
+        bool          scriptShown = false;       // between ShowScriptProgress and EndScriptProgress
+        GS::UniString scriptText;
+        bool          scriptStopped = false;     // set by a click on the Stop button
+        std::chrono::steady_clock::time_point scriptStopRequested;   // when Stop or Esc asked the script to stop
+        std::chrono::steady_clock::time_point graceUntil;    // the spinner keeps turning until then
+        bool          displayed = false;         // the text item is shown in place of the pop-up
+        bool          stopDisplayed = false;     // the Stop item is shown in place of Run
+        std::chrono::steady_clock::time_point spinStart;     // the ring's angle comes from the time since then
+        std::chrono::steady_clock::time_point lastPaint;
+        std::chrono::steady_clock::time_point commandProgressEnded;
+    };
+    ProgressState progress;
+    const GS::UniString& ProgressText () const;
+    GS::UniString ProgressToolTip () const;
+    bool ProgressStopped () const;
+    // Swaps the items to what progress asks for: covering items are shown before the ones under them are hidden,
+    // so no gap flashes. paintNow: repaints at once (a command keeps the main thread).
+    void UpdateProgressDisplay (bool paintNow);
+    void RequestScriptStop ();   // Stop or Esc for a script: asks it, and ends it a second later (ForceScriptStop)
+    void ForceScriptStop ();
+    void StartProgressTimer ();
+    void StopProgressTimer ();
+    bool IsJustAfterCommandProgress () const;   // a click queued while the ring showed may still arrive
 
     // A script started by the palette, until it ended or was stopped. Any number of scripts run at the same time,
     // but a script at most once: Run, and its shortcut slot, stop it while it runs (issue #1819).
@@ -301,6 +365,8 @@ private:
     void RunListedScript (const IO::Location& fileLocation);
     // The Script Manager's Stop: stops the script with the processes it started, as the bar's Run button does while it runs.
     void StopScript (const IO::Location& fileLocation);
+    GS::UniString GetDropdownLabel (const PopUpItemData& popUpData) const;   // the short name in the dropdown
+    GS::UniString ShortcutSuffix (const PopUpItemData& popUpData) const;     // "   [Shortcut N]" or empty
     GS::UniString GetScriptLabel (const PopUpItemData& popUpData) const;   // the label with the "[Shortcut N]" suffix
     bool IsPopUpContainsFile (const IO::Location& fileLocation) const;
     void SaveScriptsToPreferences ();   // also writes the selection to palette.json
@@ -333,7 +399,7 @@ private:
     virtual void PanelCloseRequested (const DG::PanelCloseRequestEvent& ev, bool* accepted) override;
     virtual void PanelOpened (const DG::PanelOpenEvent& ev) override;
     virtual void ButtonClicked (const DG::ButtonClickEvent& ev) override;
-    virtual void PopUpChanged (const DG::PopUpChangeEvent& ev) override;
+    virtual void UserControlChanged (const DG::UserControlChangeEvent& ev) override;
     // These override the ItemObserver functions of the button and pop-up observer bases.
     virtual void ItemToolTipRequested (const DG::ItemHelpEvent& ev, GS::UniString* toolTipText) override;
 
@@ -353,6 +419,9 @@ private:
     static std::vector<GS::RunnableTask> finishedTasks;  // run; released on the next post, not inside their own Run
     static void KeepPostedTask (const GS::RunnableTask& task);
     static void ForgetPostedTask (const GS::Runnable* task);
+
+    void AttachProgressDrawer ();   // in TapirPaletteProgress.cpp, with the rest of CommandProgress's display
+    void DetachProgressDrawer ();
 
     TapirPalette ();
 };

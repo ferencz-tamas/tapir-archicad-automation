@@ -26,6 +26,8 @@
         '<strong>Lieber von Hand installieren?</strong> Laden Sie die Datei <code>TapirAddOn_AC&lt;version&gt;_Win.apx</code> oder <code>TapirAddOn_AC&lt;version&gt;_Mac.zip</code> für Ihre Archicad-Version aus dem <a href="https://github.com/ENZYME-APD/tapir-archicad-automation/releases/latest">neuesten Release</a> herunter, dann in Archicad: <em>Options &gt; Add-On Manager &gt; Edit List of Available Add-Ons &gt; Add</em>, die Datei auswählen und auf <em>OK</em> klicken.',
     'Tapir keeps itself up to date: it tells you when a new version is out and installs it for you.':
         'Tapir hält sich selbst aktuell: Es meldet, wenn eine neue Version erschienen ist, und installiert sie für Sie.',
+    'No <em>Tapir</em> menu after a restart, or the installer blocked? <a href="../help/">Troubleshooting</a> walks through the checks.':
+        'Kein <em>Tapir</em>-Menü nach einem Neustart, oder der Installer wurde blockiert? <a href="../help/">Fehlerbehebung</a> führt Sie durch die Prüfungen.',
     'Uninstall or remove Tapir': 'Tapir deinstallieren oder entfernen',
     'Close Archicad, run the installer again, select the Archicad versions and click <em>Uninstall</em>. If Tapir was installed for all users of the computer, choose that option first (it needs administrator rights).':
         'Schließen Sie Archicad, starten Sie den Installer erneut, wählen Sie die Archicad-Versionen aus und klicken Sie auf <em>Deinstallieren</em>. Wurde Tapir für alle Benutzer des Computers installiert, wählen Sie zuerst diese Option (sie braucht Administratorrechte).',
@@ -47,8 +49,8 @@
         'Listet die Datei schon andere Server auf, behalten Sie sie: Fügen Sie nur den Eintrag <span class="mono">ArchicadTapir</span> innerhalb von <span class="mono">mcpServers</span> hinzu, mit einem Komma nach dem Eintrag davor.',
     'With a project open in Archicad, ask it: "What Archicad projects do I have open?" An AI assistant can change the model too, so try changes on a copy of your project first.':
         'Öffnen Sie ein Projekt in Archicad und fragen Sie: „Welche Archicad-Projekte habe ich geöffnet?“ Ein KI-Assistent kann das Modell auch ändern; probieren Sie Änderungen also zuerst an einer Kopie Ihres Projekts aus.',
-    '<a href="../ai/#mcp-servers">The full setup for Claude, Antigravity, Codex and local models, and what to do when it does not work</a>':
-        '<a href="../ai/#mcp-servers">Die vollständige Einrichtung für Claude, Antigravity, Codex und lokale Modelle, und was zu tun ist, wenn es nicht klappt</a>',
+    '<a href="../mcp/#mcp-servers">The full setup for Claude, Antigravity, Codex and local models, and what to do when it does not work</a>':
+        '<a href="../mcp/#mcp-servers">Die vollständige Einrichtung für Claude, Antigravity, Codex und lokale Modelle, und was zu tun ist, wenn es nicht klappt</a>',
 
     // 4. More scripts
     'Add more scripts': 'Weitere Skripte hinzufügen',

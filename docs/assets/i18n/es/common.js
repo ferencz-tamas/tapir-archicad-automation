@@ -3,6 +3,7 @@
     'Skip to content': 'Ir al contenido',
     'Site': 'Sitio',
     'Get started': 'Empezar',
+    'Troubleshooting': 'Solución de problemas',
     'Docs': 'Docs',
     'Scripts': 'Scripts',
     'In Archicad': 'En Archicad',
@@ -53,6 +54,7 @@
     'Grasshopper coverage': 'Cobertura de Grasshopper',
     'API limits': 'Límites de la API',
     'Tutorials': 'Tutoriales',
+    'How Tapir works': 'Cómo funciona Tapir',
     'How fixes happen': 'Cómo se corrigen los errores',
     'Roadmap': 'Hoja de ruta',
     'About Tapir': 'Acerca de Tapir',
@@ -78,5 +80,6 @@
     'Command': 'Comando',
     'Built-in script': 'Script incluido',
     // the description of the link preview image (og:image:alt)
-    'Tapir: Automation for Archicad': 'Tapir: automatización para Archicad'
+    'Tapir: Automation for Archicad': 'Tapir: automatización para Archicad',
+    'Tapir Archicad MCP server': 'Servidor MCP Tapir Archicad'
 });

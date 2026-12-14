@@ -26,6 +26,8 @@
         '<strong>想手动安装？</strong>从<a href="https://github.com/ENZYME-APD/tapir-archicad-automation/releases/latest">最新版本</a>下载与你的 Archicad 版本对应的 <code>TapirAddOn_AC&lt;version&gt;_Win.apx</code> 或 <code>TapirAddOn_AC&lt;version&gt;_Mac.zip</code> 文件，然后在 Archicad 中：<em>Options &gt; Add-On Manager &gt; Edit List of Available Add-Ons &gt; Add</em>，选择该文件并点击 <em>OK</em>。',
     'Tapir keeps itself up to date: it tells you when a new version is out and installs it for you.':
         'Tapir 会自动保持最新：有新版本时它会提醒你，并为你安装。',
+    'No <em>Tapir</em> menu after a restart, or the installer blocked? <a href="../help/">Troubleshooting</a> walks through the checks.':
+        '重启后没有 <em>Tapir</em> 菜单，或安装程序被拦截？<a href="../help/">故障排除</a>会带你逐项检查。',
     'Uninstall or remove Tapir': '卸载或移除 Tapir',
     'Close Archicad, run the installer again, select the Archicad versions and click <em>Uninstall</em>. If Tapir was installed for all users of the computer, choose that option first (it needs administrator rights).':
         '关闭 Archicad，再次运行安装程序，选择 Archicad 版本并点击<em>卸载</em>。如果 Tapir 是为这台电脑的所有用户安装的，请先选择该选项（需要管理员权限）。',
@@ -47,8 +49,8 @@
         '如果文件中已有其他服务器，请保留它们：只在 <span class="mono">mcpServers</span> 中添加 <span class="mono">ArchicadTapir</span> 这一项，并在它前一项的后面加一个逗号。',
     'With a project open in Archicad, ask it: "What Archicad projects do I have open?" An AI assistant can change the model too, so try changes on a copy of your project first.':
         '在 Archicad 中打开一个项目,然后问它:“我打开了哪些 Archicad 项目?”AI 助手也可以修改模型,所以请先在项目副本上尝试修改。',
-    '<a href="../ai/#mcp-servers">The full setup for Claude, Antigravity, Codex and local models, and what to do when it does not work</a>':
-        '<a href="../ai/#mcp-servers">Claude、Antigravity、Codex 和本地模型的完整设置,以及出现问题时该怎么办</a>',
+    '<a href="../mcp/#mcp-servers">The full setup for Claude, Antigravity, Codex and local models, and what to do when it does not work</a>':
+        '<a href="../mcp/#mcp-servers">Claude、Antigravity、Codex 和本地模型的完整设置,以及出现问题时该怎么办</a>',
 
     // 4. More scripts
     'Add more scripts': '添加更多脚本',

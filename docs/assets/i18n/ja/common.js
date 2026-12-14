@@ -3,6 +3,7 @@
     'Skip to content': '本文へスキップ',
     'Site': 'サイト',
     'Get started': 'はじめる',
+    'Troubleshooting': 'トラブルシューティング',
     'Docs': 'ドキュメント',
     'Scripts': 'スクリプト',
     'In Archicad': 'Archicad では',
@@ -53,6 +54,7 @@
     'Grasshopper coverage': 'Grasshopper カバレッジ',
     'API limits': 'API の限界',
     'Tutorials': 'チュートリアル',
+    'How Tapir works': 'Tapir の仕組み',
     'How fixes happen': '修正の流れ',
     'Roadmap': 'ロードマップ',
     'About Tapir': 'Tapir について',
@@ -78,5 +80,6 @@
     'Command': 'コマンド',
     'Built-in script': '組み込みスクリプト',
     // the description of the link preview image (og:image:alt)
-    'Tapir: Automation for Archicad': 'Tapir：Archicad のための自動化'
+    'Tapir: Automation for Archicad': 'Tapir：Archicad のための自動化',
+    'Tapir Archicad MCP server': 'Tapir Archicad MCP サーバー'
 });

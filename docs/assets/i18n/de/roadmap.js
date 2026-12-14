@@ -49,6 +49,9 @@
     'Coming next': 'Demnächst',
     'Coming <em>on Monday.</em>': 'Kommt <em>am Montag.</em>',
     'Merged since version {version} and coming in the release on {date}. Each line is the one the release notes will carry, in English.': 'Seit Version {version} übernommen und in der Version vom {date} enthalten. Jede Zeile ist die der Versionshinweise, auf Englisch.',
+    'Nothing merged since version {version} is listed for the release on {date} yet. A change shows here within an hour of being merged, with the line the release notes will carry.': 'Für die Version vom {date} ist seit Version {version} noch nichts eingetragen. Eine Änderung erscheint hier innerhalb einer Stunde nach der Übernahme, mit der Zeile der Versionshinweise.',
+    'Version {next}: merged since version {version} and coming in the release on {date}. Each line is the one the release notes will carry, in English.': 'Version {next}: seit Version {version} übernommen und in der Version vom {date} enthalten. Jede Zeile ist die der Versionshinweise, auf Englisch.',
+    'Nothing merged since version {version} is listed for version {next}, the release on {date}, yet. A change shows here within an hour of being merged, with the line the release notes will carry.': 'Für Version {next}, die Version vom {date}, ist seit Version {version} noch nichts eingetragen. Eine Änderung erscheint hier innerhalb einer Stunde nach der Übernahme, mit der Zeile der Versionshinweise.',
     'For scripts and AI assistants': 'Für Skripte und KI-Assistenten',
     'Fixed': 'Behoben',
     'What changes': 'Was sich ändert',
@@ -60,7 +63,11 @@
     '{count} new commands': '{count} neue Befehle',
     '1 fix': '1 Fehlerbehebung',
     '{count} fixes': '{count} Fehlerbehebungen',
+    '1 change': '1 Änderung',
+    '{count} changes': '{count} Änderungen',
     'The new commands': 'Die neuen Befehle',
+    'Show 1 more': '1 weitere anzeigen',
+    'Show {count} more': '{count} weitere anzeigen',
     // Recently shipped
     'Recently shipped': 'Zuletzt erschienen',
     'Already <em>here.</em>': 'Schon <em>da.</em>',
@@ -109,8 +116,8 @@
     'Ask on Discord': 'Auf Discord fragen',
 
     // The community test runner tries feature pull requests too
-    'A clear, wanted request is built like a fix: the bot writes it and opens a pull request, and you are asked to try it, as testers\' <a href="../test/">community test runners</a> do. A large one is split into parts. When the design is open, the bot describes the choices and a maintainer decides.':
-        'Eine klare, gewünschte Anfrage wird wie eine Korrektur umgesetzt: Der Bot schreibt sie und eröffnet einen Pull Request, und Sie werden gebeten, sie auszuprobieren, wie es auch die <a href="../test/">community test runners</a> von Testern tun. Eine große wird in Teile aufgeteilt. Ist der Entwurf offen, beschreibt der Bot die Möglichkeiten und ein Maintainer entscheidet.',
+    'A clear, wanted request is built like a fix: the bot writes it and opens a pull request, and you are asked to try it, as testers\' <a href="../test/">community test runners</a> do. A large one is still one pull request, tested as a whole; pieces that work on their own become issues of their own. When the design is open, the bot describes the choices and a maintainer decides.':
+        'Eine klare, gewünschte Anfrage wird wie eine Korrektur umgesetzt: Der Bot schreibt sie und eröffnet einen Pull Request, und Sie werden gebeten, sie auszuprobieren, wie es auch die <a href="../test/">community test runners</a> von Testern tun. Auch eine große bleibt ein Pull Request und wird als Ganzes getestet; Teile, die für sich allein funktionieren, werden zu eigenen Issues. Ist der Entwurf offen, beschreibt der Bot die Möglichkeiten und ein Maintainer entscheidet.',
     // Drawings
     'From a message to an issue':
         'Von der Nachricht zum Issue',
@@ -131,5 +138,11 @@
     'The update in Archicad':
         'Das Update in Archicad',
     '<strong>On Monday, in Archicad.</strong> Tapir offers the new version itself, and updates and restarts Archicad when you agree.':
-        '<strong>Am Montag, in Archicad.</strong> Tapir bietet die neue Version selbst an, aktualisiert sich und startet Archicad neu, wenn Sie zustimmen.'
+        '<strong>Am Montag, in Archicad.</strong> Tapir bietet die neue Version selbst an, aktualisiert sich und startet Archicad neu, wenn Sie zustimmen.',
+    // links between the pages (website link map)
+    'The installers of the newest release, and how often each release is downloaded, are on the <a href="../downloads/">Downloads</a> page.':
+        'Die Installer des neuesten Release und wie oft jedes Release heruntergeladen wird, finden Sie auf der Seite <a href="../downloads/">Downloads</a>.',
+    // Links to How Tapir works (dev/), the page for developers
+    'Rather write it yourself? <a href="../dev/">How Tapir works</a> shows where the code lives and what a pull request needs.':
+        'Lieber selbst schreiben? <a href="../dev/">So funktioniert Tapir</a> zeigt, wo der Code liegt und was ein Pull Request braucht.',
 });

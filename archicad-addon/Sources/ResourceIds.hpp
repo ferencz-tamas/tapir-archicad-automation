@@ -119,6 +119,9 @@
 #define ID_ADDON_MENU_MY_SHARES                   1
 
 // When Tapir goes online by itself (OnlineChecks.hpp): the onlineChecks setting of config.json, one item each
+// A menu resource with more than one item puts them in a submenu whose title is the string after the menu's
+// ("Online Checks"); without it the first item became the title, showing its ^E codes, and the items were
+// counted from the second, so each pick set the setting of the item above it.
 #define ID_ADDON_MENU_FOR_ONLINE_CHECKS      32136
 #define ID_ADDON_MENU_ONLINE_EVERY_START          1
 #define ID_ADDON_MENU_ONLINE_DAILY                2
@@ -161,6 +164,12 @@
 #define ID_PALETTE_STRINGS_EXECUTE_UNEXPECTED    34
 #define ID_PALETTE_STRINGS_SHORTCUT_NO_KEY       35
 #define ID_PALETTE_STRINGS_SHORTCUT_WE_TEXT      36
+#define ID_PALETTE_STRINGS_STOP_TOOLTIP          37
+#define ID_PALETTE_STRINGS_ESC_TO_STOP           38
+#define ID_PALETTE_STRINGS_TAPIR_SCRIPTS         39
+#define ID_PALETTE_STRINGS_RUNNING_SUFFIX        40
+#define ID_PALETTE_STRINGS_FAVOURITES            41
+#define ID_PALETTE_STRINGS_MY_SCRIPTS            42
 
 // The texts of the Script Manager's Scripts tab: where a script comes from, how its last run ended, and its right-click menu
 #define ID_LOCAL_SCRIPT_STRINGS         32111
@@ -521,10 +530,8 @@
 #define ID_KILL_BUTTON_ICON             32505
 #define ID_RUNWITHUPDATE_BUTTON_ICON    32509
 #define ID_UPDATE_ICON                  32510
-// The marks before each script in the palette's script list: a running script, and an empty one of the same size
-// for every other item, so that the names stay aligned.
-#define ID_SCRIPT_RUNNING_ICON          32514
-#define ID_SCRIPT_NOT_RUNNING_ICON      32515
+// The Run button, disabled while the palette's spinner shows
+#define ID_RUN_DISABLED_BUTTON_ICON     32511
 // The Script Manager's button on the palette bar (#2408, icons 32540-32549)
 #define ID_SCRIPTMANAGER_BUTTON_ICON    32540
 
@@ -547,6 +554,8 @@
 #define ID_PALETTE_FAVOURITE_BUTTON     4
 #define ID_PALETTE_SCRIPTMANAGER_BUTTON 5   // opens the Script Manager (#2408)
 #define ID_PALETTE_EDIT_BUTTON          6   // opens the selected script in an editor
+#define ID_PALETTE_PROGRESS_TEXT        7   // CommandProgress: what runs, over the script pop-up (#2193)
+#define ID_PALETTE_PROGRESS_RING        8   // CommandProgress: the ring over Run and the Stop button over the star
 
 #define ID_ABOUT_DIALOG                 32003
 #define ID_PALETTE                      32004
