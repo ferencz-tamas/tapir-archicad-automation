@@ -1,0 +1,233 @@
+[
+ {
+  "label": "AC30 (VM, 13 Dec)",
+  "probes": 1144,
+  "generic": 1033,
+  "genericApplied": 575,
+  "typed": 111,
+  "typedApplied": 89,
+  "found": 88,
+  "both": 85,
+  "missed": [
+   "ModifyMorphs API_MorphType.level"
+  ],
+  "silent": [
+   {
+    "command": "ModifyWalls",
+    "field": "API_WallType.polyCanChange",
+    "writtenInCode": true
+   },
+   {
+    "command": "ModifyWalls",
+    "field": "API_WallType.topOffset",
+    "writtenInCode": true
+   },
+   {
+    "command": "ModifyWalls",
+    "field": "API_WallType.useCompositePriority",
+    "writtenInCode": true
+   },
+   {
+    "command": "ModifyColumns",
+    "field": "API_ColumnType.isFlipped",
+    "writtenInCode": true
+   },
+   {
+    "command": "ModifySlabs",
+    "field": "API_SlabType.thickness",
+    "writtenInCode": true
+   },
+   {
+    "command": "ModifyShells",
+    "field": "API_ShellType.isFlipped",
+    "writtenInCode": true
+   }
+  ]
+ },
+ {
+  "label": "AC29 (VM, 14 Dec)",
+  "probes": 1144,
+  "generic": 1033,
+  "genericApplied": 561,
+  "typed": 111,
+  "typedApplied": 90,
+  "found": 89,
+  "both": 85,
+  "missed": [
+   "ModifyMorphs API_MorphType.level"
+  ],
+  "silent": [
+   {
+    "command": "ModifyWalls",
+    "field": "API_WallType.polyCanChange",
+    "writtenInCode": true
+   },
+   {
+    "command": "ModifyWalls",
+    "field": "API_WallType.topOffset",
+    "writtenInCode": true
+   },
+   {
+    "command": "ModifyWalls",
+    "field": "API_WallType.useCompositePriority",
+    "writtenInCode": true
+   },
+   {
+    "command": "ModifyColumns",
+    "field": "API_ColumnType.isFlipped",
+    "writtenInCode": true
+   },
+   {
+    "command": "ModifySlabs",
+    "field": "API_SlabType.thickness",
+    "writtenInCode": true
+   }
+  ]
+ },
+ {
+  "label": "AC29 more types (VM, 14 Dec)",
+  "probes": 2029,
+  "generic": 1976,
+  "genericApplied": 729,
+  "typed": 53,
+  "typedApplied": 31,
+  "found": 31,
+  "both": 30,
+  "missed": [],
+  "silent": [
+   {
+    "command": "ModifyStairs",
+    "field": "API_StairType.stepNum",
+    "writtenInCode": true
+   },
+   {
+    "command": "ModifyStairs",
+    "field": "API_StairType.riserHeight",
+    "writtenInCode": true
+   },
+   {
+    "command": "ModifyStairs",
+    "field": "API_StairType.walkingLineOffset",
+    "writtenInCode": true
+   },
+   {
+    "command": "ModifySkylights",
+    "field": "API_SkylightType.elevationAngle",
+    "writtenInCode": true
+   }
+  ]
+ },
+ {
+  "label": "AC30 refresh (VM, 15 Dec)",
+  "probes": 1144,
+  "generic": 1033,
+  "genericApplied": 575,
+  "typed": 111,
+  "typedApplied": 90,
+  "found": 89,
+  "both": 85,
+  "missed": [
+   "ModifyMorphs API_MorphType.level"
+  ],
+  "silent": [
+   {
+    "command": "ModifyWalls",
+    "field": "API_WallType.polyCanChange",
+    "writtenInCode": true
+   },
+   {
+    "command": "ModifyWalls",
+    "field": "API_WallType.topOffset",
+    "writtenInCode": true
+   },
+   {
+    "command": "ModifyWalls",
+    "field": "API_WallType.useCompositePriority",
+    "writtenInCode": true
+   },
+   {
+    "command": "ModifyColumns",
+    "field": "API_ColumnType.isFlipped",
+    "writtenInCode": true
+   },
+   {
+    "command": "ModifySlabs",
+    "field": "API_SlabType.thickness",
+    "writtenInCode": true
+   }
+  ]
+ },
+ {
+  "label": "AC29 refresh (VM, 15 Dec)",
+  "probes": 1144,
+  "generic": 1033,
+  "genericApplied": 561,
+  "typed": 111,
+  "typedApplied": 90,
+  "found": 89,
+  "both": 85,
+  "missed": [
+   "ModifyMorphs API_MorphType.level"
+  ],
+  "silent": [
+   {
+    "command": "ModifyWalls",
+    "field": "API_WallType.polyCanChange",
+    "writtenInCode": true
+   },
+   {
+    "command": "ModifyWalls",
+    "field": "API_WallType.topOffset",
+    "writtenInCode": true
+   },
+   {
+    "command": "ModifyWalls",
+    "field": "API_WallType.useCompositePriority",
+    "writtenInCode": true
+   },
+   {
+    "command": "ModifyColumns",
+    "field": "API_ColumnType.isFlipped",
+    "writtenInCode": true
+   },
+   {
+    "command": "ModifySlabs",
+    "field": "API_SlabType.thickness",
+    "writtenInCode": true
+   }
+  ]
+ },
+ {
+  "label": "AC30 more types refresh (VM, 15 Dec)",
+  "probes": 2090,
+  "generic": 2031,
+  "genericApplied": 756,
+  "typed": 59,
+  "typedApplied": 38,
+  "found": 38,
+  "both": 37,
+  "missed": [],
+  "silent": [
+   {
+    "command": "ModifyStairs",
+    "field": "API_StairType.stepNum",
+    "writtenInCode": true
+   },
+   {
+    "command": "ModifyStairs",
+    "field": "API_StairType.riserHeight",
+    "writtenInCode": true
+   },
+   {
+    "command": "ModifyStairs",
+    "field": "API_StairType.walkingLineOffset",
+    "writtenInCode": true
+   },
+   {
+    "command": "ModifySkylights",
+    "field": "API_SkylightType.elevationAngle",
+    "writtenInCode": true
+   }
+  ]
+ }
+]

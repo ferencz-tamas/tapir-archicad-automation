@@ -1,0 +1,419 @@
+{
+ "archicad": "30 3001",
+ "generatedAt": "2026-12-01 18:46 UTC",
+ "probes": {
+  "generic": 1074,
+  "typed": 116
+ },
+ "genericApplied": 575,
+ "typedApplied": 94,
+ "validation": {
+  "typedAppliedFound": 93,
+  "ofTypedApplied": 94,
+  "missed": [
+   {
+    "command": "ModifyMorphs",
+    "field": "API_MorphType.level"
+   }
+  ]
+ },
+ "overlapInEffect": {
+  "appliedByBoth": 90,
+  "typedOnly": 4,
+  "genericOnly": 496,
+  "both": [
+   {
+    "command": "ModifyWalls",
+    "field": "API_WallType.materialsChained"
+   },
+   {
+    "command": "ModifyWalls",
+    "field": "API_WallType.flipped"
+   },
+   {
+    "command": "ModifyWalls",
+    "field": "API_WallType.height"
+   },
+   {
+    "command": "ModifyWalls",
+    "field": "API_WallType.bottomOffset"
+   },
+   {
+    "command": "ModifyWalls",
+    "field": "API_WallType.offset"
+   },
+   {
+    "command": "ModifyWalls",
+    "field": "API_WallType.logHeight"
+   },
+   {
+    "command": "ModifyWalls",
+    "field": "API_WallType.isAutoOnStoryVisibility"
+   },
+   {
+    "command": "ModifyWalls",
+    "field": "API_WallType.inheritEndSurface"
+   },
+   {
+    "command": "ModifyWalls",
+    "field": "API_WallType.alignTexture"
+   },
+   {
+    "command": "ModifyWalls",
+    "field": "API_WallType.relativeTopStory"
+   },
+   {
+    "command": "ModifyWalls",
+    "field": "API_WallType.aboveViewLinePen"
+   },
+   {
+    "command": "ModifyColumns",
+    "field": "API_ColumnType.belowViewLinePen"
+   },
+   {
+    "command": "ModifyColumns",
+    "field": "API_ColumnType.wrapping"
+   },
+   {
+    "command": "ModifyColumns",
+    "field": "API_ColumnType.height"
+   },
+   {
+    "command": "ModifyColumns",
+    "field": "API_ColumnType.bottomOffset"
+   },
+   {
+    "command": "ModifyColumns",
+    "field": "API_ColumnType.topOffset"
+   },
+   {
+    "command": "ModifyColumns",
+    "field": "API_ColumnType.coreSymbolPen"
+   },
+   {
+    "command": "ModifyColumns",
+    "field": "API_ColumnType.coreSymbolPar1"
+   },
+   {
+    "command": "ModifyColumns",
+    "field": "API_ColumnType.coreSymbolPar2"
+   },
+   {
+    "command": "ModifyColumns",
+    "field": "API_ColumnType.relativeTopStory"
+   },
+   {
+    "command": "ModifyColumns",
+    "field": "API_ColumnType.hiddenLinePen"
+   },
+   {
+    "command": "ModifyColumns",
+    "field": "API_ColumnType.axisRotationAngle"
+   },
+   {
+    "command": "ModifyColumns",
+    "field": "API_ColumnType.aboveViewLinePen"
+   },
+   {
+    "command": "ModifyColumns",
+    "field": "API_ColumnType.isAutoOnStoryVisibility"
+   },
+   {
+    "command": "ModifyColumns",
+    "field": "API_ColumnType.isSlanted"
+   },
+   {
+    "command": "ModifyColumns",
+    "field": "API_ColumnType.slantDirectionAngle"
+   },
+   {
+    "command": "ModifyBeams",
+    "field": "API_BeamType.aboveViewLinePen"
+   },
+   {
+    "command": "ModifyBeams",
+    "field": "API_BeamType.cutContourLinePen"
+   },
+   {
+    "command": "ModifyBeams",
+    "field": "API_BeamType.isAutoOnStoryVisibility"
+   },
+   {
+    "command": "ModifyBeams",
+    "field": "API_BeamType.offset"
+   },
+   {
+    "command": "ModifyBeams",
+    "field": "API_BeamType.level"
+   },
+   {
+    "command": "ModifyBeams",
+    "field": "API_BeamType.hiddenLinePen"
+   },
+   {
+    "command": "ModifyBeams",
+    "field": "API_BeamType.belowViewLinePen"
+   },
+   {
+    "command": "ModifyBeams",
+    "field": "API_BeamType.isFlipped"
+   },
+   {
+    "command": "ModifyBeams",
+    "field": "API_BeamType.isSlanted"
+   },
+   {
+    "command": "ModifyBeams",
+    "field": "API_BeamType.profileAngle"
+   },
+   {
+    "command": "ModifySlabs",
+    "field": "API_SlabType.materialsChained"
+   },
+   {
+    "command": "ModifySlabs",
+    "field": "API_SlabType.hiddenContourLinePen"
+   },
+   {
+    "command": "ModifySlabs",
+    "field": "API_SlabType.isAutoOnStoryVisibility"
+   },
+   {
+    "command": "ModifyMeshes",
+    "field": "API_MeshType.levelPen"
+   },
+   {
+    "command": "ModifyMeshes",
+    "field": "API_MeshType.materialsChained"
+   },
+   {
+    "command": "ModifyMeshes",
+    "field": "API_MeshType.showLines"
+   },
+   {
+    "command": "ModifyMeshes",
+    "field": "API_MeshType.level"
+   },
+   {
+    "command": "ModifyMeshes",
+    "field": "API_MeshType.skirtLevel"
+   },
+   {
+    "command": "ModifyMorphs",
+    "field": "API_MorphType.isAutoOnStoryVisibility"
+   },
+   {
+    "command": "ModifyMorphs",
+    "field": "API_MorphType.cutLinePen"
+   },
+   {
+    "command": "ModifyMorphs",
+    "field": "API_MorphType.uncutLinePen"
+   },
+   {
+    "command": "ModifyMorphs",
+    "field": "API_MorphType.overheadLinePen"
+   },
+   {
+    "command": "ModifyMorphs",
+    "field": "API_MorphType.useCoverFillType"
+   },
+   {
+    "command": "ModifyMorphs",
+    "field": "API_MorphType.outlineContourDisplay"
+   },
+   {
+    "command": "ModifyMorphs",
+    "field": "API_MorphType.coverFillPen"
+   },
+   {
+    "command": "ModifyMorphs",
+    "field": "API_MorphType.coverFillBGPen"
+   },
+   {
+    "command": "ModifyMorphs",
+    "field": "API_MorphType.use3DHatching"
+   },
+   {
+    "command": "ModifyMorphs",
+    "field": "API_MorphType.useDistortedCoverFill"
+   },
+   {
+    "command": "ModifyMorphs",
+    "field": "API_MorphType.level"
+   },
+   {
+    "command": "ModifyMorphs",
+    "field": "API_MorphType.castShadow"
+   },
+   {
+    "command": "ModifyMorphs",
+    "field": "API_MorphType.receiveShadow"
+   },
+   {
+    "command": "ModifyZones",
+    "field": "API_ZoneType.roomLSize"
+   },
+   {
+    "command": "ModifyZones",
+    "field": "API_ZoneType.reducePercent"
+   },
+   {
+    "command": "ModifyZones",
+    "field": "API_ZoneType.stampAngle"
+   },
+   {
+    "command": "ModifyZones",
+    "field": "API_ZoneType.relativeTopStory"
+   },
+   {
+    "command": "ModifyWindows",
+    "field": "API_WindowType.revealDepthOffset"
+   },
+   {
+    "command": "ModifyWindows",
+    "field": "API_WindowType.reveal"
+   },
+   {
+    "command": "ModifyDoors",
+    "field": "API_WindowType.revealDepthOffset"
+   },
+   {
+    "command": "ModifyDoors",
+    "field": "API_WindowType.reveal"
+   },
+   {
+    "command": "ModifyObjects",
+    "field": "API_ObjectType.pen"
+   },
+   {
+    "command": "ModifyObjects",
+    "field": "API_ObjectType.reflected"
+   },
+   {
+    "command": "ModifyObjects",
+    "field": "API_ObjectType.fixPoint"
+   },
+   {
+    "command": "ModifyObjects",
+    "field": "API_ObjectType.angle"
+   },
+   {
+    "command": "ModifyObjects",
+    "field": "API_ObjectType.isAutoOnStoryVisibility"
+   },
+   {
+    "command": "ModifyLamps",
+    "field": "API_ObjectType.pen"
+   },
+   {
+    "command": "ModifyLamps",
+    "field": "API_ObjectType.reflected"
+   },
+   {
+    "command": "ModifyLamps",
+    "field": "API_ObjectType.fixPoint"
+   },
+   {
+    "command": "ModifyLamps",
+    "field": "API_ObjectType.angle"
+   },
+   {
+    "command": "ModifyLamps",
+    "field": "API_ObjectType.lightIsOn"
+   },
+   {
+    "command": "ModifyLamps",
+    "field": "API_ObjectType.isAutoOnStoryVisibility"
+   },
+   {
+    "command": "ModifyHatches",
+    "field": "API_HatchType.roomSpecial"
+   },
+   {
+    "command": "ModifyHatches",
+    "field": "API_HatchType.showArea"
+   },
+   {
+    "command": "ModifyPolylines",
+    "field": "API_PolyLineType.roomSeparator"
+   },
+   {
+    "command": "SetDetailsOfElements",
+    "field": "API_LineType.roomSeparator"
+   },
+   {
+    "command": "SetDetailsOfElements",
+    "field": "API_ArcType.roomSeparator"
+   },
+   {
+    "command": "SetDetailsOfElements",
+    "field": "API_ArcType.angle"
+   },
+   {
+    "command": "SetDetailsOfElements",
+    "field": "API_ArcType.ratio"
+   },
+   {
+    "command": "SetDetailsOfElements",
+    "field": "API_ArcType.reflected"
+   },
+   {
+    "command": "SetDetailsOfElements",
+    "field": "API_ArcType.roomSeparator"
+   },
+   {
+    "command": "SetDetailsOfElements",
+    "field": "API_ArcType.angle"
+   },
+   {
+    "command": "SetDetailsOfElements",
+    "field": "API_ArcType.ratio"
+   },
+   {
+    "command": "SetDetailsOfElements",
+    "field": "API_ArcType.reflected"
+   },
+   {
+    "command": "SetDetailsOfElements",
+    "field": "API_SplineType.roomSeparator"
+   },
+   {
+    "command": "SetDetailsOfElements",
+    "field": "API_HotspotType.height"
+   }
+  ]
+ },
+ "silentNoEffect": [
+  {
+   "command": "ModifyWalls",
+   "field": "API_WallType.polyCanChange",
+   "result": "no effect",
+   "writtenInCode": true
+  },
+  {
+   "command": "ModifyWalls",
+   "field": "API_WallType.topOffset",
+   "result": "no effect",
+   "writtenInCode": true
+  },
+  {
+   "command": "ModifyWalls",
+   "field": "API_WallType.useCompositePriority",
+   "result": "no effect",
+   "writtenInCode": true
+  },
+  {
+   "command": "ModifySlabs",
+   "field": "API_SlabType.thickness",
+   "result": "no effect",
+   "writtenInCode": true
+  },
+  {
+   "command": "ModifyShells",
+   "field": "API_ShellType.isFlipped",
+   "result": "no effect",
+   "writtenInCode": true
+  }
+ ]
+}

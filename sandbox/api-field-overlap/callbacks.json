@@ -1,0 +1,1 @@
+{"lambdas":35,"calls":85,"owners":{"bool(ACAPI::Library::GSMObject)":5,"ACAPI::Result<GS::UniString>(ACAPI::Library::GSMObject,GS::UniString)":5,"ACAPI::Result<void>(ACAPI::Library::GSMObject::Modifier,GS::UniString)":13,"ACAPI::Result<void>(ACAPI::Library::GSMObject::Modifier,bool)":4,"ACAPI::Result<void>(ACAPI::Library::GSMObject::Modifier)":8}}

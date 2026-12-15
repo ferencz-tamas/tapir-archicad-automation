@@ -1,0 +1,132 @@
+[
+ {
+  "label": "AC30: 13 Dec to 15 Dec",
+  "changes": [
+   {
+    "type": "Shell",
+    "command": "ModifyShells",
+    "key": "isFlipped",
+    "pass": "typed",
+    "from": "no effect",
+    "to": "applied"
+   }
+  ]
+ },
+ {
+  "label": "AC30 to AC29 (both 15 Dec)",
+  "changes": [
+   {
+    "type": "Column",
+    "command": "SetElementFields",
+    "key": "visibility.showOnHome",
+    "pass": "generic",
+    "from": "applied",
+    "to": "refused"
+   },
+   {
+    "type": "Column",
+    "command": "SetElementFields",
+    "key": "visibility.showAllAbove",
+    "pass": "generic",
+    "from": "applied",
+    "to": "refused"
+   },
+   {
+    "type": "Column",
+    "command": "SetElementFields",
+    "key": "visibility.showAllBelow",
+    "pass": "generic",
+    "from": "applied",
+    "to": "refused"
+   },
+   {
+    "type": "Column",
+    "command": "SetElementFields",
+    "key": "visibility.showRelAbove",
+    "pass": "generic",
+    "from": "applied",
+    "to": "refused"
+   },
+   {
+    "type": "Column",
+    "command": "SetElementFields",
+    "key": "visibility.showRelBelow",
+    "pass": "generic",
+    "from": "applied",
+    "to": "refused"
+   },
+   {
+    "type": "Beam",
+    "command": "SetElementFields",
+    "key": "visibility.showAllAbove",
+    "pass": "generic",
+    "from": "applied",
+    "to": "refused"
+   },
+   {
+    "type": "Beam",
+    "command": "SetElementFields",
+    "key": "visibility.showAllBelow",
+    "pass": "generic",
+    "from": "applied",
+    "to": "refused"
+   },
+   {
+    "type": "Beam",
+    "command": "SetElementFields",
+    "key": "visibility.showRelAbove",
+    "pass": "generic",
+    "from": "applied",
+    "to": "refused"
+   },
+   {
+    "type": "Slab",
+    "command": "SetElementFields",
+    "key": "visibilityCont.showOnHome",
+    "pass": "generic",
+    "from": "applied",
+    "to": "refused"
+   },
+   {
+    "type": "Slab",
+    "command": "SetElementFields",
+    "key": "visibilityCont.showAllAbove",
+    "pass": "generic",
+    "from": "applied",
+    "to": "refused"
+   },
+   {
+    "type": "Slab",
+    "command": "SetElementFields",
+    "key": "visibilityCont.showAllBelow",
+    "pass": "generic",
+    "from": "applied",
+    "to": "refused"
+   },
+   {
+    "type": "Slab",
+    "command": "SetElementFields",
+    "key": "visibilityCont.showRelAbove",
+    "pass": "generic",
+    "from": "applied",
+    "to": "refused"
+   },
+   {
+    "type": "Slab",
+    "command": "SetElementFields",
+    "key": "visibilityCont.showRelBelow",
+    "pass": "generic",
+    "from": "applied",
+    "to": "refused"
+   },
+   {
+    "type": "Morph",
+    "command": "SetElementFields",
+    "key": "showContour.showOnHome",
+    "pass": "generic",
+    "from": "applied",
+    "to": "refused"
+   }
+  ]
+ }
+]
