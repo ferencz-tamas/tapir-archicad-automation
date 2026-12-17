@@ -3,6 +3,7 @@
 #include "MigrationHelper.hpp"
 #include "Location.hpp"
 #include "FileSystem.hpp"
+#include "File.hpp"
 #include "NativeImage.hpp"
 #include "MemoryOChannel32.hpp"
 #include "Base64Converter.hpp"
@@ -2123,6 +2124,18 @@ static GS::ObjectState DumpHotlinkWithChildren (const API_Guid& hotlinkGuid,
     if (ACAPI_Hotlink_GetHotlinkNode (&hotlinkNode, &enableUnplaced) == NoError) {
         hotlinkNodeOS.Add ("name", GS::UniString (hotlinkNode.name));
         hotlinkNodeOS.Add ("type", hotlinkNode.type == APIHotlink_XRef ? "XRef" : "Module");
+        // The Hotlink Module Manager's "Last updated" and "Modified" columns: when the node's content was
+        // last read from its source (API_HotlinkNode::updateTime) and when the source file was last
+        // modified. The source is out of date when the second is later than the first. Both are GSTime,
+        // seconds since 1970-01-01 00:00:00 UTC, as modificationTime of the attributes. The modification
+        // time is left out when the file cannot be read (missing, offline, not a local file).
+        hotlinkNodeOS.Add ("updateTime", static_cast<Int64> (hotlinkNode.updateTime));
+        if (hotlinkNode.sourceLocation != nullptr) {
+            GSTime sourceModificationTime = 0;
+            if (IO::File (*hotlinkNode.sourceLocation).GetModificationTime (&sourceModificationTime) == NoError) {
+                hotlinkNodeOS.Add ("sourceModificationTime", static_cast<Int64> (sourceModificationTime));
+            }
+        }
     }
 
     // The instances are the API_HotlinkType elements placed from the node - what

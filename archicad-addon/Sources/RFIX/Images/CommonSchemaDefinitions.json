@@ -6048,6 +6048,14 @@
             "type": {
                 "$ref": "#/HotlinkType"
             },
+            "updateTime": {
+                "type": "integer",
+                "description": "When the node's content was last updated from its source file (the Hotlink Module Manager's Last updated column): seconds since 1970-01-01 00:00:00 UTC, 0 when it never was."
+            },
+            "sourceModificationTime": {
+                "type": "integer",
+                "description": "When the source file was last modified (the Hotlink Module Manager's Modified column): seconds since 1970-01-01 00:00:00 UTC. Omitted when the file cannot be read (missing, offline, not a local file). The source is out of date when this is later than updateTime."
+            },
             "instances": {
                 "$ref": "#/Elements",
                 "description": "The hotlink instance elements placed from the node, in the order Archicad returns them - the input of ChangeHotlinkInstances and DeleteElements. Omitted when the node's instances cannot be read."
