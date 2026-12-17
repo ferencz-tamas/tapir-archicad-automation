@@ -1,7 +1,8 @@
 """
 watch_raw_fields_gui.pyw - checklist for mapping Archicad GUI settings to native API fields.
 
-Needs the developer-only Tapir command DumpRawElementFields in the loaded Add-On.
+Reads the selected element with Tapir's GetElementFields (Tapir 3.x, Archicad 29 and 30); in Archicad 28 it falls back
+to our developer command DumpRawElementFields (see field_reader.py).
 
 The table lists EVERY parameter of the element type (from <type>_db_coverage_AC28.csv, e.g. the Notion
 "Wall Property Reference" rows) with the GUI label I proposed. Workflow:
@@ -12,7 +13,7 @@ The table lists EVERY parameter of the element type (from <type>_db_coverage_AC2
              ([Not in GUI] / [Unclear] for the rest).
 Progress is saved automatically (<type>_check_state.json in the tool's folder); [Export CSV] writes the
 whole table.  Add another element type by adding <type>_db_coverage_AC28.csv (+ <type>_gui_labels_AC28.csv)
-- it then appears in the "Element type" dropdown. Without a table the dump's own field list is used.
+- it then appears in the "Element type" dropdown. Without a table the element's own field list is used.
 
 (The previous log-style version is kept as watch_raw_fields_log_gui.pyw.)
 
@@ -41,6 +42,7 @@ POLL_MS = 700
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 import layout   # tool folders: design_tools/<tool>, document_tools/<tool>, viewpoint_tools/<tool>
+import field_reader
 IGNORED = {"head.modiStamp"}  # changes on every edit, says nothing about a setting
 GROUPS = ["Geometry and Positioning", "Floor Plan and Section", "Model", "Identity / General", "Cross-Section (segment)",
           "Reference Line", "Opening Direction", "GDL Parameters", "Roof Shape", "Shell Shape", "Room properties / Stamp",
@@ -58,7 +60,8 @@ def raw_call(port, command, parameters=None, timeout=10):
 
 
 def scan_instances(first=19723, last=19742):
-    """Archicad instances that answer on a port: [(port, description, has_dump_command)]. Short timeouts."""
+    """Archicad instances that answer on a port: [(port, description, source)], source = the field_reader source its
+    Tapir answers (GetElementFields / DumpRawElementFields) or None. Short timeouts."""
     found = []
     for port in range(first, last + 1):
         try:
@@ -67,18 +70,11 @@ def scan_instances(first=19723, last=19742):
             continue
         r = info.get("result", {}) if info.get("succeeded") else {}
         desc = f"Archicad {r.get('version', '?')} {r.get('languageCode', '')}".strip()
-        try:
-            res = raw_call(port, "API.ExecuteAddOnCommand", {"addOnCommandId": {"commandNamespace": "TapirCommand", "commandName": "DumpRawElementFields"},
-                                                              "addOnCommandParameters": {}}, timeout=4)
-            msg = json.dumps(res)
-            has = "registered Add-On command" not in msg and "does not have" not in msg
-        except Exception:
-            has = False
-        found.append((port, desc, has))
+        found.append((port, desc, field_reader.probe(lambda c, p, port=port: run_tapir(c, p, port=port, timeout=4))))
     return found
 
 
-def run_tapir(command, parameters=None):
+def run_tapir(command, parameters=None, port=None, timeout=10):
     body = {
         "command": "API.ExecuteAddOnCommand",
         "parameters": {
@@ -86,7 +82,7 @@ def run_tapir(command, parameters=None):
             "addOnCommandParameters": parameters or {},
         },
     }
-    data = raw_call(PORT, body["command"], body["parameters"])
+    data = raw_call(port or PORT, body["command"], body["parameters"], timeout)
     if not data.get("succeeded"):
         raise RuntimeError(data.get("error", {}).get("message", "command failed"))
     result = data["result"]["addOnCommandResponse"]
@@ -137,6 +133,10 @@ def show(value, field=""):
     """Readable form of a dump value. Numbers, text and true/false are shown as they are; a struct comes back as hex bytes
     (little endian) and is decoded here when its layout is known: attribute index -> name, coordinate -> (x, y),
     story visibility -> its switches, link to story -> offset. Unknown structs stay as hex."""
+    if isinstance(value, list):                              # polygon from GetDetailsOfElements
+        return f"{len(value)} {'holes' if field.endswith('holes') else 'arcs' if field.endswith('arcs') else 'points'}"
+    if value is None:
+        return "(none)"
     if not (isinstance(value, str) and value.startswith("hex:")):
         if isinstance(value, (int, float)) and not isinstance(value, bool) and field and float(value).is_integer():
             kind = attribute_type_of(field)                      # attribute index (composite, layer, ...) -> its name
@@ -1036,18 +1036,21 @@ class App:
         self.status.set(f"Changed: {', '.join(touched[:6])}{' ...' if len(touched) > 6 else ''}  -> approve the proposal or pick the right label.")
 
     def scan(self):
-        """finds the running Archicad instances (ports 19723-19742) and lists them; picks the one with the dump command"""
+        """finds the running Archicad instances (ports 19723-19742) and lists them; picks one that can read the fields"""
         self.status.set("Scanning for Archicad instances...")
         self.root.update()
         found = scan_instances()
         self.instances = {}
-        for port, desc, has in found:
-            self.instances[f"{port} - {desc}" + ("" if has else "  (no dump command!)")] = port
+        self.sources = {}
+        for port, desc, source in found:
+            key = f"{port} - {desc}" + (f"  ({source})" if source else "  (cannot read fields!)")
+            self.instances[key] = port
+            self.sources[port] = source
         self.inst_box["values"] = list(self.instances)
         if not found:
             self.status.set("No Archicad answered on ports 19723-19742 (is it running with the Tapir add-on?).")
             return
-        good = [k for k, p in self.instances.items() if "no dump" not in k]
+        good = [k for k, p in self.instances.items() if self.sources.get(p)]
         current = [k for k, p in self.instances.items() if p == PORT]
         choice = (current if current and current[0] in good else good or current or list(self.instances))[0]
         self.inst_var.set(choice)
@@ -1057,32 +1060,34 @@ class App:
         global PORT
         PORT = self.instances.get(self.inst_var.get(), PORT)
         self.snap = None
-        self.status.set(f"Using the Archicad on port {PORT}." + ("  WARNING: its Tapir has no DumpRawElementFields - load our build." if "no dump" in self.inst_var.get() else ""))
+        self.source = getattr(self, "sources", {}).get(PORT)
+        self.status.set(f"Using the Archicad on port {PORT}" + (f", reading with {self.source}." if self.source else
+                        ".  WARNING: its Tapir has neither GetElementFields (Archicad 29/30, Tapir 3.x) nor DumpRawElementFields (our AC28 build)."))
 
     def poll(self):
         try:
-            res = run_tapir("DumpRawElementFields")
-            fields, etype = res["fields"], res["type"]
+            if getattr(self, "source", None) is None:            # no instance picked yet, or it answered nothing at the scan
+                self.source = field_reader.probe(run_tapir)
+            etype, fields, guid = field_reader.read_selected(run_tapir, self.source)
             self.raw_layout = fields.get("raw.layout", "")
-            guid = fields.get("head.guid")
             table_type = title_for_dump_type(self.types, etype)
             if table_type != self.type and etype != self.type:
                 known = table_type in self.types
                 self.load_type(table_type if known else etype, list(fields))
-            if self.snap is None or guid != self.snap_guid or fields.keys() != self.snap.keys():
+            if self.snap is None or guid != self.snap_guid:
                 self.snap, self.snap_guid = fields, guid  # another element selected: new baseline, no changes
             else:
-                changes = {n: (self.snap[n], v) for n, v in fields.items() if self.snap[n] != v}
+                changes = field_reader.changes_between(self.snap, fields)
                 self.snap = fields
                 if changes:
                     self.on_changes(changes)
             if not self.status.get().startswith("Changed"):
-                self.status.set(f"Watching {etype}: {len(fields)} fields. Last check {time.strftime('%H:%M:%S')}")
+                self.status.set(f"Watching {etype}: {len(fields)} fields ({self.source}). Last check {time.strftime('%H:%M:%S')}")
+        except field_reader.NoSelection:
+            self.snap = None
+            self.status.set("Select one element in Archicad.")
         except Exception as e:
-            if "Pass an elementId" in str(e):
-                self.snap = None
-                self.status.set("Select one element in Archicad.")
-            elif "modal dialog" in str(e):
+            if "modal dialog" in str(e):
                 self.status.set("A dialog is open in Archicad - press OK there; changes appear after it closes.")
             else:
                 self.status.set(f"Error: {e}")
