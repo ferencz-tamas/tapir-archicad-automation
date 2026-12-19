@@ -5588,8 +5588,8 @@ GS::Optional<GS::UniString> GetNavigatorItemTreeCommand::GetInputParametersSchem
         "properties": {
             "navigatorMapId": {
                 "type": "string",
-                "enum": ["PublicViewMap", "ProjectMap", "LayoutBook", "PublisherSets"],
-                "description": "The navigator map to retrieve."
+                "enum": ["PublicViewMap", "ProjectMap", "LayoutBook", "PublisherSets", "MyViewMap"],
+                "description": "The navigator map to retrieve. MyViewMap is the user's own view map (My Views), which only a Teamwork project has; in a solo project it is refused."
             },
             "publisherSetName": {
                 "type": "string",
@@ -5633,6 +5633,15 @@ GS::ObjectState GetNavigatorItemTreeCommand::Execute (const GS::ObjectState& par
     if (navigatorMapIdStr == "ProjectMap")         mapId = API_ProjectMap;
     else if (navigatorMapIdStr == "LayoutBook")    mapId = API_LayoutMap;
     else if (navigatorMapIdStr == "PublisherSets") mapId = API_PublisherSets;
+    else if (navigatorMapIdStr == "MyViewMap")     mapId = API_MyViewMap;
+
+    if (mapId == API_MyViewMap) {
+        // Archicad keeps a view map of the user's own (My Views) only in Teamwork projects.
+        API_ProjectInfo projectInfo = {};
+        if (ACAPI_ProjectOperation_Project (&projectInfo) != NoError || !projectInfo.teamwork) {
+            return CreateErrorResponse (Error, "MyViewMap is not available: Archicad has a view map of the user's own (My Views) only in a Teamwork project, and this project is not one.");
+        }
+    }
 
     API_Guid rootGuid = APINULLGuid;
     if (mapId == API_PublisherSets && parameters.Contains ("publisherSetName")) {
