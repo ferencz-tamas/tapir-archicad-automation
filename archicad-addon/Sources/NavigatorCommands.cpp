@@ -5588,8 +5588,8 @@ GS::Optional<GS::UniString> GetNavigatorItemTreeCommand::GetInputParametersSchem
         "properties": {
             "navigatorMapId": {
                 "type": "string",
-                "enum": ["PublicViewMap", "ProjectMap", "LayoutBook", "PublisherSets"],
-                "description": "The navigator map to retrieve."
+                "enum": ["PublicViewMap", "ProjectMap", "LayoutBook", "PublisherSets", "MyViewMap"],
+                "description": "The navigator map to retrieve. MyViewMap is the user's own view map (My Views), which only a Teamwork project has; in a solo project it is refused."
             },
             "publisherSetName": {
                 "type": "string",
@@ -5624,6 +5624,45 @@ GS::Optional<GS::UniString> GetNavigatorItemTreeCommand::GetRawResponseSchema ()
     })";
 }
 
+// The root of the My View Map, reached from any view in it: the topmost parent of the first item
+// ACAPI_Navigator_SearchNavigatorItem finds there among the view types. Used where Archicad does not
+// return the map's set.
+static GS::Optional<API_Guid> FindMyViewMapRoot ()
+{
+    const API_NavigatorItemTypeID viewTypes[] = {
+        API_StoryNavItem, API_SectionNavItem, API_ElevationNavItem, API_InteriorElevationNavItem,
+        API_DetailDrawingNavItem, API_WorksheetDrawingNavItem, API_DocumentFrom3DNavItem,
+        API_PerspectiveNavItem, API_AxonometryNavItem, API_CameraNavItem, API_CameraSetNavItem,
+        API_ScheduleNavItem, API_ListNavItem, API_TextListNavItem, API_TocNavItem, API_InfoNavItem,
+        API_FolderNavItem
+    };
+    for (const API_NavigatorItemTypeID itemType : viewTypes) {
+        API_NavigatorItem filterItem = {};
+        filterItem.mapId    = API_MyViewMap;
+        filterItem.itemType = itemType;
+        GS::Array<API_NavigatorItem> results;
+        if (ACAPI_Navigator_SearchNavigatorItem (&filterItem, &results) != NoError) {
+            continue;
+        }
+        for (const API_NavigatorItem& result : results) {
+            if (result.mapId != API_MyViewMap) {
+                continue;
+            }
+            API_Guid current = result.guid;
+            for (int depth = 0; depth < 256; ++depth) {
+                API_NavigatorItem parent = {};
+                parent.mapId = API_MyViewMap;
+                if (ACAPI_Navigator_GetNavigatorParentItem (&current, &parent) != NoError || parent.guid == APINULLGuid || parent.guid == current) {
+                    break;
+                }
+                current = parent.guid;
+            }
+            return current;
+        }
+    }
+    return GS::NoValue;
+}
+
 GS::ObjectState GetNavigatorItemTreeCommand::Execute (const GS::ObjectState& parameters, GS::ProcessControl& /*processControl*/) const
 {
     GS::UniString navigatorMapIdStr;
@@ -5633,6 +5672,15 @@ GS::ObjectState GetNavigatorItemTreeCommand::Execute (const GS::ObjectState& par
     if (navigatorMapIdStr == "ProjectMap")         mapId = API_ProjectMap;
     else if (navigatorMapIdStr == "LayoutBook")    mapId = API_LayoutMap;
     else if (navigatorMapIdStr == "PublisherSets") mapId = API_PublisherSets;
+    else if (navigatorMapIdStr == "MyViewMap")     mapId = API_MyViewMap;
+
+    if (mapId == API_MyViewMap) {
+        // Archicad keeps a view map of the user's own (My Views) only in Teamwork projects.
+        API_ProjectInfo projectInfo = {};
+        if (ACAPI_ProjectOperation_Project (&projectInfo) != NoError || !projectInfo.teamwork) {
+            return CreateErrorResponse (Error, "MyViewMap is not available: Archicad has a view map of the user's own (My Views) only in a Teamwork project, and this project is not one.");
+        }
+    }
 
     API_Guid rootGuid = APINULLGuid;
     if (mapId == API_PublisherSets && parameters.Contains ("publisherSetName")) {
@@ -5652,10 +5700,19 @@ GS::ObjectState GetNavigatorItemTreeCommand::Execute (const GS::ObjectState& par
         navSet.mapId = mapId;
         Int32 idx = 0;
         GSErrCode err = ACAPI_Navigator_GetNavigatorSet (&navSet, &idx);
-        if (err != NoError) {
+        if (err == NoError) {
+            rootGuid = navSet.rootGuid;
+        } else if (mapId == API_MyViewMap) {
+            // Archicad 28 on BIMcloud answers APIERR_NOTEAMWORKPROJECT for the My View Map set even in a
+            // Teamwork project. Its root is then found from a view in it, walking up the parents.
+            const GS::Optional<API_Guid> myViewMapRoot = FindMyViewMapRoot ();
+            if (!myViewMapRoot.HasValue ()) {
+                return CreateErrorResponse (err, GS::UniString ("MyViewMap could not be read: Archicad gives no root of My Views (error ") + GS::ValueToUniString (err) + ") and no view was found in it to reach the root from. My Views may be empty.");
+            }
+            rootGuid = myViewMapRoot.Get ();
+        } else {
             return CreateErrorResponse (err, "Failed to get navigator set.");
         }
-        rootGuid = navSet.rootGuid;
     }
 
     API_NavigatorItem rootItem = {};

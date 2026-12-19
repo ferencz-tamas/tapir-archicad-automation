@@ -1,0 +1,32 @@
+{
+  "title": "GetNavigatorItemTree accepts MyViewMap, the user's own view map (My Views), and refuses it in a solo project, which has none, saying why instead of answering with another map",
+  "minTapir": "3.0.1",
+  "steps": [
+    {
+      "id": "the runner's project is a solo project",
+      "command": "GetProjectInfo",
+      "creates": false,
+      "stopOnFail": true,
+      "params": {},
+      "expect": [{ "path": "isTeamwork", "eq": false, "name": "not a Teamwork project" }]
+    },
+    {
+      "id": "MyViewMap is a known map, refused in a solo project with the reason",
+      "command": "GetNavigatorItemTree",
+      "creates": false,
+      "params": { "navigatorMapId": "MyViewMap" },
+      "expect": [
+        { "path": "navigatorItemTree", "exists": false, "name": "no tree: not the public view map instead" },
+        { "path": "error.message", "contains": "MyViewMap is not available", "name": "the refusal names the map" },
+        { "path": "error.message", "contains": "only in a Teamwork project", "name": "and says why" }
+      ]
+    },
+    {
+      "id": "the view map is still read as before",
+      "command": "GetNavigatorItemTree",
+      "creates": false,
+      "params": { "navigatorMapId": "PublicViewMap" },
+      "expect": [{ "path": "navigatorItemTree.navigatorItemId.guid", "exists": true, "name": "the public view map's root" }]
+    }
+  ]
+}
