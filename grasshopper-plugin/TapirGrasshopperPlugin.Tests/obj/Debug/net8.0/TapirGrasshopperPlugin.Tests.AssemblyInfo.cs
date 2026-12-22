@@ -13,7 +13,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("TapirGrasshopperPlugin.Tests")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+26add08b222c7fc17210886cdce3c296dd24769f")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+7b1ed822e75a2737ac0fe7d040a006e68f47529e")]
 [assembly: System.Reflection.AssemblyProductAttribute("TapirGrasshopperPlugin.Tests")]
 [assembly: System.Reflection.AssemblyTitleAttribute("TapirGrasshopperPlugin.Tests")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]
