@@ -1,0 +1,94 @@
+{
+  "title": "GetHotlinks returns when a node was last updated from its source (updateTime) and when the source file was last modified (sourceModificationTime), the Hotlink Module Manager's Last updated and Modified columns, both in seconds since 1970: right after an update the source is not newer than the update",
+  "minTapir": "3.0.1",
+  "steps": [
+    {
+      "id": "floor plan of the first story",
+      "command": "ChangeWindow",
+      "creates": false,
+      "stopOnFail": true,
+      "params": { "windowType": "FloorPlan", "storyIndex": 0 },
+      "expect": [{ "path": "success", "eq": true, "name": "floor plan window" }]
+    },
+    {
+      "id": "the temporary folder",
+      "command": "GetSpecialFolders",
+      "creates": false,
+      "stopOnFail": true,
+      "params": { "folderTypes": ["Temporary"] },
+      "save": { "tmp": "folderPaths[0].path" },
+      "expect": [{ "path": "folderPaths[0].path", "exists": true, "name": "a temporary folder" }]
+    },
+    {
+      "id": "a wall to save as a module",
+      "command": "CreateWalls",
+      "params": {
+        "wallsData": [
+          {
+            "begCoordinate": { "x": 1900, "y": 1900 },
+            "endCoordinate": { "x": 1904, "y": 1900 },
+            "zCoordinate": 0,
+            "height": 3.0,
+            "thickness": 0.2
+          }
+        ]
+      },
+      "save": { "w1": "elements[0].elementId.guid" },
+      "expect": [{ "path": "elements[0].elementId.guid", "exists": true, "name": "wall created" }]
+    },
+    {
+      "id": "save the wall as a module",
+      "command": "SaveAsModuleFile",
+      "creates": false,
+      "stopOnFail": true,
+      "params": {
+        "moduleFilePath": "${tmp}/TapirCheckHotlinkUpdateTime.mod",
+        "elements": [{ "elementId": { "guid": "${w1}" } }]
+      },
+      "expect": [{ "path": "success", "eq": true, "name": "module saved" }]
+    },
+    {
+      "id": "a node for the module",
+      "command": "CreateHotlinkNodes",
+      "creates": false,
+      "stopOnFail": true,
+      "params": { "hotlinkNodes": [{ "sourceLocation": "${tmp}/TapirCheckHotlinkUpdateTime.mod" }] },
+      "save": { "node": "hotlinkNodes[0].hotlinkNodeId.guid" },
+      "expect": [{ "path": "hotlinkNodes[0].hotlinkNodeId.guid", "exists": true, "name": "the node" }]
+    },
+    {
+      "id": "place the module 20 m north",
+      "command": "CreateHotlinkInstances",
+      "creates": false,
+      "params": { "hotlinkInstances": [{ "hotlinkNodeId": { "guid": "${node}" }, "origin": { "x": 0, "y": 20 } }] },
+      "expect": [{ "path": "elements[0].elementId.guid", "exists": true, "name": "the instance is placed" }]
+    },
+    {
+      "id": "update the node from its source",
+      "command": "UpdateHotlinks",
+      "creates": false,
+      "stopOnFail": true,
+      "params": { "hotlinkNodes": [{ "hotlinkNodeId": { "guid": "${node}" } }] },
+      "save": { "updated": "executionResults[0].hotlinkNodeId.guid" },
+      "expect": [{ "path": "executionResults[0].success", "eq": true, "name": "updated" }]
+    },
+    {
+      "id": "GetHotlinks returns both times of the node, in seconds since 1970",
+      "command": "GetHotlinks",
+      "creates": false,
+      "params": { "sourceLocation": "${tmp}/TapirCheckHotlinkUpdateTime.mod" },
+      "save": { "upd": "hotlinks[0].updateTime", "src": "hotlinks[0].sourceModificationTime" },
+      "expect": [
+        { "path": "hotlinks", "len": 1, "name": "one node of the file" },
+        { "path": "hotlinks[0].hotlinkNodeId.guid", "eq": "${updated}", "name": "the updated node" },
+        { "path": "hotlinks[0].updateTime", "gt": 1700000000, "name": "updated: a time after 2023 in seconds since 1970, not 0" },
+        { "path": "hotlinks[0].updateTime", "lt": 4102444800, "name": "updated: before 2100, so seconds, not a finer unit" },
+        { "path": "hotlinks[0].sourceModificationTime", "gt": 1700000000, "name": "the module file's time, after 2023 in seconds since 1970" },
+        { "path": "hotlinks[0].sourceModificationTime", "lt": 4102444800, "name": "the module file's time, before 2100" },
+        { "expr": "${upd} - ${src}", "gt": -1, "name": "the module was saved before the update, so the source is not newer than the update (not out of date)" },
+        { "expr": "${upd} - ${src}", "lt": 3600, "name": "both on the same clock: the update came within an hour of the save" }
+      ]
+    }
+  ],
+  "teardown": [{ "command": "DeleteHotlinkNodes", "params": { "hotlinkNodes": [{ "hotlinkNodeId": { "guid": "${updated}" } }] } }]
+}
