@@ -1048,7 +1048,6 @@ GS::ObjectState ChangeWindowCommand::Execute (const GS::ObjectState& parameters,
 
         err = ACAPI_Database_ChangeCurrentDatabase (&targetDatabase);
         if (err != NoError) {
-#if defined (ServerMainVers_2700)
             // A worksheet or detail whose window was never opened, e.g. one just made by
             // CreateWorksheets or CreateDetails, cannot be made the current database
             // (APIERR_BADDATABASE), while activating its Project Map item works (#1602). So that
@@ -1061,7 +1060,6 @@ GS::ObjectState ChangeWindowCommand::Execute (const GS::ObjectState& parameters,
                     ? CreateSuccessfulExecutionResult ()
                     : CreateErrorResponse (goToViewErr, "Failed to change current database, and failed to open the database's Project Map item.");
             }
-#endif
             // Any other viewpoint whose window was never opened (e.g. an Elevation just created
             // with CreateElevations) has no database to switch to yet: ChangeCurrentDatabase
             // fails with APIERR_BADDATABASE until the window exists. Open the window first,
@@ -4110,19 +4108,6 @@ static const char* ToolDescriptionPropertiesSchema = R"(
                 "format": "uuid",
                 "pattern": "^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$"
             })";
-
-static GS::UniString ToolVariationToString (API_ElemVariationID variationID)
-{
-    const UInt32 v = static_cast<UInt32> (variationID);
-    char s[5] = {
-        (char) ((v >> 24) & 0xFF),
-        (char) ((v >> 16) & 0xFF),
-        (char) ((v >> 8) & 0xFF),
-        (char) (v & 0xFF),
-        0
-    };
-    return GS::UniString (s);
-}
 
 // The reverse of ToolVariationToString: 'DOOR' is "DOOR"; a shorter string fills the high bytes.
 static bool ToolVariationFromString (const GS::UniString& str, API_ElemVariationID& variationID)
