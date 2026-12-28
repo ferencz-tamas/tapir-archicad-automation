@@ -35,6 +35,7 @@
 #include "ElementCommands.hpp"
 #include "ElementFieldCommands.hpp"
 #include "ElementChangeTrackingCommands.hpp"
+#include "ProjectEventHandler.hpp"
 #include "ElementCategoryCommands.hpp"
 #include "ElementGDLParameterCommands.hpp"
 #include "ElementURLReferenceCommands.hpp"
