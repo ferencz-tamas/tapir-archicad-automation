@@ -3,12 +3,16 @@
 #include "SchemaDefinitions.hpp"
 #include "MigrationHelper.hpp"
 #include "FileSystem.hpp"
+#include "ModelActivity.hpp"
 #include "TapirPalette.hpp"
 #include "MissingIndices.hpp"
+#include "GSUnID.hpp"
+#include "BuiltInLibrary.hpp"
 
 #include <cmath>
 #include <cstring>
 #include <functional>
+#include <utility>
 
 constexpr double EPS = 0.001;
 constexpr const char* CommandNamespace = "TapirCommand";
@@ -147,7 +151,10 @@ GS::ObjectState ArchicadSchemaCommand::Execute (const GS::ObjectState& parameter
         explicit Spinner (const GS::String& name) { ++depth; TapirPalette::BeginCommandSpinner (GS::UniString (name.ToCStr ())); }
         ~Spinner () { TapirPalette::EndCommandSpinner (); --depth; }
     } spinner (mCommand->GetName ());
-    return mCommand->Execute (parameters, processControl);
+    ModelActivity::CommandWatch watch (mCommand->GetName (), parameters);
+    const GS::ObjectState response = mCommand->Execute (parameters, processControl);
+    watch.Finish (response);
+    return response;
 }
 
 void ArchicadSchemaCommand::OnResponseValidationFailed (const GS::ObjectState& response) const
@@ -2156,6 +2163,54 @@ size_t LineFamilyTypeSize (const API_Elem_Head& head)
     }
 }
 
+bool SetSplineBezierDirs (const GS::Array<GS::ObjectState>& handles, API_ElementMemo& memo)
+{
+    const Int32 nHandles = (Int32) handles.GetSize ();
+    memo.bezierDirs = reinterpret_cast<API_SplineDir**> (BMAllocateHandle (nHandles * sizeof (API_SplineDir), ALLOCATE_CLEAR, 0));
+    if (memo.bezierDirs == nullptr) {
+        return false;
+    }
+    for (Int32 i = 0; i < nHandles; ++i) {
+        API_SplineDir& dir = (*memo.bezierDirs)[i];
+        handles[i].Get ("direction", dir.dirAng);
+        handles[i].Get ("previousLength", dir.lenPrev);
+        handles[i].Get ("nextLength", dir.lenNext);
+    }
+    return true;
+}
+
+GS::UniString GetSplineBezierHandlesNotKept (const API_Guid& splineGuid, const GS::Array<GS::ObjectState>& handles)
+{
+    API_ElementMemo memo = {};
+    const GS::OnExit memoGuard ([&memo] () { ACAPI_DisposeElemMemoHdls (&memo); });
+    if (ACAPI_Element_GetMemo (splineGuid, &memo, APIMemoMask_All) != NoError || memo.bezierDirs == nullptr) {
+        return " bezierHandles (they could not be read back).";
+    }
+    const Int32 nKept = (Int32) (BMGetHandleSize (reinterpret_cast<GSHandle> (memo.bezierDirs)) / sizeof (API_SplineDir));
+    if (nKept != (Int32) handles.GetSize ()) {
+        return GS::UniString::Printf (" bezierHandles (it has %d, not %d).", nKept, (Int32) handles.GetSize ());
+    }
+    constexpr double Eps = 1e-6;
+    GS::UniString notKept;
+    for (Int32 i = 0; i < nKept; ++i) {
+        double direction = 0.0, previousLength = 0.0, nextLength = 0.0;
+        handles[i].Get ("direction", direction);
+        handles[i].Get ("previousLength", previousLength);
+        handles[i].Get ("nextLength", nextLength);
+        const API_SplineDir& kept = (*memo.bezierDirs)[i];
+        if (!IsSameDirection (kept.dirAng, direction)) {
+            notKept += GS::UniString::Printf (" bezierHandles[%d].direction (it is %g, not %g).", i, kept.dirAng, direction);
+        }
+        if (std::abs (kept.lenPrev - previousLength) > Eps) {
+            notKept += GS::UniString::Printf (" bezierHandles[%d].previousLength (it is %g, not %g).", i, kept.lenPrev, previousLength);
+        }
+        if (std::abs (kept.lenNext - nextLength) > Eps) {
+            notKept += GS::UniString::Printf (" bezierHandles[%d].nextLength (it is %g, not %g).", i, kept.lenNext, nextLength);
+        }
+    }
+    return notKept;
+}
+
 GS::UniString PutElementBack (const API_Element& original, const API_Element& mask,
                               const API_ElementMemo* originalMemo, UInt64 memoMask,
                               const ElementCompare& compare, const ElementMemoCompare& compareMemo)
@@ -2218,6 +2273,19 @@ GS::UniString CompareTypeBytes (const API_Element& before, const API_Element& af
     return std::memcmp (reinterpret_cast<const char*> (&after) + headSize,
                         reinterpret_cast<const char*> (&before) + headSize, typeSize - headSize) == 0
         ? GS::UniString () : GS::UniString ("its settings");
+}
+
+GS::UniString ToolVariationToString (API_ElemVariationID variationID)
+{
+    const UInt32 v = static_cast<UInt32> (variationID);
+    char s[5] = {
+        (char) ((v >> 24) & 0xFF),
+        (char) ((v >> 16) & 0xFF),
+        (char) ((v >> 8) & 0xFF),
+        (char) (v & 0xFF),
+        0
+    };
+    return GS::UniString (s);
 }
 
 
@@ -2889,13 +2957,11 @@ bool OpenDatabaseIfNeverOpened (const API_Guid& databaseId)
     if (!resolved) {
         return false;
     }
-#if defined (ServerMainVers_2700)
     const GS::Optional<API_Guid> projectMapItem = FindProjectMapItemOfWorksheetOrDetail (database);
     if (projectMapItem.HasValue ()) {
         const GS::UniString guidStr = APIGuidToString (projectMapItem.Get ());
         return ACAPI_View_GoToView (guidStr.ToCStr ().Get ()) == NoError;
     }
-#endif
     // #3159: any other database whose window was never opened (a section or an elevation just
     // made by CreateSections or by hand) gets one when its window is opened, as ChangeWindow does.
     if (database.typeID == APIWind_SectionID || database.typeID == APIWind_ElevationID || database.typeID == APIWind_InteriorElevationID) {
@@ -3247,4 +3313,52 @@ const char* RenovationStatusToString (API_RenovationStatusType status)
         case API_DemolishedStatus: return "Demolished";
         default:                   return "Undefined";
     }
+}
+
+// Maps an arc of a CreateProfiles newSkins contour (begIndex/endIndex 0-based within the contour's own
+// polygonCoordinates, nVertices of them) onto the contour's closed vertex list, in which the closing edge
+// ends at the repeated first vertex, index nVertices (see BuildHatchPolygonGeometry). The arc must lie on
+// one edge of the contour, in either direction; the closing edge may be given as nVertices-1 -> 0 (as
+// CreateSlabs takes it) or nVertices-1 -> nVertices. The edge is always returned forward (i -> i+1), as
+// Archicad's polygons store their arcs; outReversed is true when the arc was given backwards, and its
+// arcAngle must then be negated to describe the same arc. Returns false for an arc that is not on an
+// edge of the contour.
+bool GetProfileContourArcEdge (Int32 begIndex, Int32 endIndex, Int32 nVertices, Int32& outBegIndex, Int32& outEndIndex, bool& outReversed)
+{
+    if (nVertices < 3 || begIndex < 0 || endIndex < 0 || begIndex > nVertices || endIndex > nVertices) {
+        return false;
+    }
+    const Int32 beg = begIndex % nVertices;
+    const Int32 end = endIndex % nVertices;
+    if ((beg + 1) % nVertices == end) {
+        outBegIndex = beg;
+        outEndIndex = beg + 1;
+        outReversed = false;
+        return true;
+    }
+    if ((end + 1) % nVertices == beg) {
+        outBegIndex = end;
+        outEndIndex = end + 1;
+        outReversed = true;
+        return true;
+    }
+    return false;
+}
+
+// The main GUID of the built-in railing component subtype with the international name subtypeName, the same in
+// every language's library while its name is not: German Archicad's library has no part named "Railing Post
+// Component". Null when subtypeName is none of these subtypes or Archicad gives no id for it.
+GS::Guid GetBuiltInRailingSubtypeMainGuid (const GS::UniString& subtypeName)
+{
+    static const std::pair<const char*, BL::BuiltInLibPartID> subtypes[] = {
+        { "Railing Rail Component", BL::BuiltInLibPartID::RailingRailComponentLibPartID },
+        { "Railing Post Component", BL::BuiltInLibPartID::RailingPostComponentLibPartID },
+        { "Railing End Component", BL::BuiltInLibPartID::RailingEndComponentLibPartID }
+    };
+    for (const auto& subtype : subtypes) {
+        if (GS::UniString (subtype.first) == subtypeName) {
+            return BL::BuiltInLibraryMainGuidContainer::GetInstance ().GetUnIDWithNullRevGuid (subtype.second).GetMainGuid ();
+        }
+    }
+    return GS::Guid ();
 }
