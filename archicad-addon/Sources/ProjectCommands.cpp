@@ -4794,7 +4794,10 @@ GS::Optional<GS::UniString> GetGeoLocationCommand::GetRawResponseSchema () const
 GS::ObjectState GetGeoLocationCommand::Execute (const GS::ObjectState& /*parameters*/, GS::ProcessControl& /*processControl*/) const
 {
     API_GeoLocation apiGeoLocation = {};
-    ACAPI_GeoLocation_GetGeoLocation (&apiGeoLocation);
+    const GSErrCode err = ACAPI_GeoLocation_GetGeoLocation (&apiGeoLocation);
+    if (err != NoError) {
+        return CreateErrorResponse (err, "Failed to get the geolocation.");
+    }
 
     GS::ObjectState surveyPoint (
         "position", GS::ObjectState (
