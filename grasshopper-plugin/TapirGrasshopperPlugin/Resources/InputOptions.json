@@ -178,7 +178,7 @@
     "GetMEPToolDefaults": {"domain": ["Ventilation", "Piping", "CableCarrier"]},
     "GetMissingAttributes": {"attributetype": "#AttributeUsageType", "source": ["element", "toolDefault", "favorite", "overrideRule", "modelViewOption", "attribute"]},
     "GetModelSummary": {"filter": "#ElementFilter", "operator": ["equals", "notEquals", "contains", "greaterThan", "lessThan", "greaterOrEqual", "lessOrEqual", "hasValue", "hasAnyValue", "isUndefined", "isUserUndefined", "isNotAvailable", "isDefault", "hasCustomValue"], "type": "#ElementType"},
-    "GetNavigatorItemTree": {"navigatormapid": ["PublicViewMap", "ProjectMap", "LayoutBook", "PublisherSets"]},
+    "GetNavigatorItemTree": {"navigatormapid": ["PublicViewMap", "ProjectMap", "LayoutBook", "PublisherSets", "MyViewMap"]},
     "GetNoteAutotexts": {"dimensionappearance": ["Linear", "Cumulative", "Baseline", "Elevation"], "noteownertype": "#ElementType"},
     "GetPenTables": {"field": ["isActiveForModel", "isActiveForLayout", "pens"]},
     "GetPointFromUser": {"base": ["All", "None", "Edges", "Nodes"], "exclude": "#SnapType", "include": "#SnapType", "type": ["X", "Y", "Z", "Angle", "Distance"]},
