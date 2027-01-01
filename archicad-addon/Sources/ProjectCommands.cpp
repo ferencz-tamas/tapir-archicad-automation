@@ -2114,11 +2114,13 @@ static GS::ObjectState DumpHotlinkWithChildren (const API_Guid& hotlinkGuid,
     if (ACAPI_Hotlink_GetHotlinkNode (&hotlinkNode, &enableUnplaced) == NoError) {
         hotlinkNodeOS.Add ("name", GS::UniString (hotlinkNode.name));
         hotlinkNodeOS.Add ("type", hotlinkNode.type == APIHotlink_XRef ? "XRef" : "Module");
-        // The Hotlink Module Manager's "Last updated" and "Modified" columns: when the node's content was
-        // last read from its source (API_HotlinkNode::updateTime) and when the source file was last
-        // modified. The source is out of date when the second is later than the first. Both are GSTime,
-        // seconds since 1970-01-01 00:00:00 UTC, as modificationTime of the attributes. The modification
-        // time is left out when the file cannot be read (missing, offline, not a local file).
+        // API_HotlinkNode::updateTime is not when the node was last updated: it is when the version of the
+        // module stored in the project was saved (the Hotlink Manager's "Stored" line; a tester's run showed a
+        // module saved at 21:38:42 and updated at 21:38:48 give 21:38:42). sourceModificationTime is the file
+        // system's modification time of the source file, which a copy of the file changes too, so a later
+        // file time does not mean Archicad shows the module as out of date. Both are GSTime, seconds since
+        // 1970-01-01 00:00:00 UTC, as modificationTime of the attributes. The modification time is left out
+        // when the file cannot be read (missing, offline, not a local file).
         hotlinkNodeOS.Add ("updateTime", static_cast<Int64> (hotlinkNode.updateTime));
         if (hotlinkNode.sourceLocation != nullptr) {
             GSTime sourceModificationTime = 0;

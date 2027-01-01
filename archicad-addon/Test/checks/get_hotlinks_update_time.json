@@ -1,5 +1,5 @@
 {
-  "title": "GetHotlinks returns when a node was last updated from its source (updateTime) and when the source file was last modified (sourceModificationTime), the Hotlink Module Manager's Last updated and Modified columns, both in seconds since 1970: right after an update the source is not newer than the update",
+  "title": "GetHotlinks returns when the version of the module stored in the project was saved (updateTime, the Hotlink Manager's Stored line) and the source file's modification time (sourceModificationTime), both in seconds since 1970: for a module saved and then placed and updated, the stored version is the saved file",
   "minTapir": "3.0.1",
   "steps": [
     {
@@ -73,7 +73,7 @@
       "expect": [{ "path": "executionResults[0].success", "eq": true, "name": "updated" }]
     },
     {
-      "id": "GetHotlinks returns both times of the node, in seconds since 1970",
+      "id": "GetHotlinks returns the stored version's time and the file's time, in seconds since 1970",
       "command": "GetHotlinks",
       "creates": false,
       "params": { "sourceLocation": "${tmp}/TapirCheckHotlinkUpdateTime.mod" },
@@ -81,12 +81,12 @@
       "expect": [
         { "path": "hotlinks", "len": 1, "name": "one node of the file" },
         { "path": "hotlinks[0].hotlinkNodeId.guid", "eq": "${updated}", "name": "the updated node" },
-        { "path": "hotlinks[0].updateTime", "gt": 1700000000, "name": "updated: a time after 2023 in seconds since 1970, not 0" },
-        { "path": "hotlinks[0].updateTime", "lt": 4102444800, "name": "updated: before 2100, so seconds, not a finer unit" },
+        { "path": "hotlinks[0].updateTime", "gt": 1700000000, "name": "stored version: a time after 2023 in seconds since 1970, not 0" },
+        { "path": "hotlinks[0].updateTime", "lt": 4102444800, "name": "stored version: before 2100, so seconds, not a finer unit" },
         { "path": "hotlinks[0].sourceModificationTime", "gt": 1700000000, "name": "the module file's time, after 2023 in seconds since 1970" },
         { "path": "hotlinks[0].sourceModificationTime", "lt": 4102444800, "name": "the module file's time, before 2100" },
-        { "expr": "${upd} - ${src}", "gt": -1, "name": "the module was saved before the update, so the source is not newer than the update (not out of date)" },
-        { "expr": "${upd} - ${src}", "lt": 3600, "name": "both on the same clock: the update came within an hour of the save" }
+        { "expr": "${upd} - ${src}", "gt": -1, "name": "the stored version is the saved file: its time is not before the file's" },
+        { "expr": "${upd} - ${src}", "lt": 3600, "name": "both on the same clock: within an hour of each other, so no UTC and local time mix-up" }
       ]
     }
   ],

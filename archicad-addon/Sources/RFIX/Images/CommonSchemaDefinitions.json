@@ -7428,11 +7428,11 @@
             },
             "updateTime": {
                 "type": "integer",
-                "description": "When the node's content was last updated from its source file (the Hotlink Module Manager's Last updated column): seconds since 1970-01-01 00:00:00 UTC, 0 when it never was."
+                "description": "When the version of the module stored in the project was saved (the Hotlink Manager's Stored line), not when the node was last updated: seconds since 1970-01-01 00:00:00 UTC (API_HotlinkNode::updateTime), 0 when Archicad has none."
             },
             "sourceModificationTime": {
                 "type": "integer",
-                "description": "When the source file was last modified (the Hotlink Module Manager's Modified column): seconds since 1970-01-01 00:00:00 UTC. Omitted when the file cannot be read (missing, offline, not a local file). The source is out of date when this is later than updateTime."
+                "description": "The file system's modification time of the source file: seconds since 1970-01-01 00:00:00 UTC. Omitted when the file cannot be read (missing, offline, not a local file). Copying the file changes it too, so a time later than updateTime does not mean Archicad shows the module as out of date."
             },
             "instances": {
                 "$ref": "#/Elements",
